@@ -6,45 +6,47 @@
 <title>RX 9070 XT (gfx1201, 16 GB) — Loom Benchmarks</title>
 <style>
   :root {
-    --bg: #0b0d12;
-    --surface: #131722;
-    --surface-2: #191f2e;
-    --border: #252d40;
-    --text: #eef1f7;
-    --muted: #93a0b8;
-    --accent: #ed1c24;
-    --accent-2: #f59e0b;
-    --loom: #ef4444;
-    --loom-soft: rgba(239, 68, 68, 0.16);
-    --llama: #64748b;
-    --good: #22c55e;
-    --good-soft: rgba(34, 197, 94, 0.14);
-    --bad: #f97316;
-    --bad-soft: rgba(249, 115, 22, 0.14);
-    --grid: rgba(148, 163, 184, 0.14);
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --bg: #091016;
+    --surface: #0f1a24;
+    --surface-2: #152431;
+    --border: #203647;
+    --text: #eaf4f7;
+    --muted: #8fb0bf;
+    --accent: #00b894;
+    --accent-2: #38bdf8;
+    --accent-ink: #042019;
+    --loom: #00c896;
+    --loom-soft: rgba(0, 200, 150, 0.16);
+    --llama: #547084;
+    --good: #22d3a6;
+    --good-soft: rgba(34, 211, 166, 0.14);
+    --bad: #f59e0b;
+    --bad-soft: rgba(245, 158, 11, 0.15);
+    --grid: rgba(143, 176, 191, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     --radius: 12px;
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   }
   [data-theme="light"] {
-    --bg: #f5f7fb;
+    --bg: #f1f7f9;
     --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --border: #dbe3ee;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #dc2626;
-    --accent-2: #d97706;
-    --loom: #dc2626;
-    --loom-soft: rgba(220, 38, 38, 0.1);
+    --surface-2: #e7f1f4;
+    --border: #cbdce3;
+    --text: #0b202b;
+    --muted: #456270;
+    --accent: #008f72;
+    --accent-2: #0284c7;
+    --accent-ink: #ffffff;
+    --loom: #00997a;
+    --loom-soft: rgba(0, 153, 122, 0.12);
     --llama: #64748b;
-    --good: #15803d;
-    --good-soft: rgba(21, 128, 61, 0.1);
-    --bad: #c2410c;
-    --bad-soft: rgba(194, 65, 12, 0.1);
-    --grid: rgba(15, 23, 42, 0.08);
-    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --good: #059669;
+    --good-soft: rgba(5, 150, 105, 0.12);
+    --bad: #d97706;
+    --bad-soft: rgba(217, 119, 6, 0.12);
+    --grid: rgba(11, 32, 43, 0.08);
+    --shadow: 0 8px 24px rgba(11, 32, 43, 0.08);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
@@ -58,7 +60,7 @@
   }
   .title-block h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
   .badge-amd {
-    background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
     padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
   }
   .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
@@ -70,7 +72,7 @@
   }
   .btn:hover { background: var(--surface-2); border-color: var(--muted); }
   .btn:active { transform: translateY(1px); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn.primary:hover { filter: brightness(1.08); }
   .btn.active { background: var(--loom-soft); border-color: var(--loom); color: var(--text); }
 
@@ -91,7 +93,7 @@
     transition: all 0.12s;
   }
   .pill:hover { color: var(--text); border-color: var(--muted); }
-  .pill.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
   .range-row { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
   .range-row label { display: flex; justify-content: space-between; color: var(--muted); }
   .range-row strong { color: var(--text); font-family: var(--mono); }
@@ -150,7 +152,7 @@
     background: var(--surface-2); color: var(--muted); font-family: var(--mono);
   }
   .tag.fallback { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-  .tag.native { background: var(--good-soft); border-color: rgba(34, 197, 94, 0.35); color: var(--good); }
+  .tag.native { background: var(--good-soft); border-color: rgba(34, 211, 166, 0.35); color: var(--good); }
   .pair { font-family: var(--mono); }
   .pair .base { color: var(--muted); font-size: 0.76rem; }
   .delta {
@@ -485,8 +487,8 @@
   const TIERS = ["Native RDNA4", "Q3_K Fallback"];
   const FAMILIES = ["Gemma", "Qwen", "Mistral", "OpenAI", "Hermes"];
 
-  const COLORS_ARCH = { "Dense": "#3b82f6", "MoE": "#ef4444", "Hybrid GDN": "#10b981", "MTP": "#f59e0b" };
-  const COLORS_QUANT = { "Q4_K_M": "#3b82f6", "Q6_K": "#10b981", "Q8_0": "#06b6d4", "IQ4_XS": "#ef4444", "Q3_K_M": "#f59e0b", "Q3_K_S": "#a855f7" };
+  const COLORS_ARCH = { "Dense": "#38bdf8", "MoE": "#00c896", "Hybrid GDN": "#22d3ee", "MTP": "#60a5fa" };
+  const COLORS_QUANT = { "Q4_K_M": "#38bdf8", "Q6_K": "#00c896", "Q8_0": "#22d3ee", "IQ4_XS": "#06b6d4", "Q3_K_M": "#f59e0b", "Q3_K_S": "#818cf8" };
 
   const state = {
     arches: new Set(ARCHES),
