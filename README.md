@@ -45,7 +45,9 @@ Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 
 ---
 
-## Quick Start (Lemonade Server, Fish)
+## Quick Start: Lemonade Server (Fish & Bash)
+
+**Fish:**
 
 ```fish
 # Deploy any single model (zero-flag ergonomics)
@@ -58,7 +60,119 @@ Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 ./scripts/deploy-all.fish
 ```
 
+**Bash:**
+
+```bash
+# Deploy any single model (zero-flag ergonomics)
+./scripts/deploy-gemma4-12b-mtp.sh
+./scripts/deploy-qwen3-14b.sh
+./scripts/deploy-gpt-oss-20b.sh
+./scripts/deploy-ministral-3-14b.sh
+
+# Or deploy all four
+./scripts/deploy-all.sh
+```
+
 > **Note (`lemond.service` `ProtectHome=yes`):** Deploy scripts place bundles in `/var/tmp/lemonade-extra-models` by default so `User=lemonade` can read them. Set `LEMONADE_EXTRA_MODELS_DIR` to override.
+
+---
+
+## Quick Start: Standalone Loom (`loom-serve`, No Lemonade)
+
+You can run any bundle directly with `loom-serve` without Lemonade Server.
+
+### 1. Install `hrx-loom` and Hugging Face CLI
+
+```bash
+pip install "hrx-loom==0.3.0" huggingface_hub
+# (or with uv: uv pip install "hrx-loom==0.3.0" huggingface_hub)
+```
+
+### 2. Download pinned GGUF weights into each bundle's `parameter/` directory
+
+```bash
+# Gemma 4 12B-it + Q8_0 MTP (7.59 GB)
+hf download unsloth/gemma-4-12b-it-GGUF \
+  gemma-4-12b-it-Q4_K_M.gguf mtp-gemma-4-12b-it.gguf \
+  --revision fc034cfff751157913579611efad8462ac1be606 \
+  --local-dir models/gemma-4-12b-it-mtp-q4_k_m/parameter
+
+# Qwen3-14B Q4_K_M (9.00 GB)
+hf download ggml-org/Qwen3-14B-GGUF \
+  Qwen3-14B-Q4_K_M.gguf \
+  --revision af3732ec4e23a1dfff21a0479cd3545ace763e38 \
+  --local-dir models/qwen3-14b-q4_k_m/parameter
+
+# gpt-oss-20b Q4_K_M (11.62 GB)
+hf download unsloth/gpt-oss-20b-GGUF \
+  gpt-oss-20b-Q4_K_M.gguf \
+  --revision d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4 \
+  --local-dir models/gpt-oss-20b-q4_k_m/parameter
+
+# Ministral 3 14B Instruct 2512 Q4_K_M (8.24 GB)
+hf download mistralai/Ministral-3-14B-Instruct-2512-GGUF \
+  Ministral-3-14B-Instruct-2512-Q4_K_M.gguf \
+  --revision 74fac473c43357d7fb2671713608183cc72496d0 \
+  --local-dir models/ministral-3-14b-q4_k_m/parameter
+```
+
+### 3. Pin the RX 9070 XT (hybrid iGPU + dGPU systems)
+
+Check which `/dev/dri/renderD*` node belongs to your 16 GB RX 9070 XT so Loom does not pick an iGPU:
+
+```bash
+for c in /sys/class/drm/card*/device; do
+  echo "$c: $(cat "$c/mem_info_vram_total" 2>/dev/null) bytes"
+done
+ls -l /dev/dri/renderD*
+```
+
+On this host, `renderD128` (major `226`, minor `128`) is the RX 9070 XT (`17,095,983,104` bytes), so set `HAL_AMD_GPU_ASSIGNMENT=linux_device:226:128` (adjust the minor number if yours differs).
+
+### 4. Launch `loom-serve` directly
+
+Replace `<bundle>` with `gemma-4-12b-it-mtp-q4_k_m`, `qwen3-14b-q4_k_m`, `gpt-oss-20b-q4_k_m`, or `ministral-3-14b-q4_k_m`:
+
+```bash
+HAL_AMD_GPU_ASSIGNMENT=linux_device:226:128 \
+loom-serve \
+  --model=models/<bundle>/model.json \
+  --preset=chat-16gb \
+  --device='amdgpu://?completion_spin_ns=4294967295' \
+  --memory_bytes=15000000000 \
+  --state_slab_bytes=4mib \
+  --weight_slab_bytes=64mib \
+  --listen=127.0.0.1:8080 \
+  --workers=8
+```
+
+> Equivalent Fish prefix: `env HAL_AMD_GPU_ASSIGNMENT=linux_device:226:128 loom-serve ...`
+
+### 5. Check readiness and query the OpenAI-compatible API
+
+```bash
+curl -s http://127.0.0.1:8080/v1/status | jq '.data[].loom.registration'
+```
+
+| Bundle directory | `model.id` for `/v1/chat/completions` | Low-latency option |
+| :--- | :--- | :--- |
+| `models/gemma-4-12b-it-mtp-q4_k_m` | `google/gemma-4-12B-it` | `"chat_template_kwargs": {"enable_thinking": false}` |
+| `models/qwen3-14b-q4_k_m` | `Qwen/Qwen3-14B` | `"chat_template_kwargs": {"enable_thinking": false}` |
+| `models/gpt-oss-20b-q4_k_m` | `openai/gpt-oss-20b` | `"reasoning_effort": "low"` |
+| `models/ministral-3-14b-q4_k_m` | `mistralai/Ministral-3-14B-Instruct-2512` | None needed (no thinking mode) |
+
+Example chat completion request:
+
+```bash
+curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "Qwen/Qwen3-14B",
+    "messages": [{"role": "user", "content": "What is the capital of France? One word."}],
+    "temperature": 0,
+    "chat_template_kwargs": {"enable_thinking": false}
+  }' | jq '.choices[0].message.content'
+```
 
 ---
 
@@ -82,8 +196,13 @@ rx9070xt-loom-models/
 │   └── ministral-3-14b/
 └── scripts/
     ├── deploy-gemma4-12b-mtp.fish
+    ├── deploy-gemma4-12b-mtp.sh
     ├── deploy-qwen3-14b.fish
+    ├── deploy-qwen3-14b.sh
     ├── deploy-gpt-oss-20b.fish
+    ├── deploy-gpt-oss-20b.sh
     ├── deploy-ministral-3-14b.fish
-    └── deploy-all.fish
+    ├── deploy-ministral-3-14b.sh
+    ├── deploy-all.fish
+    └── deploy-all.sh
 ```
