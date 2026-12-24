@@ -33,6 +33,9 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 | **Qwen3.8-27B** | `Qwen3.8-27B-Q3_K_S-Loom` | `Q3_K_S` | 12.74 GB | `ctx=12288, rows=1, prefill=512` | **Completed & Verified** | Gated DeltaNet hybrid; 91/91 kernel tests; exact `code` parity |
 | **Hermes 4 14B** | `Hermes-4-14B-Q4_K_M-Loom` | `Q4_K_M` | 9.00 GB | `ctx=27648, rows=4, prefill=1024` | **Completed & Verified** | Qwen3-14B native kernels + Hermes ChatML; 72/72 kernel tests; 25× faster load |
 | **Qwen3.5 9B** | `Qwen3.5-9B-Q6_K-Loom` | `Q6_K` | 7.46 GB | `ctx=65536, rows=4, prefill=1024` | **Completed & Verified** | Gated DeltaNet hybrid; 73/73 kernel tests; full 64K ctx, 6.5k tok/s pp |
+| **Qwen3.5 4B** | `Qwen3.5-4B-Q8_0-Loom` | `Q8_0` | 4.48 GB | `ctx=65536, rows=4, prefill=1024` *(+`chat-8gb`: `32K`)* | **Completed & Verified** | Pure 8-bit hybrid; 70/70 kernel tests; 112 tok/s dec, 10.6k pp; 8 GB RX 9060 ready |
+| **Gemma 4 E4B-it + MTP** | `Gemma-4-E4B-it-MTP-Loom` | `Q4_K_M` + Q8_0 MTP | 5.08 GB | `ctx=32768, rows=4, d=3` *(+`chat-8gb`: `8K`)* | **Completed & Verified** | PLE streaming + MTP; 132/132 tests; 199–281 tok/s dec, 9.7k pp; 8 GB ready |
+| **Gemma 4 E2B-it + MTP** | `Gemma-4-E2B-it-MTP-Loom` | `Q4_K_M` + Q8_0 MTP | 3.21 GB | `ctx=32768, rows=4, d=3` *(+`chat-8gb`: `32K`)* | **Completed & Verified** | PLE streaming + MTP; 154/154 tests; 247–357 tok/s dec, 16.1k pp; 8 GB ready |
 | **GLM-4.7-Flash-REAP-23B-A3B** | — | `IQ4_XS` | 12.58 GB | — | Deferred | `loom-skills/starter` lacks `deepseek2` MLA kernels; `loom-draft` IR hardcodes 64-expert layout |
 
 ---
@@ -54,6 +57,9 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 | **Qwen3.8-27B (`Q3_K_S`)**\*\*\* | **2.60** vs 7.43 | **427.1** vs 483.5 | 24.8 vs 35.1 | 24.7 vs 35.4 | 656.6 vs 807.7 | 24.4 / 653.4 vs 35.1 / 971.2 | 689.8 vs 1,155.8 | 23.9 vs 34.2 |
 | **Hermes 4 14B (`Q4_K_M`)** | **2.55** vs 64.1 | **35.0** vs 66.7 | **61.7** vs 50.7 | **61.3** vs 54.4 | **3,294.6** vs 2,229.2 | **57.1 / 3,593.7** vs 52.2 / 2,168.0 | **3,126.9** vs 2,139.7 | **49.6** vs 47.7 |
 | **Qwen3.5 9B (`Q6_K`)** | **2.54** vs 5.02 | **33.8** vs 185.4 | **74.2** vs 66.6 | **73.7** vs 68.1 | **5,884.5** vs 1,897.3 | **72.7 / 5,966.7** vs 67.2 / 2,129.8 | **5,705.3** vs 2,616.0 | **70.5** vs 65.6 |
+| **Qwen3.5 4B (`Q8_0`)** | **2.02** vs 3.61 | **16.5** vs 91.5 | **112.4** vs 81.8 | **111.5** vs 85.2 | **9,834.8** vs 4,484.3 | **109.3 / 10,066.0** vs 84.1 / 5,463.6 | **9,273.8** vs 6,413.4 | **104.4** vs 81.5 |
+| **Gemma 4 E4B MTP (`d=3`)** | **3.66** vs 4.04 | **16.9** vs 177.7 | **198.7** vs 93.7 | **280.5** vs 147.7 | **8,469.3** vs 5,522.8 | **172.4 / 9,122.9** vs 83.4 / 6,024.9 | **8,500.2** vs 6,558.1 | **183.6** vs 93.1 |
+| **Gemma 4 E2B MTP (`d=3`)** | **3.22** vs 3.42 | **11.0** vs 191.1 | **247.0** vs 103.1 | **357.4** vs 163.0 | **13,691.2** vs 10,719.8 | **199.4 / 15,338.3** vs 96.8 / 12,311.9 | **14,245.8** vs 13,262.6 | **289.6** vs 127.6 |
 
 \* `gpt-oss-20b` benchmarked with `reasoning_effort=low`.
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3 (cached across `short`/`essay`/`code`); TTFT was `260.0 ms` (Loom) vs `408.0 ms` (`llama.cpp`).
@@ -81,11 +87,16 @@ lemonade pull Kawlyn/hermes-4-14b-q4_k_m-loom
 lemonade pull Kawlyn/qwen3.5-9b-q6_k-loom
 lemonade pull Kawlyn/ministral-3-14b-q6_k-loom
 lemonade pull Kawlyn/devstral-small-2-24b-iq4_xs-loom
+lemonade pull Kawlyn/qwen3.5-4b-q8_0-loom
+lemonade pull Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom
+lemonade pull Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom
 ```
 
 | Model | Hugging Face Loom Card |
 | :--- | :--- |
 | **Gemma 4 12B-it + MTP** | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |
+| **Gemma 4 E4B-it + MTP** *(8 GB ready)* | [Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom) |
+| **Gemma 4 E2B-it + MTP** *(8 GB ready)* | [Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom) |
 | **Qwen3-14B** | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
 | **gpt-oss-20b** | [Kawlyn/gpt-oss-20b-q4_k_m-loom](https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom) |
 | **Ministral 3 14B (`Q4_K_M`)** | [Kawlyn/ministral-3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q4_k_m-loom) |
@@ -96,6 +107,7 @@ lemonade pull Kawlyn/devstral-small-2-24b-iq4_xs-loom
 | **Qwen3.8-27B** | [Kawlyn/qwen3.8-27b-q3_k_s-loom](https://huggingface.co/Kawlyn/qwen3.8-27b-q3_k_s-loom) |
 | **Hermes 4 14B** | [Kawlyn/hermes-4-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/hermes-4-14b-q4_k_m-loom) |
 | **Qwen3.5 9B** | [Kawlyn/qwen3.5-9b-q6_k-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-q6_k-loom) |
+| **Qwen3.5 4B (`Q8_0`)** *(8 GB ready)* | [Kawlyn/qwen3.5-4b-q8_0-loom](https://huggingface.co/Kawlyn/qwen3.5-4b-q8_0-loom) |
 
 **Or deploy locally from this repo — Fish:**
 
@@ -112,8 +124,11 @@ lemonade pull Kawlyn/devstral-small-2-24b-iq4_xs-loom
 ./scripts/deploy-qwen3.8-27b.fish
 ./scripts/deploy-hermes-4-14b.fish
 ./scripts/deploy-qwen3.5-9b.fish
+./scripts/deploy-qwen3.5-4b.fish
+./scripts/deploy-gemma4-e4b-mtp.fish
+./scripts/deploy-gemma4-e2b-mtp.fish
 
-# Or deploy all eleven
+# Or deploy all fourteen
 ./scripts/deploy-all.fish
 ```
 
@@ -132,8 +147,11 @@ lemonade pull Kawlyn/devstral-small-2-24b-iq4_xs-loom
 ./scripts/deploy-qwen3.8-27b.sh
 ./scripts/deploy-hermes-4-14b.sh
 ./scripts/deploy-qwen3.5-9b.sh
+./scripts/deploy-qwen3.5-4b.sh
+./scripts/deploy-gemma4-e4b-mtp.sh
+./scripts/deploy-gemma4-e2b-mtp.sh
 
-# Or deploy all eleven
+# Or deploy all fourteen
 ./scripts/deploy-all.sh
 ```
 
@@ -220,6 +238,24 @@ hf download unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF \
   Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf \
   --revision 6e458b8add42681bfd023de5eab93637694aaf82 \
   --local-dir models/devstral-small-2-24b-iq4_xs/parameter
+
+# Qwen3.5 4B Q8_0 (4.48 GB)
+hf download unsloth/Qwen3.5-4B-GGUF \
+  Qwen3.5-4B-Q8_0.gguf \
+  --revision e87f176479d0855a907a41277aca2f8ee7a09523 \
+  --local-dir models/qwen3.5-4b-q8_0/parameter
+
+# Gemma 4 E4B-it + Q8_0 MTP (5.08 GB)
+hf download unsloth/gemma-4-E4B-it-GGUF \
+  gemma-4-E4B-it-Q4_K_M.gguf mtp-gemma-4-E4B-it.gguf \
+  --revision bfc15c382204943c3a8fff0c750b94ae2364d7a3 \
+  --local-dir models/gemma-4-e4b-it-mtp-q4_k_m/parameter
+
+# Gemma 4 E2B-it + Q8_0 MTP (3.21 GB)
+hf download unsloth/gemma-4-E2B-it-GGUF \
+  gemma-4-E2B-it-Q4_K_M.gguf mtp-gemma-4-E2B-it.gguf \
+  --revision 0314792d7f1f7e229411f620751375812bb9faf2 \
+  --local-dir models/gemma-4-e2b-it-mtp-q4_k_m/parameter
 ```
 
 ### 3. Pin the RX 9070 XT (hybrid iGPU + dGPU systems)
@@ -273,6 +309,9 @@ curl -s http://127.0.0.1:8080/v1/status | jq '.data[].loom.registration'
 | `models/qwen3.8-27b-q3_k_s` | `Qwen/Qwen3.8-27B` | `"chat_template_kwargs": {"enable_thinking": false}` |
 | `models/hermes-4-14b-q4_k_m` | `NousResearch/Hermes-4-14B` | None needed (ChatML; hybrid `<think>`) |
 | `models/qwen3.5-9b-q6_k` | `Qwen/Qwen3.5-9B` | `"chat_template_kwargs": {"enable_thinking": false}` |
+| `models/qwen3.5-4b-q8_0` | `Qwen/Qwen3.5-4B` | `"chat_template_kwargs": {"enable_thinking": false}` (`--preset=chat-8gb --memory_bytes=7500000000` for 8 GB RX 9060) |
+| `models/gemma-4-e4b-it-mtp-q4_k_m` | `google/gemma-4-E4B-it` | `"chat_template_kwargs": {"enable_thinking": false}` (`--preset=chat-8gb --memory_bytes=7500000000` for 8 GB RX 9060) |
+| `models/gemma-4-e2b-it-mtp-q4_k_m` | `google/gemma-4-E2B-it` | `"chat_template_kwargs": {"enable_thinking": false}` (`--preset=chat-8gb --memory_bytes=7500000000` for 8 GB RX 9060) |
 
 Example chat completion request:
 

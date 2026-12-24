@@ -186,7 +186,7 @@
     <div class="title-block">
       <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
       <p class="subtitle">
-        Interactive comparison of <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong> across 11 verified 16 GB VRAM bundles.
+        Interactive comparison of <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong> across 14 verified bundles (incl. 8 GB RX 9060 presets).
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
@@ -199,7 +199,8 @@
   <section class="card slicers">
     <div class="presets-row">
       <span class="label">Presets</span>
-      <button class="btn active" data-preset="all">All 11</button>
+      <button class="btn active" data-preset="all">All 14</button>
+      <button class="btn" data-preset="compact8g">Compact / 8 GB Ready</button>
       <button class="btn" data-preset="native">Native RDNA4 Only</button>
       <button class="btn" data-preset="coding">Coding Models</button>
       <button class="btn" data-preset="devstral">Devstral Q3 vs IQ4</button>
@@ -231,7 +232,7 @@
           <label>Min Context <strong id="minCtxLabel">8K</strong></label>
           <input type="range" id="minCtx" min="8192" max="65536" step="2048" value="8192" />
           <label>Max Weights <strong id="maxWLabel">14.0 GB</strong></label>
-          <input type="range" id="maxW" min="7.5" max="14.0" step="0.5" value="14.0" />
+          <input type="range" id="maxW" min="3.0" max="14.0" step="0.5" value="14.0" />
         </div>
       </div>
     </div>
@@ -439,6 +440,30 @@
       pp1k: [5884.5, 1897.3], dec2k: [72.7, 67.2], pp2k: [5966.7, 2129.8],
       pp8k: [5705.3, 2616.0], dec8k: [70.5, 65.6],
       hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
+    },
+    {
+      id: "qwen3.5-4b", name: "Qwen3.5 4B (Q8_0)", quant: "Q8_0", arch: "Hybrid GDN",
+      family: "Qwen", tier: "Native RDNA4", coding: true, compact8g: true, weights: 4.48, ctx: 65536, rows: 4, pf: 1024,
+      load: [2.02, 3.61], ttft: [16.5, 91.5], essay: [112.4, 81.8], code: [111.5, 85.2],
+      pp1k: [9834.8, 4484.3], dec2k: [109.3, 84.1], pp2k: [10066.0, 5463.6],
+      pp8k: [9273.8, 6413.4], dec8k: [104.4, 81.5],
+      hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
+    },
+    {
+      id: "gemma4-e4b-mtp", name: "Gemma 4 E4B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 5.08, ctx: 32768, rows: 4, pf: 1024,
+      load: [3.66, 4.04], ttft: [16.9, 177.7], essay: [198.7, 93.7], code: [280.5, 147.7],
+      pp1k: [8469.3, 5522.8], dec2k: [172.4, 83.4], pp2k: [9122.9, 6024.9],
+      pp8k: [8500.2, 6558.1], dec8k: [183.6, 93.1],
+      hf: "Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom"
+    },
+    {
+      id: "gemma4-e2b-mtp", name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
+      load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
+      pp1k: [13691.2, 10719.8], dec2k: [199.4, 96.8], pp2k: [15338.3, 12311.9],
+      pp8k: [14245.8, 13262.6], dec8k: [289.6, 127.6],
+      hf: "Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom"
     }
   ];
 
@@ -456,12 +481,12 @@
   };
 
   const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP"];
-  const QUANTS = ["Q4_K_M", "Q6_K", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
+  const QUANTS = ["Q4_K_M", "Q6_K", "Q8_0", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
   const TIERS = ["Native RDNA4", "Q3_K Fallback"];
   const FAMILIES = ["Gemma", "Qwen", "Mistral", "OpenAI", "Hermes"];
 
   const COLORS_ARCH = { "Dense": "#3b82f6", "MoE": "#ef4444", "Hybrid GDN": "#10b981", "MTP": "#f59e0b" };
-  const COLORS_QUANT = { "Q4_K_M": "#3b82f6", "Q6_K": "#10b981", "IQ4_XS": "#ef4444", "Q3_K_M": "#f59e0b", "Q3_K_S": "#a855f7" };
+  const COLORS_QUANT = { "Q4_K_M": "#3b82f6", "Q6_K": "#10b981", "Q8_0": "#06b6d4", "IQ4_XS": "#ef4444", "Q3_K_M": "#f59e0b", "Q3_K_S": "#a855f7" };
 
   const state = {
     arches: new Set(ARCHES),
@@ -597,6 +622,7 @@
     state.checked = new Set(MODELS.map(m => m.id));
 
     if (name === "native") state.tiers = new Set(["Native RDNA4"]);
+    else if (name === "compact8g") state.checked = new Set(MODELS.filter(m => m.compact8g).map(m => m.id));
     else if (name === "coding") state.checked = new Set(MODELS.filter(m => m.coding).map(m => m.id));
     else if (name === "devstral") state.checked = new Set(["devstral-24b-q3", "devstral-24b-iq4"]);
     else if (name === "ministral") state.checked = new Set(["ministral-14b-q4", "ministral-14b-q6"]);

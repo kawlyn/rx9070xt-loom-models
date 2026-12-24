@@ -1,0 +1,173 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "quant": "Q4_K_M+MTP",
+  "ctx": 32768,
+  "rows": 4,
+  "prefill": 1024,
+  "loom": {
+    "backend": "loom-d3",
+    "model": "google/gemma-4-E4B-it",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": 3,
+    "load_s": 3.66,
+    "metrics": {
+      "short": {
+        "pt": 21,
+        "ct": 2,
+        "ttft_ms": 16.9,
+        "content_ttft_ms": 16.9,
+        "total_s": 0.03,
+        "tok_s": 97.1,
+        "pp_tok_s": 1242.4
+      },
+      "essay": {
+        "pt": 28,
+        "ct": 256,
+        "ttft_ms": 17.6,
+        "content_ttft_ms": 17.6,
+        "total_s": 1.3,
+        "tok_s": 198.7,
+        "pp_tok_s": 1588.0
+      },
+      "code": {
+        "pt": 34,
+        "ct": 256,
+        "ttft_ms": 20.9,
+        "content_ttft_ms": 20.9,
+        "total_s": 0.93,
+        "tok_s": 280.5,
+        "pp_tok_s": 1629.5
+      },
+      "1k_pp": {
+        "pt": 1021,
+        "ct": 29,
+        "ttft_ms": 120.6,
+        "content_ttft_ms": 120.6,
+        "total_s": 0.28,
+        "tok_s": 178.5,
+        "pp_tok_s": 8469.3
+      },
+      "2k_dec": {
+        "pt": 2033,
+        "ct": 246,
+        "ttft_ms": 222.8,
+        "content_ttft_ms": 222.8,
+        "total_s": 1.64,
+        "tok_s": 172.4,
+        "pp_tok_s": 9122.9
+      },
+      "8k_pp": {
+        "pt": 8021,
+        "ct": 16,
+        "ttft_ms": 943.6,
+        "content_ttft_ms": 943.6,
+        "total_s": 1.05,
+        "tok_s": 138.0,
+        "pp_tok_s": 8500.2
+      },
+      "8k_dec": {
+        "pt": 8034,
+        "ct": 256,
+        "ttft_ms": 828.4,
+        "content_ttft_ms": 828.4,
+        "total_s": 2.22,
+        "tok_s": 183.6,
+        "pp_tok_s": 9698.3
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "## The Illusion of Infinite Memory: How Virtual Memory and Page Tables Work\n\nModern operating systems (OS) rely on a sophisticated illusion: the ability to run multiple programs simultaneously, each believing it has access to a vast, contiguous block of memory, even when the physical RAM is limited. This illusion is maintained by **virtual memory**, a crucial memory management technique, which is implemented and managed through the use of **page tables**. In essence, virtual memory decouples the memory addresses a program uses (virtual addresses) from the actual physical locations in RAM (physical addresses), allowing for efficient resource utilization and robust process isolation.\n\nVirtual memory functions by creating a layer of abstraction between the CPU and the physical hardware. When a program executes, it generates virtual addresses. The OS, in conjunction with specialized hardware (the Memory Management Unit or MMU), must translate these virtual addresses into the corresponding physical addresses before the data can be fetched from RAM. This translation is the core function of the page table.\n\nThe mechanism relies on dividing both the virtual and physical memory spaces into fixed-size blocks called **pages** (for virtual memory) and **frames** (for physical memory). The page table is essentially a lookup directory maintained by the OS for each running process. This table maps every virtual",
+      "code": "Here is a clean, well-documented, and type-hinted Python implementation of an LRU Cache using a doubly linked list and a hash map.\n\n```python\nfrom typing import Any, Optional, Dict, Generic, TypeVar\n\n# Define type variables for generic usage\nK = TypeVar('K')  # Key type\nV = TypeVar('V')  # Value type\n\nclass Node(Generic[K, V]):\n    \"\"\"\n    Represents a node in the doubly linked list.\n    Each node stores a key-value pair.\n    \"\"\"\n    def __init__(self, key: K, value: V):\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional[Node[K, V]] = None\n        self.next: Optional[Node[K, V]] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    Least Recently Used (LRU) Cache implementation.\n\n    This cache uses a combination of a hash map (dictionary) for O(1) lookups\n    and a doubly linked list to maintain the order of usage (recency).\n    The head of the",
+      "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a body of water or a road, to provide a way across.",
+      "2k_dec": "TCP congestion control is a sophisticated mechanism designed to prevent a network from becoming overwhelmed by too much data being sent at once. When a sender transmits data, it doesn't just blast it out; it starts conservatively, sending only a small amount of data into the network. As the sender receives acknowledgments (ACKs) from the receiver, it gradually increases the rate at which it sends data\u2014a process known as \"slow start.\" This allows the connection to probe the available capacity of the network path.\n\nThe key to congestion control lies in detecting packet loss. If the sender detects that packets are being lost (often indicated by timeouts or duplicate ACKs), it interprets this loss not as a random error, but as a signal that the network path is congested. In response, TCP drastically reduces its sending rate, often by cutting its congestion window in half. This reduction alleviates the pressure on the routers and links, allowing the network to recover. Once the congestion subsides and ACKs resume normally, the sender slowly ramps up its transmission rate again, ensuring that it utilizes the available bandwidth efficiently without causing network collapse. This continuous cycle of probing, detecting loss, and backing off is what keeps the internet stable and fair.",
+      "8k_pp": "A harbor is a place on the coast where ships may anchor or dock.",
+      "8k_dec": "## How TLS 1.3 Handshakes Work\n\nTLS (Transport Layer Security) is the cryptographic protocol that provides secure communication over a network, most commonly used to secure HTTPS traffic. TLS 1.3 is the latest and most streamlined version, offering significant performance improvements and enhanced security over its predecessors.\n\nThe TLS 1.3 handshake is a multi-step process where the client and server agree on the cryptographic parameters, authenticate each other, and establish the shared secret keys necessary to encrypt all subsequent application data.\n\nHere is a detailed breakdown of the process:\n\n---\n\n### Phase 1: The Initial Exchange (Client Hello & Server Hello)\n\nThe handshake begins with the client initiating the connection.\n\n#### 1. Client Hello\nThe client sends the first message, the `ClientHello`, which contains several crucial pieces of information:\n* **TLS Version:** Specifies that the client supports TLS 1.3.\n* **Cipher Suites:** A list of cryptographic algorithms (e.g., AES-256, ChaCha20-Poly1305) the client is willing to use.\n* **Client Random:** A unique, randomly generated number used later in key derivation.\n* **Extensions:** Information about supported features,"
+    }
+  },
+  "llamacpp": {
+    "backend": "llama-mtp",
+    "model": "google/gemma-4-E4B-it",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": 3,
+    "load_s": 4.04,
+    "metrics": {
+      "short": {
+        "pt": 21,
+        "ct": 2,
+        "ttft_ms": 177.7,
+        "content_ttft_ms": 177.7,
+        "total_s": 0.21,
+        "tok_s": 28.7,
+        "pp_tok_s": 118.2
+      },
+      "essay": {
+        "pt": 28,
+        "ct": 256,
+        "ttft_ms": 595.7,
+        "content_ttft_ms": 595.7,
+        "total_s": 3.32,
+        "tok_s": 93.7,
+        "pp_tok_s": 47.0
+      },
+      "code": {
+        "pt": 34,
+        "ct": 256,
+        "ttft_ms": 43.5,
+        "content_ttft_ms": 43.5,
+        "total_s": 1.77,
+        "tok_s": 147.7,
+        "pp_tok_s": 781.0
+      },
+      "1k_pp": {
+        "pt": 1021,
+        "ct": 29,
+        "ttft_ms": 184.9,
+        "content_ttft_ms": 184.9,
+        "total_s": 0.49,
+        "tok_s": 93.1,
+        "pp_tok_s": 5522.8
+      },
+      "2k_dec": {
+        "pt": 2033,
+        "ct": 243,
+        "ttft_ms": 337.4,
+        "content_ttft_ms": 337.4,
+        "total_s": 3.24,
+        "tok_s": 83.4,
+        "pp_tok_s": 6024.9
+      },
+      "8k_pp": {
+        "pt": 8021,
+        "ct": 16,
+        "ttft_ms": 1223.1,
+        "content_ttft_ms": 1223.1,
+        "total_s": 1.42,
+        "tok_s": 74.4,
+        "pp_tok_s": 6558.1
+      },
+      "8k_dec": {
+        "pt": 8034,
+        "ct": 256,
+        "ttft_ms": 1155.7,
+        "content_ttft_ms": 1155.7,
+        "total_s": 3.89,
+        "tok_s": 93.1,
+        "pp_tok_s": 6951.8
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "## The Illusion of Infinite Memory: How Virtual Memory and Page Tables Work\n\nModern operating systems (OS) are designed to manage a complex landscape of processes, each believing it has exclusive access to a vast, contiguous block of memory. This illusion of limitless, private memory is achieved through a sophisticated mechanism called **virtual memory**, which relies fundamentally on **page tables** to translate addresses. In essence, virtual memory allows programs to run even if they are larger than the physical RAM available, while page tables act as the crucial lookup dictionary that maps the program's perceived addresses to the actual locations in RAM or on disk.\n\nVirtual memory solves the problem of memory fragmentation and isolation. Instead of directly accessing physical RAM addresses, every process operates within its own **virtual address space**. This space is a logical construct, independent of how the physical memory is organized. When a program tries to read or write to a virtual address (e.g., address `0x1000`), the hardware, specifically the Memory Management Unit (MMU), intercepts this request.\n\nThe MMU does not know where this virtual address actually resides in physical RAM. To find out, it consults the **page table**. The operating system maintains a page table for every running process. This table is",
+      "code": "Here is a clean, well-documented, and type-hinted Python implementation of an LRU Cache using a doubly linked list and a hash map.\n\n```python\nfrom typing import Any, Optional, Dict, Generic, TypeVar\n\n# Define type variables for generic usage\nK = TypeVar('K')  # Key type\nV = TypeVar('V')  # Value type\n\nclass Node(Generic[K, V]):\n    \"\"\"\n    Represents a node in the doubly linked list.\n    Each node stores a key-value pair.\n    \"\"\"\n    def __init__(self, key: K, value: V):\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional[Node[K, V]] = None\n        self.next: Optional[Node[K, V]] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    Implements a Least Recently Used (LRU) Cache.\n\n    The cache uses a combination of a hash map (dictionary) for O(1) lookups\n    and a doubly linked list to maintain the order of usage (recency).\n    The head",
+      "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a body of water or a road, to provide a way across.",
+      "2k_dec": "TCP congestion control is a sophisticated mechanism designed to prevent a network from becoming overwhelmed by too much data being sent at once. When a TCP sender transmits data, it doesn't just blast it out; it carefully manages the rate of transmission based on feedback from the network. The core idea is to probe the network's available capacity. Initially, the sender starts conservatively, increasing its transmission rate (the congestion window) exponentially as it receives acknowledgments (ACKs) without any signs of trouble. This phase is known as slow start.\n\nIf the sender detects packet loss\u2014which is the primary signal of congestion, often indicated by duplicate ACKs or a timeout\u2014it assumes the network path is saturated. Upon detecting loss, TCP drastically reduces its sending rate. In modern TCP variants, this reduction often involves setting the congestion window to a much smaller value (like one segment) and entering a \"congestion avoidance\" phase. In this phase, the rate increase becomes much more gradual, increasing only linearly, allowing the sender to probe for more available bandwidth without causing immediate collapse. By continuously adjusting its sending rate based on acknowledgments and loss signals, TCP ensures that it utilizes the network efficiently without causing severe congestion collapse.",
+      "8k_pp": "A harbor is a place on the coast where ships may anchor or dock.",
+      "8k_dec": "## How TLS 1.3 Handshakes Work\n\nTLS (Transport Layer Security) is the cryptographic protocol that provides secure communication over a network, most commonly used to secure HTTPS traffic. TLS 1.3 is the latest and most streamlined version, offering significant performance improvements and enhanced security over its predecessors.\n\nThe TLS 1.3 handshake is a multi-step process where the client and server agree on cryptographic parameters, authenticate each other, and establish the shared secret keys necessary to encrypt all subsequent application data.\n\nHere is a detailed breakdown of the process:\n\n---\n\n### Phase 1: The Initial Exchange (Client Hello & Server Hello)\n\nThe handshake begins with the client initiating the connection.\n\n#### 1. Client Hello\nThe client sends the first message, the `ClientHello`, which contains several crucial pieces of information:\n* **TLS Version:** Specifies that the client supports TLS 1.3.\n* **Cipher Suites:** A list of cryptographic algorithms (e.g., AES-256, ChaCha20-Poly1305) the client is willing to use.\n* **Client Random:** A unique, randomly generated number used later in key derivation.\n* **Extensions:** Information about supported features, such"
+    }
+  }
+}

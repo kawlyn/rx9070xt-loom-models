@@ -1,0 +1,21 @@
+# Gemma 4 E4B-it (`Q4_K_M` + MTP, `d=3`) — RX 9070 XT Benchmarks
+
+- **Presets:** `chat-16gb` (`ctx=32768, rows=4, pf=1024, d=3` @ 15 GB) · `chat-8gb` (`ctx=8192, rows=1, pf=512, d=3` @ 7.5 GB, for 8 GB RX 9060)
+- **Load time:** `3.66s` (Loom) vs `4.04s` (`llama.cpp` ROCm `b12973` `draft-mtp`, `n_max=4`)
+
+| Case | Loom TTFT (ms) | `llama-mtp` TTFT (ms) | Loom dec (tok/s) | `llama-mtp` dec (tok/s) | Loom pp (tok/s) | `llama-mtp` pp (tok/s) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `short` | 16.9 | 177.7 | 97.1 | 28.7 | 1242.4 | 118.2 |
+| `essay` | 17.6 | 595.7 | 198.7 | 93.7 | 1588.0 | 47.0 |
+| `code` | 20.9 | 43.5 | 280.5 | 147.7 | 1629.5 | 781.0 |
+| `1k_pp` | 120.6 | 184.9 | 178.5 | 93.1 | 8469.3 | 5522.8 |
+| `2k_dec` | 222.8 | 337.4 | 172.4 | 83.4 | 9122.9 | 6024.9 |
+| `8k_pp` | 943.6 | 1223.1 | 138.0 | 74.4 | 8500.2 | 6558.1 |
+| `8k_dec` | 828.4 | 1155.7 | 183.6 | 93.1 | 9698.3 | 6951.8 |
+
+## Validation Notes
+
+- **132/132** GPU kernel tests passed (`105/109` covered; PLE streaming + `SPEC_PROPOSE_SPANS=4` + `as_*` + `mtp_*`).
+- **10.5× lower short TTFT** (`16.9` vs `177.7 ms`), **2.12× essay decode** (`198.7` vs `93.7 tok/s`), **1.90× code decode** (`280.5` vs `147.7 tok/s`), **2.07× 2k decode**, **1.97× 8k decode**, and **8.5K–9.7K tok/s prefill** vs `llama.cpp` `draft-mtp`.
+- Greedy parity: `short` **EXACT**, `1k_pp` **EXACT**, `8k_pp` **EXACT**, `code` 670/877 exact prefix, `8k_dec` 415/1199 exact prefix.
+- **Lemonade E2E:** cold chat (`Paris`, `5.08s`), SSE stream (`ttft=28.3 ms` / `124.0 tok/s`), `get_weather` tool call (`0.12s`), multi-turn (`Teal`, `0.04s`).

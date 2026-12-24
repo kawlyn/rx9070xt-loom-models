@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "card": "gemma-4-e2b-it-mtp-q4_k_m-loom",
+  "sources": {
+    "gguf_repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "gguf_revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "tokenizer_repo": "google/gemma-4-E2B-it",
+    "tokenizer_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37"
+  },
+  "devices": {
+    "gfx1201-16gb": {
+      "state": "supported",
+      "quick_start": {
+        "preset": "chat-16gb",
+        "device": "amdgpu://?completion_spin_ns=4294967295",
+        "args": [
+          "--memory_bytes=15000000000",
+          "--state_slab_bytes=4mib",
+          "--weight_slab_bytes=64mib"
+        ]
+      }
+    },
+    "gfx1200-8gb": {
+      "state": "supported",
+      "quick_start": {
+        "preset": "chat-8gb",
+        "device": "amdgpu://?completion_spin_ns=4294967295",
+        "args": [
+          "--memory_bytes=7500000000",
+          "--state_slab_bytes=4mib",
+          "--weight_slab_bytes=64mib"
+        ]
+      }
+    }
+  }
+}

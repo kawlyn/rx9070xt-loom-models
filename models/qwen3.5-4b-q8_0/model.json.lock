@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/Qwen3.5-4B-Q8_0.gguf",
+      "sha256": "10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1",
+      "size": 4482403488
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "cf360f770fae77c3e5e783bce81eb01aebda1627cdc38736b4a0d30f8c5f4fe7",
+      "size": 9832586
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/Qwen3.5-4B-GGUF",
+        "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+      },
+      "resolved": {
+        "revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}
