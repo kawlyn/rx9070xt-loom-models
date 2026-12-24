@@ -45,9 +45,25 @@ Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 
 ---
 
-## Quick Start: Lemonade Server (Fish & Bash)
+## Quick Start: Lemonade Server (Hugging Face Pull, Fish & Bash)
 
-**Fish:**
+**Direct pull from Hugging Face (recommended):**
+
+```bash
+lemonade pull Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom
+lemonade pull Kawlyn/qwen3-14b-q4_k_m-loom
+lemonade pull Kawlyn/gpt-oss-20b-q4_k_m-loom
+lemonade pull Kawlyn/ministral-3-14b-q4_k_m-loom
+```
+
+| Model | Hugging Face Loom Card |
+| :--- | :--- |
+| **Gemma 4 12B-it + MTP** | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |
+| **Qwen3-14B** | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
+| **gpt-oss-20b** | [Kawlyn/gpt-oss-20b-q4_k_m-loom](https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom) |
+| **Ministral 3 14B** | [Kawlyn/ministral-3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q4_k_m-loom) |
+
+**Or deploy locally from this repo — Fish:**
 
 ```fish
 # Deploy any single model (zero-flag ergonomics)

@@ -1,7 +1,7 @@
 {
  "name": "ministral-14B-Instruct-2512",
  "arch": "mistral3",
- "gguf": "/home/kawlyn/.cache/huggingface/hub/models--mistralai--Ministral-3-14B-Instruct-2512-GGUF/snapshots/74fac473c43357d7fb2671713608183cc72496d0/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+ "gguf": "parameter/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
  "hidden": 5120,
  "layers": 40,
  "heads": 32,
