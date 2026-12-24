@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "scope": "assets",
+  "files": [
+    {
+      "origin": "@checkpoint/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+      "sha256": "824e0f3373e69b84f2cae46fdcb9bd1ebc6ab3bfc7acc125d818b7b8178cc613",
+      "size": 8239593024
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "e71ef1633718337c7f56d6701ab35d1f74c411a03653e6f798c7034bda849fdf",
+      "size": 8155450
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
+        "revision": "74fac473c43357d7fb2671713608183cc72496d0"
+      },
+      "resolved": {
+        "revision": "74fac473c43357d7fb2671713608183cc72496d0"
+      }
+    }
+  }
+}

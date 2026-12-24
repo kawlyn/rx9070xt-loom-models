@@ -1,0 +1,206 @@
+// ---- Ministral 3 chat & tool format (chat/mistral3.loom) ----
+// <s>[SYSTEM_PROMPT]...[/SYSTEM_PROMPT][AVAILABLE_TOOLS][...][/AVAILABLE_TOOLS][INST]...[/INST]...[TOOL_CALLS]name[ARGS]{...}</s>[TOOL_RESULTS]...[/TOOL_RESULTS]
+
+global.rodata.def @m3_call_marker = bytes("5b544f4f4c5f43414c4c535d")
+global.rodata.def @m3_args_marker = bytes("5b415247535d")
+
+func.def public @chat_begin(%request: buffer, %tools: buffer) -> (buffer, i64) {
+  %origin = index.constant 0 : offset
+  %zero64 = scalar.constant 0 : i64
+  %four64 = scalar.constant 4 : i64
+  %false = scalar.constant false : i1
+  %empty = global.load @empty : buffer
+  %request_bytes = buffer.length %request
+  %request_length = index.cast %request_bytes : offset to i64
+  %string_type = scalar.constant 0 : i64
+  %array_type = scalar.constant 3 : i64
+  %messages_key = global.load @messages_key : buffer
+  %fm, %bm, %lm, %tm = func.call @json_lookup(%request, %zero64, %request_length, %messages_key) : (buffer, i64, i64, buffer) -> (i1, i64, i64, i64)
+  %is_array = scalar.cmpi eq, %tm, %array_type : i64
+  %has_messages = scalar.andi %fm, %is_array : i1
+  %first_system, %system_text = scf.if %has_messages -> (i1, buffer) {
+    %elements, %etype, %ecount = func.call @members_range(%request, %bm, %lm) : (buffer, i64, i64) -> (buffer, i32, i64)
+    %nonempty = scalar.cmpi ne, %ecount, %zero64 : i64
+    %fs, %text = scf.if %nonempty -> (i1, buffer) {
+      %records = buffer.view %elements[%origin] : buffer -> view<1x5xi64>
+      %mb = view.load %records[0, 2] : view<1x5xi64> -> i64
+      %ml = view.load %records[0, 3] : view<1x5xi64> -> i64
+      %role_key = global.load @role_key : buffer
+      %content_key = global.load @content_key : buffer
+      %fr, %br, %lr, %tr = func.call @json_lookup(%request, %mb, %ml, %role_key) : (buffer, i64, i64, buffer) -> (i1, i64, i64, i64)
+      %fc, %bc, %lc, %tc = func.call @json_lookup(%request, %mb, %ml, %content_key) : (buffer, i64, i64, buffer) -> (i1, i64, i64, i64)
+      %role = func.call @json_key(%request, %br, %lr) : (buffer, i64, i64) -> (buffer)
+      %system_role = global.load @system : buffer
+      %is_system = func.call @equal(%role, %system_role) : (buffer, buffer) -> (i1)
+      %content_string = scalar.cmpi eq, %tc, %string_type : i64
+      %plain = scalar.andi %fc, %content_string : i1
+      %system_plain = scalar.andi %is_system, %plain : i1
+      %value = scf.if %system_plain -> (buffer) {
+        %decoded = func.call @json_key(%request, %bc, %lc) : (buffer, i64, i64) -> (buffer)
+        scf.yield %decoded : buffer
+      } else {
+        scf.yield %empty : buffer
+      }
+      scf.yield %system_plain, %value : i1, buffer
+    } else {
+      scf.yield %false, %empty : i1, buffer
+    }
+    scf.yield %fs, %text : i1, buffer
+  } else {
+    scf.yield %false, %empty : i1, buffer
+  }
+  %default_system = global.load @default_system : buffer
+  %default_length = buffer.length %default_system
+  %has_default = index.cmp ne, %default_length, %origin : offset
+  %not_first_system = scalar.cmpi eq, %first_system, %false : i1
+  %use_default = scalar.andi %not_first_system, %has_default : i1
+  %emit_system = scalar.ori %first_system, %use_default : i1
+  %system_body = scf.select %use_default, %default_system, %system_text : buffer
+  %system_prefix = global.load @system_prefix : buffer
+  %system_suffix = global.load @system_suffix : buffer
+  %system_block = scf.if %emit_system -> (buffer) {
+    %b = func.call @join4(%system_prefix, %system_body, %system_suffix, %empty) : (buffer, buffer, buffer, buffer) -> (buffer)
+    scf.yield %b : buffer
+  } else {
+    scf.yield %empty : buffer
+  }
+  %tool_fields, %tool_type, %tool_count = func.call @members(%tools) : (buffer) -> (buffer, i32, i64)
+  %has_tools = scalar.cmpi ne, %tool_count, %zero64 : i64
+  %tools_block = scf.if %has_tools -> (buffer) {
+    %tb = func.call @tools_body(%tools, %tool_fields, %tool_count) : (buffer, buffer, i64) -> (buffer)
+    scf.yield %tb : buffer
+  } else {
+    scf.yield %empty : buffer
+  }
+  %bos = global.load @bos : buffer
+  %rendered = func.call @join4(%bos, %system_block, %tools_block, %empty) : (buffer, buffer, buffer, buffer) -> (buffer)
+  %state = scf.select %first_system, %four64, %zero64 : i64
+  func.return %rendered, %state : buffer, i64
+}
+
+func.def public @chat_message(%raw: buffer, %role: buffer, %content: buffer, %parts: buffer, %frames: buffer, %reasoning: buffer, %calls: buffer, %state: i64, %ordinal: i64, %fields: i64, %part_count: i64) -> (buffer, i64, buffer, i64) {
+  %fragment, %next, %media, %projections = func.call @generic_chat_message(%raw, %role, %content, %parts, %frames, %reasoning, %calls, %state, %ordinal, %fields, %part_count) : (buffer, buffer, buffer, buffer, buffer, buffer, buffer, i64, i64, i64, i64) -> (buffer, i64, buffer, i64)
+  func.return %fragment, %next, %media, %projections : buffer, i64, buffer, i64
+}
+
+func.def public @chat_end(%state: i64) -> (buffer, i64) {
+  %prompt, %output_state = func.call @generic_chat_end(%state) : (i64) -> (buffer, i64)
+  func.return %prompt, %output_state : buffer, i64
+}
+
+func.def public @render_tool(%name: buffer, %arguments: buffer, %ordinal: i64) -> (buffer, i64) {
+  %open = global.load @m3_call_marker : buffer
+  %mid = global.load @m3_args_marker : buffer
+  %compacted = func.call @compact(%arguments) : (buffer) -> (buffer)
+  %canonical = func.call @tool_canonical(%compacted) : (buffer) -> (buffer)
+  %empty = global.load @empty : buffer
+  %out = func.call @join4(%open, %name, %mid, %canonical) : (buffer, buffer, buffer, buffer) -> (buffer)
+  %len = buffer.length %out
+  %len64 = index.cast %len : offset to i64
+  func.return %out, %len64 : buffer, i64
+}
+
+func.def @m3_calls(%response: buffer) -> (buffer) {
+  %origin = index.constant 0 : offset
+  %c1 = index.constant 1 : offset
+  %c64 = index.constant 64 : offset
+  %lbrace = scalar.constant 123 : i32
+  %rbrace = scalar.constant 125 : i32
+  %open_bracket = scalar.constant 91 : i32
+  %close_bracket = scalar.constant 93 : i32
+  %comma = scalar.constant 44 : i32
+  %false = scalar.constant false : i1
+  %true = scalar.constant true : i1
+  %length = buffer.length %response
+  %twice = index.add %length, %length : offset
+  %scaled = index.add %twice, %twice : offset
+  %capacity = index.add %scaled, %c64 : offset
+  %output = buffer.alloca<private> align(1) %capacity : buffer
+  buffer.store.i8 %open_bracket, %output[%origin]
+  %call_marker = global.load @m3_call_marker : buffer
+  %args_marker = global.load @m3_args_marker : buffer
+  %call_len = buffer.length %call_marker
+  %args_len = buffer.length %args_marker
+  %record_open = global.load @record_open : buffer
+  %record_middle = global.load @record_middle : buffer
+  %record_close = global.load @record_close : buffer
+  %final_pos, %final_out, %final_first = scf.while(%pos = %origin : offset, %out = %c1 : offset, %first = %true : i1) -> (offset, offset, i1) {
+    %start = func.call @find(%response, %pos, %length, %call_marker) : (buffer, offset, offset, buffer) -> (offset)
+    %has_start = index.cmp ult, %start, %length : offset
+    %name_from = index.add %start, %call_len : offset
+    %scan_from = scf.select %has_start, %name_from, %length : offset
+    %args_pos = func.call @find(%response, %scan_from, %length, %args_marker) : (buffer, offset, offset, buffer) -> (offset)
+    %has_args = index.cmp ult, %args_pos, %length : offset
+    %ok_pair = scalar.andi %has_start, %has_args : i1
+    scf.condition %ok_pair, %pos, %out, %first : i1, offset, offset, i1
+  } do(%pos: offset, %out: offset, %first: i1) {
+    %start = func.call @find(%response, %pos, %length, %call_marker) : (buffer, offset, offset, buffer) -> (offset)
+    %name_raw_begin = index.add %start, %call_len : offset
+    %args_pos = func.call @find(%response, %name_raw_begin, %length, %args_marker) : (buffer, offset, offset, buffer) -> (offset)
+    %name_begin = func.call @skip_space(%response, %name_raw_begin, %args_pos) : (buffer, offset, offset) -> (offset)
+    %name_end = func.call @trim_end(%response, %name_begin, %args_pos) : (buffer, offset, offset) -> (offset)
+    %has_name = index.cmp ult, %name_begin, %name_end : offset
+    %val_raw_begin = index.add %args_pos, %args_len : offset
+    %next_call = func.call @find(%response, %val_raw_begin, %length, %call_marker) : (buffer, offset, offset, buffer) -> (offset)
+    %val_begin = func.call @skip_space(%response, %val_raw_begin, %next_call) : (buffer, offset, offset) -> (offset)
+    %val_end = func.call @trim_end(%response, %val_begin, %next_call) : (buffer, offset, offset) -> (offset)
+    %has_val = index.cmp ult, %val_begin, %val_end : offset
+    %starts_obj = func.call @byte_is(%response, %val_begin, %val_end, %lbrace) : (buffer, offset, offset, i32) -> (i1)
+    %val_last = index.sub %val_end, %c1 : offset
+    %safe_last = scf.select %has_val, %val_last, %val_begin : offset
+    %ends_obj = func.call @byte_is(%response, %safe_last, %val_end, %rbrace) : (buffer, offset, offset, i32) -> (i1)
+    %ok_a = scalar.andi %has_name, %has_val : i1
+    %ok_b = scalar.andi %starts_obj, %ends_obj : i1
+    %ok = scalar.andi %ok_a, %ok_b : i1
+    %written, %next_first = scf.if %ok -> (offset, i1) {
+      %sep = scf.if %first -> (offset) {
+        scf.yield %out : offset
+      } else {
+        buffer.store.i8 %comma, %output[%out]
+        %after_comma = index.add %out, %c1 : offset
+        scf.yield %after_comma : offset
+      }
+      %after_open = func.call @tool_append(%output, %sep, %record_open) : (buffer, offset, buffer) -> (offset)
+      %after_name = func.call @json_escape(%response, %name_begin, %name_end, %output, %after_open) : (buffer, offset, offset, buffer, offset) -> (offset)
+      %after_mid = func.call @tool_append(%output, %after_name, %record_middle) : (buffer, offset, buffer) -> (offset)
+      %after_val = func.call @json_escape(%response, %val_begin, %val_end, %output, %after_mid) : (buffer, offset, offset, buffer, offset) -> (offset)
+      %after_rec = func.call @tool_append(%output, %after_val, %record_close) : (buffer, offset, buffer) -> (offset)
+      scf.yield %after_rec, %false : offset, i1
+    } else {
+      scf.yield %out, %first : offset, i1
+    }
+    scf.yield %next_call, %written, %next_first : offset, offset, i1
+  }
+  buffer.store.i8 %close_bracket, %output[%final_out]
+  %used = index.add %final_out, %c1 : offset
+  %result = func.call @slice(%output, %origin, %used) : (buffer, offset, offset) -> (buffer)
+  func.return %result : buffer
+}
+
+func.def public @parse_tools(%schemas: buffer, %response: buffer, %truncated: i64) -> (buffer) {
+  %c0 = index.constant 0 : offset
+  %zero64 = scalar.constant 0 : i64
+  %length = buffer.length %response
+  %has_text = index.cmp ne, %length, %c0 : offset
+  %schema_fields, %schema_type, %schema_count = func.call @members(%schemas) : (buffer) -> (buffer, i32, i64)
+  %has_tools = scalar.cmpi ne, %schema_count, %zero64 : i64
+  %parse = scalar.andi %has_text, %has_tools : i1
+  %calls = scf.if %parse -> (buffer) {
+    %records = func.call @m3_calls(%response) : (buffer) -> (buffer)
+    scf.yield %records : buffer
+  } else {
+    %none = global.load @no_tools : buffer
+    scf.yield %none : buffer
+  }
+  func.return %calls : buffer
+}
+
+func.def public @output_next(%response: buffer, %previous: i64, %state: i64, %phase: i32) -> (i64, i64, i64, i64) {
+  %k, %b, %e, %n = func.call @generic_output_next(%response, %previous, %state, %phase) : (buffer, i64, i64, i32) -> (i64, i64, i64, i64)
+  func.return %k, %b, %e, %n : i64, i64, i64, i64
+}
+
+func.def public @complete_text(%prompt: buffer, %response: buffer, %content: buffer, %reasoning: buffer, %tools: buffer, %initial_state: i64, %final_state: i64) -> (buffer, i32) {
+  %t, %r = func.call @generic_complete_text(%prompt, %response, %content, %reasoning, %tools, %initial_state, %final_state) : (buffer, buffer, buffer, buffer, buffer, i64, i64) -> (buffer, i32)
+  func.return %t, %r : buffer, i32
+}

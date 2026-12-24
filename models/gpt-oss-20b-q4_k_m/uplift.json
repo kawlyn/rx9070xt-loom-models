@@ -1,0 +1,1647 @@
+{
+ "baseline_repo": "loom-fun/unsloth-gpt-oss-20b-loom",
+ "baseline_revision": "caf72ae4ed037eeaeb9d818b7d3e358ba464c16a",
+ "baseline_sdk": "0.2.0",
+ "baseline_sdk_selector": "0.2.0",
+ "candidate_available": true,
+ "candidate_package_sha256": "2722f9539d537942c597ef36fb201948a3a6a4e62f565f10234fa6366b09bcf3",
+ "candidate_programs_sha256": "37c7f6c4c587d2b3e58a83b7f26ec98aa907cc4a35ac5eb7ea1115eee312a68f",
+ "candidate_sdk": "0.3.0",
+ "candidate_sdk_selector": "0.3.0",
+ "device_results": {
+  "radeon-r9700": {
+   "baseline_execution": {
+    "context_capacity": 131072,
+    "max_tokens": 4096,
+    "prefill_capacity": 4096,
+    "rows": 4
+   },
+   "baseline_programs_sha256": "78444cb126f4644841287caa972f7aea81021f54ec0664f8f599918f392ce77e",
+   "baseline_repo": "loom-fun/unsloth-gpt-oss-20b-loom",
+   "baseline_revision": "caf72ae4ed037eeaeb9d818b7d3e358ba464c16a",
+   "baseline_sdk": "0.2.0",
+   "baseline_sdk_selector": "0.2.0",
+   "candidate_package_sha256": "2722f9539d537942c597ef36fb201948a3a6a4e62f565f10234fa6366b09bcf3",
+   "candidate_programs_sha256": "37c7f6c4c587d2b3e58a83b7f26ec98aa907cc4a35ac5eb7ea1115eee312a68f",
+   "candidate_sdk": "0.3.0",
+   "candidate_sdk_selector": "0.3.0",
+   "device": "radeon-r9700",
+   "expected_acceptance": [],
+   "expected_gates": [
+    "agent",
+    "compare",
+    "compile",
+    "consistency",
+    "context_admit",
+    "functional:chat",
+    "golden",
+    "kernel_tests",
+    "sampling"
+   ],
+   "expected_metrics": [
+    "decode",
+    "decode_2k",
+    "decode_32k",
+    "prefill_1k",
+    "prefill_2k",
+    "prefill_8k",
+    "prefill_16k",
+    "prefill_32k",
+    "streams4"
+   ],
+   "expected_spec_acceptance": false,
+   "gates": {
+    "agent": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "build": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "compare": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "compile": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "consistency": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "context_admit": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "functional:chat": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "functional:tool_calling": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "golden": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_bigpool": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain_listed": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_span": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_span_sliding": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:embed": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q4_k_st_128": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q5_0_st_128": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q5_0_st_256": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_argmax": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_spans12": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_spans16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:logits_export": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_chain_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_combine": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_combine_sorted": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_prefill_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_prefill_0_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pan_plain": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pan_plain_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_full_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_full_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_part_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_part_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_reuse_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_reuse_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_small_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_small_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:post_add_norm_rs": {
+     "new": "skip",
+     "old": "skip",
+     "status": "skip"
+    },
+    "kernel:post_add_norm_rs_live": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:post_add_norm_rs_live_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:qk_rope": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live_all": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live_all_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_tiles": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:spec_token_info": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel_tests": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "logits": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "sampling": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    }
+   },
+   "generator_revision": "a6e5951c4a21d1a683707c658cc6a17ed1c91836",
+   "historical_passing_gates": [
+    "agent",
+    "compare",
+    "consistency",
+    "golden",
+    "kernel_tests",
+    "sampling"
+   ],
+   "job": "sdk-uplift",
+   "memory_bytes": 24000000000,
+   "metric_sessions": 6,
+   "metrics": {
+    "decode": {
+     "change_pct": -0.7595573440643762,
+     "new": 197.29000000000002,
+     "old": 198.8,
+     "status": "pass"
+    },
+    "decode_2k": {
+     "change_pct": -1.0381646539899303,
+     "new": 183.97500000000002,
+     "old": 185.905,
+     "status": "pass"
+    },
+    "decode_32k": {
+     "change_pct": 0.03579382755329303,
+     "new": 125.765,
+     "old": 125.72,
+     "status": "pass"
+    },
+    "prefill_16k": {
+     "change_pct": -0.3256413259927375,
+     "new": 6381.9,
+     "old": 6402.75,
+     "status": "pass"
+    },
+    "prefill_1k": {
+     "change_pct": -1.262385439733638,
+     "new": 6108.6,
+     "old": 6186.700000000001,
+     "status": "pass"
+    },
+    "prefill_2k": {
+     "change_pct": -0.3855335933213719,
+     "new": 6717.9,
+     "old": 6743.9,
+     "status": "pass"
+    },
+    "prefill_32k": {
+     "change_pct": -0.3334148750147228,
+     "new": 5500.25,
+     "old": 5518.65,
+     "status": "pass"
+    },
+    "prefill_8k": {
+     "change_pct": -0.3562635771180304,
+     "new": 6880.4,
+     "old": 6905.0,
+     "status": "pass"
+    },
+    "streams4": {
+     "change_pct": -0.56657223796034,
+     "new": 351.0,
+     "old": 353.0,
+     "status": "pass"
+    }
+   },
+   "preset": "chat",
+   "qualified_at": "2026-12-01T02:44:28Z",
+   "run": "46557006880",
+   "run_url": "https://github.com/loom-fun/loom-skills/actions/runs/46557006880",
+   "runner": "ephemeral-devlab-sm-01-02-r9700s-6-142334600742",
+   "schema": 1,
+   "staging_parent": null,
+   "staging_repo": "loom-fun-staging/unsloth-gpt-oss-20b-loom",
+   "streams4_sessions": 4,
+   "summary": "All measured checks are within the uplift limits.",
+   "threshold_pct": 10,
+   "verdict": "pass"
+  },
+  "strix-halo": {
+   "baseline_execution": {
+    "context_capacity": 131072,
+    "max_tokens": 4096,
+    "prefill_capacity": 4096,
+    "rows": 4
+   },
+   "baseline_programs_sha256": "78444cb126f4644841287caa972f7aea81021f54ec0664f8f599918f392ce77e",
+   "baseline_repo": "loom-fun/unsloth-gpt-oss-20b-loom",
+   "baseline_revision": "caf72ae4ed037eeaeb9d818b7d3e358ba464c16a",
+   "baseline_sdk": "0.2.0",
+   "baseline_sdk_selector": "0.2.0",
+   "candidate_package_sha256": "2722f9539d537942c597ef36fb201948a3a6a4e62f565f10234fa6366b09bcf3",
+   "candidate_programs_sha256": "37c7f6c4c587d2b3e58a83b7f26ec98aa907cc4a35ac5eb7ea1115eee312a68f",
+   "candidate_sdk": "0.3.0",
+   "candidate_sdk_selector": "0.3.0",
+   "device": "strix-halo",
+   "expected_acceptance": [],
+   "expected_gates": [
+    "agent",
+    "compare",
+    "compile",
+    "consistency",
+    "context_admit",
+    "functional:chat",
+    "golden",
+    "kernel_tests",
+    "logits",
+    "sampling"
+   ],
+   "expected_metrics": [
+    "decode",
+    "decode_2k",
+    "decode_32k",
+    "prefill_1k",
+    "prefill_2k",
+    "prefill_8k",
+    "prefill_16k",
+    "prefill_32k",
+    "streams4"
+   ],
+   "expected_spec_acceptance": false,
+   "gates": {
+    "agent": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "build": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "compare": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "compile": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "consistency": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "context_admit": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "functional:chat": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "functional:tool_calling": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "golden": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_bigpool": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain_listed": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_chain_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_span": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:attention_span_sliding": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:embed": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q4_k_st_128": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q5_0_st_128": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:gm_q5_0_st_256": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_argmax": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_spans12": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:head_spans16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:logits_export": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_chain_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_combine": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_combine_sorted": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_prefill_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:moe_prefill_0_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_output_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_q_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t4": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:mv_blk_0_attn_v_weight_q8_t8": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pan_plain": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pan_plain_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_full_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_full_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_part_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_part_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_reuse_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_reuse_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_small_0": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:pc_small_1": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:post_add_norm_rs": {
+     "new": "skip",
+     "old": "skip",
+     "status": "skip"
+    },
+    "kernel:post_add_norm_rs_live": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:post_add_norm_rs_live_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:qk_rope": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live_all": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_live_all_lv": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:row_scale_f16_tiles": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel:spec_token_info": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "kernel_tests": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    },
+    "logits": {
+     "new": "fail",
+     "old": "fail",
+     "status": "preexisting_failure"
+    },
+    "sampling": {
+     "new": "pass",
+     "old": "pass",
+     "status": "pass"
+    }
+   },
+   "generator_revision": "a6e5951c4a21d1a683707c658cc6a17ed1c91836",
+   "historical_passing_gates": [
+    "agent",
+    "compare",
+    "consistency",
+    "golden",
+    "kernel_tests",
+    "logits",
+    "sampling"
+   ],
+   "job": "sdk-uplift",
+   "memory_bytes": 24000000000,
+   "metric_sessions": 3,
+   "metrics": {
+    "decode": {
+     "change_pct": -2.5641025641025643,
+     "new": 80.56,
+     "old": 82.68,
+     "status": "pass"
+    },
+    "decode_2k": {
+     "change_pct": -3.2753326509723646,
+     "new": 75.6,
+     "old": 78.16,
+     "status": "pass"
+    },
+    "decode_32k": {
+     "change_pct": 1.8817715263257935,
+     "new": 53.6,
+     "old": 52.61,
+     "status": "pass"
+    },
+    "prefill_16k": {
+     "change_pct": -0.07705809324029282,
+     "new": 2334.1,
+     "old": 2335.9,
+     "status": "pass"
+    },
+    "prefill_1k": {
+     "change_pct": 0.8072916666666666,
+     "new": 2322.6,
+     "old": 2304.0,
+     "status": "pass"
+    },
+    "prefill_2k": {
+     "change_pct": -0.012102630304986284,
+     "new": 2478.5,
+     "old": 2478.8,
+     "status": "pass"
+    },
+    "prefill_32k": {
+     "change_pct": -0.11011011011011011,
+     "new": 1995.8,
+     "old": 1998.0,
+     "status": "pass"
+    },
+    "prefill_8k": {
+     "change_pct": -0.019249278152069296,
+     "new": 2597.0,
+     "old": 2597.5,
+     "status": "pass"
+    },
+    "streams4": {
+     "change_pct": 1.078088578088578,
+     "new": 173.45,
+     "old": 171.6,
+     "status": "pass"
+    }
+   },
+   "preset": "chat",
+   "qualified_at": "2026-12-01T02:24:45Z",
+   "run": "46557006880",
+   "run_url": "https://github.com/loom-fun/loom-skills/actions/runs/46557006880",
+   "runner": "X2-LA03-S04-D01",
+   "schema": 1,
+   "staging_parent": null,
+   "staging_repo": "loom-fun-staging/unsloth-gpt-oss-20b-loom",
+   "streams4_sessions": 2,
+   "summary": "All measured checks are within the uplift limits.",
+   "threshold_pct": 10,
+   "verdict": "pass"
+  }
+ },
+ "gates": {
+  "radeon-r9700/agent": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/build": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/compare": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/compile": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/consistency": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/context_admit": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/functional:chat": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/functional:tool_calling": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/golden": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_bigpool": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_chain": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_chain_listed": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_chain_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_span": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:attention_span_sliding": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:embed": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:gm_q4_k_st_128": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:gm_q5_0_st_128": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:gm_q5_0_st_256": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:head_argmax": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:head_spans12": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:head_spans16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:logits_export": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:moe_chain_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:moe_combine": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:moe_combine_sorted": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:moe_prefill_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:moe_prefill_0_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_output_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_output_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_output_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_output_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_q_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_q_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_q_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_q_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_v_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_v_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_v_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:mv_blk_0_attn_v_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pan_plain": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pan_plain_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_full_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_full_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_part_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_part_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_reuse_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_reuse_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_small_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:pc_small_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:post_add_norm_rs": {
+   "new": "skip",
+   "old": "skip",
+   "status": "skip"
+  },
+  "radeon-r9700/kernel:post_add_norm_rs_live": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:post_add_norm_rs_live_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:qk_rope": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:row_scale_f16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:row_scale_f16_live": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:row_scale_f16_live_all": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:row_scale_f16_live_all_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:row_scale_f16_tiles": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel:spec_token_info": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/kernel_tests": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/logits": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "radeon-r9700/sampling": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/agent": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/build": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/compare": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/compile": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/consistency": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/context_admit": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/functional:chat": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/functional:tool_calling": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/golden": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_bigpool": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_chain": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_chain_listed": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_chain_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_span": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:attention_span_sliding": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:embed": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:gm_q4_k_st_128": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:gm_q5_0_st_128": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:gm_q5_0_st_256": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:head_argmax": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:head_spans12": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:head_spans16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:logits_export": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:moe_chain_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:moe_combine": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:moe_combine_sorted": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:moe_prefill_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:moe_prefill_0_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_output_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_output_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_output_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_output_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_q_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_q_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_q_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_q_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_v_weight_q8_t1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_v_weight_q8_t16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_v_weight_q8_t4": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:mv_blk_0_attn_v_weight_q8_t8": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pan_plain": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pan_plain_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_full_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_full_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_part_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_part_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_reuse_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_reuse_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_small_0": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:pc_small_1": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:post_add_norm_rs": {
+   "new": "skip",
+   "old": "skip",
+   "status": "skip"
+  },
+  "strix-halo/kernel:post_add_norm_rs_live": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:post_add_norm_rs_live_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:qk_rope": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:row_scale_f16": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:row_scale_f16_live": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:row_scale_f16_live_all": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:row_scale_f16_live_all_lv": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:row_scale_f16_tiles": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel:spec_token_info": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/kernel_tests": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  },
+  "strix-halo/logits": {
+   "new": "fail",
+   "old": "fail",
+   "status": "preexisting_failure"
+  },
+  "strix-halo/sampling": {
+   "new": "pass",
+   "old": "pass",
+   "status": "pass"
+  }
+ },
+ "generator_revision": "a6e5951c4a21d1a683707c658cc6a17ed1c91836",
+ "metrics": {
+  "radeon-r9700/decode": {
+   "change_pct": -0.7595573440643762,
+   "new": 197.29000000000002,
+   "old": 198.8,
+   "status": "pass"
+  },
+  "radeon-r9700/decode_2k": {
+   "change_pct": -1.0381646539899303,
+   "new": 183.97500000000002,
+   "old": 185.905,
+   "status": "pass"
+  },
+  "radeon-r9700/decode_32k": {
+   "change_pct": 0.03579382755329303,
+   "new": 125.765,
+   "old": 125.72,
+   "status": "pass"
+  },
+  "radeon-r9700/prefill_16k": {
+   "change_pct": -0.3256413259927375,
+   "new": 6381.9,
+   "old": 6402.75,
+   "status": "pass"
+  },
+  "radeon-r9700/prefill_1k": {
+   "change_pct": -1.262385439733638,
+   "new": 6108.6,
+   "old": 6186.700000000001,
+   "status": "pass"
+  },
+  "radeon-r9700/prefill_2k": {
+   "change_pct": -0.3855335933213719,
+   "new": 6717.9,
+   "old": 6743.9,
+   "status": "pass"
+  },
+  "radeon-r9700/prefill_32k": {
+   "change_pct": -0.3334148750147228,
+   "new": 5500.25,
+   "old": 5518.65,
+   "status": "pass"
+  },
+  "radeon-r9700/prefill_8k": {
+   "change_pct": -0.3562635771180304,
+   "new": 6880.4,
+   "old": 6905.0,
+   "status": "pass"
+  },
+  "radeon-r9700/streams4": {
+   "change_pct": -0.56657223796034,
+   "new": 351.0,
+   "old": 353.0,
+   "status": "pass"
+  },
+  "strix-halo/decode": {
+   "change_pct": -2.5641025641025643,
+   "new": 80.56,
+   "old": 82.68,
+   "status": "pass"
+  },
+  "strix-halo/decode_2k": {
+   "change_pct": -3.2753326509723646,
+   "new": 75.6,
+   "old": 78.16,
+   "status": "pass"
+  },
+  "strix-halo/decode_32k": {
+   "change_pct": 1.8817715263257935,
+   "new": 53.6,
+   "old": 52.61,
+   "status": "pass"
+  },
+  "strix-halo/prefill_16k": {
+   "change_pct": -0.07705809324029282,
+   "new": 2334.1,
+   "old": 2335.9,
+   "status": "pass"
+  },
+  "strix-halo/prefill_1k": {
+   "change_pct": 0.8072916666666666,
+   "new": 2322.6,
+   "old": 2304.0,
+   "status": "pass"
+  },
+  "strix-halo/prefill_2k": {
+   "change_pct": -0.012102630304986284,
+   "new": 2478.5,
+   "old": 2478.8,
+   "status": "pass"
+  },
+  "strix-halo/prefill_32k": {
+   "change_pct": -0.11011011011011011,
+   "new": 1995.8,
+   "old": 1998.0,
+   "status": "pass"
+  },
+  "strix-halo/prefill_8k": {
+   "change_pct": -0.019249278152069296,
+   "new": 2597.0,
+   "old": 2597.5,
+   "status": "pass"
+  },
+  "strix-halo/streams4": {
+   "change_pct": 1.078088578088578,
+   "new": 173.45,
+   "old": 171.6,
+   "status": "pass"
+  }
+ },
+ "qualification_sha256": "4053c880225c92ed071da5cf43af60168bff6308cfc1ee5225a820bdfd48455c",
+ "qualified_at": "2026-12-01T02:44:28Z",
+ "run": "46557006880",
+ "run_url": "https://github.com/loom-fun/loom-skills/actions/runs/46557006880",
+ "schema": 1,
+ "staging_parent": null,
+ "staging_repo": "loom-fun-staging/unsloth-gpt-oss-20b-loom",
+ "summary": "Both GPUs passed qualification.",
+ "target_repo": "loom-fun/unsloth-gpt-oss-20b-loom",
+ "threshold_pct": 10,
+ "verdict": "pass"
+}

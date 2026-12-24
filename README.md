@@ -1,6 +1,6 @@
 # RX 9070 XT (`gfx1201`, 16 GB) — Loom Models
 
-Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchmarks vs `llama.cpp` ROCm, and Lemonade deployment scripts specifically tuned for the **AMD Radeon RX 9070 XT (`gfx1201`, 16 GB VRAM)**.
+Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchmarks vs `llama.cpp` ROCm, and native Fish Lemonade deployment scripts specifically tuned for the **AMD Radeon RX 9070 XT (`gfx1201`, 16 GB VRAM)**.
 
 > Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`.
 
@@ -18,49 +18,47 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 
 ## Conversion Matrix (16 GB VRAM)
 
-| Model | Target Quant | Est. Weights | Status | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| **Gemma 4 12B-it + MTP** | `Q4_K_M` + Q8_0 MTP (`gemma4-assistant`) | 7.59 GB total | **Completed & Verified** | `models/gemma-4-12b-it-mtp-q4_k_m/` — `ctx=12288, rows=4, depth=3` |
-| **Qwen3-14B** | `Q4_K_M` | ~9.0 GB | Planned (P2) | Retarget from Strix Halo to `gfx1201-16gb` |
-| **Qwen3-Coder-30B-A3B** | `IQ3_M` / Dynamic 3-bit | ~12.5–13.5 GB | Planned (P3) | New 3-bit port (official Q4 is ~18 GB) |
-| **Qwen3.5-9B** | `Q6_K` | ~7.5 GB | Planned (P4) | Re-quant upgrade from official Q4 card |
-| **gpt-oss-20b** | `Q4_K_M` / `MXFP4` | ~11.5–12.5 GB | Planned (P5) | Tune & benchmark existing `gfx1201-16gb` card |
-| **Gemma 4 E4B-it + MTP** | `Q4_K_M`–`Q8_0` | ~4–6 GB | Ready Upstream | `loom-fun/unsloth-gemma-4-E4B-it-loom` |
-
-See [`docs/conversion-guide.md`](docs/conversion-guide.md) for the full guide and `/loom` conversion prompts.
+| Model | Lemonade ID | Quant | Weights | Verified `chat-16gb` | Status | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Gemma 4 12B-it + MTP** | `Gemma-4-12B-it-MTP-Loom` | `Q4_K_M` + Q8_0 MTP | 7.59 GB | `ctx=12288, rows=4, depth=3` | **Completed & Verified** | 116/116 kernel tests; exact MTP parity |
+| **Qwen3-14B** | `Qwen3-14B-Q4_K_M-Loom` | `Q4_K_M` | 9.00 GB | `ctx=27648, rows=4, prefill=1024` | **Completed & Verified** | Retargeted to `gfx1201-16gb`; exact code parity |
+| **gpt-oss-20b** | `gpt-oss-20b-Q4_K_M-Loom` | `Q4_K_M` | 11.62 GB | `ctx=38912, rows=4, prefill=1024` | **Completed & Verified** | Harmony MoE; 181 tok/s decode, 7.5k tok/s pp |
+| **Ministral 3 14B** | `Ministral-3-14B-Q4_K_M-Loom` | `Q4_K_M` | 8.24 GB | `ctx=32768, rows=4, prefill=1024` | **Completed & Verified** | New `mistral3` port (YaRN + `attn_temp_scale`); 77/77 kernel tests; exact 17.5k parity |
+| **Qwen3-Coder-30B-A3B** | — | `IQ3_M` | ~12.5–13.5 GB | — | Planned | Dynamic 3-bit port |
+| **Qwen3.5-9B** | — | `Q6_K` | ~7.5 GB | — | Planned | Re-quant upgrade from Q4 |
 
 ---
 
-## Highlight Benchmark: Gemma 4 12B-it Q4_K_M + MTP
+## Side-by-Side RX 9070 XT Benchmarks (Loom vs `llama.cpp` ROCm `b12973`)
 
-Full methodology, sweeps, and validation gates are in [`benchmarks/gemma-4-12b-it-mtp/BENCHMARKS.md`](benchmarks/gemma-4-12b-it-mtp/BENCHMARKS.md) and [`results.json`](benchmarks/gemma-4-12b-it-mtp/results.json).
+| Model | Load (s) | Short TTFT (ms) | Essay dec (tok/s) | Code dec (tok/s) | 1k pp (tok/s) | 2k dec / pp (tok/s) | 8k pp (tok/s) | 8k dec (tok/s) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Gemma 4 12B MTP (`d=3`)** | — | **29.9** vs 139.7 | **122.3** vs 81.6 | **178.3** vs 134.9 | **3,721.2** vs 1,518.8 | **108.2 / 3,831.2** vs 81.4 / 1,602.6 | **3,527.5** vs 1,950.9 | **69.2** vs 62.1 |
+| **Qwen3-14B (`Q4_K_M`)** | **2.05** vs 5.83 | **47.3** vs 109.0 | **62.3** vs 54.0 | **62.3** vs 55.3 | **3,650.6** vs 2,244.5 | **57.8 / 3,592.8** vs 52.6 / 2,145.5 | **3,131.5** vs 2,156.4 | **52.3** vs 47.0 |
+| **gpt-oss-20b (`Q4_K_M`)**\* | **1.52** vs 8.52 | **55.7** vs 114.4 | **180.9** vs 98.2 | **180.4** vs 123.1 | **5,170.7** vs 1,841.2 | **166.8 / 5,390.1** vs 90.0 / 2,704.3 | **7,506.2** vs 3,762.9 | **153.0** vs 125.1 |
+| **Ministral 3 14B (`Q4_K_M`)** | **2.03** vs 4.67 | **25.7** vs 46.5 | **66.1** vs 55.5 | **66.0** vs 55.7 | **3,904.5** vs 3,793.8\*\* | **61.4 / 3,905.3** vs 53.7 / 2,778.4 | **3,465.4** vs 2,516.1 | **55.6** vs 49.2 |
 
-| Metric | **Loom MTP (`depth=3`)** | Loom (`depth=0`) | `llama.cpp` ROCm (`n_max=3`) | `llama.cpp` ROCm (`n_max=4`) | **Loom vs best `llama.cpp`** |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Short prompt TTFT** | **29.9 ms** | 29.5 ms | 144.9 ms | 139.7 ms | **4.7× lower latency** |
-| **Essay decode (tok/s)** | **122.3** | 66.8 | 81.1 | 81.6 | **+50% faster** |
-| **Code decode (tok/s)** | **178.3** | 66.8 | 122.5 | 134.9 | **+32% faster** |
-| **2k ctx decode (tok/s)** | **108.2** | 62.3 | 75.1 | 81.4 | **+33% faster** |
-| **8k ctx decode (tok/s)** | **69.2** | 61.2 | 61.5 | 62.1 | **+11% faster** |
-| **1k prefill (tok/s)** | **3,721.2** | 3,721.5 | 1,515.9 | 1,518.8 | **2.45× faster** |
-| **2k prefill (tok/s)** | **3,831.2** | 3,828.1 | 1,590.6 | 1,602.6 | **2.39× faster** |
-| **8k prefill (tok/s)** | **3,527.5** | 3,519.0 | 1,945.7 | 1,950.9 | **1.81× faster** |
+\* `gpt-oss-20b` benchmarked with `reasoning_effort=low`.
+\*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3 (cached across `short`/`essay`/`code`); TTFT was `260.0 ms` (Loom) vs `408.0 ms` (`llama.cpp`).
+
+Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 
 ---
 
 ## Quick Start (Lemonade Server, Fish)
 
 ```fish
-# Deploy Gemma 4 12B-it Q4_K_M + MTP into Lemonade and load it
+# Deploy any single model (zero-flag ergonomics)
 ./scripts/deploy-gemma4-12b-mtp.fish
+./scripts/deploy-qwen3-14b.fish
+./scripts/deploy-gpt-oss-20b.fish
+./scripts/deploy-ministral-3-14b.fish
 
-# Call via Lemonade's OpenAI-compatible API
-curl http://127.0.0.1:13305/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"Gemma-4-12B-it-MTP-Loom","messages":[{"role":"user","content":"Hello!"}],"chat_template_kwargs":{"enable_thinking":false}}'
+# Or deploy all four
+./scripts/deploy-all.fish
 ```
 
-> **Note (`lemond.service` `ProtectHome=yes`):** The deploy script places the bundle in `/var/tmp/lemonade-extra-models` by default so `User=lemonade` can read it. Set `LEMONADE_EXTRA_MODELS_DIR` (e.g., `/var/lib/lemonade-extra-models`) to override.
+> **Note (`lemond.service` `ProtectHome=yes`):** Deploy scripts place bundles in `/var/tmp/lemonade-extra-models` by default so `User=lemonade` can read them. Set `LEMONADE_EXTRA_MODELS_DIR` to override.
 
 ---
 
@@ -70,16 +68,22 @@ curl http://127.0.0.1:13305/v1/chat/completions \
 rx9070xt-loom-models/
 ├── README.md
 ├── docs/
-│   └── conversion-guide.md          # RX 9070 XT Loom conversion roadmap & prompts
+│   └── conversion-guide.md
 ├── models/
-│   └── gemma-4-12b-it-mtp-q4_k_m/   # Lemonade-compliant Loom bundle (no *.gguf weights)
+│   ├── gemma-4-12b-it-mtp-q4_k_m/
+│   ├── qwen3-14b-q4_k_m/
+│   ├── gpt-oss-20b-q4_k_m/
+│   └── ministral-3-14b-q4_k_m/      # includes kit-patches/ (mistral3.loom, cfg.json, sizing.json)
 ├── benchmarks/
-│   └── gemma-4-12b-it-mtp/
-│       ├── BENCHMARKS.md            # Full sweeps, tuning, comparison & validation gates
-│       ├── results.json             # Structured JSON results
-│       ├── bench_loom.py            # Loom MTP benchmark script
-│       ├── bench_llama.py           # llama.cpp ROCm benchmark script
-│       └── e2e_lemonade.py          # End-to-end Lemonade API verification script
+│   ├── scripts/                     # bench_model.py, ctx_probe.py, e2e_model.py
+│   ├── gemma-4-12b-it-mtp/
+│   ├── qwen3-14b/
+│   ├── gpt-oss-20b/
+│   └── ministral-3-14b/
 └── scripts/
-    └── deploy-gemma4-12b-mtp.fish   # Native Fish deployment helper for Lemonade
+    ├── deploy-gemma4-12b-mtp.fish
+    ├── deploy-qwen3-14b.fish
+    ├── deploy-gpt-oss-20b.fish
+    ├── deploy-ministral-3-14b.fish
+    └── deploy-all.fish
 ```

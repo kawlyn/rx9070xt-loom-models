@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/gpt-oss-20b-Q4_K_M.gguf",
+      "sha256": "c27536640e410032865dc68781d80a08b98f8db5e93575919af8ccc0568aeb4f",
+      "size": 11624759488
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "e805588a70b3db161db6b1b0a898e3c78d29b689355fac225dbc5636cce7bae2",
+      "size": 13281179
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/gpt-oss-20b-GGUF",
+        "revision": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4"
+      },
+      "resolved": {
+        "revision": "d449b42d93e1c2c7bda5312f5c25c8fb91dfa9b4"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}

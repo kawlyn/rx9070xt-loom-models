@@ -1,0 +1,203 @@
+{
+  "arch": "gpt-oss",
+  "attn_bias": [
+    "q",
+    "k",
+    "v"
+  ],
+  "attn_gate": false,
+  "attn_out_bias": true,
+  "attn_sinks": true,
+  "bos_id": null,
+  "chat": {
+    "_note": "OpenAI harmony channel format: control.loom renders the whole conversation in chat_begin (chat/harmony.loom); the generic fields are informational. No 'Current date' line (deliberate).",
+    "assistant_prefix": "<|start|>assistant<|channel|>final<|message|>",
+    "base_call_format": "hermes",
+    "bos": "",
+    "call_format": "harmony",
+    "call_marker": " to=functions.",
+    "call_separator": "",
+    "content_call_separator": "",
+    "default_system": "You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\n\nReasoning: medium\n\n# Valid channels: analysis, commentary, final. Channel must be included for every message.",
+    "generation_prompt": "<|start|>assistant",
+    "generation_prompt_plain": "<|start|>assistant",
+    "history_think": "nonempty",
+    "history_think_scope": "all",
+    "nonspecial_tokens": [
+      "<|start|>",
+      "<|channel|>",
+      "<|message|>",
+      "<|constrain|>",
+      "<|end|>"
+    ],
+    "reasoning_effort_default": "medium",
+    "reasoning_instructions": {
+      "high": "high",
+      "low": "low",
+      "medium": "medium"
+    },
+    "reasoning_separator": "",
+    "starts_in_reasoning": false,
+    "stop_after_answer": "<|end|>",
+    "stop_after_calls": "<|call|>",
+    "suffix": "<|end|>",
+    "system_prefix": "<|start|>system<|message|>",
+    "terminal": "<|return|>",
+    "think_close": "<|end|>",
+    "think_end": "<|end|>",
+    "think_open": "<|channel|>analysis<|message|>",
+    "thinking": "always",
+    "thinking_default": true,
+    "tool_item_prefix": "<|call|><|start|>functions.",
+    "tool_item_suffix": "<|end|>",
+    "tool_line_prefix": "\n",
+    "tool_turn_prefix": "",
+    "tool_turn_suffix": "",
+    "tools_after_system": true,
+    "tools_function_only": true,
+    "tools_prefix": "",
+    "tools_suffix": "",
+    "tools_system_separator": "\n\n",
+    "trim_content": false,
+    "user_prefix": "<|start|>user<|message|>"
+  },
+  "context_length": 131072,
+  "draft": null,
+  "drafter": {
+    "depth": 0,
+    "kind": "none",
+    "tuned": [
+      {
+        "decode_tps": 78.41,
+        "depth": 0,
+        "kind": "none",
+        "seconds": 17
+      },
+      {
+        "decode_tps": 51.79,
+        "depth": 2,
+        "kind": "ngram",
+        "seconds": 26
+      },
+      {
+        "decode_tps": 54.46,
+        "depth": 3,
+        "kind": "ngram",
+        "seconds": 25
+      },
+      {
+        "decode_tps": 32.74,
+        "depth": 5,
+        "kind": "ngram",
+        "seconds": 38
+      }
+    ]
+  },
+  "embed_norm": false,
+  "embed_scale": null,
+  "eos_id": 200002,
+  "extra_eos_ids": [
+    199999,
+    200012
+  ],
+  "ffn": 2880,
+  "ffn_norm_tensor": "post_attention_norm",
+  "generator": {
+    "dirty": false,
+    "hrx_loom": {
+      "hrx_loom": "0.3.0",
+      "source": "pypi",
+      "wheel_sha256": "6252bb0df262351175bdb2c4aaca22ffa63d80d791659aa4d2fa5c92a0af426f"
+    },
+    "kit": {
+      "example": "gpt-oss",
+      "modified": false
+    },
+    "skills_commit": "a6e5951c4a21d1a683707c658cc6a17ed1c91836"
+  },
+  "gguf": "gpt-oss-20b-Q4_K_M.gguf",
+  "head_dim": 64,
+  "heads": 64,
+  "hidden": 2880,
+  "kv_heads": 8,
+  "layers": 24,
+  "model_id": "openai/gpt-oss-20b",
+  "moe": {
+    "act": "swiglu_oai",
+    "expert_bias": true,
+    "experts": 32,
+    "ffn": 2880,
+    "gating": 3,
+    "leading_dense": 0,
+    "norm_weights": false,
+    "probs_bias": false,
+    "router_bias": true,
+    "scale": 1.0,
+    "swiglu_alpha": 1.702,
+    "swiglu_limit": 7.0,
+    "used": 4
+  },
+  "name": "Gpt-Oss-20B",
+  "nope_layers": [],
+  "post_norms": false,
+  "qk_norm": false,
+  "resolved": {
+    "choices": {
+      "moe.decode.rows_per_wg": {
+        "evidence": "gpt-oss-20b (4 experts x 2880 ffn): the #247 rule (aim ~3000 workgroups) picks R=2 (g_moe_gu/dn_mxfp4_k2880_r2); loom-fun's package ran R=8. Strix streams4 vs loom-fun 0.908 / 0.939 (runs 43633426669, 43646278564). Rule: R=8 restores the old expert matvecs (PR pending).",
+        "from": "arch/llm/moe/gpt-oss",
+        "value": 8
+      }
+    },
+    "devices": [
+      "rdna3",
+      "rdna4"
+    ],
+    "env": {
+      "MOE_R": "8"
+    },
+    "facets": [
+      "moe",
+      "sinks",
+      "sliding-window"
+    ],
+    "scopes": [
+      "arch/llm/moe/gpt-oss",
+      "facet/moe",
+      "facet/sliding-window"
+    ]
+  },
+  "rms_eps": 9.999999747378752e-06,
+  "rope_scaling": {
+    "attn_factor": 1.0,
+    "beta_fast": 32.0,
+    "beta_slow": 1.0,
+    "factor": 32.0,
+    "orig_ctx": 4096,
+    "type": "yarn"
+  },
+  "rope_theta": 150000.0,
+  "rope_type": "neox",
+  "sdk": {
+    "hrx_loom": "0.3.0",
+    "source": "pypi",
+    "wheel_sha256": "6252bb0df262351175bdb2c4aaca22ffa63d80d791659aa4d2fa5c92a0af426f"
+  },
+  "sliding_layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+  ],
+  "sliding_window": 128,
+  "tied_embeddings": false,
+  "vocab": 201088
+}

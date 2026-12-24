@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/Qwen3-14B-Q4_K_M.gguf",
+      "sha256": "5ff1fe7a07aebc8d090682d01b17cf268a1b4680c6477050ce75a600aecb9efb",
+      "size": 9001753376
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "a15cda23be411de16c671b7e1c50a9c0ba1516a69f348d159e4c6ee6f3c02a26",
+      "size": 5969576
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "ggml-org/Qwen3-14B-GGUF",
+        "revision": "af3732ec4e23a1dfff21a0479cd3545ace763e38"
+      },
+      "resolved": {
+        "revision": "af3732ec4e23a1dfff21a0479cd3545ace763e38"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}

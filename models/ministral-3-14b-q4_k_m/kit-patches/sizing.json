@@ -1,0 +1,13 @@
+{
+ "weights_bytes": 8239593024,
+ "workspace_bytes": 3783364864,
+ "recurrent_bytes": 0,
+ "scratch_bytes": 562139392,
+ "mmproj_bytes": 0,
+ "kv_bytes_per_position": 163840,
+ "context": 32768,
+ "native_context": 262144,
+ "pool": 32768,
+ "rows": 4,
+ "draft": null
+}

@@ -1,0 +1,9 @@
+{
+  "library": "hrx-loom",
+  "format": "loom-package",
+  "sdk": {
+    "hrx_loom": "0.3.0",
+    "source": "pypi"
+  },
+  "note": "Local RX 9070 XT Loom port for Ministral 3 14B Instruct 2512 (Q4_K_M)."
+}

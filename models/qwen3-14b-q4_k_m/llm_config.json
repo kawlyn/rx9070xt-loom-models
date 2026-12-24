@@ -1,0 +1,216 @@
+{
+  "arch": "qwen3",
+  "attn_gate": false,
+  "attn_sinks": false,
+  "bos_id": null,
+  "chat": {
+    "assistant_prefix": "<|im_start|>assistant\n",
+    "bos": "",
+    "call_end": "",
+    "call_format": "hermes",
+    "call_marker": "<tool_call>",
+    "call_separator": "\n",
+    "calls_close": "",
+    "calls_open": "",
+    "content_call_separator": "\n",
+    "default_system": "",
+    "generation_prompt": "<|im_start|>assistant\n<think>\n",
+    "generation_prompt_plain": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "history_think": "nonempty",
+    "history_think_scope": "after_last_query",
+    "starts_in_reasoning": true,
+    "suffix": "<|im_end|>\n",
+    "system_prefix": "<|im_start|>system\n",
+    "terminal": "<|im_end|>",
+    "think_close": "\n</think>\n\n",
+    "think_end": "</think>",
+    "think_open": "<think>\n",
+    "thinking": "toggle",
+    "thinking_default": true,
+    "tool_item_prefix": "\n<tool_response>\n",
+    "tool_item_suffix": "\n</tool_response>",
+    "tool_line_prefix": "\n",
+    "tool_separator": "",
+    "tool_turn_prefix": "<|im_start|>user",
+    "tool_turn_suffix": "<|im_end|>\n",
+    "tools_after_system": true,
+    "tools_function_only": false,
+    "tools_prefix": "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>",
+    "tools_suffix": "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>",
+    "tools_system_separator": "\n\n",
+    "trim_content": false,
+    "user_prefix": "<|im_start|>user\n"
+  },
+  "context_length": 40960,
+  "draft": null,
+  "embed_norm": false,
+  "embed_scale": null,
+  "eos_id": 151645,
+  "extra_eos_ids": [
+    151643
+  ],
+  "ffn": 17408,
+  "generator": {
+    "dirty": null,
+    "hrx_loom": {
+      "hrx_loom": "0.3.0",
+      "source": "pypi",
+      "wheel_sha256": "6252bb0df262351175bdb2c4aaca22ffa63d80d791659aa4d2fa5c92a0af426f"
+    },
+    "skills_commit": "a6e5951c4a21d1a683707c658cc6a17ed1c91836"
+  },
+  "gguf": "Qwen3-14B-Q4_K_M.gguf",
+  "head_dim": 128,
+  "heads": 40,
+  "hidden": 5120,
+  "kv_heads": 8,
+  "layers": 40,
+  "model_id": "Qwen/Qwen3-14B",
+  "name": "Qwen3 14B",
+  "nope_layers": [],
+  "post_norms": false,
+  "qk_norm": true,
+  "reference": {
+    "category": "A",
+    "differs": [],
+    "generator": {
+      "hrx_loom": "0.1.0",
+      "kit": null,
+      "skills_commit": "2df69a21c9c66cd023ed7028b1aff61a23633b28"
+    },
+    "kit_example": null,
+    "prior": {
+      "drafter": {
+        "depth": 1,
+        "kind": "ngram",
+        "tuned": [
+          {
+            "baseline": "no-draft package",
+            "decode_tps": 22.19,
+            "depth": 0,
+            "kind": "none",
+            "margin_llama": 0.975,
+            "rows": {
+              "long": 15.02,
+              "streams4": 95.31,
+              "work0": 25.23,
+              "work1": 25.21,
+              "work3": 25.23,
+              "work4": 25.12
+            },
+            "seconds": 178
+          },
+          {
+            "checked": "ok (exact, concurrent)",
+            "decode_tps": 26.24,
+            "depth": 1,
+            "kind": "ngram",
+            "margin": 1.112,
+            "margin_llama": 1.112,
+            "rows": {
+              "long": 17.36,
+              "streams4": 96.79,
+              "work0": 26.69,
+              "work1": 28.99,
+              "work3": 30.8,
+              "work4": 35.1
+            },
+            "seconds": 168,
+            "streams4_gated": 96.79,
+            "streams4_ungated": 90.79
+          },
+          {
+            "decode_tps": 26.11,
+            "depth": 2,
+            "kind": "ngram",
+            "margin": 1.027,
+            "margin_llama": 1.027,
+            "rows": {
+              "long": 15.81,
+              "streams4": 97.15,
+              "work0": 26.31,
+              "work1": 29.52,
+              "work3": 32.1,
+              "work4": 39.67
+            },
+            "seconds": 168,
+            "streams4_gated": 97.15,
+            "streams4_ungated": 64.04
+          },
+          {
+            "decode_tps": 26.47,
+            "depth": 3,
+            "kind": "ngram",
+            "margin": 1.037,
+            "margin_llama": 1.037,
+            "rows": {
+              "long": 15.97,
+              "streams4": 97.15,
+              "work0": 26.31,
+              "work1": 29.82,
+              "work3": 32.28,
+              "work4": 42.08
+            },
+            "seconds": 167,
+            "streams4_gated": 97.15,
+            "streams4_ungated": 63.12
+          },
+          {
+            "decode_tps": 23.18,
+            "depth": 5,
+            "kind": "ngram",
+            "margin": 0.807,
+            "margin_llama": 0.807,
+            "rows": {
+              "long": 12.43,
+              "streams4": 97.14,
+              "work0": 24.0,
+              "work1": 27.49,
+              "work3": 30.48,
+              "work4": 41.0
+            },
+            "seconds": 175,
+            "streams4_gated": 97.14,
+            "streams4_ungated": 39.37
+          }
+        ]
+      }
+    },
+    "reasons": [
+      "same architecture (qwen3)",
+      "same family (qwen3)",
+      "tool-call format hermes",
+      "thinking switch",
+      "drafter type ngram",
+      "head_dim 128"
+    ],
+    "repo": "loom-fun/ggml-org-Qwen3-14B-loom",
+    "revision": "1e90533f3d8b185929fb7d577dd9c44ae9964e4d",
+    "score": 171.0,
+    "taken": []
+  },
+  "resolved": {
+    "choices": {},
+    "devices": [
+      "rdna3",
+      "rdna4"
+    ],
+    "env": {},
+    "facets": [],
+    "scopes": [
+      "arch/llm/dense/qwen3"
+    ]
+  },
+  "rms_eps": 9.999999974752427e-07,
+  "rope_theta": 1000000.0,
+  "rope_type": "neox",
+  "sdk": {
+    "hrx_loom": "0.3.0",
+    "source": "pypi",
+    "wheel_sha256": "6252bb0df262351175bdb2c4aaca22ffa63d80d791659aa4d2fa5c92a0af426f"
+  },
+  "sliding_layers": [],
+  "sliding_window": 0,
+  "tied_embeddings": false,
+  "vocab": 151936
+}
