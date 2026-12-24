@@ -1,0 +1,22 @@
+# Qwen3.5 9B (`Q6_K`) — RX 9070 XT Benchmarks
+
+- **Context (`chat-16gb`):** `65536` (`rows=4, prefill=1024` inside `--memory_bytes=15000000000`)
+- **Load time:** `2.54s` (Loom) vs `5.02s` (`llama.cpp` ROCm `b12973`)
+
+| Case | Loom TTFT (ms) | `llama.cpp` TTFT (ms) | Loom dec (tok/s) | `llama.cpp` dec (tok/s) | Loom pp (tok/s) | `llama.cpp` pp (tok/s) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `short` | 33.8 | 185.4 | 73.6 | 52.4 | 710.8 | 129.4 |
+| `essay` | 34.3 | 148.7 | 74.2 | 66.6 | 904.4 | 208.4 |
+| `code` | 24.4 | 130.8 | 73.7 | 68.1 | 1513.6 | 282.9 |
+| `1k_pp` | 174.0 | 539.7 | 73.2 | 67.3 | 5884.5 | 1897.3 |
+| `2k_dec` | 341.2 | 956.0 | 72.7 | 67.2 | 5966.7 | 2129.8 |
+| `8k_pp` | 1406.4 | 3067.3 | 70.6 | 65.4 | 5705.3 | 2616.0 |
+| `8k_dec` | 1238.2 | 3170.0 | 70.5 | 65.6 | 6491.5 | 2535.6 |
+
+## Validation Notes
+
+- **73/73** GPU kernel tests passed (`54/54` launched kernels covered; Gated DeltaNet hybrid + native `q6_k` + `q8_0` kernels).
+- Full **64K context (`65536`)** with **`rows=4`** inside `--memory_bytes=15000000000` (`2.0 GiB` KV pool + `50.2 MiB/row` recurrent state).
+- **2.0× faster cold load** (`2.54s` vs `5.02s`), **5.4×–5.5× lower short/code TTFT**, **+7.5%–11.4%** faster decode, and **2.2×–3.1× faster prefill** (`5,705–6,492 tok/s`!) vs `llama.cpp` ROCm `b12973`.
+- Greedy parity: `short` **EXACT**, `1k_pp` **EXACT**, `8k_pp` **EXACT**, `essay` 226c exact prefix, `2k_dec` 313c exact prefix, `code` 85c exact prefix, `8k_dec` 50c exact prefix.
+- **Lemonade E2E:** cold chat (`Paris`, `5.44s`), SSE stream (`ttft=59.1 ms` / `66.2 tok/s`), thinking toggle (`reasoning_len=1039` -> `'3'`), `get_weather` tool call (`0.62s`), multi-turn (`Teal`, `0.05s`).

@@ -1,0 +1,171 @@
+{
+  "model": "NousResearch/Hermes-4-14B",
+  "quant": "Q4_K_M",
+  "ctx": 27648,
+  "rows": 4,
+  "prefill": 1024,
+  "loom": {
+    "backend": "loom",
+    "model": "NousResearch/Hermes-4-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 2.55,
+    "metrics": {
+      "short": {
+        "pt": 34,
+        "ct": 2,
+        "ttft_ms": 35.0,
+        "content_ttft_ms": 35.0,
+        "total_s": 0.05,
+        "tok_s": 61.7,
+        "pp_tok_s": 971.6
+      },
+      "essay": {
+        "pt": 41,
+        "ct": 256,
+        "ttft_ms": 35.6,
+        "content_ttft_ms": 35.6,
+        "total_s": 4.17,
+        "tok_s": 61.7,
+        "pp_tok_s": 1151.3
+      },
+      "code": {
+        "pt": 47,
+        "ct": 256,
+        "ttft_ms": 35.5,
+        "content_ttft_ms": 35.5,
+        "total_s": 4.19,
+        "tok_s": 61.3,
+        "pp_tok_s": 1325.3
+      },
+      "1k_pp": {
+        "pt": 1034,
+        "ct": 46,
+        "ttft_ms": 313.8,
+        "content_ttft_ms": 313.8,
+        "total_s": 1.06,
+        "tok_s": 59.9,
+        "pp_tok_s": 3294.6
+      },
+      "2k_dec": {
+        "pt": 2045,
+        "ct": 228,
+        "ttft_ms": 569.1,
+        "content_ttft_ms": 569.1,
+        "total_s": 4.54,
+        "tok_s": 57.1,
+        "pp_tok_s": 3593.7
+      },
+      "8k_pp": {
+        "pt": 8034,
+        "ct": 23,
+        "ttft_ms": 2569.3,
+        "content_ttft_ms": 2569.3,
+        "total_s": 3.0,
+        "tok_s": 51.0,
+        "pp_tok_s": 3126.9
+      },
+      "8k_dec": {
+        "pt": 8047,
+        "ct": 256,
+        "ttft_ms": 2305.1,
+        "content_ttft_ms": 2305.1,
+        "total_s": 7.45,
+        "tok_s": 49.6,
+        "pp_tok_s": 3490.9
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a memory management technique used in modern operating systems to provide an illusion of a large, contiguous address space to each process, even when the physical memory is limited. It allows processes to use more memory than is physically available by swapping data between the main memory (RAM) and secondary storage (disk). Page tables play a crucial role in managing virtual memory by mapping virtual addresses to physical addresses.\n\nIn a virtual memory system, the address space of a process is divided into fixed-size blocks called pages. Similarly, the physical memory is divided into blocks of the same size called frames. The page table is a data structure maintained by the operating system that maps each virtual page to a physical frame. Each entry in the page table contains the physical frame number corresponding to the virtual page, along with additional information such as access permissions and dirty bit.\n\nWhen a process generates a virtual address, the operating system uses the page table to translate the virtual address into a physical address. The virtual address is divided into two parts: the page number and the offset within the page. The page number is used as an index into the page table to find the corresponding physical frame number. The offset is then added to the physical frame number to obtain the physical address.\n\nIf the requested page is not present in",
+      "code": "Here's a clean Python implementation of an LRU cache using a doubly linked list and a hash map, with docstrings and type hints:\n\n```python\nfrom typing import Any, Dict, Optional\n\nclass Node:\n    \"\"\"Doubly linked list node.\"\"\"\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\nclass LRUCache:\n    \"\"\"LRU cache implementation using a doubly linked list and a hash map.\"\"\"\n    __slots__ = ('capacity', 'cache', 'head', 'tail')\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with a given capacity.\n\n        Args:\n            capacity: The maximum number of items the cache can hold.\n        \"\"\"\n        self.capacity = capacity\n        self.cache: Dict[Any, Node] = {}\n        self.head: Optional[Node] = None\n        self.tail: Optional[Node] = None\n\n    def get(self, key: Any) -> Optional[Any]:\n        \"\"\"\n        Retrieve the value",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a body of water, valley, or road, providing a pathway for people, vehicles, or other means of transportation to cross over the obstacle safely and efficiently.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism that helps prevent network congestion by adjusting the rate at which data is sent over a network connection. When a sender transmits data, it waits for an acknowledgment (ACK) from the receiver. If the ACK is received within a certain time frame, the sender assumes the data was successfully transmitted and increases the amount of data it sends in the next transmission. This is known as the slow start phase.\n\nAs the sender continues to receive ACKs, it gradually increases the amount of data it sends, up to a maximum limit called the congestion window. If the sender does not receive an ACK within the expected time frame, it assumes that the data was lost due to network congestion and reduces the amount of data it sends in the next transmission. This is known as the congestion avoidance phase.\n\nIf the network congestion persists, the sender may enter the fast retransmit and fast recovery phases, where it quickly retransmits lost data and adjusts the congestion window accordingly. By dynamically adjusting the amount of data sent based on network conditions, TCP congestion control helps prevent network congestion and ensures efficient data transmission.",
+      "8k_pp": "A harbor is a sheltered area of water where ships can dock, unload, and seek protection from storms.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, which provides secure communication over a network. The TLS handshake is the process by which a client and server establish a secure connection and agree on the cryptographic parameters to be used for the session. Here's a step-by-step explanation of how TLS 1.3 handshakes work:\n\n1. ClientHello: The client initiates the handshake by sending a ClientHello message to the server. This message includes the TLS version the client supports, a list of cipher suites it supports, and a random value (ClientRandom).\n\n2. ServerHello: The server responds with a ServerHello message, which includes the TLS version it will use, the selected cipher suite, and a random value (ServerRandom). The server also sends its digital certificate, which contains its public key and identity information.\n\n3. ServerKeyExchange (optional): If the selected cipher suite requires it, the server sends a ServerKeyExchange message containing additional key exchange parameters.\n\n4. CertificateRequest (optional): If the server requires client authentication, it sends a CertificateRequest message, specifying the types of certificates it accepts.\n\n5. ServerHelloDone: The server sends a ServerHelloDone message, indicating that it has finished sending its messages.\n\n6"
+    }
+  },
+  "llamacpp": {
+    "backend": "llama",
+    "model": "NousResearch/Hermes-4-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 64.1,
+    "metrics": {
+      "short": {
+        "pt": 34,
+        "ct": 2,
+        "ttft_ms": 66.7,
+        "content_ttft_ms": 66.7,
+        "total_s": 0.1,
+        "tok_s": 31.9,
+        "pp_tok_s": 509.5
+      },
+      "essay": {
+        "pt": 41,
+        "ct": 256,
+        "ttft_ms": 144.4,
+        "content_ttft_ms": 144.4,
+        "total_s": 5.17,
+        "tok_s": 50.7,
+        "pp_tok_s": 284.0
+      },
+      "code": {
+        "pt": 47,
+        "ct": 256,
+        "ttft_ms": 94.5,
+        "content_ttft_ms": 94.5,
+        "total_s": 4.78,
+        "tok_s": 54.4,
+        "pp_tok_s": 497.4
+      },
+      "1k_pp": {
+        "pt": 1034,
+        "ct": 31,
+        "ttft_ms": 463.8,
+        "content_ttft_ms": 463.9,
+        "total_s": 1.03,
+        "tok_s": 52.9,
+        "pp_tok_s": 2229.2
+      },
+      "2k_dec": {
+        "pt": 2045,
+        "ct": 203,
+        "ttft_ms": 943.3,
+        "content_ttft_ms": 943.3,
+        "total_s": 4.82,
+        "tok_s": 52.2,
+        "pp_tok_s": 2168.0
+      },
+      "8k_pp": {
+        "pt": 8034,
+        "ct": 21,
+        "ttft_ms": 3754.7,
+        "content_ttft_ms": 3754.7,
+        "total_s": 4.18,
+        "tok_s": 47.1,
+        "pp_tok_s": 2139.7
+      },
+      "8k_dec": {
+        "pt": 8047,
+        "ct": 256,
+        "ttft_ms": 4179.1,
+        "content_ttft_ms": 4179.1,
+        "total_s": 9.52,
+        "tok_s": 47.7,
+        "pp_tok_s": 1925.5
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a memory management technique used in modern operating systems to provide an illusion of a large, contiguous address space to each process, even when the physical memory is limited. It allows processes to use more memory than is physically available by swapping data between the main memory (RAM) and secondary storage (disk). Page tables play a crucial role in managing virtual memory by mapping virtual addresses to physical addresses.\n\nIn a virtual memory system, the address space of a process is divided into fixed-size blocks called pages. Similarly, the physical memory is divided into blocks of the same size called frames. The size of a page is typically a power of two, such as 4KB or 8KB. When a process is loaded into memory, its pages are mapped to available frames in the physical memory.\n\nPage tables are data structures maintained by the operating system that store the mapping between virtual pages and physical frames. Each entry in the page table corresponds to a virtual page and contains information about the corresponding physical frame, if the page is currently in memory. The page table entry (PTE) typically includes the following information:\n\n1. Physical frame number: The address of the physical frame where the virtual page is stored.\n2. Valid bit: Indicates whether the virtual page is currently present in physical",
+      "code": "<think>\nOkay, I need to write a clean Python implementation of an LRU cache using a doubly linked list and a hash map. Let me start by recalling how an LRU cache works. The LRU (Least Recently Used) cache evicts the least recently used item when the cache reaches its capacity. So, the main components are a data structure that allows quick access to items (like a hash map) and a way to track the order of usage (like a doubly linked list).\n\nFirst, the hash map will store the keys and point to the corresponding nodes in the linked list. Each node in the doubly linked list should hold the key-value pair. The linked list needs to support O(1) operations for adding, removing, and moving nodes to the front (since accessing an item makes it the most recently used).\n\nLet me outline the steps:\n\n1. Create a Node class with key, value, prev, and next pointers.\n2. The LRUCache class will have a hash map (dictionary) to map keys to nodes.\n3. The linked list will have a head and a tail. The head is the least recently used, and the tail is the most recently used.\n4. When a key is accessed (get or put), the corresponding node",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a body of water, valley, or road, providing a passage over the obstacle.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism that helps prevent network congestion by adjusting the amount of data sent over a network connection. When a sender transmits data, it waits for an acknowledgment (ACK) from the receiver. If the sender does not receive an ACK within a certain time frame, it assumes that the data has been lost or delayed due to network congestion. In response, the sender reduces its transmission rate to alleviate the congestion. This process is known as congestion avoidance.\n\nAs the sender continues to receive ACKs, it gradually increases its transmission rate, a process called slow start. However, if the sender detects packet loss, it reduces its transmission rate again, entering the congestion avoidance phase. This cycle of increasing and decreasing the transmission rate helps maintain a balance between maximizing throughput and minimizing network congestion.\n\nTCP congestion control algorithms, such as the Additive Increase Multiplicative Decrease (AIMD) algorithm, are designed to adapt to changing network conditions and ensure efficient data transmission while preventing network overload.",
+      "8k_pp": "A harbor is a sheltered area of water where ships can dock and be protected from rough seas.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, which provides secure communication over a network. The TLS handshake is the process by which a client and server establish a secure connection and agree on the cryptographic parameters to be used for the session. Here's a step-by-step explanation of how TLS 1.3 handshakes work:\n\n1. ClientHello: The client initiates the handshake by sending a ClientHello message to the server. This message includes the TLS version the client supports, a list of cipher suites it supports, and a random value (client_random) that will be used in the key exchange.\n\n2. ServerHello: The server responds with a ServerHello message, which includes the TLS version it will use, the selected cipher suite, and a random value (server_random) that will be used in the key exchange.\n\n3. Server Certificate: The server sends its digital certificate to the client. The certificate contains the server's public key and is signed by a trusted certificate authority (CA).\n\n4. ServerKeyExchange (optional): If the selected cipher suite requires it, the server sends a ServerKeyExchange message containing additional key exchange parameters.\n\n5. CertificateRequest (optional): If the server requires client authentication, it sends a CertificateRequest"
+    }
+  }
+}

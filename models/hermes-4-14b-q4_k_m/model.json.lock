@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/NousResearch_Hermes-4-14B-Q4_K_M.gguf",
+      "sha256": "7ad9be1e446e3da0c149fdf55284c90be666d3e13c6e2581587853f4f9538073",
+      "size": 9001753536
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "a15cda23be411de16c671b7e1c50a9c0ba1516a69f348d159e4c6ee6f3c02a26",
+      "size": 5969576
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "bartowski/NousResearch_Hermes-4-14B-GGUF",
+        "revision": "0693c8f45031215d6734406947e6b43d1b3ee0de"
+      },
+      "resolved": {
+        "revision": "0693c8f45031215d6734406947e6b43d1b3ee0de"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}
