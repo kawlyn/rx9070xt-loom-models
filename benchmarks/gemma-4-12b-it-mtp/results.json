@@ -1,0 +1,129 @@
+{
+  "model": "Gemma-4-12B-it-MTP-Loom",
+  "target_device": {
+    "name": "AMD Radeon RX 9070 XT",
+    "arch": "gfx1201",
+    "vram_bytes": 17095983104,
+    "hal_assignment": "linux_device:226:128"
+  },
+  "runtime": {
+    "hrx_loom": "0.3.0",
+    "hrx_loom_commit": "e2c41a720363911c04606ce0f4417e2d55630352",
+    "lemonade_server": "2026.51.5",
+    "llamacpp_rocm": "b12973",
+    "llamacpp_commit": "59b716523",
+    "therock": "10.2.0"
+  },
+  "source_weights": {
+    "repository": "unsloth/gemma-4-12b-it-GGUF",
+    "revision": "fc034cfff751157913579611efad8462ac1be606",
+    "main_file": "gemma-4-12b-it-Q4_K_M.gguf",
+    "main_size_bytes": 7121861440,
+    "main_sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+    "draft_file": "mtp-gemma-4-12b-it.gguf",
+    "draft_size_bytes": 465109248,
+    "draft_sha256": "145db9094bc0f85f1701e255a2ed216dcc9800fc8bc8631ad00905b456bd451b",
+    "tokenizer_size_bytes": 15142596,
+    "tokenizer_sha256": "e92c51df732d012f3ba8a7dbd5f869dcefba01c555b140e21daec13bae102fe3"
+  },
+  "build_optimization": {
+    "spec_propose_spans": 4,
+    "default_spec_propose_spans": 8192,
+    "level_cap_before": 14,
+    "level_cap_after": 3,
+    "propose_workspace_before_gb": 3.576
+  },
+  "shipped_preset": {
+    "name": "chat-16gb",
+    "rows": 4,
+    "context_capacity": 12288,
+    "prefill_capacity": 1024,
+    "max_tokens": 4096,
+    "draft_depth": 3,
+    "memory_bytes": 15000000000,
+    "state_slab_bytes": "4mib",
+    "weight_slab_bytes": "64mib"
+  },
+  "context_sweep": [
+    {"ctx": 20480, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 16384, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 15360, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 14336, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 13312, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 12288, "prefill": 1024, "rows": 1, "memory_bytes": 15000000000, "full_http": 200, "full_tokens": 12109, "full_s": 5.72, "sanity": "Paris", "over_limit_http": 400, "post_error_sanity": "Paris"},
+    {"ctx": 12288, "prefill": 1024, "rows": 4, "memory_bytes": 15000000000, "full_http": 200, "full_tokens": 12109, "full_s": 5.74, "sanity": "Paris"},
+    {"ctx": 12288, "prefill": 1024, "rows": 1, "memory_bytes": 14000000000, "full_http": 503, "sanity": "Paris"},
+    {"ctx": 14336, "prefill": 512, "rows": 1, "memory_bytes": 15000000000, "full_http": 200, "full_tokens": 14157, "full_s": 6.52, "sanity": "Paris"},
+    {"ctx": 13312, "prefill": 512, "rows": 1, "memory_bytes": 15000000000, "full_http": 200, "full_tokens": 13133, "full_s": 6.14, "sanity": "Paris"}
+  ],
+  "benchmarks": {
+    "loom_depth_0_12k_p1024_r4": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 29.5, "dec_tok_s": 66.8, "pp_tok_s": 1085.9},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 35.7, "dec_tok_s": 66.8, "pp_tok_s": 1064.1},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 275.4, "dec_tok_s": 62.8, "pp_tok_s": 3721.5},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 532.1, "dec_tok_s": 62.3, "pp_tok_s": 3828.1},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 2280.5, "dec_tok_s": 61.2, "pp_tok_s": 3519.0}
+    },
+    "loom_depth_2_12k_p1024_r4": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 29.4, "dec_tok_s": 119.7, "pp_tok_s": 1088.3},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 33.8, "dec_tok_s": 155.0, "pp_tok_s": 1123.4},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 275.7, "dec_tok_s": 91.9, "pp_tok_s": 3717.4},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 533.7, "dec_tok_s": 106.9, "pp_tok_s": 3816.5},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 2272.1, "dec_tok_s": 69.9, "pp_tok_s": 3531.9}
+    },
+    "loom_depth_3_12k_p1024_r4": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 29.9, "dec_tok_s": 122.3, "pp_tok_s": 1071.3},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 34.6, "dec_tok_s": 178.3, "pp_tok_s": 1099.5},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 275.5, "dec_tok_s": 85.0, "pp_tok_s": 3721.2},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 531.7, "dec_tok_s": 108.2, "pp_tok_s": 3831.2},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 2275.0, "dec_tok_s": 69.2, "pp_tok_s": 3527.5}
+    },
+    "loom_depth_4_12k_p1024_r4": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 29.9, "dec_tok_s": 124.6, "pp_tok_s": 1070.4},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 34.7, "dec_tok_s": 192.5, "pp_tok_s": 1096.4},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 273.0, "dec_tok_s": 83.0, "pp_tok_s": 3754.1},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 532.0, "dec_tok_s": 99.5, "pp_tok_s": 3829.1},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 2272.3, "dec_tok_s": 61.4, "pp_tok_s": 3531.7}
+    },
+    "loom_depth_3_14k_p512_r1": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 29.9, "dec_tok_s": 121.7, "pp_tok_s": 1070.2},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 32.4, "dec_tok_s": 177.1, "pp_tok_s": 1173.4},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 280.0, "dec_tok_s": 84.8, "pp_tok_s": 3660.1},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 547.7, "dec_tok_s": 107.9, "pp_tok_s": 3719.3},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 2314.0, "dec_tok_s": 68.9, "pp_tok_s": 3468.0}
+    },
+    "llamacpp_rocm_b12973_n_max_0": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 167.9, "dec_tok_s": 58.0, "pp_tok_s": 190.6},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 115.0, "dec_tok_s": 60.0, "pp_tok_s": 330.5},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 679.5, "dec_tok_s": 57.0, "pp_tok_s": 1508.5},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 1276.9, "dec_tok_s": 56.7, "pp_tok_s": 1595.3},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 4134.1, "dec_tok_s": 55.2, "pp_tok_s": 1941.2}
+    },
+    "llamacpp_rocm_b12973_n_max_3": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 144.9, "dec_tok_s": 81.1, "pp_tok_s": 220.8, "draft_accepted": 152, "draft_total": 307},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 114.9, "dec_tok_s": 122.5, "pp_tok_s": 330.7, "draft_accepted": 182, "draft_total": 219},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 676.2, "dec_tok_s": 65.1, "pp_tok_s": 1515.9, "draft_accepted": 11, "draft_total": 33},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 1280.7, "dec_tok_s": 75.1, "pp_tok_s": 1590.6, "draft_accepted": 105, "draft_total": 258},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 4124.5, "dec_tok_s": 61.5, "pp_tok_s": 1945.7, "draft_accepted": 11, "draft_total": 33}
+    },
+    "llamacpp_rocm_b12973_n_max_4": {
+      "essay": {"pt": 32, "ct": 256, "ttft_ms": 139.7, "dec_tok_s": 81.6, "pp_tok_s": 229.0, "draft_accepted": 159, "draft_total": 380},
+      "code": {"pt": 38, "ct": 256, "ttft_ms": 114.4, "dec_tok_s": 134.9, "pp_tok_s": 332.1, "draft_accepted": 193, "draft_total": 245},
+      "1k_pp": {"pt": 1025, "ct": 24, "ttft_ms": 674.9, "dec_tok_s": 66.3, "pp_tok_s": 1518.8, "draft_accepted": 12, "draft_total": 38},
+      "2k_dec": {"pt": 2037, "ct": 192, "ttft_ms": 1271.0, "dec_tok_s": 81.4, "pp_tok_s": 1602.6, "draft_accepted": 117, "draft_total": 293},
+      "8k_pp": {"pt": 8025, "ct": 24, "ttft_ms": 4113.4, "dec_tok_s": 62.1, "pp_tok_s": 1950.9, "draft_accepted": 12, "draft_total": 39}
+    }
+  },
+  "validation": {
+    "kernel_tests": {"passed": 116, "total": 116, "duration_s": 21},
+    "spec_equivalence_vs_depth_0": {"depths_tested": [2, 3, 4], "essay_exact": true, "code_exact": true, "p2k_exact": true},
+    "vs_llamacpp_rocm": {"code_exact_chars": 933, "p2k_prefix_match_chars": 517},
+    "lemonade_e2e": {
+      "cold_chat": {"result": "Paris", "seconds": 2.65},
+      "sse_stream": {"ttft_ms": 48.6, "tok_s": 118.8, "completion_tokens": 79, "total_s": 0.71},
+      "thinking_enabled": {"reasoning_chars": 294, "content": "There are 3.", "seconds": 0.76, "finish_reason": "stop"},
+      "tool_call": {"name": "get_weather", "arguments": {"city": "Winnipeg", "unit": "celsius"}, "seconds": 0.17},
+      "multi_turn": {"result": "Teal", "seconds": 0.05}
+    }
+  }
+}

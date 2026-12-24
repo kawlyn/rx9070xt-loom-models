@@ -1,0 +1,78 @@
+{
+  "versions": {
+    "package": {
+      "hrx_loom": {
+        "hrx_loom": "0.3.0",
+        "source": "pypi"
+      }
+    }
+  },
+  "card": {
+    "features": {
+      "api": {
+        "status": "yes",
+        "value": {
+          "endpoint": "/v1/chat/completions",
+          "style": "openai"
+        }
+      },
+      "concurrency": {
+        "status": "yes",
+        "value": {
+          "pending_requests": null,
+          "rows": 4
+        }
+      },
+      "context": {
+        "status": "yes",
+        "value": {
+          "native": 262144,
+          "tokens": 12288
+        }
+      },
+      "max_output_tokens": {
+        "status": "yes",
+        "value": {
+          "max_tokens": 4096
+        }
+      },
+      "sampling": {
+        "status": "yes",
+        "value": null
+      },
+      "speculative_decoding": {
+        "status": "yes",
+        "value": {
+          "depth": 3,
+          "drafter": "unsloth/gemma-4-12b-it-GGUF:mtp-gemma-4-12b-it.gguf",
+          "method": "mtp"
+        }
+      },
+      "thinking": {
+        "status": "yes",
+        "value": {
+          "default": false,
+          "mode": "toggle"
+        }
+      },
+      "tool_calling": {
+        "status": "yes",
+        "value": null
+      }
+    }
+  },
+  "devices": {
+    "gfx1201-16gb": {
+      "state": "supported",
+      "quick_start": {
+        "preset": "chat-16gb",
+        "device": "amdgpu://?completion_spin_ns=4294967295",
+        "args": [
+          "--memory_bytes=15000000000",
+          "--state_slab_bytes=4mib",
+          "--weight_slab_bytes=64mib"
+        ]
+      }
+    }
+  }
+}

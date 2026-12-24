@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "scope": "assets",
+  "files": [
+    {
+      "origin": "@checkpoint/gemma-4-12b-it-Q4_K_M.gguf",
+      "size": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42"
+    },
+    {
+      "origin": "@checkpoint/mtp-gemma-4-12b-it.gguf",
+      "size": 465109248,
+      "sha256": "145db9094bc0f85f1701e255a2ed216dcc9800fc8bc8631ad00905b456bd451b"
+    },
+    {
+      "origin": "tokenizer.json",
+      "size": 15142596,
+      "sha256": "e92c51df732d012f3ba8a7dbd5f869dcefba01c555b140e21daec13bae102fe3"
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/gemma-4-12b-it-GGUF",
+        "revision": "fc034cfff751157913579611efad8462ac1be606"
+      },
+      "resolved": {
+        "revision": "fc034cfff751157913579611efad8462ac1be606"
+      }
+    }
+  }
+}

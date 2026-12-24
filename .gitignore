@@ -1,0 +1,11 @@
+# Large model weights (pinned by SHA-256 in model.json.lock)
+*.gguf
+parameter/
+
+# Build & runtime scratch
+gen/
+*.log
+__pycache__/
+*.pyc
+.venv/
+.tools/
