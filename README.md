@@ -2,6 +2,8 @@
 
 Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchmarks vs `llama.cpp` ROCm, and native Fish Lemonade deployment scripts specifically tuned for the **AMD Radeon RX 9070 XT (`gfx1201`, 16 GB VRAM)**.
 
+**[Interactive Benchmark Dashboard (Charts & Slicers)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+
 > Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`.
 
 ---
@@ -36,6 +38,8 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 ---
 
 ## Side-by-Side RX 9070 XT Benchmarks (Loom vs `llama.cpp` ROCm `b12973`)
+
+> Explore interactively with architecture/quant/context slicers, speedup charts, and tradeoff scatter plots at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
 
 | Model | Load (s) | Short TTFT (ms) | Essay dec (tok/s) | Code dec (tok/s) | 1k pp (tok/s) | 2k dec / pp (tok/s) | 8k pp (tok/s) | 8k dec (tok/s) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

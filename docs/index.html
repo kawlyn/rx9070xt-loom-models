@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RX 9070 XT (gfx1201, 16 GB) — Loom Benchmarks</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #131722;
+    --surface-2: #191f2e;
+    --border: #252d40;
+    --text: #eef1f7;
+    --muted: #93a0b8;
+    --accent: #ed1c24;
+    --accent-2: #f59e0b;
+    --loom: #ef4444;
+    --loom-soft: rgba(239, 68, 68, 0.16);
+    --llama: #64748b;
+    --good: #22c55e;
+    --good-soft: rgba(34, 197, 94, 0.14);
+    --bad: #f97316;
+    --bad-soft: rgba(249, 115, 22, 0.14);
+    --grid: rgba(148, 163, 184, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #dbe3ee;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #dc2626;
+    --accent-2: #d97706;
+    --loom: #dc2626;
+    --loom-soft: rgba(220, 38, 38, 0.1);
+    --llama: #64748b;
+    --good: #15803d;
+    --good-soft: rgba(21, 128, 61, 0.1);
+    --bad: #c2410c;
+    --bad-soft: rgba(194, 65, 12, 0.1);
+    --grid: rgba(15, 23, 42, 0.08);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+  a { color: #60a5fa; text-decoration: none; }
+  [data-theme="light"] a { color: #2563eb; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1420px; margin: 0 auto; padding: 20px 20px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .title-block h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .badge-amd {
+    background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+  }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 500;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  .btn:hover { background: var(--surface-2); border-color: var(--muted); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.active { background: var(--loom-soft); border-color: var(--loom); color: var(--text); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .slicers { margin-bottom: 18px; display: grid; gap: 14px; }
+  .presets-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .presets-row .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-right: 4px; }
+  .slicer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .slicer-group { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .slicer-title { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; user-select: none;
+    transition: all 0.12s;
+  }
+  .pill:hover { color: var(--text); border-color: var(--muted); }
+  .pill.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .range-row { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
+  .range-row label { display: flex; justify-content: space-between; color: var(--muted); }
+  .range-row strong { color: var(--text); font-family: var(--mono); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .model-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 6px 10px; padding-top: 4px; }
+  .chk {
+    display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text);
+    cursor: pointer; padding: 3px 6px; border-radius: 6px; border: 1px solid transparent;
+  }
+  .chk:hover { background: var(--surface); border-color: var(--border); }
+  .chk input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .chk.dim { opacity: 0.45; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px 16px; position: relative; overflow: hidden;
+  }
+  .kpi::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
+  .kpi.alt::before { background: var(--accent-2); }
+  .kpi.good::before { background: var(--good); }
+  .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 1.5rem; font-weight: 700; font-family: var(--mono); margin: 4px 0 2px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+
+  .charts-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; margin-bottom: 18px; }
+  @media (max-width: 1080px) { .charts-grid { grid-template-columns: 1fr; } }
+  .card-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; font-size: 1.02rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 9px; font-size: 0.82rem; cursor: pointer;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; align-items: center; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th {
+    position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none;
+  }
+  th:hover { color: var(--text); }
+  th .sort-ind { margin-left: 3px; opacity: 0.6; }
+  tr:hover td { background: var(--surface-2); }
+  .model-name { font-weight: 600; color: var(--text); display: block; }
+  .model-meta { font-size: 0.72rem; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+  .tag {
+    font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--muted); font-family: var(--mono);
+  }
+  .tag.fallback { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  .tag.native { background: var(--good-soft); border-color: rgba(34, 197, 94, 0.35); color: var(--good); }
+  .pair { font-family: var(--mono); }
+  .pair .base { color: var(--muted); font-size: 0.76rem; }
+  .delta {
+    display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+    padding: 1px 5px; border-radius: 4px; margin-left: 4px;
+  }
+  .delta.win { background: var(--good-soft); color: var(--good); }
+  .delta.lose { background: var(--bad-soft); color: var(--bad); }
+  .na { color: var(--muted); font-style: italic; font-size: 0.75rem; }
+  .copy-btn {
+    font-family: var(--mono); font-size: 0.7rem; padding: 3px 7px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .copy-btn.copied { border-color: var(--good); color: var(--good); }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 9999; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 290px; opacity: 0;
+    transition: opacity 0.1s; color: var(--text);
+  }
+  .tooltip strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
+  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; font-family: var(--mono); }
+  .tooltip .tt-lbl { color: var(--muted); font-family: var(--sans); }
+  footer { margin-top: 22px; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .empty { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
+      <p class="subtitle">
+        Interactive comparison of <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong> across 11 verified 16 GB VRAM bundles.
+        CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
+      </p>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
+      <button class="btn" id="themeBtn" type="button">Light Mode</button>
+    </div>
+  </header>
+
+  <section class="card slicers">
+    <div class="presets-row">
+      <span class="label">Presets</span>
+      <button class="btn active" data-preset="all">All 11</button>
+      <button class="btn" data-preset="native">Native RDNA4 Only</button>
+      <button class="btn" data-preset="coding">Coding Models</button>
+      <button class="btn" data-preset="devstral">Devstral Q3 vs IQ4</button>
+      <button class="btn" data-preset="ministral">Ministral Q4 vs Q6</button>
+      <button class="btn" data-preset="highctx">High-Context ≥ 24K</button>
+      <button class="btn" id="resetBtn" style="margin-left:auto">Reset All</button>
+    </div>
+
+    <div class="slicer-grid">
+      <div class="slicer-group">
+        <div class="slicer-title"><span>Architecture</span></div>
+        <div class="pills" id="archPills"></div>
+      </div>
+      <div class="slicer-group">
+        <div class="slicer-title"><span>Quant</span></div>
+        <div class="pills" id="quantPills"></div>
+      </div>
+      <div class="slicer-group">
+        <div class="slicer-title"><span>Kernel Tier</span></div>
+        <div class="pills" id="tierPills"></div>
+      </div>
+      <div class="slicer-group">
+        <div class="slicer-title"><span>Family</span></div>
+        <div class="pills" id="familyPills"></div>
+      </div>
+      <div class="slicer-group">
+        <div class="slicer-title"><span>Constraints</span></div>
+        <div class="range-row">
+          <label>Min Context <strong id="minCtxLabel">8K</strong></label>
+          <input type="range" id="minCtx" min="8192" max="65536" step="2048" value="8192" />
+          <label>Max Weights <strong id="maxWLabel">14.0 GB</strong></label>
+          <input type="range" id="maxW" min="7.5" max="14.0" step="0.5" value="14.0" />
+        </div>
+      </div>
+    </div>
+
+    <div class="slicer-group">
+      <div class="slicer-title">
+        <span>Model Comparison Checkboxes</span>
+        <span style="font-weight:400;text-transform:none">
+          <button class="copy-btn" id="selAllModels" type="button">All</button>
+          <button class="copy-btn" id="selNoneModels" type="button">None</button>
+        </span>
+      </div>
+      <div class="model-checks" id="modelChecks"></div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpiStrip"></section>
+
+  <section class="charts-grid">
+    <div class="card">
+      <div class="card-head">
+        <h2>Metric Comparison</h2>
+        <div class="controls">
+          <select id="metricSel" aria-label="Metric">
+            <option value="essay">Essay Decode (tok/s)</option>
+            <option value="code">Code Decode (tok/s)</option>
+            <option value="pp1k">1k Prefill (tok/s)</option>
+            <option value="pp2k">2k Prefill (tok/s)</option>
+            <option value="pp8k">8k Prefill (tok/s)</option>
+            <option value="dec2k">2k Decode (tok/s)</option>
+            <option value="dec8k">8k Decode (tok/s)</option>
+            <option value="ttft">Short TTFT (ms, lower is better)</option>
+            <option value="load">Cold Load (s, lower is better)</option>
+            <option value="ctx">Max 16 GB Context (tokens)</option>
+          </select>
+          <select id="modeSel" aria-label="Chart mode">
+            <option value="side">Side-by-Side</option>
+            <option value="speedup">Speedup (× vs llama.cpp)</option>
+          </select>
+          <select id="barSortSel" aria-label="Sort bars">
+            <option value="loom">Sort: Loom</option>
+            <option value="speedup">Sort: Speedup</option>
+            <option value="weights">Sort: Weights</option>
+            <option value="ctx">Sort: Context</option>
+          </select>
+        </div>
+      </div>
+      <div class="svg-wrap" id="barChart"></div>
+      <div class="legend" id="barLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Tradeoff Scatter</h2>
+        <div class="controls">
+          <select id="xSel" aria-label="X axis">
+            <option value="weights">X: Weights (GB)</option>
+            <option value="ctx">X: Max Context (K)</option>
+            <option value="load">X: Cold Load (s)</option>
+            <option value="ttft">X: Short TTFT (ms)</option>
+          </select>
+          <select id="ySel" aria-label="Y axis">
+            <option value="essay">Y: Essay Decode (tok/s)</option>
+            <option value="code">Y: Code Decode (tok/s)</option>
+            <option value="pp2k">Y: 2k Prefill (tok/s)</option>
+            <option value="essaySpeedup">Y: Essay Speedup (×)</option>
+          </select>
+          <select id="colorSel" aria-label="Color by">
+            <option value="arch">Color: Arch</option>
+            <option value="quant">Color: Quant</option>
+          </select>
+        </div>
+      </div>
+      <div class="svg-wrap" id="scatterChart"></div>
+      <div class="legend" id="scatterLegend"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
+      <div class="controls" style="font-size:0.78rem;color:var(--muted)">Click column headers to sort · Green badges show Loom wins</div>
+    </div>
+    <div class="table-wrap">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th data-col="name">Model</th>
+            <th data-col="weights">Weights</th>
+            <th data-col="ctx">Context</th>
+            <th data-col="load">Load (s)</th>
+            <th data-col="ttft">TTFT (ms)</th>
+            <th data-col="essay">Essay dec</th>
+            <th data-col="code">Code dec</th>
+            <th data-col="pp1k">1k pp</th>
+            <th data-col="dec2k">2k dec</th>
+            <th data-col="pp2k">2k pp</th>
+            <th data-col="pp8k">8k pp</th>
+            <th data-col="dec8k">8k dec</th>
+            <th data-col="hf">Pull</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. For Ministral 3 and Devstral, <code>llama.cpp</code> cached the default Jinja system prompt (533t / 552t) across <code>short</code>/<code>essay</code>/<code>code</code>. Dense <code>q3_k</code> builds hit Loom v0.3.0 starter non-RDNA4 fallback matvecs.</span>
+    <span>Data synced with <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">kawlyn/rx9070xt-loom-models</a></span>
+  </footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const MODELS = [
+    {
+      id: "gemma4-12b-mtp", name: "Gemma 4 12B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      family: "Gemma", tier: "Native RDNA4", coding: false, weights: 7.59, ctx: 12288, rows: 4, pf: 1024,
+      load: [3.99, 6.97], ttft: [29.9, 139.7], essay: [122.3, 81.6], code: [178.3, 134.9],
+      pp1k: [3721.2, 1518.8], dec2k: [108.2, 81.4], pp2k: [3831.2, 1602.6],
+      pp8k: [3527.5, 1950.9], dec8k: [69.2, 62.1],
+      hf: "Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom"
+    },
+    {
+      id: "qwen3-14b", name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      family: "Qwen", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
+      load: [2.05, 5.83], ttft: [47.3, 109.0], essay: [62.3, 54.0], code: [62.3, 55.3],
+      pp1k: [3650.6, 2244.5], dec2k: [57.8, 52.6], pp2k: [3592.8, 2145.5],
+      pp8k: [3131.5, 2156.4], dec8k: [52.3, 47.0],
+      hf: "Kawlyn/qwen3-14b-q4_k_m-loom"
+    },
+    {
+      id: "gpt-oss-20b", name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
+      family: "OpenAI", tier: "Native RDNA4", coding: false, weights: 11.62, ctx: 38912, rows: 4, pf: 1024,
+      load: [1.52, 8.52], ttft: [55.7, 114.4], essay: [180.9, 98.2], code: [180.4, 123.1],
+      pp1k: [5170.7, 1841.2], dec2k: [166.8, 90.0], pp2k: [5390.1, 2704.3],
+      pp8k: [7506.2, 3762.9], dec8k: [153.0, 125.1],
+      hf: "Kawlyn/gpt-oss-20b-q4_k_m-loom"
+    },
+    {
+      id: "ministral-14b-q4", name: "Ministral 3 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 8.24, ctx: 32768, rows: 4, pf: 1024,
+      load: [2.03, 4.67], ttft: [25.7, 46.5], essay: [66.1, 55.5], code: [66.0, 55.7],
+      pp1k: [3904.5, 3793.8], dec2k: [61.4, 53.7], pp2k: [3905.3, 2778.4],
+      pp8k: [3465.4, 2516.1], dec8k: [55.6, 49.2],
+      hf: "Kawlyn/ministral-3-14b-q4_k_m-loom"
+    },
+    {
+      id: "ministral-14b-q6", name: "Ministral 3 14B (Q6_K)", quant: "Q6_K", arch: "Dense",
+      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 11.09, ctx: 16384, rows: 4, pf: 1024,
+      load: [2.52, 5.65], ttft: [36.9, 44.0], essay: [46.7, 43.7], code: [46.9, 44.2],
+      pp1k: [3659.6, 2443.5], dec2k: [44.3, 43.0], pp2k: [3659.0, 1857.3],
+      pp8k: [3266.9, 1656.2], dec8k: [41.0, 40.0],
+      hf: "Kawlyn/ministral-3-14b-q6_k-loom"
+    },
+    {
+      id: "devstral-24b-q3", name: "Devstral Small 2 24B (Q3_K_M)", quant: "Q3_K_M", arch: "Dense",
+      family: "Mistral", tier: "Q3_K Fallback", coding: true, weights: 11.47, ctx: 14336, rows: 4, pf: 1024,
+      load: [4.08, 30.94], ttft: [135.3, 56.8], essay: [32.5, 41.6], code: [32.8, 41.7],
+      pp1k: [938.6, 2258.2], dec2k: [31.4, 40.4], pp2k: [943.2, 1717.7],
+      pp8k: [880.8, 1587.7], dec8k: [29.5, 37.9],
+      hf: "Kawlyn/devstral-small-2-24b-q3_k_m-loom"
+    },
+    {
+      id: "devstral-24b-iq4", name: "Devstral Small 2 24B (IQ4_XS)", quant: "IQ4_XS", arch: "Dense",
+      family: "Mistral", tier: "Native RDNA4", coding: true, weights: 12.78, ctx: 10240, rows: 1, pf: 512,
+      load: [2.03, 9.03], ttft: [130.8, 54.5], essay: [43.2, 39.7], code: [43.0, 39.6],
+      pp1k: [1080.3, 2821.7], dec2k: [40.9, 38.6], pp2k: [1077.9, 2131.9],
+      pp8k: [1114.3, 1941.0], dec8k: [null, null],
+      hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
+    },
+    {
+      id: "qwen3-coder-reap", name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
+      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
+      load: [2.03, 10.53], ttft: [62.8, 73.3], essay: [155.4, 86.3], code: [153.6, 97.9],
+      pp1k: [5419.1, 4957.7], dec2k: [130.1, 93.4], pp2k: [5531.6, 4706.8],
+      pp8k: [null, null], dec8k: [null, null],
+      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
+    },
+    {
+      id: "qwen3.8-27b", name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
+      family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
+      load: [2.60, 7.43], ttft: [427.1, 483.5], essay: [24.8, 35.1], code: [24.7, 35.4],
+      pp1k: [656.6, 807.7], dec2k: [24.4, 35.1], pp2k: [653.4, 971.2],
+      pp8k: [689.8, 1155.8], dec8k: [23.9, 34.2],
+      hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
+    },
+    {
+      id: "hermes-4-14b", name: "Hermes 4 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      family: "Hermes", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
+      load: [2.55, 64.1], ttft: [35.0, 66.7], essay: [61.7, 50.7], code: [61.3, 54.4],
+      pp1k: [3294.6, 2229.2], dec2k: [57.1, 52.2], pp2k: [3593.7, 2168.0],
+      pp8k: [3126.9, 2139.7], dec8k: [49.6, 47.7],
+      hf: "Kawlyn/hermes-4-14b-q4_k_m-loom"
+    },
+    {
+      id: "qwen3.5-9b", name: "Qwen3.5 9B (Q6_K)", quant: "Q6_K", arch: "Hybrid GDN",
+      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 7.46, ctx: 65536, rows: 4, pf: 1024,
+      load: [2.54, 5.02], ttft: [33.8, 185.4], essay: [74.2, 66.6], code: [73.7, 68.1],
+      pp1k: [5884.5, 1897.3], dec2k: [72.7, 67.2], pp2k: [5966.7, 2129.8],
+      pp8k: [5705.3, 2616.0], dec8k: [70.5, 65.6],
+      hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
+    }
+  ];
+
+  const METRICS = {
+    essay: { label: "Essay Decode", unit: "tok/s", lowerBetter: false },
+    code:  { label: "Code Decode", unit: "tok/s", lowerBetter: false },
+    pp1k:  { label: "1k Prefill", unit: "tok/s", lowerBetter: false },
+    pp2k:  { label: "2k Prefill", unit: "tok/s", lowerBetter: false },
+    pp8k:  { label: "8k Prefill", unit: "tok/s", lowerBetter: false },
+    dec2k: { label: "2k Decode", unit: "tok/s", lowerBetter: false },
+    dec8k: { label: "8k Decode", unit: "tok/s", lowerBetter: false },
+    ttft:  { label: "Short TTFT", unit: "ms", lowerBetter: true },
+    load:  { label: "Cold Load", unit: "s", lowerBetter: true },
+    ctx:   { label: "Max Context", unit: "tok", lowerBetter: false, single: true }
+  };
+
+  const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP"];
+  const QUANTS = ["Q4_K_M", "Q6_K", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
+  const TIERS = ["Native RDNA4", "Q3_K Fallback"];
+  const FAMILIES = ["Gemma", "Qwen", "Mistral", "OpenAI", "Hermes"];
+
+  const COLORS_ARCH = { "Dense": "#3b82f6", "MoE": "#ef4444", "Hybrid GDN": "#10b981", "MTP": "#f59e0b" };
+  const COLORS_QUANT = { "Q4_K_M": "#3b82f6", "Q6_K": "#10b981", "IQ4_XS": "#ef4444", "Q3_K_M": "#f59e0b", "Q3_K_S": "#a855f7" };
+
+  const state = {
+    arches: new Set(ARCHES),
+    quants: new Set(QUANTS),
+    tiers: new Set(TIERS),
+    families: new Set(FAMILIES),
+    minCtx: 8192,
+    maxW: 14.0,
+    checked: new Set(MODELS.map(m => m.id)),
+    metric: "essay",
+    mode: "side",
+    barSort: "loom",
+    xAxis: "weights",
+    yAxis: "essay",
+    colorBy: "arch",
+    tableCol: "essay",
+    tableDir: -1
+  };
+
+  const $ = id => document.getElementById(id);
+  const tooltip = $("tooltip");
+
+  function speedup(m, key) {
+    if (key === "ctx") return null;
+    const [lo, ll] = m[key];
+    if (lo == null || ll == null || lo === 0 || ll === 0) return null;
+    return METRICS[key].lowerBetter ? ll / lo : lo / ll;
+  }
+
+  function fmtNum(v, decimals = 1) {
+    if (v == null) return "—";
+    if (v >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: decimals });
+    return v.toFixed(decimals);
+  }
+
+  function median(arr) {
+    if (!arr.length) return null;
+    const s = arr.slice().sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  function getFiltered() {
+    return MODELS.filter(m =>
+      state.arches.has(m.arch) &&
+      state.quants.has(m.quant) &&
+      state.tiers.has(m.tier) &&
+      state.families.has(m.family) &&
+      m.ctx >= state.minCtx &&
+      m.weights <= state.maxW + 1e-9 &&
+      state.checked.has(m.id)
+    );
+  }
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    }
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function showTip(evt, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.opacity = "1";
+    const pad = 14;
+    let x = evt.clientX + pad;
+    let y = evt.clientY + pad;
+    const r = tooltip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
+    if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
+    tooltip.style.left = Math.max(8, x) + "px";
+    tooltip.style.top = Math.max(8, y) + "px";
+  }
+
+  function hideTip() { tooltip.style.opacity = "0"; }
+
+  function renderPills(containerId, items, setObj) {
+    const el = $(containerId);
+    el.innerHTML = "";
+    items.forEach(item => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (setObj.has(item) ? " on" : "");
+      b.textContent = item;
+      b.addEventListener("click", () => {
+        if (setObj.has(item)) setObj.delete(item);
+        else setObj.add(item);
+        clearActivePreset();
+        render();
+      });
+      el.appendChild(b);
+    });
+  }
+
+  function renderModelChecks() {
+    const el = $("modelChecks");
+    el.innerHTML = "";
+    MODELS.forEach(m => {
+      const lab = document.createElement("label");
+      const matchesMeta = state.arches.has(m.arch) && state.quants.has(m.quant) && state.tiers.has(m.tier) &&
+        state.families.has(m.family) && m.ctx >= state.minCtx && m.weights <= state.maxW + 1e-9;
+      lab.className = "chk" + (matchesMeta ? "" : " dim");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = state.checked.has(m.id);
+      cb.addEventListener("change", () => {
+        if (cb.checked) state.checked.add(m.id);
+        else state.checked.delete(m.id);
+        clearActivePreset();
+        render();
+      });
+      const txt = document.createElement("span");
+      txt.textContent = m.name;
+      lab.appendChild(cb);
+      lab.appendChild(txt);
+      el.appendChild(lab);
+    });
+  }
+
+  function clearActivePreset() {
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+  }
+
+  function applyPreset(name) {
+    state.arches = new Set(ARCHES);
+    state.quants = new Set(QUANTS);
+    state.tiers = new Set(TIERS);
+    state.families = new Set(FAMILIES);
+    state.minCtx = 8192;
+    state.maxW = 14.0;
+    state.checked = new Set(MODELS.map(m => m.id));
+
+    if (name === "native") state.tiers = new Set(["Native RDNA4"]);
+    else if (name === "coding") state.checked = new Set(MODELS.filter(m => m.coding).map(m => m.id));
+    else if (name === "devstral") state.checked = new Set(["devstral-24b-q3", "devstral-24b-iq4"]);
+    else if (name === "ministral") state.checked = new Set(["ministral-14b-q4", "ministral-14b-q6"]);
+    else if (name === "highctx") state.minCtx = 24576;
+
+    $("minCtx").value = String(state.minCtx);
+    $("maxW").value = String(state.maxW);
+    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
+    render();
+  }
+
+  function renderKPIs(rows) {
+    const kpi = $("kpiStrip");
+    const essaySp = rows.map(m => speedup(m, "essay")).filter(Boolean);
+    const loadSp = rows.map(m => speedup(m, "load")).filter(Boolean);
+    const peakDec = rows.reduce((acc, m) => {
+      const v = Math.max(m.essay[0] || 0, m.code[0] || 0);
+      return v > acc.val ? { val: v, name: m.name } : acc;
+    }, { val: 0, name: "—" });
+    const peakPP = rows.reduce((acc, m) => {
+      const v = Math.max(m.pp1k[0] || 0, m.pp2k[0] || 0, m.pp8k[0] || 0);
+      return v > acc.val ? { val: v, name: m.name } : acc;
+    }, { val: 0, name: "—" });
+    const medEssay = median(essaySp);
+    const medLoad = median(loadSp);
+
+    kpi.innerHTML = [
+      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${MODELS.length}`, sub: "RX 9070 XT (16 GB VRAM)" },
+      { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: "Loom vs llama.cpp ROCm" },
+      { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
+      { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },
+      { cls: "good", lbl: "Median Load Speedup", val: medLoad ? medLoad.toFixed(2) + "×" : "—", sub: "Cold server-ready time" }
+    ].map(c => `<div class="kpi ${c.cls}"><div class="kpi-label">${c.lbl}</div><div class="kpi-val">${c.val}</div><div class="kpi-sub">${c.sub}</div></div>`).join("");
+  }
+
+  function renderBarChart(rows) {
+    const wrap = $("barChart");
+    const leg = $("barLegend");
+    wrap.innerHTML = "";
+    leg.innerHTML = "";
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty">No models match the active slicers.</div>';
+      return;
+    }
+
+    const key = state.metric;
+    const meta = METRICS[key];
+    const mode = meta.single ? "side" : state.mode;
+    const isSpeedup = mode === "speedup";
+
+    const sorted = rows.slice().sort((a, b) => {
+      if (state.barSort === "weights") return a.weights - b.weights;
+      if (state.barSort === "ctx") return b.ctx - a.ctx;
+      if (state.barSort === "speedup" && !meta.single) {
+        const sa = speedup(a, key) ?? -1, sb = speedup(b, key) ?? -1;
+        return sb - sa;
+      }
+      const va = meta.single ? a.ctx : (a[key][0] ?? (meta.lowerBetter ? 1e9 : -1));
+      const vb = meta.single ? b.ctx : (b[key][0] ?? (meta.lowerBetter ? 1e9 : -1));
+      return meta.lowerBetter ? va - vb : vb - va;
+    });
+
+    const W = 740, left = 230, right = 88, top = 22, rowH = isSpeedup ? 34 : 40;
+    const H = top + sorted.length * rowH + 34;
+    const innerW = W - left - right;
+
+    let maxVal = 1;
+    if (isSpeedup) {
+      sorted.forEach(m => { const s = speedup(m, key); if (s && s > maxVal) maxVal = s; });
+      maxVal = Math.max(1.5, maxVal * 1.12);
+    } else if (meta.single) {
+      sorted.forEach(m => { if (m.ctx > maxVal) maxVal = m.ctx; });
+      maxVal *= 1.1;
+    } else {
+      sorted.forEach(m => {
+        const [lo, ll] = m[key];
+        if (lo != null && lo > maxVal) maxVal = lo;
+        if (ll != null && ll > maxVal) maxVal = ll;
+      });
+      maxVal *= 1.12;
+    }
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${meta.label} comparison chart` });
+
+    // Gridlines
+    const ticks = 5;
+    for (let i = 0; i <= ticks; i++) {
+      const val = (maxVal / ticks) * i;
+      const x = left + (val / maxVal) * innerW;
+      svg.appendChild(svgEl("line", { x1: x, y1: top - 4, x2: x, y2: H - 28, stroke: "var(--grid)", "stroke-width": 1 }));
+      const lbl = isSpeedup ? val.toFixed(1) + "×" : (meta.single ? Math.round(val / 1024) + "K" : fmtNum(val, val >= 100 ? 0 : 1));
+      svg.appendChild(svgEl("text", { x, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5 }, lbl));
+    }
+
+    // 1.0x reference line in speedup mode
+    if (isSpeedup) {
+      const x1 = left + (1 / maxVal) * innerW;
+      svg.appendChild(svgEl("line", { x1, y1: top - 6, x2: x1, y2: H - 26, stroke: "var(--accent-2)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+      svg.appendChild(svgEl("text", { x: x1, y: top - 9, "text-anchor": "middle", fill: "var(--accent-2)", "font-size": 10, "font-weight": 700 }, "1.0× parity"));
+    }
+
+    sorted.forEach((m, idx) => {
+      const y = top + idx * rowH;
+      const shortName = m.name.length > 32 ? m.name.slice(0, 31) + "…" : m.name;
+      svg.appendChild(svgEl("text", { x: left - 10, y: y + (isSpeedup ? 19 : 21), "text-anchor": "end", fill: "var(--text)", "font-size": 11.5, "font-weight": 500 }, shortName));
+
+      if (meta.single) {
+        const bw = (m.ctx / maxVal) * innerW;
+        const bar = svgEl("rect", { x: left, y: y + 9, width: Math.max(2, bw), height: 18, rx: 4, fill: "var(--loom)" });
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("text", { x: left + bw + 6, y: y + 22, fill: "var(--text)", "font-size": 11, "font-family": "var(--mono)" }, `${(m.ctx / 1024).toFixed(0)}K (${m.rows}r/pf${m.pf})`));
+        bar.addEventListener("mousemove", e => showTip(e, `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Context</span><span>${m.ctx.toLocaleString()} tok</span></div><div class="tt-row"><span class="tt-lbl">Preset</span><span>rows=${m.rows}, pf=${m.pf}</span></div><div class="tt-row"><span class="tt-lbl">Weights</span><span>${m.weights.toFixed(2)} GB</span></div>`));
+        bar.addEventListener("mouseleave", hideTip);
+        return;
+      }
+
+      const [lo, ll] = m[key];
+      if (lo == null || ll == null) {
+        const badge = svgEl("rect", { x: left + 2, y: y + 10, width: 108, height: 18, rx: 4, fill: "var(--surface-2)", stroke: "var(--border)" });
+        svg.appendChild(badge);
+        svg.appendChild(svgEl("text", { x: left + 56, y: y + 22, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, "N/A (ctx < 12K)"));
+        return;
+      }
+
+      const sp = speedup(m, key);
+      if (isSpeedup) {
+        const bw = Math.max(2, (sp / maxVal) * innerW);
+        const col = sp >= 1 ? "var(--good)" : "var(--bad)";
+        const bar = svgEl("rect", { x: left, y: y + 7, width: bw, height: 18, rx: 4, fill: col, opacity: 0.9 });
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("text", { x: left + bw + 6, y: y + 20, fill: col, "font-size": 11, "font-weight": 700, "font-family": "var(--mono)" }, sp.toFixed(2) + "×"));
+        bar.addEventListener("mousemove", e => showTip(e, `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">llama.cpp</span><span>${fmtNum(ll)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">Speedup</span><span>${sp.toFixed(2)}×</span></div>`));
+        bar.addEventListener("mouseleave", hideTip);
+      } else {
+        const bwLo = Math.max(2, (lo / maxVal) * innerW);
+        const bwLl = Math.max(2, (ll / maxVal) * innerW);
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: bwLo, height: 12, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 20, width: bwLl, height: 12, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        svg.appendChild(r1);
+        svg.appendChild(r2);
+        svg.appendChild(svgEl("text", { x: left + bwLo + 5, y: y + 15, fill: "var(--text)", "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 600 }, fmtNum(lo)));
+        svg.appendChild(svgEl("text", { x: left + bwLl + 5, y: y + 30, fill: "var(--muted)", "font-size": 10, "font-family": "var(--mono)" }, fmtNum(ll)));
+        const tipHtml = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">llama.cpp</span><span>${fmtNum(ll)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">Speedup</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div><div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>`;
+        r1.addEventListener("mousemove", e => showTip(e, tipHtml));
+        r2.addEventListener("mousemove", e => showTip(e, tipHtml));
+        r1.addEventListener("mouseleave", hideTip);
+        r2.addEventListener("mouseleave", hideTip);
+      }
+    });
+
+    wrap.appendChild(svg);
+
+    if (meta.single) {
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Verified 16 GB Context</span>`;
+    } else if (isSpeedup) {
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--good)"></span>Loom faster (≥ 1.0×)</span><span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>llama.cpp faster (&lt; 1.0×)</span>`;
+    } else {
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm b12973</span>`;
+    }
+  }
+
+  function renderScatter(rows) {
+    const wrap = $("scatterChart");
+    const leg = $("scatterLegend");
+    wrap.innerHTML = "";
+    leg.innerHTML = "";
+
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty">No models match the active slicers.</div>';
+      return;
+    }
+
+    const xKey = state.xAxis, yKey = state.yAxis;
+    const xMeta = {
+      weights: { label: "Weights (GB)", get: m => m.weights, fmt: v => v.toFixed(1) },
+      ctx:     { label: "Max Context (K tokens)", get: m => m.ctx / 1024, fmt: v => Math.round(v) + "K" },
+      load:    { label: "Cold Load (s)", get: m => m.load[0], fmt: v => v.toFixed(1) + "s" },
+      ttft:    { label: "Short TTFT (ms)", get: m => m.ttft[0], fmt: v => Math.round(v) + "ms" }
+    }[xKey];
+    const yMeta = {
+      essay:        { label: "Essay Decode (tok/s)", get: m => m.essay[0], fmt: v => Math.round(v) },
+      code:         { label: "Code Decode (tok/s)", get: m => m.code[0], fmt: v => Math.round(v) },
+      pp2k:         { label: "2k Prefill (tok/s)", get: m => m.pp2k[0], fmt: v => Math.round(v) },
+      essaySpeedup: { label: "Essay Speedup (×)", get: m => speedup(m, "essay"), fmt: v => v.toFixed(1) + "×" }
+    }[yKey];
+
+    const W = 540, H = 370, left = 58, right = 24, top = 22, bottom = 46;
+    const iw = W - left - right, ih = H - top - bottom;
+
+    const xs = rows.map(xMeta.get), ys = rows.map(yMeta.get);
+    let xMin = Math.min(...xs), xMax = Math.max(...xs);
+    let yMin = Math.min(...ys), yMax = Math.max(...ys);
+    const xPad = (xMax - xMin || 1) * 0.14;
+    const yPad = (yMax - yMin || 1) * 0.14;
+    xMin = Math.max(0, xMin - xPad); xMax += xPad;
+    yMin = Math.max(0, yMin - yPad); yMax += yPad;
+
+    const sx = v => left + ((v - xMin) / (xMax - xMin)) * iw;
+    const sy = v => top + ih - ((v - yMin) / (yMax - yMin)) * ih;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${yMeta.label} vs ${xMeta.label} scatter plot` });
+
+    // Grid
+    for (let i = 0; i <= 4; i++) {
+      const xv = xMin + ((xMax - xMin) / 4) * i;
+      const yv = yMin + ((yMax - yMin) / 4) * i;
+      const x = sx(xv), y = sy(yv);
+      svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: top + ih, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("line", { x1: left, y1: y, x2: left + iw, y2: y, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x, y: top + ih + 16, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5 }, xMeta.fmt(xv)));
+      svg.appendChild(svgEl("text", { x: left - 8, y: y + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 10.5 }, yMeta.fmt(yv)));
+    }
+    svg.appendChild(svgEl("text", { x: left + iw / 2, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": 600 }, xMeta.label));
+    svg.appendChild(svgEl("text", { x: 14, y: top + ih / 2, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": 600, transform: `rotate(-90 14 ${top + ih / 2})` }, yMeta.label));
+
+    if (yKey === "essaySpeedup" && yMin < 1 && yMax > 1) {
+      const y1 = sy(1);
+      svg.appendChild(svgEl("line", { x1: left, y1, x2: left + iw, y2: y1, stroke: "var(--accent-2)", "stroke-width": 1.4, "stroke-dasharray": "4,3" }));
+    }
+
+    const palette = state.colorBy === "arch" ? COLORS_ARCH : COLORS_QUANT;
+    const seenKeys = new Set();
+
+    rows.forEach(m => {
+      const xv = xMeta.get(m), yv = yMeta.get(m);
+      const cx = sx(xv), cy = sy(yv);
+      const ck = state.colorBy === "arch" ? m.arch : m.quant;
+      const col = palette[ck] || "#94a3b8";
+      seenKeys.add(ck);
+
+      const dot = svgEl("circle", { cx, cy, r: 7.5, fill: col, stroke: "var(--surface)", "stroke-width": 2, opacity: 0.92, style: "cursor:pointer" });
+      svg.appendChild(dot);
+
+      const shortLbl = m.name.replace("Small 2 ", "").replace("Instruct ", "").replace("Qwen3-Coder-REAP-25B-A3B", "Q3-REAP-25B").replace(" (Q4_K_M)", " Q4").replace(" (Q6_K)", " Q6").replace(" (IQ4_XS)", " IQ4").replace(" (Q3_K_M)", " Q3M").replace(" (Q3_K_S)", " Q3S");
+      const anchor = cx > left + iw * 0.72 ? "end" : "start";
+      const dx = anchor === "end" ? -10 : 10;
+      svg.appendChild(svgEl("text", { x: cx + dx, y: cy + 3, "text-anchor": anchor, fill: "var(--text)", "font-size": 9.5, opacity: 0.9 }, shortLbl));
+
+      const sp = speedup(m, "essay");
+      dot.addEventListener("mousemove", e => showTip(e,
+        `<strong>${m.name}</strong>` +
+        `<div class="tt-row"><span class="tt-lbl">Arch / Quant</span><span>${m.arch} · ${m.quant}</span></div>` +
+        `<div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>` +
+        `<div class="tt-row"><span class="tt-lbl">Essay / Code</span><span>${m.essay[0]} / ${m.code[0]} tok/s</span></div>` +
+        `<div class="tt-row"><span class="tt-lbl">2k Prefill</span><span>${fmtNum(m.pp2k[0])} tok/s</span></div>` +
+        `<div class="tt-row"><span class="tt-lbl">Essay Speedup</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div>`
+      ));
+      dot.addEventListener("mouseleave", hideTip);
+    });
+
+    wrap.appendChild(svg);
+    leg.innerHTML = Array.from(seenKeys).map(k => `<span class="legend-item"><span class="swatch" style="background:${palette[k]}"></span>${k}</span>`).join("");
+  }
+
+  function renderTable(rows) {
+    const tbody = $("tableBody");
+    tbody.innerHTML = "";
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="13" class="empty">No models match the active slicers.</td></tr>';
+      return;
+    }
+
+    const col = state.tableCol;
+    const dir = state.tableDir;
+    const sorted = rows.slice().sort((a, b) => {
+      let va, vb;
+      if (col === "name") return dir * a.name.localeCompare(b.name);
+      if (col === "weights" || col === "ctx") { va = a[col]; vb = b[col]; }
+      else { va = a[col] ? (a[col][0] ?? -1) : -1; vb = b[col] ? (b[col][0] ?? -1) : -1; }
+      return dir * (va - vb);
+    });
+
+    document.querySelectorAll("#dataTable th").forEach(th => {
+      const old = th.querySelector(".sort-ind");
+      if (old) old.remove();
+      if (th.dataset.col === col) {
+        const s = document.createElement("span");
+        s.className = "sort-ind";
+        s.textContent = dir > 0 ? "▲" : "▼";
+        th.appendChild(s);
+      }
+    });
+
+    function pairCell(m, key, decimals = 1) {
+      const [lo, ll] = m[key];
+      if (lo == null) return '<span class="na">—</span>';
+      const sp = speedup(m, key);
+      const win = sp != null && sp >= 1;
+      const pct = sp != null ? (METRICS[key].lowerBetter ? ((ll / lo).toFixed(1) + "×") : ((sp >= 1 ? "+" : "") + ((sp - 1) * 100).toFixed(0) + "%")) : "";
+      return `<div class="pair"><strong>${fmtNum(lo, decimals)}</strong> <span class="base">vs ${fmtNum(ll, decimals)}</span>${sp != null ? `<span class="delta ${win ? "win" : "lose"}">${pct}</span>` : ""}</div>`;
+    }
+
+    sorted.forEach(m => {
+      const tr = document.createElement("tr");
+      const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
+      tr.innerHTML =
+        `<td><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a>` +
+        `<div class="model-meta"><span class="tag">${m.arch}</span><span class="tag">${m.quant}</span><span class="tag ${tierCls}">${m.tier}</span></div></td>` +
+        `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
+        `<td class="pair">${(m.ctx / 1024).toFixed(0)}K <span class="base">(${m.rows}r/${m.pf})</span></td>` +
+        `<td>${pairCell(m, "load", 2)}</td>` +
+        `<td>${pairCell(m, "ttft", 1)}</td>` +
+        `<td>${pairCell(m, "essay", 1)}</td>` +
+        `<td>${pairCell(m, "code", 1)}</td>` +
+        `<td>${pairCell(m, "pp1k", 0)}</td>` +
+        `<td>${pairCell(m, "dec2k", 1)}</td>` +
+        `<td>${pairCell(m, "pp2k", 0)}</td>` +
+        `<td>${pairCell(m, "pp8k", 0)}</td>` +
+        `<td>${pairCell(m, "dec8k", 1)}</td>` +
+        `<td><button class="copy-btn" type="button" data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.cmd).then(() => {
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = "Copy pull"; btn.classList.remove("copied"); }, 1400);
+        }).catch(() => { prompt("Copy command:", btn.dataset.cmd); });
+      });
+    });
+  }
+
+  function render() {
+    $("minCtxLabel").textContent = Math.round(state.minCtx / 1024) + "K";
+    $("maxWLabel").textContent = state.maxW.toFixed(1) + " GB";
+    renderPills("archPills", ARCHES, state.arches);
+    renderPills("quantPills", QUANTS, state.quants);
+    renderPills("tierPills", TIERS, state.tiers);
+    renderPills("familyPills", FAMILIES, state.families);
+    renderModelChecks();
+
+    const rows = getFiltered();
+    renderKPIs(rows);
+    renderBarChart(rows);
+    renderScatter(rows);
+    renderTable(rows);
+  }
+
+  // Wire events
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+  });
+  $("resetBtn").addEventListener("click", () => applyPreset("all"));
+  $("selAllModels").addEventListener("click", () => { state.checked = new Set(MODELS.map(m => m.id)); clearActivePreset(); render(); });
+  $("selNoneModels").addEventListener("click", () => { state.checked.clear(); clearActivePreset(); render(); });
+  $("minCtx").addEventListener("input", e => { state.minCtx = Number(e.target.value); clearActivePreset(); render(); });
+  $("maxW").addEventListener("input", e => { state.maxW = Number(e.target.value); clearActivePreset(); render(); });
+  $("metricSel").addEventListener("change", e => { state.metric = e.target.value; render(); });
+  $("modeSel").addEventListener("change", e => { state.mode = e.target.value; render(); });
+  $("barSortSel").addEventListener("change", e => { state.barSort = e.target.value; render(); });
+  $("xSel").addEventListener("change", e => { state.xAxis = e.target.value; render(); });
+  $("ySel").addEventListener("change", e => { state.yAxis = e.target.value; render(); });
+  $("colorSel").addEventListener("change", e => { state.colorBy = e.target.value; render(); });
+
+  document.querySelectorAll("#dataTable th[data-col]").forEach(th => {
+    if (th.dataset.col === "hf") return;
+    th.addEventListener("click", () => {
+      if (state.tableCol === th.dataset.col) state.tableDir *= -1;
+      else { state.tableCol = th.dataset.col; state.tableDir = (th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1; }
+      renderTable(getFiltered());
+    });
+  });
+
+  $("themeBtn").addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
