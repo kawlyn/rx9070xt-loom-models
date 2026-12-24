@@ -78,6 +78,7 @@ Same weights (`gemma-4-12b-it-Q4_K_M.gguf` + `mtp-gemma-4-12b-it.gguf`), same RX
 
 | Metric | **Loom MTP (`depth=3`)** | Loom (`depth=0`) | `llama.cpp` (`n_max=0`) | `llama.cpp` (`n_max=3`) | `llama.cpp` (`n_max=4`) | **Loom vs best `llama.cpp`** |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cold load time (s) | **3.99 s** | — | 8.07 s | — | 6.97 s | **1.75× faster** |
 | Short TTFT (essay) | **29.9 ms** | 29.5 ms | 167.9 ms | 144.9 ms | 139.7 ms | **4.67× lower** |
 | Essay decode (tok/s) | **122.3** | 66.8 | 58.0 | 81.1 (50% acc) | 81.6 (42% acc) | **+49.9%** |
 | Code decode (tok/s) | **178.3** | 66.8 | 60.0 | 122.5 (83% acc) | 134.9 (79% acc) | **+32.2%** |

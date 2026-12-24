@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/Ministral-3-14B-Instruct-2512-Q6_K.gguf",
+      "sha256": "4052c1aa81dee9151efc51ccdc90de584e926bac487b5098f296fb440d990c73",
+      "size": 11088409280
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "e71ef1633718337c7f56d6701ab35d1f74c411a03653e6f798c7034bda849fdf",
+      "size": 8155450
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/Ministral-3-14B-Instruct-2512-GGUF",
+        "revision": "9b948841b705cc11285ff274b84ba6c885908b19"
+      },
+      "resolved": {
+        "revision": "9b948841b705cc11285ff274b84ba6c885908b19"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}

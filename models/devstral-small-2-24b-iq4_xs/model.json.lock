@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf",
+      "sha256": "6b8270a839e7a1263f34a799c18fb9eb0ca6f1d039cdbfa4a11f9ac9552a118a",
+      "size": 12780424352
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "e71ef1633718337c7f56d6701ab35d1f74c411a03653e6f798c7034bda849fdf",
+      "size": 8155450
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+        "revision": "6e458b8add42681bfd023de5eab93637694aaf82"
+      },
+      "resolved": {
+        "revision": "6e458b8add42681bfd023de5eab93637694aaf82"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}

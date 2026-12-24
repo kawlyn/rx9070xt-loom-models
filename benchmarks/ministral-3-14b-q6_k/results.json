@@ -1,0 +1,171 @@
+{
+  "model": "mistralai/Ministral-3-14B-Instruct-2512",
+  "quant": "Q6_K",
+  "ctx": 16384,
+  "rows": 4,
+  "prefill": 1024,
+  "loom": {
+    "backend": "loom",
+    "model": "mistralai/Ministral-3-14B-Instruct-2512",
+    "ctx": 16384,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 2.52,
+    "metrics": {
+      "short": {
+        "pt": 15,
+        "ct": 3,
+        "ttft_ms": 36.9,
+        "content_ttft_ms": 36.9,
+        "total_s": 0.08,
+        "tok_s": 47.1,
+        "pp_tok_s": 406.1
+      },
+      "essay": {
+        "pt": 22,
+        "ct": 256,
+        "ttft_ms": 64.2,
+        "content_ttft_ms": 64.2,
+        "total_s": 5.52,
+        "tok_s": 46.7,
+        "pp_tok_s": 342.4
+      },
+      "code": {
+        "pt": 29,
+        "ct": 256,
+        "ttft_ms": 63.6,
+        "content_ttft_ms": 63.6,
+        "total_s": 5.5,
+        "tok_s": 46.9,
+        "pp_tok_s": 456.0
+      },
+      "1k_pp": {
+        "pt": 1015,
+        "ct": 30,
+        "ttft_ms": 277.4,
+        "content_ttft_ms": 277.4,
+        "total_s": 0.91,
+        "tok_s": 45.7,
+        "pp_tok_s": 3659.6
+      },
+      "2k_dec": {
+        "pt": 2026,
+        "ct": 256,
+        "ttft_ms": 553.7,
+        "content_ttft_ms": 553.7,
+        "total_s": 6.31,
+        "tok_s": 44.3,
+        "pp_tok_s": 3659.0
+      },
+      "8k_pp": {
+        "pt": 8015,
+        "ct": 34,
+        "ttft_ms": 2453.4,
+        "content_ttft_ms": 2453.4,
+        "total_s": 3.26,
+        "tok_s": 41.1,
+        "pp_tok_s": 3266.9
+      },
+      "8k_dec": {
+        "pt": 8028,
+        "ct": 256,
+        "ttft_ms": 2203.6,
+        "content_ttft_ms": 2203.6,
+        "total_s": 8.42,
+        "tok_s": 41.0,
+        "pp_tok_s": 3643.1
+      }
+    },
+    "outputs": {
+      "short": "Paris.",
+      "essay": "# **Virtual Memory and Page Tables in Modern Operating Systems**\n\n## **Introduction**\nModern operating systems (OS) use **virtual memory** to provide each process with an isolated, contiguous memory space while efficiently managing physical RAM. This abstraction is achieved through **page tables**, which map virtual addresses to physical addresses. This essay explains how virtual memory and page tables work, their benefits, and how they enable efficient memory management.\n\n---\n\n## **1. Virtual Memory Overview**\nVirtual memory allows a process to use a **logical address space** (virtual addresses) that is independent of the actual physical RAM. Key features include:\n\n- **Memory Isolation:** Each process operates in its own address space, preventing interference between processes.\n- **Memory Protection:** The OS enforces access permissions (read/write/execute) to prevent unauthorized memory access.\n- **Demand Paging:** Only the necessary portions of a program are loaded into RAM, reducing memory usage.\n- **Swapping:** Pages not currently in use can be moved to disk (swap space) to free up RAM for other processes.\n\n### **How Virtual Memory Works**\n1. **CPU Generates Virtual Addresses:** A process uses virtual addresses (e.g., `0x00400000`).\n2.",
+      "code": "# LRU Cache Implementation in Python\n\nHere's a clean implementation of an LRU (Least Recently Used) cache using a doubly linked list and hash map (dictionary) with proper type hints and docstrings:\n\n```python\nfrom typing import Any, Dict, Optional, Generic, TypeVar\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass Node(Generic[K, V]):\n    \"\"\"Node class for the doubly linked list in the LRU cache.\"\"\"\n    def __init__(self, key: K, value: V) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node[K, V]'] = None\n        self.next: Optional['Node[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"LRU Cache implementation using a doubly linked list and hash map.\n\n    The cache evicts the least recently used item when it reaches capacity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold\n        cache: Dictionary mapping keys to nodes in the linked list\n        head: Dummy head node of the doubly linked list\n        tail: Dummy tail node of",
+      "1k_pp": "A **bridge** is a structure built to span physical obstacles like rivers, valleys, or roads, connecting two land areas for transportation or passage.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism designed to prevent network congestion by dynamically adjusting the transmission rate of data based on network conditions. The primary goal is to ensure that the sender does not overwhelm the network, which could lead to packet loss, delays, and degraded performance. TCP employs several algorithms to achieve this, with the most well-known being **Slow Start**, **Congestion Avoidance**, **Fast Retransmit**, and **Fast Recovery**.\n\nThe process begins with **Slow Start**, where the sender exponentially increases the congestion window size (cwnd) by one segment per acknowledgment (ACK) received, starting from a small initial value (typically one segment). This allows the sender to probe the network for available bandwidth. Once the congestion window reaches a threshold (ssthresh), TCP switches to **Congestion Avoidance**, where it increases the window size linearly (by one segment per round-trip time, RTT) to avoid sudden congestion. If packet loss is detected (indicated by duplicate ACKs or a timeout), TCP invokes **Fast Retransmit** to retransmit the lost segment and reduces the congestion window by half. **Fast Recovery** then adjusts the window size more conservatively to recover from congestion without rever",
+      "8k_pp": "A **harbor** is a sheltered body of water where ships, boats, and vessels can dock, load, unload, or take refuge from storms.",
+      "8k_dec": "### **TLS 1.3 Handshake Process Explained**\n\nTransport Layer Security (TLS) 1.3 is a cryptographic protocol designed to provide secure communication over a network (e.g., HTTPS). The **TLS handshake** is the initial process where the client and server establish a secure connection by negotiating encryption parameters, authenticating each other (if required), and generating session keys.\n\nTLS 1.3 simplifies and optimizes the handshake compared to TLS 1.2, reducing latency and improving performance. Below is a step-by-step breakdown of the **TLS 1.3 handshake**:\n\n---\n\n### **1. ClientHello**\n- The **client** sends a `ClientHello` message containing:\n  - **Supported cipher suites** (e.g., `TLS_AES_256_GCM_SHA384`).\n  - **Supported TLS versions** (TLS 1.3 only).\n  - **Extensions** (e.g., `supported_groups` for key exchange, `psk_key_exchange_modes` for PSK).\n  - **Random data** (`client_random`) for key derivation.\n\n---\n\n### **2. ServerHello + Encrypted Extensions**\n- The **"
+    }
+  },
+  "llamacpp": {
+    "backend": "llama",
+    "model": "mistralai/Ministral-3-14B-Instruct-2512",
+    "ctx": 16384,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 5.65,
+    "metrics": {
+      "short": {
+        "pt": 548,
+        "ct": 3,
+        "ttft_ms": 44.0,
+        "content_ttft_ms": 44.0,
+        "total_s": 0.09,
+        "tok_s": 41.2,
+        "pp_tok_s": 12465.0
+      },
+      "essay": {
+        "pt": 555,
+        "ct": 256,
+        "ttft_ms": 52.2,
+        "content_ttft_ms": 52.2,
+        "total_s": 5.88,
+        "tok_s": 43.7,
+        "pp_tok_s": 10624.5
+      },
+      "code": {
+        "pt": 562,
+        "ct": 256,
+        "ttft_ms": 42.9,
+        "content_ttft_ms": 42.9,
+        "total_s": 5.81,
+        "tok_s": 44.2,
+        "pp_tok_s": 13095.7
+      },
+      "1k_pp": {
+        "pt": 1548,
+        "ct": 28,
+        "ttft_ms": 633.5,
+        "content_ttft_ms": 633.5,
+        "total_s": 1.25,
+        "tok_s": 43.5,
+        "pp_tok_s": 2443.5
+      },
+      "2k_dec": {
+        "pt": 2559,
+        "ct": 256,
+        "ttft_ms": 1377.8,
+        "content_ttft_ms": 1377.8,
+        "total_s": 7.31,
+        "tok_s": 43.0,
+        "pp_tok_s": 1857.3
+      },
+      "8k_pp": {
+        "pt": 8548,
+        "ct": 27,
+        "ttft_ms": 5161.2,
+        "content_ttft_ms": 5161.2,
+        "total_s": 5.82,
+        "tok_s": 39.4,
+        "pp_tok_s": 1656.2
+      },
+      "8k_dec": {
+        "pt": 8561,
+        "ct": 256,
+        "ttft_ms": 5589.9,
+        "content_ttft_ms": 5589.9,
+        "total_s": 11.97,
+        "tok_s": 40.0,
+        "pp_tok_s": 1531.5
+      }
+    },
+    "outputs": {
+      "short": "Paris.",
+      "essay": "# **Virtual Memory and Page Tables in Modern Operating Systems**\n\n## **Introduction**\nModern operating systems (OS) use **virtual memory** to provide each process with an isolated, contiguous memory space while efficiently managing physical RAM. A key mechanism enabling this is the **page table**, which maps virtual addresses to physical addresses. This essay explains how virtual memory and page tables work, their benefits, and how they contribute to system efficiency and security.\n\n---\n\n## **1. Virtual Memory: The Abstraction Layer**\nVirtual memory allows a process to use a **virtual address space** (a logical view of memory) that is independent of the actual physical RAM. This abstraction provides several advantages:\n\n- **Memory Isolation:** Each process operates in its own address space, preventing one process from interfering with another (critical for security and stability).\n- **Efficient Memory Usage:** Not all virtual memory needs to reside in physical RAM at once. The OS can **swap** unused pages to disk (using a **swap file** or **swap partition**), freeing up RAM for other tasks.\n- **Simplified Programming:** Programs can use large, contiguous virtual addresses without worrying about physical memory fragmentation.\n- **Demand Paging:** Pages are loaded into RAM only when needed (on a **page fault",
+      "code": "Here's a clean Python implementation of an LRU (Least Recently Used) cache using a doubly linked list and a hash map (dictionary) with proper type hints and docstrings:\n\n```python\nfrom typing import Any, Dict, Generic, Optional, TypeVar\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass Node(Generic[K, V]):\n    \"\"\"Node for the doubly linked list in the LRU cache.\"\"\"\n    def __init__(self, key: K, value: V) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node[K, V]'] = None\n        self.next: Optional['Node[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"LRU Cache implementation using a doubly linked list and hash map.\n\n    The cache evicts the least recently used item when it reaches capacity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n        cache: Dictionary mapping keys to nodes in the linked list.\n        head: Dummy head node of the doubly linked list.\n        tail: Dummy tail node of the doubly linked list.\n   ",
+      "1k_pp": "The word **\"bridge\"** refers to a structure built to span physical obstacles like rivers, valleys, or roads, enabling passage over them.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism designed to regulate the transmission rate of data packets in a network to prevent overwhelming the network with too much traffic, which could lead to packet loss and degraded performance. The primary goal is to dynamically adjust the sender's transmission rate based on network conditions, ensuring efficient and fair use of available bandwidth while avoiding congestion collapse.\n\nTCP employs several algorithms to manage congestion, with the most well-known being **Additive Increase/Multiplicative Decrease (AIMD)**. Here\u2019s how it generally works:\n\n1. **Slow Start**: When a connection begins, TCP starts with a small congestion window (typically one segment) and exponentially increases the window size (doubling it for each acknowledgment received) until it reaches a threshold (ssslow_start_threshold). This allows the sender to probe the network for available bandwidth quickly.\n\n2. **Congestion Avoidance**: Once the threshold is reached, TCP switches to a linear increase strategy (adding one segment per round-trip time, RTT) to avoid overwhelming the network. This phase ensures gradual growth in the transmission rate.\n\n3. **Detection of Congestion**: If packet loss is detected (typically inferred from duplicate acknowledgments or timeouts), TCP assumes congestion has occurred",
+      "8k_pp": "The word **\"harbor\"** refers to a sheltered place along a shore where vessels can dock and be protected from rough water.",
+      "8k_dec": "The **TLS 1.3 handshake** is a more efficient and secure version of the Transport Layer Security (TLS) protocol, designed to reduce latency and improve performance while maintaining strong security. Below is a step-by-step breakdown of how it works:\n\n---\n\n### **1. ClientHello**\n- The **client** initiates the connection by sending a `ClientHello` message to the **server**.\n- This message includes:\n  - **Supported cipher suites** (e.g., `TLS_AES_256_GCM_SHA384`).\n  - **Supported TLS versions** (only TLS 1.3 in this case).\n  - A **random byte string** (`ClientRandom`).\n  - **Extensions** (e.g., `supported_groups` for key exchange, `psk_key_exchange_modes` for PSK).\n\n---\n\n### **2. ServerHello + Encrypted Extensions**\n- The **server** responds with a `ServerHello` containing:\n  - The **selected cipher suite** and TLS version.\n  - A **random byte string** (`ServerRandom`).\n  - **Encrypted Extensions** (encrypted with a **pre-shared key (PSK)** if using **0-RTT"
+    }
+  }
+}
