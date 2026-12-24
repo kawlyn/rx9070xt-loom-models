@@ -3,13 +3,14 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
 import urllib.error
 import urllib.request
 
-LOOM_SERVE = "/home/kawlyn/.gemini/antigravity/scratch/gemma4-12b-mtp-loom/loom-root/.venv/bin/loom-serve"
+LOOM_SERVE = os.environ.get("LOOM_SERVE") or shutil.which("loom-serve") or "/var/cache/lemonade/bin/loom/releases/v0.3.0/loom-serve"
 WORDS = [
     "apple", "river", "mountain", "forest", "planet", "engine", "silver", "bridge",
     "garden", "window", "market", "harbor", "shadow", "lantern", "desert", "copper",

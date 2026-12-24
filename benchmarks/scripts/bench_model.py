@@ -3,13 +3,14 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
 import urllib.error
 import urllib.request
 
-LOOM_SERVE = "/home/kawlyn/.gemini/antigravity/scratch/gemma4-12b-mtp-loom/loom-root/.venv/bin/loom-serve"
+LOOM_SERVE = os.environ.get("LOOM_SERVE") or shutil.which("loom-serve") or "/var/cache/lemonade/bin/loom/releases/v0.3.0/loom-serve"
 LLAMA_SERVER = "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server"
 ROCM_PATHS_FILE = "/var/cache/lemonade/bin/therock-wheels/gfx1201-10.2.0/runtime_paths.txt"
 
