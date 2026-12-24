@@ -24,7 +24,10 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 | **Qwen3-14B** | `Qwen3-14B-Q4_K_M-Loom` | `Q4_K_M` | 9.00 GB | `ctx=27648, rows=4, prefill=1024` | **Completed & Verified** | Retargeted to `gfx1201-16gb`; exact code parity |
 | **gpt-oss-20b** | `gpt-oss-20b-Q4_K_M-Loom` | `Q4_K_M` | 11.62 GB | `ctx=38912, rows=4, prefill=1024` | **Completed & Verified** | Harmony MoE; 181 tok/s decode, 7.5k tok/s pp |
 | **Ministral 3 14B** | `Ministral-3-14B-Q4_K_M-Loom` | `Q4_K_M` | 8.24 GB | `ctx=32768, rows=4, prefill=1024` | **Completed & Verified** | New `mistral3` port (YaRN + `attn_temp_scale`); 77/77 kernel tests; exact 17.5k parity |
-| **Qwen3-Coder-30B-A3B** | — | `IQ3_M` | ~12.5–13.5 GB | — | Planned | Dynamic 3-bit port |
+| **Devstral Small 2 24B** | `Devstral-Small-2-24B-Q3_K_M-Loom` | `Q3_K_M` | 11.47 GB | `ctx=14336, rows=4, prefill=1024` | **Completed & Verified** | `mistral3` port + `gen_llm.py` `%chbase` fix; 74/74 kernel tests; exact `p9k` parity |
+| **Qwen3-Coder-REAP-25B-A3B** | `Qwen3-Coder-REAP-25B-A3B-IQ4_XS-Loom` | `IQ4_XS` | 13.44 GB | `ctx=8192, rows=1, prefill=512` | **Completed & Verified** | REAP (`E=103`) MoE `gen_moe.py` patch; 69/69 kernel tests; +80% essay decode |
+| **Qwen3.8-27B** | `Qwen3.8-27B-Q3_K_S-Loom` | `Q3_K_S` | 12.74 GB | `ctx=12288, rows=1, prefill=512` | **Completed & Verified** | Gated DeltaNet hybrid; 91/91 kernel tests; exact `code` parity |
+| **GLM-4.7-Flash-REAP-23B-A3B** | — | `IQ4_XS` | 12.58 GB | — | Deferred | `loom-skills/starter` lacks `deepseek2` MLA kernels; `loom-draft` IR hardcodes 64-expert layout |
 | **Qwen3.5-9B** | — | `Q6_K` | ~7.5 GB | — | Planned | Re-quant upgrade from Q4 |
 
 ---
@@ -37,9 +40,15 @@ Optimized **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, bench
 | **Qwen3-14B (`Q4_K_M`)** | **2.05** vs 5.83 | **47.3** vs 109.0 | **62.3** vs 54.0 | **62.3** vs 55.3 | **3,650.6** vs 2,244.5 | **57.8 / 3,592.8** vs 52.6 / 2,145.5 | **3,131.5** vs 2,156.4 | **52.3** vs 47.0 |
 | **gpt-oss-20b (`Q4_K_M`)**\* | **1.52** vs 8.52 | **55.7** vs 114.4 | **180.9** vs 98.2 | **180.4** vs 123.1 | **5,170.7** vs 1,841.2 | **166.8 / 5,390.1** vs 90.0 / 2,704.3 | **7,506.2** vs 3,762.9 | **153.0** vs 125.1 |
 | **Ministral 3 14B (`Q4_K_M`)** | **2.03** vs 4.67 | **25.7** vs 46.5 | **66.1** vs 55.5 | **66.0** vs 55.7 | **3,904.5** vs 3,793.8\*\* | **61.4 / 3,905.3** vs 53.7 / 2,778.4 | **3,465.4** vs 2,516.1 | **55.6** vs 49.2 |
+| **Devstral Small 2 24B (`Q3_K_M`)**\*\*\* | **4.08** vs 30.94 | 135.3 vs 56.8 | 32.5 vs 41.6 | 32.8 vs 41.7 | 938.6 vs 2,258.2 | 31.4 / 943.2 vs 40.4 / 1,717.7 | 880.8 vs 1,587.7 | 29.5 vs 37.9 |
+| **Qwen3-Coder-REAP-25B-A3B (`IQ4_XS`)** | **2.03** vs 10.53 | **62.8** vs 73.3 | **155.4** vs 86.3 | **153.6** vs 97.9 | **5,419.1** vs 4,957.7 | **130.1 / 5,531.6** vs 93.4 / 4,706.8 | — | — |
+| **Qwen3.8-27B (`Q3_K_S`)**\*\*\* | **2.60** vs 7.43 | **427.1** vs 483.5 | 24.8 vs 35.1 | 24.7 vs 35.4 | 656.6 vs 807.7 | 24.4 / 653.4 vs 35.1 / 971.2 | 689.8 vs 1,155.8 | 23.9 vs 34.2 |
 
 \* `gpt-oss-20b` benchmarked with `reasoning_effort=low`.
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3 (cached across `short`/`essay`/`code`); TTFT was `260.0 ms` (Loom) vs `408.0 ms` (`llama.cpp`).
+\*\*\* Dense `q3_k` builds currently hit Loom `v0.3.0` starter non-RDNA4 fallback matvecs (`g_mv_q3_k_*_r*`), so decode/prefill trail `llama.cpp` ROCm despite exact greedy parity and 2.9–7.6× faster cold loads. By contrast, `Q4_K_M`, `IQ4_XS`, and `MXFP4` hit fast native Loom kernels (e.g. `Qwen3-Coder-REAP-25B-A3B` `IQ4_XS` achieves **+80.1%** essay / **+56.9%** code decode and **5.2×** faster load). For `Devstral Small 2 24B`, `llama.cpp` also cached the default 552-token system prompt across `short`/`essay`/`code`.
+
+> **Note on `GLM-4.7-Flash-REAP-23B-A3B` (`IQ4_XS`, 12.58 GB):** Deferred for now — `loom-skills/starter` lacks `deepseek2` MLA kernels, and `loom-draft/unsloth-GLM-4.7-Flash-loom`'s 17 MB IR hardcodes the 64-expert `UD-Q4_K_XL` layout.
 
 Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 
@@ -54,6 +63,9 @@ lemonade pull Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom
 lemonade pull Kawlyn/qwen3-14b-q4_k_m-loom
 lemonade pull Kawlyn/gpt-oss-20b-q4_k_m-loom
 lemonade pull Kawlyn/ministral-3-14b-q4_k_m-loom
+lemonade pull Kawlyn/devstral-small-2-24b-q3_k_m-loom
+lemonade pull Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom
+lemonade pull Kawlyn/qwen3.8-27b-q3_k_s-loom
 ```
 
 | Model | Hugging Face Loom Card |
@@ -62,6 +74,9 @@ lemonade pull Kawlyn/ministral-3-14b-q4_k_m-loom
 | **Qwen3-14B** | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
 | **gpt-oss-20b** | [Kawlyn/gpt-oss-20b-q4_k_m-loom](https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom) |
 | **Ministral 3 14B** | [Kawlyn/ministral-3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q4_k_m-loom) |
+| **Devstral Small 2 24B** | [Kawlyn/devstral-small-2-24b-q3_k_m-loom](https://huggingface.co/Kawlyn/devstral-small-2-24b-q3_k_m-loom) |
+| **Qwen3-Coder-REAP-25B-A3B** | [Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom](https://huggingface.co/Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom) |
+| **Qwen3.8-27B** | [Kawlyn/qwen3.8-27b-q3_k_s-loom](https://huggingface.co/Kawlyn/qwen3.8-27b-q3_k_s-loom) |
 
 **Or deploy locally from this repo — Fish:**
 
@@ -71,8 +86,11 @@ lemonade pull Kawlyn/ministral-3-14b-q4_k_m-loom
 ./scripts/deploy-qwen3-14b.fish
 ./scripts/deploy-gpt-oss-20b.fish
 ./scripts/deploy-ministral-3-14b.fish
+./scripts/deploy-devstral-small-2-24b.fish
+./scripts/deploy-qwen3-coder-reap-25b.fish
+./scripts/deploy-qwen3.8-27b.fish
 
-# Or deploy all four
+# Or deploy all seven
 ./scripts/deploy-all.fish
 ```
 
@@ -84,8 +102,11 @@ lemonade pull Kawlyn/ministral-3-14b-q4_k_m-loom
 ./scripts/deploy-qwen3-14b.sh
 ./scripts/deploy-gpt-oss-20b.sh
 ./scripts/deploy-ministral-3-14b.sh
+./scripts/deploy-devstral-small-2-24b.sh
+./scripts/deploy-qwen3-coder-reap-25b.sh
+./scripts/deploy-qwen3.8-27b.sh
 
-# Or deploy all four
+# Or deploy all seven
 ./scripts/deploy-all.sh
 ```
 
@@ -130,6 +151,24 @@ hf download mistralai/Ministral-3-14B-Instruct-2512-GGUF \
   Ministral-3-14B-Instruct-2512-Q4_K_M.gguf \
   --revision 74fac473c43357d7fb2671713608183cc72496d0 \
   --local-dir models/ministral-3-14b-q4_k_m/parameter
+
+# Devstral Small 2 24B Instruct 2512 Q3_K_M (11.47 GB)
+hf download unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF \
+  Devstral-Small-2-24B-Instruct-2512-Q3_K_M.gguf \
+  --revision 6e458b8add42681bfd023de5eab93637694aaf82 \
+  --local-dir models/devstral-small-2-24b-q3_k_m/parameter
+
+# Qwen3-Coder-REAP-25B-A3B IQ4_XS (13.44 GB)
+hf download bartowski/cerebras_Qwen3-Coder-REAP-25B-A3B-GGUF \
+  cerebras_Qwen3-Coder-REAP-25B-A3B-IQ4_XS.gguf \
+  --revision c279f99e1b6bd4b4afd300c07d4cb0614c67452b \
+  --local-dir models/qwen3-coder-reap-25b-a3b-iq4_xs/parameter
+
+# Qwen3.8-27B Q3_K_S (12.74 GB)
+hf download bartowski/Qwen3.8-27B-GGUF \
+  Qwen3.8-27B-Q3_K_S.gguf \
+  --revision 87410e7b9a5c21e6ca70c0c9cc5237de909fe621 \
+  --local-dir models/qwen3.8-27b-q3_k_s/parameter
 ```
 
 ### 3. Pin the RX 9070 XT (hybrid iGPU + dGPU systems)
@@ -147,7 +186,7 @@ On this host, `renderD128` (major `226`, minor `128`) is the RX 9070 XT (`17,095
 
 ### 4. Launch `loom-serve` directly
 
-Replace `<bundle>` with `gemma-4-12b-it-mtp-q4_k_m`, `qwen3-14b-q4_k_m`, `gpt-oss-20b-q4_k_m`, or `ministral-3-14b-q4_k_m`:
+Replace `<bundle>` with `gemma-4-12b-it-mtp-q4_k_m`, `qwen3-14b-q4_k_m`, `gpt-oss-20b-q4_k_m`, `ministral-3-14b-q4_k_m`, `devstral-small-2-24b-q3_k_m`, `qwen3-coder-reap-25b-a3b-iq4_xs`, or `qwen3.8-27b-q3_k_s`:
 
 ```bash
 HAL_AMD_GPU_ASSIGNMENT=linux_device:226:128 \
@@ -176,6 +215,9 @@ curl -s http://127.0.0.1:8080/v1/status | jq '.data[].loom.registration'
 | `models/qwen3-14b-q4_k_m` | `Qwen/Qwen3-14B` | `"chat_template_kwargs": {"enable_thinking": false}` |
 | `models/gpt-oss-20b-q4_k_m` | `openai/gpt-oss-20b` | `"reasoning_effort": "low"` |
 | `models/ministral-3-14b-q4_k_m` | `mistralai/Ministral-3-14B-Instruct-2512` | None needed (no thinking mode) |
+| `models/devstral-small-2-24b-q3_k_m` | `mistralai/Devstral-Small-2-24B-Instruct-2512` | None needed (no thinking mode) |
+| `models/qwen3-coder-reap-25b-a3b-iq4_xs` | `cerebras/Qwen3-Coder-REAP-25B-A3B` | None needed (no thinking mode) |
+| `models/qwen3.8-27b-q3_k_s` | `Qwen/Qwen3.8-27B` | `"chat_template_kwargs": {"enable_thinking": false}` |
 
 Example chat completion request:
 
@@ -203,22 +245,26 @@ rx9070xt-loom-models/
 │   ├── gemma-4-12b-it-mtp-q4_k_m/
 │   ├── qwen3-14b-q4_k_m/
 │   ├── gpt-oss-20b-q4_k_m/
-│   └── ministral-3-14b-q4_k_m/      # includes kit-patches/ (mistral3.loom, cfg.json, sizing.json)
+│   ├── ministral-3-14b-q4_k_m/          # includes kit-patches/ (mistral3.loom, cfg.json, sizing.json)
+│   ├── devstral-small-2-24b-q3_k_m/     # mistral3 port + gen_llm.py %chbase fix
+│   ├── qwen3-coder-reap-25b-a3b-iq4_xs/ # REAP E=103 gen_moe.py patch
+│   └── qwen3.8-27b-q3_k_s/              # Gated DeltaNet hybrid
 ├── benchmarks/
-│   ├── scripts/                     # bench_model.py, ctx_probe.py, e2e_model.py
+│   ├── scripts/                         # bench_model.py, ctx_probe.py, e2e_model.py
 │   ├── gemma-4-12b-it-mtp/
 │   ├── qwen3-14b/
 │   ├── gpt-oss-20b/
-│   └── ministral-3-14b/
+│   ├── ministral-3-14b/
+│   ├── devstral-small-2-24b/
+│   ├── qwen3-coder-reap-25b/
+│   └── qwen3.8-27b/
 └── scripts/
-    ├── deploy-gemma4-12b-mtp.fish
-    ├── deploy-gemma4-12b-mtp.sh
-    ├── deploy-qwen3-14b.fish
-    ├── deploy-qwen3-14b.sh
-    ├── deploy-gpt-oss-20b.fish
-    ├── deploy-gpt-oss-20b.sh
-    ├── deploy-ministral-3-14b.fish
-    ├── deploy-ministral-3-14b.sh
-    ├── deploy-all.fish
-    └── deploy-all.sh
+    ├── deploy-gemma4-12b-mtp.{fish,sh}
+    ├── deploy-qwen3-14b.{fish,sh}
+    ├── deploy-gpt-oss-20b.{fish,sh}
+    ├── deploy-ministral-3-14b.{fish,sh}
+    ├── deploy-devstral-small-2-24b.{fish,sh}
+    ├── deploy-qwen3-coder-reap-25b.{fish,sh}
+    ├── deploy-qwen3.8-27b.{fish,sh}
+    └── deploy-all.{fish,sh}
 ```

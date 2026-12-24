@@ -1,0 +1,145 @@
+{
+  "hardware": "AMD Radeon RX 9070 XT (gfx1201, 15.92 GiB VRAM)",
+  "loom_runtime": "hrx-loom 0.3.0 (e2c41a720363911c04606ce0f4417e2d55630352)",
+  "llamacpp_baseline": "llama.cpp ROCm b12973 (TheRock 10.2.0 gfx1201)",
+  "loom": {
+    "ctx": 14336,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 4.08,
+    "metrics": {
+      "short": {
+        "pt": 15,
+        "ct": 2,
+        "ttft_ms": 135.3,
+        "content_ttft_ms": 135.3,
+        "total_s": 0.17,
+        "tok_s": 33.2,
+        "pp_tok_s": 110.9
+      },
+      "essay": {
+        "pt": 22,
+        "ct": 256,
+        "ttft_ms": 253.9,
+        "content_ttft_ms": 253.9,
+        "total_s": 8.09,
+        "tok_s": 32.5,
+        "pp_tok_s": 86.6
+      },
+      "code": {
+        "pt": 29,
+        "ct": 256,
+        "ttft_ms": 257.0,
+        "content_ttft_ms": 257.0,
+        "total_s": 8.04,
+        "tok_s": 32.8,
+        "pp_tok_s": 112.8
+      },
+      "1k_pp": {
+        "pt": 1015,
+        "ct": 27,
+        "ttft_ms": 1081.4,
+        "content_ttft_ms": 1081.4,
+        "total_s": 1.89,
+        "tok_s": 32.3,
+        "pp_tok_s": 938.6
+      },
+      "2k_dec": {
+        "pt": 2026,
+        "ct": 256,
+        "ttft_ms": 2148.0,
+        "content_ttft_ms": 2148.0,
+        "total_s": 10.26,
+        "tok_s": 31.4,
+        "pp_tok_s": 943.2
+      },
+      "8k_pp": {
+        "pt": 8015,
+        "ct": 17,
+        "ttft_ms": 9100.2,
+        "content_ttft_ms": 9100.2,
+        "total_s": 9.65,
+        "tok_s": 28.9,
+        "pp_tok_s": 880.8
+      },
+      "8k_dec": {
+        "pt": 8028,
+        "ct": 256,
+        "ttft_ms": 8301.9,
+        "content_ttft_ms": 8301.9,
+        "total_s": 16.93,
+        "tok_s": 29.5,
+        "pp_tok_s": 967.0
+      }
+    }
+  },
+  "llama_cpp_rocm": {
+    "ctx": 14336,
+    "load_s": 30.94,
+    "metrics": {
+      "short": {
+        "pt": 567,
+        "ct": 2,
+        "ttft_ms": 56.8,
+        "content_ttft_ms": 56.8,
+        "total_s": 0.08,
+        "tok_s": 40.5,
+        "pp_tok_s": 9984.6
+      },
+      "essay": {
+        "pt": 574,
+        "ct": 256,
+        "ttft_ms": 58.4,
+        "content_ttft_ms": 58.4,
+        "total_s": 6.18,
+        "tok_s": 41.6,
+        "pp_tok_s": 9829.4
+      },
+      "code": {
+        "pt": 581,
+        "ct": 256,
+        "ttft_ms": 62.7,
+        "content_ttft_ms": 62.7,
+        "total_s": 6.18,
+        "tok_s": 41.7,
+        "pp_tok_s": 9266.3
+      },
+      "1k_pp": {
+        "pt": 1567,
+        "ct": 36,
+        "ttft_ms": 693.9,
+        "content_ttft_ms": 693.9,
+        "total_s": 1.55,
+        "tok_s": 41.1,
+        "pp_tok_s": 2258.2
+      },
+      "2k_dec": {
+        "pt": 2578,
+        "ct": 253,
+        "ttft_ms": 1500.9,
+        "content_ttft_ms": 1500.9,
+        "total_s": 7.74,
+        "tok_s": 40.4,
+        "pp_tok_s": 1717.7
+      },
+      "8k_pp": {
+        "pt": 8567,
+        "ct": 20,
+        "ttft_ms": 5395.7,
+        "content_ttft_ms": 5395.7,
+        "total_s": 5.9,
+        "tok_s": 37.8,
+        "pp_tok_s": 1587.7
+      },
+      "8k_dec": {
+        "pt": 8580,
+        "ct": 256,
+        "ttft_ms": 5196.6,
+        "content_ttft_ms": 5196.6,
+        "total_s": 11.93,
+        "tok_s": 37.9,
+        "pp_tok_s": 1651.1
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "hardware": "AMD Radeon RX 9070 XT (gfx1201, 15.92 GiB VRAM)",
+  "loom_runtime": "hrx-loom 0.3.0 (e2c41a720363911c04606ce0f4417e2d55630352)",
+  "llamacpp_baseline": "llama.cpp ROCm b12973 (TheRock 10.2.0 gfx1201)",
+  "loom": {
+    "ctx": 8192,
+    "rows": 1,
+    "prefill": 512,
+    "load_s": 2.03,
+    "metrics": {
+      "short": {
+        "pt": 20,
+        "ct": 2,
+        "ttft_ms": 62.8,
+        "content_ttft_ms": 62.8,
+        "total_s": 0.07,
+        "tok_s": 155.4,
+        "pp_tok_s": 318.7
+      },
+      "essay": {
+        "pt": 27,
+        "ct": 256,
+        "ttft_ms": 64.6,
+        "content_ttft_ms": 64.6,
+        "total_s": 1.71,
+        "tok_s": 155.4,
+        "pp_tok_s": 417.8
+      },
+      "code": {
+        "pt": 33,
+        "ct": 256,
+        "ttft_ms": 39.8,
+        "content_ttft_ms": 39.8,
+        "total_s": 1.7,
+        "tok_s": 153.6,
+        "pp_tok_s": 829.3
+      },
+      "1k_pp": {
+        "pt": 1020,
+        "ct": 26,
+        "ttft_ms": 188.2,
+        "content_ttft_ms": 188.2,
+        "total_s": 0.36,
+        "tok_s": 142.7,
+        "pp_tok_s": 5419.1
+      },
+      "2k_dec": {
+        "pt": 2031,
+        "ct": 225,
+        "ttft_ms": 367.2,
+        "content_ttft_ms": 367.2,
+        "total_s": 2.09,
+        "tok_s": 130.1,
+        "pp_tok_s": 5531.6
+      }
+    }
+  },
+  "llama_cpp_rocm": {
+    "ctx": 8192,
+    "load_s": 10.53,
+    "metrics": {
+      "short": {
+        "pt": 20,
+        "ct": 2,
+        "ttft_ms": 73.3,
+        "content_ttft_ms": 73.3,
+        "total_s": 0.09,
+        "tok_s": 48.2,
+        "pp_tok_s": 273.0
+      },
+      "essay": {
+        "pt": 27,
+        "ct": 256,
+        "ttft_ms": 46.8,
+        "content_ttft_ms": 46.8,
+        "total_s": 3.0,
+        "tok_s": 86.3,
+        "pp_tok_s": 577.3
+      },
+      "code": {
+        "pt": 33,
+        "ct": 256,
+        "ttft_ms": 47.0,
+        "content_ttft_ms": 47.0,
+        "total_s": 2.65,
+        "tok_s": 97.9,
+        "pp_tok_s": 702.2
+      },
+      "1k_pp": {
+        "pt": 1020,
+        "ct": 26,
+        "ttft_ms": 205.7,
+        "content_ttft_ms": 205.7,
+        "total_s": 0.47,
+        "tok_s": 93.0,
+        "pp_tok_s": 4957.7
+      },
+      "2k_dec": {
+        "pt": 2031,
+        "ct": 210,
+        "ttft_ms": 431.5,
+        "content_ttft_ms": 431.5,
+        "total_s": 2.67,
+        "tok_s": 93.4,
+        "pp_tok_s": 4706.8
+      }
+    }
+  }
+}
