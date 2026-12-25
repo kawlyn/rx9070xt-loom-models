@@ -222,7 +222,7 @@
     <div class="title-block">
       <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
       <p class="subtitle">
-        Curated <strong>Core 8 Roster</strong> (+ both Slot 08 Mellum2.1 candidates) comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong>, with 7 earlier experiments preserved in the drawer below.
+        Curated <strong>Core 8 Roster</strong> comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong>, with <strong>Gemma 4 E4B Vision</strong> and 8 earlier experiments preserved in the drawer below.
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
@@ -274,7 +274,7 @@
 
     <div class="slicer-group">
       <div class="slicer-title">
-        <span id="checksTitle">Active Roster Checkboxes (Core 8 · 08a/08b candidates)</span>
+        <span id="checksTitle">Active Roster Checkboxes (Core 8)</span>
         <span style="font-weight:400;text-transform:none">
           <button class="copy-btn" id="selAllModels" type="button">All visible</button>
           <button class="copy-btn" id="selNoneModels" type="button">None</button>
@@ -378,7 +378,7 @@
 
   <details class="card archive-drawer" id="archiveDrawer">
     <summary>
-      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (7 previous experiments)</span>
+      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (8 previous experiments)</span>
       <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">Untouched on Hugging Face · Click to expand</span>
     </summary>
     <div class="archive-body">
@@ -411,7 +411,7 @@
   </details>
 
   <footer>
-    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. Mellum2.1 compared vs non-MTP <code>llama.cpp</code> (<code>--thinking false</code> for Thinking). Gemma 4 12B vision is blocked upstream in <code>hrx-loom v0.3.0</code> (needs bidirectional sliding-window attention; E4B is causal-supported).</span>
+    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. Mellum2.1 compared vs non-MTP <code>llama.cpp</code> (<code>--thinking false</code> for Thinking). Gemma 4 E4B ships with verified <code>gemma4v</code> Vision (<code>mmproj-F16.gguf</code>, 0.74s on 16 GB / 0.73s on 8 GB); Gemma 4 12B vision is blocked upstream in <code>hrx-loom v0.3.0</code> (needs bidirectional sliding-window attention).</span>
     <span>Data synced with <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">kawlyn/rx9070xt-loom-models</a></span>
   </footer>
 </div>
@@ -423,7 +423,7 @@
   "use strict";
 
   const MODELS = [
-    // === CORE 8 ROSTER (with both Slot 08 Mellum2.1 candidates) ===
+    // === CORE 8 ROSTER ===
     {
       id: "gpt-oss-20b", slot: "01", core: true, role: "Flagship coder & tool agent",
       name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
@@ -470,9 +470,9 @@
       hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
     },
     {
-      id: "gemma4-e4b-mtp", slot: "06", core: true, role: "Ultra-fast edge router · 8 GB ready",
-      name: "Gemma 4 E4B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
-      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 5.08, ctx: 32768, rows: 4, pf: 1024,
+      id: "gemma4-e4b-mtp", slot: "06", core: true, role: "Edge vision router · +Vision · 8 GB ready",
+      name: "Gemma 4 E4B MTP + Vision (d=3)", quant: "Q4_K_M", arch: "MTP",
+      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 6.07, ctx: 32768, rows: 4, pf: 1024,
       load: [3.66, 4.04], ttft: [16.9, 177.7], essay: [198.7, 93.7], code: [280.5, 147.7],
       pp1k: [8469.3, 5522.8], dec2k: [172.4, 83.4], pp2k: [9122.9, 6024.9],
       pp8k: [8500.2, 6558.1], dec8k: [183.6, 93.1],
@@ -488,7 +488,7 @@
       hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
     },
     {
-      id: "mellum2.1-instruct", slot: "08a", core: true, role: "Local coder (no-think, d=3 candidate)",
+      id: "mellum2.1-instruct", slot: "08", core: true, role: "Dedicated fast local coder (no-think, d=3)",
       name: "Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.67, 4.12], ttft: [48.9, 218.1], essay: [218.2, 124.8], code: [258.0, 138.8],
@@ -496,8 +496,10 @@
       pp8k: [10243.0, 7132.9], dec8k: [181.9, 130.2],
       hf: "Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom"
     },
+
+    // === ARCHIVED / EXTENDED HISTORY (8 previous experiments, untouched on HF) ===
     {
-      id: "mellum2.1-thinking", slot: "08b", core: true, role: "Local coder (toggle <think> candidate)",
+      id: "mellum2.1-thinking", slot: "AR", core: false, archiveReason: "Instruct chosen for Slot 08 (258 vs 207 tok/s)",
       name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
@@ -505,8 +507,6 @@
       pp8k: [10193.5, 7265.0], dec8k: [174.8, 129.5],
       hf: "Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom"
     },
-
-    // === ARCHIVED / EXTENDED HISTORY (7 previous experiments, untouched on HF) ===
     {
       id: "qwen3-14b", slot: "AR", core: false, archiveReason: "Superseded by Hermes 4 14B & Qwen3.5 9B",
       name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
@@ -714,8 +714,8 @@
     el.innerHTML = "";
     const pool = visiblePool();
     $("checksTitle").textContent = state.includeArchived
-      ? `Active Model Checkboxes (All ${pool.length} · Core 8 + 7 Archived)`
-      : `Active Roster Checkboxes (Core 8 · incl. 08a/08b Mellum candidates)`;
+      ? `Active Model Checkboxes (All ${pool.length} · Core 8 + 8 Archived)`
+      : `Active Roster Checkboxes (Core 8)`;
     pool.forEach(m => {
       const lab = document.createElement("label");
       const matchesMeta = state.arches.has(m.arch) && state.quants.has(m.quant) && state.tiers.has(m.tier) &&
@@ -767,7 +767,7 @@
       state.includeArchived = false;
       state.checked = new Set(MODELS.filter(m => m.core && m.coding).map(m => m.id));
     } else if (name === "mellum") {
-      state.includeArchived = false;
+      state.includeArchived = true;
       state.checked = new Set(["mellum2.1-instruct", "mellum2.1-thinking"]);
     } else if (name === "highctx") {
       state.includeArchived = false;
@@ -799,7 +799,7 @@
     const medLoad = median(loadSp);
 
     kpi.innerHTML = [
-      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 8 + 7 Archived" : "Core 8 Roster (7 archived)" },
+      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 8 + 8 Archived" : "Core 8 Roster (8 archived)" },
       { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: "Loom vs llama.cpp ROCm" },
       { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
       { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },

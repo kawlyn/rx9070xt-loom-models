@@ -11,6 +11,11 @@
       "size": 98653248
     },
     {
+      "origin": "@checkpoint/mmproj-F16.gguf",
+      "sha256": "ddf46c21d7078e95338cfc22306b19b276a29a5ad089023449dd54d4b6170a51",
+      "size": 990372672
+    },
+    {
       "origin": "tokenizer.json",
       "sha256": "fad8ef1277f412fd6276f1fef8169f1c4b36dc3e1b784888c58ae458470900fd",
       "size": 15142283

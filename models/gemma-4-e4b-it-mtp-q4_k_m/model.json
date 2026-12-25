@@ -2,7 +2,7 @@
   "schema_version": 1,
   "model": {
     "id": "google/gemma-4-E4B-it",
-    "name": "Gemma 4 E4B-it MTP Q4_K_M (Loom, gfx1201-16gb / 8gb)"
+    "name": "Gemma 4 E4B-it MTP + Vision Q4_K_M (Loom, gfx1201-16gb / 8gb)"
   },
   "programs": {
     "source": {
@@ -16,17 +16,26 @@
         },
         "program/control.loom",
         "program/storage.loom",
-        "program/service.loom"
+        "program/service.loom",
+        "program/vision_prepare.loom",
+        "program/vision_control.loom"
       ],
       "libraries": [
-        "program/llm.loom"
+        "program/llm.loom",
+        "program/vision_stages.loom",
+        "program/vision_encoder.loom"
       ]
     }
   },
   "services": {
     "chat": {
       "kind": "text",
-      "version": 1
+      "version": 1,
+      "components": {
+        "image": {
+          "version": 1
+        }
+      }
     }
   },
   "variants": {
@@ -56,6 +65,15 @@
                   "path": "parameter/mtp-gemma-4-E4B-it.gguf",
                   "format": "gguf",
                   "origin": "@checkpoint/mtp-gemma-4-E4B-it.gguf"
+                }
+              ]
+            },
+            "vision": {
+              "files": [
+                {
+                  "path": "parameter/mmproj-F16.gguf",
+                  "format": "gguf",
+                  "origin": "@checkpoint/mmproj-F16.gguf"
                 }
               ]
             }

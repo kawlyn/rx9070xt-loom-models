@@ -1,3 +1,3 @@
-# Gemma 4 E4B-it MTP Q4_K_M (Loom, gfx1201-16gb / 8gb)
+# Gemma 4 E4B-it (`Q4_K_M` + MTP + Vision, `gfx1201-16gb` / `gfx1200-8gb`)
 
-Tuned for RX 9070 XT (`chat-16gb`: `ctx=32768, rows=4, pf=1024, d=3`) and 8 GB RX 9060 (`chat-8gb`: `ctx=8192, rows=1, pf=512, d=3`).
+Loom `hrx-loom v0.3.0` package for `unsloth/gemma-4-E4B-it-GGUF` with Q8_0 MTP (`d=3`), PLE streaming, and `gemma4v` vision (`mmproj-F16.gguf`).

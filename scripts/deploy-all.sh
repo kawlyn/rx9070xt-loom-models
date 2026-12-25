@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the RX 9070 XT Core 8 Loom roster (incl. both Slot 08 Mellum2.1 candidates) into Lemonade Server.
+# Deploy the RX 9070 XT Core 8 Loom roster into Lemonade Server (zero-flag ergonomics).
 set -euo pipefail
 
 sdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,8 +11,7 @@ for script in \
     deploy-qwen3.5-9b.sh \
     deploy-gemma4-e4b-mtp.sh \
     deploy-qwen3.5-4b.sh \
-    deploy-mellum2.1-instruct.sh \
-    deploy-mellum2.1-thinking.sh; do
+    deploy-mellum2.1-instruct.sh; do
     echo "==> Running $script"
     bash "$sdir/$script"
 done

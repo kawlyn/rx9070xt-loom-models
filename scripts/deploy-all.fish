@@ -1,5 +1,5 @@
 #!/usr/bin/env fish
-# Deploy the RX 9070 XT Core 8 Loom roster (incl. both Slot 08 Mellum2.1 candidates) into Lemonade Server.
+# Deploy the RX 9070 XT Core 8 Loom roster into Lemonade Server (zero-flag ergonomics).
 
 function deploy_all_loom_models
     set -l sdir (status dirname)
@@ -11,8 +11,7 @@ function deploy_all_loom_models
         deploy-qwen3.5-9b.fish \
         deploy-gemma4-e4b-mtp.fish \
         deploy-qwen3.5-4b.fish \
-        deploy-mellum2.1-instruct.fish \
-        deploy-mellum2.1-thinking.fish
+        deploy-mellum2.1-instruct.fish
         echo "==> Running $script"
         fish "$sdir/$script"
         or return 1

@@ -4,7 +4,7 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchma
 
 **[Interactive Benchmark Dashboard (Core 8 + Archived History Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
 
-> Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`. All earlier experimental Hugging Face repos remain live and untouched — see the [Archived Hugging Face Experiments](#archived-hugging-face-experiments) table below (and the collapsible drawer on the dashboard).
+> Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`. All 8 earlier experimental Hugging Face repos remain live and untouched — see the [Archived Hugging Face Experiments](#archived-hugging-face-experiments) table below (and the collapsible drawer on the dashboard).
 
 ---
 
@@ -27,14 +27,13 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchma
 | **03** | **Ministral 3 14B** | Mistral · Dense (`mistral3`) | `Q4_K_M` · 8.24 GB | `32,768 ctx · rows=4 · pf=1024` | Predictable fast non-thinking instruct | Verified |
 | **04** | **Hermes 4 14B** | Nous / Qwen3 · Dense ChatML | `Q4_K_M` · 9.00 GB | `27,648 ctx · rows=4 · pf=1024` | Low-refusal personal agent & hybrid `<think>` | Verified |
 | **05** | **Qwen3.5 9B** | Alibaba · Gated DeltaNet | `Q6_K` · 7.46 GB | `65,536 ctx · rows=4 · pf=1024` | High-precision `Q6_K` & 64K long-context docs | Verified |
-| **06** | **Gemma 4 E4B-it + MTP** | Google · PLE Streaming + MTP | `Q4_K_M` · 5.08 GB | `32,768 ctx · d=3` *(+`chat-8gb`: `8K`)* | Ultra-fast edge router & 8 GB crossover | Verified |
+| **06** | **Gemma 4 E4B-it + MTP + Vision** | Google · PLE Streaming + MTP + `gemma4v` | `Q4_K_M` · 6.07 GB *(incl. `mmproj`)* | `32,768 ctx · d=3` *(+`chat-8gb`: `8K`)* | Ultra-fast vision edge router & 8 GB crossover | **Verified · +Vision** |
 | **07** | **Qwen3.5 4B** | Alibaba · Pure `Q8_0` Hybrid | `Q8_0` · 4.48 GB | `65,536 ctx · rows=4` *(+`chat-8gb`: `32K`)* | Pure 8-bit precision & 8 GB 32K champ | Verified |
-| **08a** | **Mellum2.1-12B-A2.5B-Instruct** | JetBrains · 64-Exp MoE + MTP | `MXFP4_MOE` · 7.27 GB | `65,536 ctx · rows=4 · d=3` | Dedicated local coder (no-think, fastest) | Evaluating |
-| **08b** | **Mellum2.1-12B-A2.5B-Thinking** | JetBrains · 64-Exp MoE + MTP | `MXFP4_MOE` · 7.27 GB | `65,536 ctx · rows=4 · d=3` | Dedicated local coder (toggleable `<think>`) | Evaluating |
+| **08** | **Mellum2.1-12B-A2.5B-Instruct** | JetBrains · 64-Exp MoE + MTP | `MXFP4_MOE` · 7.27 GB | `65,536 ctx · rows=4 · d=3` | Dedicated fast local coder (no-think) | **Verified · Locked** |
 
-> **Slot 02 Vision Note (`Gemma 4 12B-it`):** Upstream `hrx-loom v0.3.0`'s `vision/add_vision.py` currently supports Gemma 4 vision **only** for `hidden in (1536, 2560)` (`E2B`/`E4B`), because the 12B/26B/31B Gemma 4 models require bidirectional (non-causal) attention over image tokens on sliding-window layers. Slot 02 stays text-only until upstream implements that mask; **Slot 06 (`Gemma 4 E4B-it`, `hidden=2560`)** *is* supported for causal vision projection.
+> **Vision Note (Slot 02 vs Slot 06):** Upstream `hrx-loom v0.3.0`'s `vision/add_vision.py` supports Gemma 4 vision **only** for `hidden in (1536, 2560)` (`E2B`/`E4B`), because 12B/26B/31B require bidirectional (non-causal) attention over image tokens on sliding-window layers. **Slot 02 (`Gemma 4 12B-it`)** stays text-only for now, while **Slot 06 (`Gemma 4 E4B-it`)** ships with full **`gemma4v` Vision (`mmproj-F16.gguf`)** verified on both `chat-16gb` (`0.74s`) and `chat-8gb` (`0.73s`).
 
-> **Slot 08 Note:** Both `Instruct` (**08a**) and `Thinking` (**08b**) Mellum2.1 builds passed 90/90 kernel tests and Lemonade E2E tests and are published on Hugging Face so you can compare them directly before locking one into Slot 08.
+> **Slot 08 Note:** Locked to **`Mellum2.1-12B-A2.5B-Instruct`** for peak non-reasoning coding speed (**258.0 tok/s** code decode vs `207.1 tok/s` for Thinking). The `Thinking` flavor remains live on Hugging Face in the Archived table below.
 
 ---
 
@@ -49,14 +48,13 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchma
 | **03** | **Ministral 3 14B (`Q4_K_M`)** | **2.03** vs 4.67 | **25.7** vs 46.5 | **66.1** vs 55.5 | **66.0** vs 55.7 | **3,904.5** vs 3,793.8\*\* | **61.4 / 3,905.3** vs 53.7 / 2,778.4 | **3,465.4** vs 2,516.1 | **55.6** vs 49.2 |
 | **04** | **Hermes 4 14B (`Q4_K_M`)** | **2.55** vs 64.1 | **35.0** vs 66.7 | **61.7** vs 50.7 | **61.3** vs 54.4 | **3,294.6** vs 2,229.2 | **57.1 / 3,593.7** vs 52.2 / 2,168.0 | **3,126.9** vs 2,139.7 | **49.6** vs 47.7 |
 | **05** | **Qwen3.5 9B (`Q6_K`)** | **2.54** vs 5.02 | **33.8** vs 185.4 | **74.2** vs 66.6 | **73.7** vs 68.1 | **5,884.5** vs 1,897.3 | **72.7 / 5,966.7** vs 67.2 / 2,129.8 | **5,705.3** vs 2,616.0 | **70.5** vs 65.6 |
-| **06** | **Gemma 4 E4B MTP (`d=3`)** | **3.66** vs 4.04 | **16.9** vs 177.7 | **198.7** vs 93.7 | **280.5** vs 147.7 | **8,469.3** vs 5,522.8 | **172.4 / 9,122.9** vs 83.4 / 6,024.9 | **8,500.2** vs 6,558.1 | **183.6** vs 93.1 |
+| **06** | **Gemma 4 E4B MTP + Vision (`d=3`)** | **3.66** vs 4.04 | **16.9** vs 177.7 | **198.7** vs 93.7 | **280.5** vs 147.7 | **8,469.3** vs 5,522.8 | **172.4 / 9,122.9** vs 83.4 / 6,024.9 | **8,500.2** vs 6,558.1 | **183.6** vs 93.1 |
 | **07** | **Qwen3.5 4B (`Q8_0`)** | **2.02** vs 3.61 | **16.5** vs 91.5 | **112.4** vs 81.8 | **111.5** vs 85.2 | **9,834.8** vs 4,484.3 | **109.3 / 10,066.0** vs 84.1 / 5,463.6 | **9,273.8** vs 6,413.4 | **104.4** vs 81.5 |
-| **08a** | **Mellum2.1 Instruct (`MXFP4_MOE`, `d=3`)**\*\*\* | **2.67** vs 4.12 | **48.9** vs 218.1 | **218.2** vs 124.8 | **258.0** vs 138.8 | **9,588.7** vs 4,820.3 | **180.5 / 10,018.2** vs 134.5 / 5,507.3 | **10,243.0** vs 7,132.9 | **181.9** vs 130.2 |
-| **08b** | **Mellum2.1 Thinking (`MXFP4_MOE`, `d=3`)**\*\*\* | **2.47** vs 3.70 | 49.0 vs 47.6 | **185.3** vs 125.8 | **207.1** vs 139.2 | **8,975.8** vs 5,638.8 | **154.1 / 10,019.5** vs 134.6 / 5,589.6 | **10,193.5** vs 7,265.0 | **174.8** vs 129.5 |
+| **08** | **Mellum2.1 Instruct (`MXFP4_MOE`, `d=3`)**\*\*\* | **2.67** vs 4.12 | **48.9** vs 218.1 | **218.2** vs 124.8 | **258.0** vs 138.8 | **9,588.7** vs 4,820.3 | **180.5 / 10,018.2** vs 134.5 / 5,507.3 | **10,243.0** vs 7,132.9 | **181.9** vs 130.2 |
 
 \* `gpt-oss-20b` benchmarked with `reasoning_effort=low`.
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3 (cached across `short`/`essay`/`code`); TTFT was `260.0 ms` (Loom) vs `408.0 ms` (`llama.cpp`).
-\*\*\* Both Mellum2.1 flavors compared against `llama.cpp` ROCm `b12973` non-MTP (`--thinking false` for Thinking). `Instruct` hits **258.0 tok/s** code decode (**+85.9%**) and **11,665 tok/s** 8k-dec prefill; `Thinking` adds toggleable reasoning while still hitting **207.1 tok/s** code decode (**+48.8%**).
+\*\*\* `Mellum2.1-12B-A2.5B-Instruct` compared against `llama.cpp` ROCm `b12973` non-MTP. Hits **258.0 tok/s** code decode (**+85.9%**) and **11,665 tok/s** 8k-dec prefill.
 
 Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
 
@@ -75,7 +73,6 @@ lemonade pull Kawlyn/qwen3.5-9b-q6_k-loom
 lemonade pull Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom
 lemonade pull Kawlyn/qwen3.5-4b-q8_0-loom
 lemonade pull Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom
-lemonade pull Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom
 ```
 
 | Slot | Model | Hugging Face Loom Card |
@@ -85,10 +82,9 @@ lemonade pull Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom
 | **03** | **Ministral 3 14B** | [Kawlyn/ministral-3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q4_k_m-loom) |
 | **04** | **Hermes 4 14B** | [Kawlyn/hermes-4-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/hermes-4-14b-q4_k_m-loom) |
 | **05** | **Qwen3.5 9B (`Q6_K`)** | [Kawlyn/qwen3.5-9b-q6_k-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-q6_k-loom) |
-| **06** | **Gemma 4 E4B-it + MTP** *(8 GB ready)* | [Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom) |
+| **06** | **Gemma 4 E4B-it + MTP + Vision** *(8 GB ready)* | [Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom) |
 | **07** | **Qwen3.5 4B (`Q8_0`)** *(8 GB ready)* | [Kawlyn/qwen3.5-4b-q8_0-loom](https://huggingface.co/Kawlyn/qwen3.5-4b-q8_0-loom) |
-| **08a** | **Mellum2.1-12B-A2.5B-Instruct** | [Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom) |
-| **08b** | **Mellum2.1-12B-A2.5B-Thinking** | [Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom) |
+| **08** | **Mellum2.1-12B-A2.5B-Instruct** | [Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom) |
 
 **Or deploy locally from this repo — Fish (zero-flag ergonomics):**
 
@@ -101,9 +97,8 @@ lemonade pull Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom
 ./scripts/deploy-gemma4-e4b-mtp.fish
 ./scripts/deploy-qwen3.5-4b.fish
 ./scripts/deploy-mellum2.1-instruct.fish
-./scripts/deploy-mellum2.1-thinking.fish
 
-# Or deploy the entire Core roster
+# Or deploy all 8 Core models
 ./scripts/deploy-all.fish
 ```
 
@@ -118,9 +113,8 @@ lemonade pull Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom
 ./scripts/deploy-gemma4-e4b-mtp.sh
 ./scripts/deploy-qwen3.5-4b.sh
 ./scripts/deploy-mellum2.1-instruct.sh
-./scripts/deploy-mellum2.1-thinking.sh
 
-# Or deploy the entire Core roster
+# Or deploy all 8 Core models
 ./scripts/deploy-all.sh
 ```
 
@@ -169,9 +163,9 @@ hf download unsloth/Qwen3.5-9B-GGUF \
   --revision 3885219b6810b007914f3a7950a8d1b469d598a5 \
   --local-dir models/qwen3.5-9b-q6_k/parameter
 
-# 06: Gemma 4 E4B-it + Q8_0 MTP (5.08 GB)
+# 06: Gemma 4 E4B-it + Q8_0 MTP + Vision mmproj (6.07 GB)
 hf download unsloth/gemma-4-E4B-it-GGUF \
-  gemma-4-E4B-it-Q4_K_M.gguf mtp-gemma-4-E4B-it.gguf \
+  gemma-4-E4B-it-Q4_K_M.gguf mtp-gemma-4-E4B-it.gguf mmproj-F16.gguf \
   --revision bfc15c382204943c3a8fff0c750b94ae2364d7a3 \
   --local-dir models/gemma-4-e4b-it-mtp-q4_k_m/parameter
 
@@ -181,7 +175,7 @@ hf download unsloth/Qwen3.5-4B-GGUF \
   --revision e87f176479d0855a907a41277aca2f8ee7a09523 \
   --local-dir models/qwen3.5-4b-q8_0/parameter
 
-# 08a: Mellum2.1-12B-A2.5B-Instruct MTP-MXFP4_MOE (7.27 GB)
+# 08: Mellum2.1-12B-A2.5B-Instruct MTP-MXFP4_MOE (7.27 GB)
 hf download JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF \
   mtp/Mellum2.1-12B-A2.5B-Instruct-MTP-MXFP4_MOE.gguf \
   --revision a7b59537ac5f9405d641b1dbef6ba3a6ba8c0ab1 \
@@ -189,15 +183,6 @@ hf download JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF \
 mv models/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp/parameter/mtp/Mellum2.1-12B-A2.5B-Instruct-MTP-MXFP4_MOE.gguf \
    models/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp/parameter/
 rmdir models/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp/parameter/mtp
-
-# 08b: Mellum2.1-12B-A2.5B-Thinking MTP-MXFP4_MOE (7.27 GB)
-hf download JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF \
-  mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-MXFP4_MOE.gguf \
-  --revision 42f68c5f53975b7b88bd6dca61161ae88dc3c149 \
-  --local-dir models/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp/parameter
-mv models/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp/parameter/mtp/Mellum2.1-12B-A2.5B-Thinking-MTP-MXFP4_MOE.gguf \
-   models/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp/parameter/
-rmdir models/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp/parameter/mtp
 ```
 
 ### 3. Pin the RX 9070 XT and launch `loom-serve`
@@ -222,19 +207,19 @@ loom-serve \
 | **03** | `models/ministral-3-14b-q4_k_m` | `mistralai/Ministral-3-14B-Instruct-2512` | No thinking mode |
 | **04** | `models/hermes-4-14b-q4_k_m` | `NousResearch/Hermes-4-14B` | ChatML; hybrid `<think>` |
 | **05** | `models/qwen3.5-9b-q6_k` | `Qwen/Qwen3.5-9B` | `"chat_template_kwargs": {"enable_thinking": false}` |
-| **06** | `models/gemma-4-e4b-it-mtp-q4_k_m` | `google/gemma-4-E4B-it` | `chat-8gb` verified (`--memory_bytes=7500000000`) |
+| **06** | `models/gemma-4-e4b-it-mtp-q4_k_m` | `google/gemma-4-E4B-it` | **+Vision**; `chat-8gb` verified (`--memory_bytes=7500000000`) |
 | **07** | `models/qwen3.5-4b-q8_0` | `Qwen/Qwen3.5-4B` | `chat-8gb` verified (`--memory_bytes=7500000000`) |
-| **08a** | `models/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp` | `JetBrains/Mellum2.1-12B-A2.5B-Instruct` | `thinking=never`; Hermes tool calling |
-| **08b** | `models/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp` | `JetBrains/Mellum2.1-12B-A2.5B-Thinking` | `thinking=toggle` (default on) |
+| **08** | `models/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp` | `JetBrains/Mellum2.1-12B-A2.5B-Instruct` | `thinking=never`; Hermes tool calling |
 
 ---
 
 ## Archived Hugging Face Experiments
 
-These 7 earlier ports were pruned from this repository's active Core 8 roster to keep maintenance focused as Loom evolves. **All 7 remain published and untouched on Hugging Face**, and their full benchmark numbers stay one click away inside the dashboard's **Archived / Extended History** drawer.
+These 8 earlier ports were pruned from this repository's active Core 8 roster to keep maintenance focused as Loom evolves. **All 8 remain published and untouched on Hugging Face**, and their full benchmark numbers stay one click away inside the dashboard's **Archived / Extended History** drawer.
 
 | Model | Quant / Size | Why Archived | Hugging Face Repo |
 | :--- | :--- | :--- | :--- |
+| **Mellum2.1-12B-A2.5B-Thinking** | `MXFP4_MOE` · 7.27 GB | Instruct chosen for Slot 08 (**258 vs 207 tok/s**) | [Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom) |
 | **Qwen3-14B** | `Q4_K_M` · 9.00 GB | Superseded by Hermes 4 14B & Qwen3.5 9B (`Q6_K`) | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
 | **Ministral 3 14B (`Q6_K`)** | `Q6_K` · 11.09 GB | Half the ctx (16K vs 32K) & slower than `Q4_K_M` | [Kawlyn/ministral-3-14b-q6_k-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q6_k-loom) |
 | **Devstral Small 2 24B (`Q3_K_M`)** | `Q3_K_M` · 11.47 GB | Hits non-RDNA4 `q3_k` fallback matvec | [Kawlyn/devstral-small-2-24b-q3_k_m-loom](https://huggingface.co/Kawlyn/devstral-small-2-24b-q3_k_m-loom) |
