@@ -2,7 +2,8 @@
 <!--
   =============================================================================
   Teaching File: docs/index.html
-  Purpose: Self-contained interactive benchmark dashboard for RX 9070 XT Loom.
+  Purpose: Self-contained interactive benchmark dashboard for Lemonade Server
+           running multiple backends on off-the-shelf RX 9070 XT gaming hardware.
            Zero build tools or frameworks needed — just HTML, CSS, SVG, and JS.
   How this page is organized:
     1. <style>  : Theme colors (Christmas red/white & Tealdeer teal/blue),
@@ -22,7 +23,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RX 9070 XT (gfx1201, 16 GB) — Loom Core 8 Benchmark Explorer</title>
+<title>Lemonade Server on RX 9070 XT (16 GB) — Multi-Backend Benchmark Explorer</title>
 <style>
   /* Default dark theme color variables ('Tealdeer' — CachyOS teal and blue). */
   :root {
@@ -408,14 +409,14 @@
   <!-- Page Header: title, runtime baseline, GitHub link, and dark/light switch -->
   <header>
     <div class="title-block">
-      <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
+      <h1><span class="badge-amd">RX 9070 XT · 16 GB</span> Lemonade Multi-Backend Benchmark Explorer</h1>
       <p class="subtitle">
-        Curated <strong>Core 8 Roster</strong> comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm</strong> &amp; <strong>Vulkan b12973</strong> (Mesa RADV), with <strong>Gemma 4 E4B Vision</strong> and 8 earlier experiments preserved in the drawer below.
+        Running the curated Core 8 roster with <strong>Lemonade Server</strong> on off-the-shelf AMD gaming hardware — comparing <strong>Loom v0.3.0</strong>, <strong>llama.cpp ROCm</strong>, and <strong>llama.cpp Vulkan b12973</strong> (Mesa RADV), with 8 earlier experiments in the drawer below.
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
     <div class="header-actions">
-      <a class="btn" data-tip="Open the GitHub repository with model bundles, benchmarks, and scripts." href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn" data-tip="Open the GitHub repository with Lemonade bundles, multi-backend benchmarks, and scripts." href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
       <button class="btn" id="themeBtn" type="button" data-tip="Switch between dark background and light background.">Light Mode</button>
     </div>
   </header>
@@ -614,7 +615,7 @@
 
   <section class="card">
     <div class="card-head">
-      <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
+      <h2>Detailed Results Table (Lemonade Backends: Loom vs ROCm &amp; Vulkan)</h2>
       <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Essay Decode · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button" data-tip="Show or hide extra v2 columns (N=4, ITL p95, tok/s/W, NIAH, Usability).">Show v2 columns</button></div>
     </div>
     <div class="table-wrap">

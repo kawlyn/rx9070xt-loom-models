@@ -1,10 +1,10 @@
-# RX 9070 XT (`gfx1201`, 16 GB) — Loom Models (Core 8 Roster)
+# Lemonade Server on RX 9070 XT (16 GB) — Multi-Backend Model Benchmarks
 
-Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, and **3-way benchmarks** vs **`llama.cpp` ROCm `b12973`** and **`llama.cpp` Vulkan `b12973` (Mesa RADV)** tuned for the **AMD Radeon RX 9070 XT (`gfx1201`, 16 GB VRAM)** — plus verified `chat-8gb` presets on `Gemma 4 E4B-it` and `Qwen3.5 4B` for 8 GB RDNA4 cards (e.g. RX 9060).
+Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 9070 XT**, `gfx1201`, 16 GB VRAM — plus verified `chat-8gb` presets on `Gemma 4 E4B-it` and `Qwen3.5 4B` for 8 GB RX 9060 cards) to run a curated Core 8 roster across three backends: **Loom (`hrx-loom v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`llama.cpp` Vulkan (`b12973`, Mesa RADV)**.
 
-**[Interactive 3-Way Benchmark Dashboard (Core 8 + v2 Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+**[Interactive Multi-Backend Dashboard (Core 8 + v2 Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
 
-[![RX 9070 XT Core 8 Code Decode Throughput — Loom vs ROCm vs Vulkan](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
+[![Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
 
 > Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`. All 8 earlier experimental Hugging Face repos remain live and untouched — see the [Archived Hugging Face Experiments](#archived-hugging-face-experiments) table below (and the collapsible drawer on the dashboard).
 
@@ -14,14 +14,14 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, and **3
 
 - **GPU:** AMD Radeon RX 9070 XT (`gfx1201`, Navi 48, 64 CUs, 15.92 GiB VRAM)
 - **Host:** CachyOS Linux (`7.3.10-1-cachyos`), AMD Ryzen 7 255 w/ Radeon 780M iGPU (`gfx1103`), 29.15 GB RAM
-- **Loom Runtime:** `hrx-loom 0.3.0` (commit `e2c41a720363911c04606ce0f4417e2d55630352`)
-- **Lemonade Server:** `lemonade-server 2026.51.5` (`loom:hrx v0.3.0` backend)
-- **Baseline 1 (`ROCm`):** `llama.cpp` ROCm `b12973` (commit `59b716523`, TheRock `10.2.0` `gfx1201` runtime)
-- **Baseline 2 (`Vulkan`):** `llama.cpp` Vulkan `b12973` (commit `59b716523`, Mesa `26.3.2-arch3.3` RADV `GFX1201`, implicit layers disabled)
+- **Lemonade Server:** `lemonade-server 2026.51.5` (unified model server & multi-backend launcher)
+- **Backend 1 (`Loom`):** `hrx-loom 0.3.0` (commit `e2c41a720363911c04606ce0f4417e2d55630352`)
+- **Backend 2 (`ROCm`):** `llama.cpp` ROCm `b12973` (commit `59b716523`, TheRock `10.2.0` `gfx1201` runtime)
+- **Backend 3 (`Vulkan`):** `llama.cpp` Vulkan `b12973` (commit `59b716523`, Mesa `26.3.2-arch3.3` RADV `GFX1201`, implicit layers disabled)
 
 ---
 
-## Core 8 Roster (`gfx1201`, 16 GB VRAM)
+## Core 8 Roster (Lemonade Server · 16 GB VRAM)
 
 | Model | Family & Architecture | Quant / Size | Verified `chat-16gb` | Role | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -40,7 +40,7 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, and **3
 
 ---
 
-## 3-Way Core Speed (Loom / `ROCm` / `Vulkan` `b12973`)
+## 3-Way Backend Speed (Loom / `ROCm` / `Vulkan` `b12973`)
 
 > Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
 
@@ -61,7 +61,7 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, and **3
 
 ---
 
-## Serving, Integrity & Efficiency (3-Way v2 Suite)
+## Serving, Integrity & Efficiency Across Backends
 
 Format: **Loom / ROCm / Vulkan** (where applicable), measured with `amdgpu` sysfs power/VRAM polling:
 
@@ -84,7 +84,7 @@ Format: **Loom / ROCm / Vulkan** (where applicable), measured with `amdgpu` sysf
 
 ---
 
-## Quick Start: Lemonade Server (Hugging Face Pull)
+## Quick Start: Pull Models into Lemonade Server
 
 ```bash
 lemonade pull Kawlyn/gpt-oss-20b-q4_k_m-loom
@@ -97,7 +97,7 @@ lemonade pull Kawlyn/qwen3.5-4b-q8_0-loom
 lemonade pull Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom
 ```
 
-| Model | Hugging Face Loom Card |
+| Model | Hugging Face Bundle |
 | :--- | :--- |
 | **gpt-oss-20b** | [Kawlyn/gpt-oss-20b-q4_k_m-loom](https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom) |
 | **Gemma 4 12B-it + MTP** | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |

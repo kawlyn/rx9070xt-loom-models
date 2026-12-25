@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="622" viewBox="0 0 920 622" role="img" aria-label="RX 9070 XT Core 8 Code Decode Throughput: Loom vs llama.cpp">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="622" viewBox="0 0 920 622" role="img" aria-label="Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)">
 <defs>
   <linearGradient id="loomGrad" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#00b894"/>
@@ -13,8 +13,8 @@
 <rect x="1" y="1" width="918" height="620" rx="15" fill="none" stroke="#203647" stroke-width="1.5"/>
 <rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>
 <text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>
-<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">RX 9070 XT Core 8 — Code Decode Throughput (tok/s)</text>
-<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">hrx-loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 · Mesa 26.3.2 RADV · sorted by Loom code tok/s</text>
+<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">Lemonade Backends on RX 9070 XT — Code Decode (tok/s)</text>
+<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Off-the-shelf 16 GB gaming GPU · Loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 (Mesa 26.3.2 RADV)</text>
 <rect x="530" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>
 <text x="548" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>
 <rect x="644" y="72" width="12" height="10" rx="3" fill="#547084"/>

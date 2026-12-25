@@ -84,7 +84,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         return left + (v / max_val) * inner_w
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="RX 9070 XT Core 8 Code Decode Throughput: Loom vs llama.cpp">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)">',
         '<defs>',
         '  <linearGradient id="loomGrad" x1="0" y1="0" x2="1" y2="0">',
         '    <stop offset="0%" stop-color="#00b894"/>',
@@ -99,8 +99,8 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="#203647" stroke-width="1.5"/>',
         f'<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
         '<text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>',
-        '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">RX 9070 XT Core 8 — Code Decode Throughput (tok/s)</text>',
-        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">hrx-loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 · Mesa 26.3.2 RADV · sorted by Loom code tok/s</text>',
+        '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">Lemonade Backends on RX 9070 XT — Code Decode (tok/s)</text>',
+        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Off-the-shelf 16 GB gaming GPU · Loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 (Mesa 26.3.2 RADV)</text>',
         # Legend top-right (3-way when Vulkan results are present)
         f'<rect x="{W-390 if has_vk else W-262}" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
         f'<text x="{W-372 if has_vk else W-244}" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
