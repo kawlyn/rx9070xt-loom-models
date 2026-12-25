@@ -19,7 +19,15 @@
         "content_ttft_ms": 35.0,
         "total_s": 0.05,
         "tok_s": 61.7,
-        "pp_tok_s": 971.6
+        "pp_tok_s": 971.6,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
       },
       "essay": {
         "pt": 41,
@@ -28,7 +36,15 @@
         "content_ttft_ms": 35.6,
         "total_s": 4.17,
         "tok_s": 61.7,
-        "pp_tok_s": 1151.3
+        "pp_tok_s": 1151.3,
+        "itl_ms": {
+          "p50": 16.08,
+          "p95": 17.23,
+          "p99": 18.72,
+          "mean": 16.23,
+          "samples": 255,
+          "norm_tok_mean_ms": 16.23
+        }
       },
       "code": {
         "pt": 47,
@@ -37,7 +53,15 @@
         "content_ttft_ms": 35.5,
         "total_s": 4.19,
         "tok_s": 61.3,
-        "pp_tok_s": 1325.3
+        "pp_tok_s": 1325.3,
+        "itl_ms": {
+          "p50": 16.1,
+          "p95": 32.39,
+          "p99": 48.12,
+          "mean": 18.32,
+          "samples": 224,
+          "norm_tok_mean_ms": 16.09
+        }
       },
       "1k_pp": {
         "pt": 1034,
@@ -46,7 +70,15 @@
         "content_ttft_ms": 313.8,
         "total_s": 1.06,
         "tok_s": 59.9,
-        "pp_tok_s": 3294.6
+        "pp_tok_s": 3294.6,
+        "itl_ms": {
+          "p50": 16.51,
+          "p95": 16.75,
+          "p99": 17.2,
+          "mean": 16.54,
+          "samples": 44,
+          "norm_tok_mean_ms": 16.17
+        }
       },
       "2k_dec": {
         "pt": 2045,
@@ -55,7 +87,15 @@
         "content_ttft_ms": 569.1,
         "total_s": 4.54,
         "tok_s": 57.1,
-        "pp_tok_s": 3593.7
+        "pp_tok_s": 3593.7,
+        "itl_ms": {
+          "p50": 17.31,
+          "p95": 17.82,
+          "p99": 19.16,
+          "mean": 17.39,
+          "samples": 226,
+          "norm_tok_mean_ms": 17.32
+        }
       },
       "8k_pp": {
         "pt": 8034,
@@ -64,7 +104,15 @@
         "content_ttft_ms": 2569.3,
         "total_s": 3.0,
         "tok_s": 51.0,
-        "pp_tok_s": 3126.9
+        "pp_tok_s": 3126.9,
+        "itl_ms": {
+          "p50": 19.15,
+          "p95": 19.33,
+          "p99": 19.46,
+          "mean": 19.15,
+          "samples": 21,
+          "norm_tok_mean_ms": 18.28
+        }
       },
       "8k_dec": {
         "pt": 8047,
@@ -73,7 +121,15 @@
         "content_ttft_ms": 2305.1,
         "total_s": 7.45,
         "tok_s": 49.6,
-        "pp_tok_s": 3490.9
+        "pp_tok_s": 3490.9,
+        "itl_ms": {
+          "p50": 19.12,
+          "p95": 19.48,
+          "p99": 19.78,
+          "mean": 19.3,
+          "samples": 253,
+          "norm_tok_mean_ms": 19.15
+        }
       }
     },
     "outputs": {
@@ -84,6 +140,263 @@
       "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism that helps prevent network congestion by adjusting the rate at which data is sent over a network connection. When a sender transmits data, it waits for an acknowledgment (ACK) from the receiver. If the ACK is received within a certain time frame, the sender assumes the data was successfully transmitted and increases the amount of data it sends in the next transmission. This is known as the slow start phase.\n\nAs the sender continues to receive ACKs, it gradually increases the amount of data it sends, up to a maximum limit called the congestion window. If the sender does not receive an ACK within the expected time frame, it assumes that the data was lost due to network congestion and reduces the amount of data it sends in the next transmission. This is known as the congestion avoidance phase.\n\nIf the network congestion persists, the sender may enter the fast retransmit and fast recovery phases, where it quickly retransmits lost data and adjusts the congestion window accordingly. By dynamically adjusting the amount of data sent based on network conditions, TCP congestion control helps prevent network congestion and ensures efficient data transmission.",
       "8k_pp": "A harbor is a sheltered area of water where ships can dock, unload, and seek protection from storms.",
       "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, which provides secure communication over a network. The TLS handshake is the process by which a client and server establish a secure connection and agree on the cryptographic parameters to be used for the session. Here's a step-by-step explanation of how TLS 1.3 handshakes work:\n\n1. ClientHello: The client initiates the handshake by sending a ClientHello message to the server. This message includes the TLS version the client supports, a list of cipher suites it supports, and a random value (ClientRandom).\n\n2. ServerHello: The server responds with a ServerHello message, which includes the TLS version it will use, the selected cipher suite, and a random value (ServerRandom). The server also sends its digital certificate, which contains its public key and identity information.\n\n3. ServerKeyExchange (optional): If the selected cipher suite requires it, the server sends a ServerKeyExchange message containing additional key exchange parameters.\n\n4. CertificateRequest (optional): If the server requires client authentication, it sends a CertificateRequest message, specifying the types of certificates it accepts.\n\n5. ServerHelloDone: The server sends a ServerHelloDone message, indicating that it has finished sending its messages.\n\n6"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 17.15,
+        "p95_ms": 32.39,
+        "p99_ms": 48.12,
+        "norm_tok_mean_ms": 17.2
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 55.0,
+        "decode_avg_w": 294.0,
+        "decode_peak_w": 363.0,
+        "prefill_avg_w": 297.1,
+        "tok_per_watt": 0.198,
+        "j_per_tok": 5.039,
+        "peak_vram_gib": 13.59,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8076,
+        "cold_ttft_ms": 2588.9,
+        "warm_ttft_ms": 2319.7,
+        "speedup_x": 1.12,
+        "cached_tokens_reported": 1024,
+        "cache_hit": false
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "lengths": [
+          8192,
+          26624
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 8192,
+            "depth": 0.1,
+            "pt": 8410,
+            "pass": true,
+            "total_ms": 2849.4,
+            "expected": "711337",
+            "reply": "711337"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.5,
+            "pt": 8412,
+            "pass": true,
+            "total_ms": 2839.5,
+            "expected": "549759",
+            "reply": "549759"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.9,
+            "pt": 8367,
+            "pass": true,
+            "total_ms": 2846.5,
+            "expected": "333211",
+            "reply": "333211"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.1,
+            "pt": 26256,
+            "pass": true,
+            "total_ms": 12095.0,
+            "expected": "774783",
+            "reply": "774783"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.5,
+            "pt": 26231,
+            "pass": true,
+            "total_ms": 12124.6,
+            "expected": "832722",
+            "reply": "832722"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.9,
+            "pt": 26239,
+            "pass": true,
+            "total_ms": 12104.6,
+            "expected": "555190",
+            "reply": "555190"
+          }
+        ]
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "loom-serve omits HTTP logprobs (device-side sampling; logits readback requires libloom_text_embed)",
+        "greedy_match_pct": 89.2,
+        "greedy_exact": "5/8"
+      },
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\":\"high\",\"category\":\"storage\",\"confidence\":0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_29_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"un"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_30_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\""
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_31_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "words=30"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage helps developers by reducing the time it takes to compile and run t"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A BEVERAGES MADE FROM ROASTED COFFEE BEANS."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the rain falls gently on the earth."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial for protecting against data loss, ensuring business"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, Ruby"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 44.0,
+          "per_user_tok_s": 57.9,
+          "ttft_p50_ms": 562.2,
+          "ttft_p95_ms": 562.2,
+          "wall_s": 2.27,
+          "total_ct": 100,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 77.9,
+          "per_user_tok_s": 54.2,
+          "ttft_p50_ms": 430.95,
+          "ttft_p95_ms": 531.62,
+          "wall_s": 3.34,
+          "total_ct": 260,
+          "scaling_eff": 0.89
+        },
+        "4": {
+          "agg_tok_s": 142.5,
+          "per_user_tok_s": 46.7,
+          "ttft_p50_ms": 742.2,
+          "ttft_p95_ms": 973.24,
+          "wall_s": 4.07,
+          "total_ct": 580,
+          "scaling_eff": 0.81
+        }
+      }
     }
   },
   "llamacpp": {
@@ -101,7 +414,15 @@
         "content_ttft_ms": 66.7,
         "total_s": 0.1,
         "tok_s": 31.9,
-        "pp_tok_s": 509.5
+        "pp_tok_s": 509.5,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
       },
       "essay": {
         "pt": 41,
@@ -110,7 +431,15 @@
         "content_ttft_ms": 144.4,
         "total_s": 5.17,
         "tok_s": 50.7,
-        "pp_tok_s": 284.0
+        "pp_tok_s": 284.0,
+        "itl_ms": {
+          "p50": 18.16,
+          "p95": 19.86,
+          "p99": 24.32,
+          "mean": 18.43,
+          "samples": 255,
+          "norm_tok_mean_ms": 18.43
+        }
       },
       "code": {
         "pt": 47,
@@ -119,7 +448,15 @@
         "content_ttft_ms": 94.5,
         "total_s": 4.78,
         "tok_s": 54.4,
-        "pp_tok_s": 497.4
+        "pp_tok_s": 497.4,
+        "itl_ms": {
+          "p50": 18.1,
+          "p95": 18.35,
+          "p99": 19.08,
+          "mean": 18.14,
+          "samples": 255,
+          "norm_tok_mean_ms": 18.14
+        }
       },
       "1k_pp": {
         "pt": 1034,
@@ -128,7 +465,15 @@
         "content_ttft_ms": 463.9,
         "total_s": 1.03,
         "tok_s": 52.9,
-        "pp_tok_s": 2229.2
+        "pp_tok_s": 2229.2,
+        "itl_ms": {
+          "p50": 18.61,
+          "p95": 19.24,
+          "p99": 20.43,
+          "mean": 18.72,
+          "samples": 29,
+          "norm_tok_mean_ms": 18.1
+        }
       },
       "2k_dec": {
         "pt": 2045,
@@ -137,7 +482,15 @@
         "content_ttft_ms": 943.3,
         "total_s": 4.82,
         "tok_s": 52.2,
-        "pp_tok_s": 2168.0
+        "pp_tok_s": 2168.0,
+        "itl_ms": {
+          "p50": 18.94,
+          "p95": 19.14,
+          "p99": 19.88,
+          "mean": 18.96,
+          "samples": 201,
+          "norm_tok_mean_ms": 18.87
+        }
       },
       "8k_pp": {
         "pt": 8034,
@@ -146,7 +499,15 @@
         "content_ttft_ms": 3754.7,
         "total_s": 4.18,
         "tok_s": 47.1,
-        "pp_tok_s": 2139.7
+        "pp_tok_s": 2139.7,
+        "itl_ms": {
+          "p50": 20.86,
+          "p95": 21.75,
+          "p99": 22.56,
+          "mean": 20.99,
+          "samples": 19,
+          "norm_tok_mean_ms": 19.94
+        }
       },
       "8k_dec": {
         "pt": 8047,
@@ -155,7 +516,15 @@
         "content_ttft_ms": 4179.1,
         "total_s": 9.52,
         "tok_s": 47.7,
-        "pp_tok_s": 1925.5
+        "pp_tok_s": 1925.5,
+        "itl_ms": {
+          "p50": 20.89,
+          "p95": 21.54,
+          "p99": 24.39,
+          "mean": 21.03,
+          "samples": 255,
+          "norm_tok_mean_ms": 21.03
+        }
       }
     },
     "outputs": {
@@ -166,6 +535,71 @@
       "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism that helps prevent network congestion by adjusting the amount of data sent over a network connection. When a sender transmits data, it waits for an acknowledgment (ACK) from the receiver. If the sender does not receive an ACK within a certain time frame, it assumes that the data has been lost or delayed due to network congestion. In response, the sender reduces its transmission rate to alleviate the congestion. This process is known as congestion avoidance.\n\nAs the sender continues to receive ACKs, it gradually increases its transmission rate, a process called slow start. However, if the sender detects packet loss, it reduces its transmission rate again, entering the congestion avoidance phase. This cycle of increasing and decreasing the transmission rate helps maintain a balance between maximizing throughput and minimizing network congestion.\n\nTCP congestion control algorithms, such as the Additive Increase Multiplicative Decrease (AIMD) algorithm, are designed to adapt to changing network conditions and ensure efficient data transmission while preventing network overload.",
       "8k_pp": "A harbor is a sheltered area of water where ships can dock and be protected from rough seas.",
       "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, which provides secure communication over a network. The TLS handshake is the process by which a client and server establish a secure connection and agree on the cryptographic parameters to be used for the session. Here's a step-by-step explanation of how TLS 1.3 handshakes work:\n\n1. ClientHello: The client initiates the handshake by sending a ClientHello message to the server. This message includes the TLS version the client supports, a list of cipher suites it supports, and a random value (client_random) that will be used in the key exchange.\n\n2. ServerHello: The server responds with a ServerHello message, which includes the TLS version it will use, the selected cipher suite, and a random value (server_random) that will be used in the key exchange.\n\n3. Server Certificate: The server sends its digital certificate to the client. The certificate contains the server's public key and is signed by a trusted certificate authority (CA).\n\n4. ServerKeyExchange (optional): If the selected cipher suite requires it, the server sends a ServerKeyExchange message containing additional key exchange parameters.\n\n5. CertificateRequest (optional): If the server requires client authentication, it sends a CertificateRequest"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 19.02,
+        "p95_ms": 21.54,
+        "p99_ms": 24.39,
+        "norm_tok_mean_ms": 19.12
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 95.0,
+        "decode_avg_w": 287.7,
+        "decode_peak_w": 353.0,
+        "prefill_avg_w": 293.4,
+        "tok_per_watt": 0.182,
+        "j_per_tok": 5.49,
+        "peak_vram_gib": 14.49,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8076,
+        "cold_ttft_ms": 5102.5,
+        "warm_ttft_ms": 56.4,
+        "speedup_x": 90.47,
+        "cached_tokens_reported": 8053,
+        "cache_hit": true
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "llama-server did not return echo token_logprobs"
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 39.3,
+          "per_user_tok_s": 52.4,
+          "ttft_p50_ms": 1023.2,
+          "ttft_p95_ms": 1023.2,
+          "wall_s": 4.07,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 65.8,
+          "per_user_tok_s": 48.6,
+          "ttft_p50_ms": 830.4,
+          "ttft_p95_ms": 830.76,
+          "wall_s": 4.06,
+          "total_ct": 267,
+          "scaling_eff": 0.84
+        },
+        "4": {
+          "agg_tok_s": 97.5,
+          "per_user_tok_s": 33.7,
+          "ttft_p50_ms": 1091.6,
+          "ttft_p95_ms": 1092.86,
+          "wall_s": 6.05,
+          "total_ct": 590,
+          "scaling_eff": 0.62
+        }
+      }
     }
   }
 }

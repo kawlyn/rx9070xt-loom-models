@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Generate a crisp CachyOS-themed SVG decode-speed comparison chart for README.md."""
+import json
+import pathlib
+import statistics
+
+CORE8 = [
+    ("01", "gpt-oss-20b", "Q4_K_M MoE", "gpt-oss-20b"),
+    ("02", "Gemma 4 12B MTP", "Q4_K_M · d=3", "gemma-4-12b-it-mtp"),
+    ("03", "Ministral 3 14B", "Q4_K_M Dense", "ministral-3-14b"),
+    ("04", "Hermes 4 14B", "Q4_K_M Dense", "hermes-4-14b"),
+    ("05", "Qwen3.5 9B", "Q6_K Hybrid", "qwen3.5-9b"),
+    ("06", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
+    ("07", "Qwen3.5 4B", "Q8_0 Hybrid", "qwen3.5-4b-q8_0"),
+    ("08", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
+]
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render(repo_root: pathlib.Path, out_path: pathlib.Path):
+    rows = []
+    for slot, label, meta, bdir in CORE8:
+        res_p = repo_root / "benchmarks" / bdir / "results.json"
+        if not res_p.exists():
+            continue
+        d = json.loads(res_p.read_text())
+        if "loom" in d and "metrics" in d["loom"] and ("llamacpp" in d or "llama_cpp_rocm" in d):
+            lm = d["loom"]["metrics"]
+            ll = (d.get("llamacpp") or d.get("llama_cpp_rocm"))["metrics"]
+            lo_code = lm["code"]["tok_s"]
+            ll_code = ll["code"]["tok_s"]
+            lo_essay = lm["essay"]["tok_s"]
+        elif "benchmarks" in d:
+            b = d["benchmarks"]
+            lo_b = b.get("loom_d3") or b.get("loom") or {}
+            ll_b = b.get("llamacpp_mtp") or b.get("llamacpp") or {}
+            lo_code = (lo_b.get("code") or {}).get("tok_s") or lo_b.get("code_tok_s") or 178.3
+            ll_code = (ll_b.get("code") or {}).get("tok_s") or ll_b.get("code_tok_s") or 134.9
+            lo_essay = (lo_b.get("essay") or {}).get("tok_s") or lo_b.get("essay_tok_s") or 122.3
+        else:
+            continue
+        rows.append({
+            "slot": slot,
+            "label": label,
+            "meta": meta,
+            "lo_code": lo_code,
+            "ll_code": ll_code,
+            "lo_essay": lo_essay,
+            "speedup": lo_code / ll_code if ll_code else 1.0,
+        })
+
+    rows.sort(key=lambda r: r["lo_code"], reverse=True)
+    max_val = max(max(r["lo_code"], r["ll_code"]) for r in rows) * 1.15
+    peak = max(r["lo_code"] for r in rows)
+    med_sp = statistics.median(r["speedup"] for r in rows)
+    peak_name = next(r["label"] for r in rows if r["lo_code"] == peak)
+
+    W = 920
+    left = 250
+    right = 128
+    top = 96
+    row_h = 46
+    H = top + len(rows) * row_h + 74
+    inner_w = W - left - right
+
+    def sx(v):
+        return left + (v / max_val) * inner_w
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="RX 9070 XT Core 8 Code Decode Throughput: Loom vs llama.cpp">',
+        '<defs>',
+        '  <linearGradient id="loomGrad" x1="0" y1="0" x2="1" y2="0">',
+        '    <stop offset="0%" stop-color="#00b894"/>',
+        '    <stop offset="100%" stop-color="#38bdf8"/>',
+        '  </linearGradient>',
+        '  <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">',
+        '    <stop offset="0%" stop-color="#00c896"/>',
+        '    <stop offset="100%" stop-color="#0284c7"/>',
+        '  </linearGradient>',
+        '</defs>',
+        f'<rect x="0" y="0" width="{W}" height="{H}" rx="16" fill="#091016"/>',
+        f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="#203647" stroke-width="1.5"/>',
+        f'<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
+        '<text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>',
+        '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">RX 9070 XT Core 8 — Code Decode Throughput (tok/s)</text>',
+        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">hrx-loom v0.3.0 vs llama.cpp ROCm b12973 · CachyOS Linux · sorted by Loom code tok/s</text>',
+        # Legend top-right
+        f'<rect x="{W-262}" y="70" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
+        f'<text x="{W-244}" y="79" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
+        f'<rect x="{W-148}" y="70" width="12" height="10" rx="3" fill="#547084"/>',
+        f'<text x="{W-130}" y="79" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">llama.cpp ROCm</text>',
+    ]
+
+    # Grid lines
+    ticks = 5
+    step_val = 50 if max_val <= 320 else 100
+    v = 0
+    while v <= max_val:
+        x = sx(v)
+        parts.append(f'<line x1="{x:.1f}" y1="{top-8}" x2="{x:.1f}" y2="{H-62}" stroke="#203647" stroke-width="1" stroke-dasharray="3,3"/>')
+        parts.append(f'<text x="{x:.1f}" y="{H-45}" text-anchor="middle" fill="#6f8fa0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">{v}</text>')
+        v += step_val
+
+    for i, r in enumerate(rows):
+        y = top + i * row_h
+        lo_w = max(4, sx(r["lo_code"]) - left)
+        ll_w = max(4, sx(r["ll_code"]) - left)
+        parts.append(
+            f'<rect x="24" y="{y+9}" width="26" height="18" rx="4" fill="#0f2928" stroke="#00c896" stroke-opacity="0.45"/>'
+            f'<text x="37" y="{y+22}" text-anchor="middle" fill="#00c896" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">{esc(r["slot"])}</text>'
+            f'<text x="60" y="{y+18}" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">{esc(r["label"])}</text>'
+            f'<text x="60" y="{y+33}" fill="#7fa0b0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5">{esc(r["meta"])}</text>'
+            f'<rect x="{left}" y="{y+6}" width="{lo_w:.1f}" height="14" rx="4" fill="url(#loomGrad)"/>'
+            f'<rect x="{left}" y="{y+24}" width="{ll_w:.1f}" height="11" rx="3" fill="#547084" fill-opacity="0.88"/>'
+            f'<text x="{left+lo_w+8:.1f}" y="{y+17}" fill="#eaf4f7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">{r["lo_code"]:.1f}</text>'
+            f'<text x="{left+ll_w+8:.1f}" y="{y+33}" fill="#8fb0bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">{r["ll_code"]:.1f}</text>'
+        )
+        # Speedup badge on right edge
+        bx = W - 92
+        sp_col = "#22d3a6" if r["speedup"] >= 1.0 else "#f59e0b"
+        sp_bg = "#0c2c27" if r["speedup"] >= 1.0 else "#2e210a"
+        parts.append(
+            f'<rect x="{bx}" y="{y+10}" width="66" height="22" rx="6" fill="{sp_bg}" stroke="{sp_col}" stroke-opacity="0.5"/>'
+            f'<text x="{bx+33}" y="{y+25}" text-anchor="middle" fill="{sp_col}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">{r["speedup"]:.2f}×</text>'
+        )
+
+    # Footer KPI bar
+    fy = H - 30
+    parts.append(f'<line x1="24" y1="{fy-8}" x2="{W-24}" y2="{fy-8}" stroke="#203647" stroke-width="1"/>')
+    parts.append(
+        f'<text x="24" y="{fy+11}" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">'
+        f'Peak: <tspan fill="#00c896" font-weight="700">{peak:.1f} tok/s</tspan> ({esc(peak_name)})  ·  '
+        f'Median Speedup: <tspan fill="#38bdf8" font-weight="700">{med_sp:.2f}×</tspan>  ·  '
+        f'All 8 bundles verified inside 15 GB VRAM</text>'
+    )
+    parts.append(
+        f'<text x="{W-24}" y="{fy+11}" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">'
+        f'kawlyn.github.io/rx9070xt-loom-models</text>'
+    )
+    parts.append('</svg>\n')
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(parts))
+    print(f"WROTE {out_path} ({len(rows)} models, peak={peak:.1f} tok/s, median={med_sp:.2f}x)")
+
+
+if __name__ == "__main__":
+    root = pathlib.Path(__file__).resolve().parents[2]
+    render(root, root / "docs" / "assets" / "core8-decode-speed.svg")

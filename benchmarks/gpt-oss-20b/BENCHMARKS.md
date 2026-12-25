@@ -17,3 +17,18 @@
 
 - Benchmarked with `reasoning_effort=low` so short prompts produce final `content` cleanly.
 - `short`: **EXACT 5/5 chars** (`Paris`); 11-token prompt offset on longer prompts from Harmony system header formatting.
+
+## v2 Serving, Integrity & Efficiency
+
+| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |
+| :--- | :--- | :--- |
+| **ITL (p50 / p95 / p99 ms)** | 6.01 / 7.91 / 8.33 | 7.58 / 9.63 / 9.72 |
+| **Concurrency `N=1` agg / user** | 125.8 / 167.6 tok/s | 85.5 / 128.0 tok/s |
+| **Concurrency `N=2` agg / user** | 193.0 / 123.2 tok/s (`eff=0.77`) | 150.9 / 94.7 tok/s (`eff=0.88`) |
+| **Concurrency `N=4` agg / user** | 248.9 / 76.3 tok/s (`eff=0.49`) | 214.8 / 67.8 tok/s (`eff=0.63`) |
+| **8K Prefix Cache (Cold → Warm TTFT)** | 1250.1 → **1103.2 ms** (`1.13×`, cached=`1024`) | 1847.3 → **137.2 ms** (`13.46×`) |
+| **Mini-NIAH (Passkey 2×3)** | **6/6** (`lengths=[8192, 37888]`) | — |
+| **Power (`tok/s/W` · `J/tok` · Avg W)** | **0.647** · 1.546 · 256.4W (peak 306.0W) | 0.614 · 1.628 · 214.2W |
+| **Peak VRAM** | **14.63 GiB** / 15.92 GiB | 13.37 GiB / 15.92 GiB |
+| **PPL / Greedy Parity** | `n/a` (greedy prefix match `53.0%`, exact `2/8`) | PPL `None` (`n/a`) |
+| **Usability Smoke (18 prompts)** | **18/18** (JSON/Tool `8/8`, IFEval `10/10`, think leaks `0`) | — |

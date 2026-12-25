@@ -23,3 +23,18 @@
 - **132/132** GPU kernel tests passed (`105/109` covered; PLE streaming + `SPEC_PROPOSE_SPANS=4` + `as_*` + `mtp_*`).
 - **10.5× lower short TTFT** (`16.9` vs `177.7 ms`), **2.12× essay decode** (`198.7` vs `93.7 tok/s`), **1.90× code decode** (`280.5` vs `147.7 tok/s`), **2.07× 2k decode**, **1.97× 8k decode**, and **8.5K–9.7K tok/s prefill** vs `llama.cpp` `draft-mtp`.
 - Greedy parity: `short` **EXACT**, `1k_pp` **EXACT**, `8k_pp` **EXACT**, `code` 670/877 exact prefix, `8k_dec` 415/1199 exact prefix.
+
+## v2 Serving, Integrity & Efficiency
+
+| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |
+| :--- | :--- | :--- |
+| **ITL (p50 / p95 / p99 ms)** | 11.83 / 16.06 / 16.17 | 5.58 / 32.37 / 33.7 |
+| **Concurrency `N=1` agg / user** | 144.2 / 178.7 tok/s | 58.5 / 89.7 tok/s |
+| **Concurrency `N=2` agg / user** | 200.1 / 113.1 tok/s (`eff=0.69`) | 136.1 / 81.1 tok/s (`eff=1.16`) |
+| **Concurrency `N=4` agg / user** | 347.9 / 104.0 tok/s (`eff=0.6`) | 180.0 / 51.9 tok/s (`eff=0.77`) |
+| **8K Prefix Cache (Cold → Warm TTFT)** | 939.8 → **830.3 ms** (`1.13×`, cached=`1024`) | 1534.6 → **87.9 ms** (`17.46×`) |
+| **Mini-NIAH (Passkey 2×3)** | **6/6** (`lengths=[8192, 31744]`) | — |
+| **Power (`tok/s/W` · `J/tok` · Avg W)** | **0.925** · 1.081 · 214.3W (peak 330.0W) | 0.613 · 1.63 · 168.6W |
+| **Peak VRAM** | **7.62 GiB** / 15.92 GiB | 5.95 GiB / 15.92 GiB |
+| **PPL / Greedy Parity** | `n/a` (greedy prefix match `93.8%`, exact `7/8`) | PPL `None` (`n/a`) |
+| **Usability Smoke (18 prompts)** | **18/18** (JSON/Tool `8/8`, IFEval `10/10`, think leaks `0`) | — |

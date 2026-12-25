@@ -214,6 +214,33 @@
   .tooltip .tt-lbl { color: var(--muted); font-family: var(--sans); }
   footer { margin-top: 22px; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .empty { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 0.92rem; }
+
+  .view-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
+  }
+  .tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 15px; border-radius: 9px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+    transition: all 0.14s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--muted); background: var(--surface-2); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: var(--accent-ink); border-color: transparent;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: grid; }
+  .scorecard-table td, .scorecard-table th { padding: 8px 8px; }
+  .niah-grid { display: inline-grid; grid-template-columns: repeat(3, 20px); gap: 3px; vertical-align: middle; }
+  .niah-cell {
+    width: 20px; height: 14px; border-radius: 3px; font-size: 8px; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 700; font-family: var(--mono);
+  }
+  .niah-cell.pass { background: var(--good-soft); color: var(--good); border: 1px solid rgba(34,211,166,0.45); }
+  .niah-cell.fail { background: var(--bad-soft); color: var(--bad); border: 1px solid rgba(245,158,11,0.5); }
+  .v2-col { display: none; }
+  table.show-v2 .v2-col { display: table-cell; }
+
 </style>
 </head>
 <body>
@@ -286,7 +313,14 @@
 
   <section class="kpis" id="kpiStrip"></section>
 
-  <section class="charts-grid">
+    <div class="view-tabs" role="tablist" aria-label="Benchmark views">
+    <button class="tab-btn active" data-tab="speed" type="button">Core Speed</button>
+    <button class="tab-btn" data-tab="serving" type="button">Serving &amp; Batching</button>
+    <button class="tab-btn" data-tab="integrity" type="button">Integrity &amp; Efficiency</button>
+    <span style="margin-left:auto;font-size:0.78rem;color:var(--muted)">v2 Suite: ITL · N=1/2/4 · 8K Prefix · NIAH · Power · Usability</span>
+  </div>
+
+  <section class="charts-grid tab-panel active" id="panel-speed">
     <div class="card">
       <div class="card-head">
         <h2>Metric Comparison</h2>
@@ -347,10 +381,78 @@
     </div>
   </section>
 
+  <section class="charts-grid tab-panel" id="panel-serving">
+    <div class="card">
+      <div class="card-head">
+        <h2>Concurrency Scaling (Aggregate tok/s)</h2>
+        <div class="controls">
+          <select id="concNSel" aria-label="Concurrency N">
+            <option value="4" selected>N = 4 Simultaneous (2k_dec)</option>
+            <option value="2">N = 2 Simultaneous (2k_dec)</option>
+            <option value="1">N = 1 Baseline (2k_dec)</option>
+          </select>
+        </div>
+      </div>
+      <div class="svg-wrap" id="concChart"></div>
+      <div class="legend" id="concLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="servingRightTitle">ITL Jitter (p50 / p95 / p99 ms)</h2>
+        <div class="controls">
+          <select id="servingRightSel" aria-label="Serving right chart">
+            <option value="itl" selected>ITL Jitter (p50 / p95 / p99)</option>
+            <option value="prefix">8K Prefix Cache (Cold vs Warm TTFT)</option>
+          </select>
+        </div>
+      </div>
+      <div class="svg-wrap" id="servingRightChart"></div>
+      <div class="legend" id="servingRightLegend"></div>
+    </div>
+  </section>
+
+  <section class="charts-grid tab-panel" id="panel-integrity">
+    <div class="card">
+      <div class="card-head">
+        <h2 id="effTitle">Power Efficiency (tok/s/W)</h2>
+        <div class="controls">
+          <select id="effSel" aria-label="Efficiency metric">
+            <option value="tpw" selected>tok/s/W (higher is better)</option>
+            <option value="jpt">J/tok (lower is better)</option>
+            <option value="vram">Peak VRAM (GiB)</option>
+          </select>
+        </div>
+      </div>
+      <div class="svg-wrap" id="effChart"></div>
+      <div class="legend" id="effLegend"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Integrity &amp; Usability Scorecard</h2>
+        <div class="controls" style="font-size:0.76rem;color:var(--muted)">NIAH 2×3 (10/50/90% depths) · 18-prompt Smoke · Parity</div>
+      </div>
+      <div class="table-wrap">
+        <table class="scorecard-table">
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th>NIAH (8K / Max)</th>
+              <th>Usability (18)</th>
+              <th>PPL / Parity</th>
+            </tr>
+          </thead>
+          <tbody id="scorecardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="card">
     <div class="card-head">
       <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
-      <div class="controls" style="font-size:0.78rem;color:var(--muted)">Default order: Core Slot · Click headers to sort · Teal badges show Loom wins</div>
+      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Core Slot · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button">Show v2 columns</button></div>
     </div>
     <div class="table-wrap">
       <table id="dataTable">
@@ -368,6 +470,11 @@
             <th data-col="pp2k">2k pp</th>
             <th data-col="pp8k">8k pp</th>
             <th data-col="dec8k">8k dec</th>
+            <th class="v2-col" data-col="n4">N=4 Agg</th>
+            <th class="v2-col" data-col="itlp95">ITL p95</th>
+            <th class="v2-col" data-col="tpw">tok/s/W</th>
+            <th class="v2-col">NIAH</th>
+            <th class="v2-col">Usable</th>
             <th data-col="hf">Pull</th>
           </tr>
         </thead>
@@ -572,6 +679,10 @@
     }
   ];
 
+
+  const V2_DATA = {"gpt-oss-20b":{"itl":[6.01,7.91,8.33,6.05],"llItl":[7.58,9.63,9.72,7.6],"conc":{"1":[125.8,167.6,1.0],"2":[193.0,123.2,0.77],"4":[248.9,76.3,0.49]},"llConc":{"1":[85.5,128.0,1.0],"2":[150.9,94.7,0.88],"4":[214.8,67.8,0.63]},"prefix":[1250.1,1103.2,1.13,1024],"llPrefix":[1847.3,137.2,13.46,7840],"power":[0.647,1.546,256.4,306.0,14.63],"llPower":[0.614,1.628,214.2,349.0,13.37],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.75,24.42,26.12,7.87],"llItl":[0.04,39.49,46.18,11.03],"conc":{"1":[87.5,124.8,1.0],"2":[99.3,57.0,0.57],"4":[165.6,50.5,0.47]},"llConc":{"1":[50.6,91.2,1.0],"2":[88.1,67.8,0.87],"4":[84.9,36.8,0.42]},"prefix":[2346.0,2070.2,1.13,1024],"llPrefix":[5373.3,544.9,9.86,8174],"power":[0.487,2.053,270.2,366.0,14.86],"llPower":[0.446,2.243,213.4,325.0,9.96],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.21,18.48,30.12,16.26],"llItl":[18.72,20.7,21.3,18.75],"conc":{"1":[52.0,62.1,1.0],"2":[101.5,58.0,0.98],"4":[170.0,51.4,0.82]},"llConc":{"1":[42.1,53.4,1.0],"2":[70.6,44.3,0.84],"4":[111.4,35.1,0.66]},"prefix":[2415.5,2158.9,1.12,1024],"llPrefix":[4947.8,61.9,79.93,8776],"power":[0.217,4.618,285.3,316.0,12.67],"llPower":[0.187,5.336,285.2,367.0,14.43],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.15,32.39,48.12,17.2],"llItl":[19.02,21.54,24.39,19.12],"conc":{"1":[44.0,57.9,1.0],"2":[77.9,54.2,0.89],"4":[142.5,46.7,0.81]},"llConc":{"1":[39.3,52.4,1.0],"2":[65.8,48.6,0.84],"4":[97.5,33.7,0.62]},"prefix":[2588.9,2319.7,1.12,1024],"llPrefix":[5102.5,56.4,90.47,8053],"power":[0.198,5.039,294.0,363.0,13.59],"llPower":[0.182,5.49,287.7,353.0,14.49],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.78,40.54,52.97,13.91],"llItl":[14.89,16.73,17.55,15.0],"conc":{"1":[62.9,72.1,1.0],"2":[119.8,65.5,0.95],"4":[205.5,59.2,0.82]},"llConc":{"1":[46.6,67.1,1.0],"2":[76.1,49.9,0.82],"4":[129.9,42.1,0.7]},"prefix":[1425.0,1259.0,1.13,1024],"llPrefix":[3819.2,376.1,10.15,7669],"power":[0.242,4.134,297.0,336.0,10.3],"llPower":[0.256,3.905,260.1,360.0,10.64],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.83,16.06,16.17,5.26],"llItl":[5.58,32.37,33.7,10.13],"conc":{"1":[144.2,178.7,1.0],"2":[200.1,113.1,0.69],"4":[347.9,104.0,0.6]},"llConc":{"1":[58.5,89.7,1.0],"2":[136.1,81.1,1.16],"4":[180.0,51.9,0.77]},"prefix":[939.8,830.3,1.13,1024],"llPrefix":[1534.6,87.9,17.46,8174],"power":[0.925,1.081,214.3,330.0,7.62],"llPower":[0.613,1.63,168.6,299.0,5.95],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[93.8,"7/8"]},"qwen3.5-4b":{"itl":[9.19,26.83,35.05,9.23],"llItl":[11.99,14.74,14.87,12.13],"conc":{"1":[96.8,109.4,1.0],"2":[183.6,99.6,0.95],"4":[311.0,88.3,0.8]},"llConc":{"1":[64.2,80.6,1.0],"2":[109.5,64.8,0.85],"4":[183.5,55.2,0.71]},"prefix":[872.4,768.2,1.14,1024],"llPrefix":[1592.4,219.2,7.26,7669],"power":[0.463,2.158,233.8,345.0,7.81],"llPower":[0.386,2.591,213.5,345.0,8.92],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.76,16.87,25.57,5.02],"llItl":[7.4,9.95,10.2,7.55],"conc":{"1":[146.6,177.6,1.0],"2":[250.6,142.4,0.85],"4":[241.7,83.3,0.41]},"llConc":{"1":[84.1,124.3,1.0],"2":[149.5,113.2,0.89],"4":[272.5,85.2,0.81]},"prefix":[896.1,794.9,1.13,1024],"llPrefix":[1307.3,99.5,13.14,8256],"power":[0.728,1.373,279.4,313.0,10.76],"llPower":[0.702,1.425,188.8,336.0,9.65],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[94.0,"6/8"]}};
+  MODELS.forEach(m => { if (V2_DATA[m.id]) m.v2 = V2_DATA[m.id]; });
+
   const METRICS = {
     essay: { label: "Essay Decode", unit: "tok/s", lowerBetter: false },
     code:  { label: "Code Decode", unit: "tok/s", lowerBetter: false },
@@ -625,7 +736,12 @@
     yAxis: "essay",
     colorBy: "arch",
     tableCol: "slot",
-    tableDir: 1
+    tableDir: 1,
+    activeTab: "speed",
+    concN: "4",
+    servingRight: "itl",
+    effMetric: "tpw",
+    showV2Cols: false
   };
 
   const $ = id => document.getElementById(id);
@@ -1063,6 +1179,9 @@
       }
       if (col === "name") return dir * a.name.localeCompare(b.name);
       if (col === "weights" || col === "ctx") { va = a[col]; vb = b[col]; }
+      else if (col === "n4") { va = a.v2?.conc?.["4"]?.[0] ?? -1; vb = b.v2?.conc?.["4"]?.[0] ?? -1; }
+      else if (col === "itlp95") { va = a.v2?.itl?.[1] ?? 1e9; vb = b.v2?.itl?.[1] ?? 1e9; }
+      else if (col === "tpw") { va = a.v2?.power?.[0] ?? -1; vb = b.v2?.power?.[0] ?? -1; }
       else { va = a[col] ? (a[col][0] ?? -1) : -1; vb = b[col] ? (b[col][0] ?? -1) : -1; }
       return dir * (va - vb);
     });
@@ -1107,6 +1226,11 @@
         `<td>${pairCell(m, "pp2k", 0)}</td>` +
         `<td>${pairCell(m, "pp8k", 0)}</td>` +
         `<td>${pairCell(m, "dec8k", 1)}</td>` +
+        `<td class="v2-col pair">${m.v2?.conc?.["4"] ? `<strong>${m.v2.conc["4"][0].toFixed(1)}</strong> <span class="base">vs ${m.v2.llConc["4"][0].toFixed(1)}</span>` : `<span class="na">—</span>`}</td>` +
+        `<td class="v2-col pair">${m.v2?.itl?.[1] != null ? `${m.v2.itl[1].toFixed(1)} <span class="base">ms</span>` : `<span class="na">—</span>`}</td>` +
+        `<td class="v2-col pair">${m.v2?.power?.[0] != null ? `<strong>${m.v2.power[0].toFixed(3)}</strong> <span class="base">vs ${m.v2.llPower[0].toFixed(3)}</span>` : `<span class="na">—</span>`}</td>` +
+        `<td class="v2-col pair">${m.v2?.niah ? `<strong>${m.v2.niah.passed}/${m.v2.niah.total}</strong>` : `<span class="na">—</span>`}</td>` +
+        `<td class="v2-col pair">${m.v2?.usable ? `<strong>${m.v2.usable.passed}/${m.v2.usable.total}</strong>` : `<span class="na">—</span>`}</td>` +
         `<td><button class="copy-btn" type="button" data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
       tbody.appendChild(tr);
     });
@@ -1135,6 +1259,168 @@
     wireCopyButtons(tbody);
   }
 
+
+  function renderV2Charts(rows) {
+    const v2Rows = rows.filter(m => m.v2);
+
+    // Concurrency chart
+    const cWrap = $("concChart"), cLeg = $("concLegend");
+    cWrap.innerHTML = ""; cLeg.innerHTML = "";
+    if (!v2Rows.length) {
+      cWrap.innerHTML = '<div class="empty">v2 concurrency data is available for Core 8 models.</div>';
+    } else {
+      const nKey = state.concN;
+      const list = v2Rows.slice().sort((a, b) => (b.v2.conc[nKey]?.[0] || 0) - (a.v2.conc[nKey]?.[0] || 0));
+      const maxV = Math.max(...list.flatMap(m => [m.v2.conc[nKey]?.[0] || 0, m.v2.llConc[nKey]?.[0] || 0]), 1) * 1.16;
+      const W = 700, left = 220, right = 115, top = 18, rowH = 42, H = top + list.length * rowH + 30, iw = W - left - right;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
+        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
+        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val)));
+      }
+      list.forEach((m, idx) => {
+        const y = top + idx * rowH;
+        const [la, lu, le] = m.v2.conc[nKey] || [0, 0, 0];
+        const [ba, bu, be] = m.v2.llConc[nKey] || [0, 0, 0];
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 22, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 6, width: Math.max(2, (la / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 21, width: Math.max(2, (ba / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        svg.appendChild(r1); svg.appendChild(r2);
+        svg.appendChild(svgEl("text", { x: left + (la / maxV) * iw + 5, y: y + 16, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${la.toFixed(0)} (eff ${le.toFixed(2)})`));
+        svg.appendChild(svgEl("text", { x: left + (ba / maxV) * iw + 5, y: y + 30, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${ba.toFixed(0)} (eff ${be.toFixed(2)})`));
+        const tip = `<strong>[${m.slot}] ${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">llama agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Scaling Eff</span><span>${le.toFixed(2)} vs ${be.toFixed(2)}</span></div>`;
+        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
+        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+      });
+      cWrap.appendChild(svg);
+      cLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0 (rows=4)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm (-np 4)</span>`;
+    }
+
+    // Serving right chart: ITL jitter OR 8K Prefix Cache
+    const srWrap = $("servingRightChart"), srLeg = $("servingRightLegend");
+    srWrap.innerHTML = ""; srLeg.innerHTML = "";
+    if (!v2Rows.length) {
+      srWrap.innerHTML = '<div class="empty">v2 serving data is available for Core 8 models.</div>';
+    } else if (state.servingRight === "itl") {
+      $("servingRightTitle").textContent = "ITL Jitter (Loom p50 / p95 / p99 ms)";
+      const list = v2Rows.slice().sort((a, b) => (a.v2.itl[0] || 999) - (b.v2.itl[0] || 999));
+      const maxV = Math.max(...list.map(m => m.v2.itl[2] || 0), 10) * 1.16;
+      const W = 560, left = 190, right = 72, top = 18, rowH = 38, H = top + list.length * rowH + 30, iw = W - left - right;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
+        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
+        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val) + "ms"));
+      }
+      list.forEach((m, idx) => {
+        const y = top + idx * rowH;
+        const [p50, p95, p99, norm] = m.v2.itl;
+        const xp50 = left + (p50 / maxV) * iw, xp95 = left + (p95 / maxV) * iw, xp99 = left + (p99 / maxV) * iw;
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        const rng = svgEl("line", { x1: xp50, y1: y + 17, x2: xp99, y2: y + 17, stroke: "var(--accent-2)", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.6 });
+        const d50 = svgEl("circle", { cx: xp50, cy: y + 17, r: 5, fill: "var(--loom)" });
+        const d95 = svgEl("circle", { cx: xp95, cy: y + 17, r: 4.5, fill: "var(--accent-2)" });
+        const d99 = svgEl("circle", { cx: xp99, cy: y + 17, r: 4.5, fill: "var(--bad)" });
+        svg.appendChild(rng); svg.appendChild(d50); svg.appendChild(d95); svg.appendChild(d99);
+        svg.appendChild(svgEl("text", { x: xp99 + 7, y: y + 21, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${p50.toFixed(1)}/${p99.toFixed(1)}`));
+        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom p50 / p95 / p99</span><span>${p50} / ${p95} / ${p99} ms</span></div><div class="tt-row"><span class="tt-lbl">Normalized tok mean</span><span>${norm} ms</span></div><div class="tt-row"><span class="tt-lbl">llama p50 / p95</span><span>${m.v2.llItl[0]} / ${m.v2.llItl[1]} ms</span></div>`;
+        [rng, d50, d95, d99].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
+      });
+      srWrap.appendChild(svg);
+      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>p50</span><span class="legend-item"><span class="swatch" style="background:var(--accent-2)"></span>p95</span><span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>p99 (MTP bursts show chunk steps)</span>`;
+    } else {
+      $("servingRightTitle").textContent = "8K Prefix Cache: Warm TTFT (ms, lower is better)";
+      const list = v2Rows.slice().sort((a, b) => (a.v2.prefix[1] || 9999) - (b.v2.prefix[1] || 9999));
+      const maxV = Math.max(...list.flatMap(m => [m.v2.prefix[1] || 0, m.v2.llPrefix[1] || 0]), 100) * 1.18;
+      const W = 560, left = 190, right = 88, top = 18, rowH = 38, H = top + list.length * rowH + 30, iw = W - left - right;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
+        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
+        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val) + "ms"));
+      }
+      list.forEach((m, idx) => {
+        const y = top + idx * rowH;
+        const [lc, lw, ls, lcat] = m.v2.prefix;
+        const [bc, bw, bs, bcat] = m.v2.llPrefix;
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lw / maxV) * iw), height: 11, rx: 3, fill: "var(--bad)" });
+        const r2 = svgEl("rect", { x: left, y: y + 19, width: Math.max(2, (bw / maxV) * iw), height: 11, rx: 3, fill: "var(--loom)" });
+        svg.appendChild(r1); svg.appendChild(r2);
+        svg.appendChild(svgEl("text", { x: left + (lw / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)" }, `${Math.round(lw)}ms (${ls}×)`));
+        svg.appendChild(svgEl("text", { x: left + (bw / maxV) * iw + 5, y: y + 28, fill: "var(--good)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${Math.round(bw)}ms (${bs}×)`));
+        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t cached)</span></div><div class="tt-row"><span class="tt-lbl">llama Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t cached)</span></div>`;
+        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
+        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+      });
+      srWrap.appendChild(svg);
+      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>Loom v0.3.0 (1,024t chunk cap)</span><span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>llama.cpp (full 8K cache)</span>`;
+    }
+
+    // Efficiency chart
+    const eWrap = $("effChart"), eLeg = $("effLegend");
+    eWrap.innerHTML = ""; eLeg.innerHTML = "";
+    if (!v2Rows.length) {
+      eWrap.innerHTML = '<div class="empty">v2 efficiency data is available for Core 8 models.</div>';
+    } else {
+      const em = state.effMetric;
+      const idx = em === "tpw" ? 0 : (em === "jpt" ? 1 : 4);
+      const lowerBetter = em === "jpt" || em === "vram";
+      const unit = em === "tpw" ? "tok/s/W" : (em === "jpt" ? "J/tok" : "GiB");
+      $("effTitle").textContent = em === "tpw" ? "Power Efficiency (tok/s/W, higher is better)" : (em === "jpt" ? "Energy per Token (J/tok, lower is better)" : "Peak VRAM Footprint (GiB / 15.92 GiB)");
+      const list = v2Rows.slice().sort((a, b) => lowerBetter ? (a.v2.power[idx] - b.v2.power[idx]) : (b.v2.power[idx] - a.v2.power[idx]));
+      const maxV = em === "vram" ? 16.5 : Math.max(...list.flatMap(m => [m.v2.power[idx] || 0, m.v2.llPower[idx] || 0]), 0.1) * 1.16;
+      const W = 680, left = 220, right = 95, top = 18, rowH = 40, H = top + list.length * rowH + 30, iw = W - left - right;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
+      for (let i = 0; i <= 4; i++) {
+        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
+        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
+        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, em === "tpw" ? val.toFixed(2) : val.toFixed(1)));
+      }
+      if (em === "vram") {
+        const xv = left + (15.92 / maxV) * iw;
+        svg.appendChild(svgEl("line", { x1: xv, y1: top, x2: xv, y2: H - 24, stroke: "var(--bad)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+        svg.appendChild(svgEl("text", { x: xv, y: top - 4, "text-anchor": "middle", fill: "var(--bad)", "font-size": 9.5, "font-weight": 700 }, "15.9 GiB"));
+      }
+      list.forEach((m, i) => {
+        const y = top + i * rowH;
+        const lv = m.v2.power[idx], bv = m.v2.llPower[idx];
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lv / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 20, width: Math.max(2, (bv / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        svg.appendChild(r1); svg.appendChild(r2);
+        svg.appendChild(svgEl("text", { x: left + (lv / maxV) * iw + 5, y: y + 15, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${lv.toFixed(em === "tpw" ? 3 : 2)} ${unit}`));
+        svg.appendChild(svgEl("text", { x: left + (bv / maxV) * iw + 5, y: y + 29, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, bv.toFixed(em === "tpw" ? 3 : 2)));
+        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / Peak W</span><span>${m.v2.power[2]}W / ${m.v2.power[3]}W</span></div><div class="tt-row"><span class="tt-lbl">Loom Peak VRAM</span><span>${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">llama Avg / Peak W</span><span>${m.v2.llPower[2]}W / ${m.v2.llPower[3]}W</span></div><div class="tt-row"><span class="tt-lbl">llama Peak VRAM</span><span>${m.v2.llPower[4]} GiB</span></div>`;
+        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
+        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+      });
+      eWrap.appendChild(svg);
+      eLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm b12973</span>`;
+    }
+
+    // Integrity & Usability scorecard
+    const sb = $("scorecardBody");
+    sb.innerHTML = "";
+    if (!v2Rows.length) {
+      sb.innerHTML = '<tr><td colspan="4" class="empty">v2 scorecard is available for Core 8 models.</td></tr>';
+    } else {
+      v2Rows.slice().sort((a, b) => a.slot.localeCompare(b.slot)).forEach(m => {
+        const n = m.v2.niah, u = m.v2.usable, gm = m.v2.greedyMatch;
+        const cells = n.grid.map(([cl, dp, ok]) => `<span class="niah-cell ${ok ? "pass" : "fail"}" title="${Math.round(cl/1024)}K @ ${Math.round(dp*100)}%: ${ok ? "PASS" : "FAIL"}">${ok ? "✓" : "×"}</span>`).join("");
+        const tr = document.createElement("tr");
+        const uCls = u.passed >= 17 ? "win" : (u.passed >= 15 ? "" : "lose");
+        tr.innerHTML =
+          `<td class="left"><span class="slot-pill">${m.slot}</span><strong>${m.name.split(" (")[0]}</strong></td>` +
+          `<td><div class="niah-grid">${cells}</div> <span class="base" style="font-family:var(--mono);font-size:0.73rem">${n.passed}/${n.total} · ${Math.round(n.lengths[1]/1024)}K</span></td>` +
+          `<td><span class="delta ${uCls}">${u.passed}/${u.total}</span> <span class="base" style="font-size:0.72rem">JT ${u.jt} · IF ${u.ife} · ${u.leaks} leak</span></td>` +
+          `<td class="pair"><span class="tag">PPL n/a</span> <span class="base">${gm[0] != null ? `${gm[0]}% (${gm[1]})` : "—"}</span></td>`;
+        sb.appendChild(tr);
+      });
+    }
+  }
+
   function render() {
     $("minCtxLabel").textContent = Math.round(state.minCtx / 1024) + "K";
     $("maxWLabel").textContent = state.maxW.toFixed(1) + " GB";
@@ -1148,6 +1434,7 @@
     renderKPIs(rows);
     renderBarChart(rows);
     renderScatter(rows);
+    renderV2Charts(rows);
     renderTable(rows);
   }
 
@@ -1201,6 +1488,24 @@
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+  });
+
+
+  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${state.activeTab}`));
+      renderV2Charts(getFiltered());
+    });
+  });
+  $("concNSel").addEventListener("change", e => { state.concN = e.target.value; renderV2Charts(getFiltered()); });
+  $("servingRightSel").addEventListener("change", e => { state.servingRight = e.target.value; renderV2Charts(getFiltered()); });
+  $("effSel").addEventListener("change", e => { state.effMetric = e.target.value; renderV2Charts(getFiltered()); });
+  $("toggleV2Cols").addEventListener("click", () => {
+    state.showV2Cols = !state.showV2Cols;
+    $("dataTable").classList.toggle("show-v2", state.showV2Cols);
+    $("toggleV2Cols").textContent = state.showV2Cols ? "Hide v2 columns" : "Show v2 columns";
   });
 
   renderArchiveDrawer();

@@ -19,3 +19,18 @@
 - **5.5× lower short TTFT** (`16.5` vs `91.5 ms`), **+37.4%** essay decode, **+30.9%** code decode, **1.79× faster cold load**, and **9.3K–10.6K tok/s prefill**.
 - Greedy parity: `short` **EXACT**, `1k_pp` **EXACT**, `8k_pp` **EXACT**, `code` 236c prefix, `8k_dec` 195c prefix, `2k_dec` 188c prefix.
 - **Lemonade E2E:** cold chat (`Paris`, `3.88s`), SSE stream (`ttft=24.2 ms` / `111.7 tok/s`), thinking (`rlen=1156` -> `'3'`), `get_weather` (`0.41s`), multi-turn (`Teal`, `0.04s`).
+
+## v2 Serving, Integrity & Efficiency
+
+| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |
+| :--- | :--- | :--- |
+| **ITL (p50 / p95 / p99 ms)** | 9.19 / 26.83 / 35.05 | 11.99 / 14.74 / 14.87 |
+| **Concurrency `N=1` agg / user** | 96.8 / 109.4 tok/s | 64.2 / 80.6 tok/s |
+| **Concurrency `N=2` agg / user** | 183.6 / 99.6 tok/s (`eff=0.95`) | 109.5 / 64.8 tok/s (`eff=0.85`) |
+| **Concurrency `N=4` agg / user** | 311.0 / 88.3 tok/s (`eff=0.8`) | 183.5 / 55.2 tok/s (`eff=0.71`) |
+| **8K Prefix Cache (Cold → Warm TTFT)** | 872.4 → **768.2 ms** (`1.14×`, cached=`1024`) | 1592.4 → **219.2 ms** (`7.26×`) |
+| **Mini-NIAH (Passkey 2×3)** | **6/6** (`lengths=[8192, 64512]`) | — |
+| **Power (`tok/s/W` · `J/tok` · Avg W)** | **0.463** · 2.158 · 233.8W (peak 345.0W) | 0.386 · 2.591 · 213.5W |
+| **Peak VRAM** | **7.81 GiB** / 15.92 GiB | 8.92 GiB / 15.92 GiB |
+| **PPL / Greedy Parity** | `n/a` (greedy prefix match `94.6%`, exact `7/8`) | PPL `None` (`n/a`) |
+| **Usability Smoke (18 prompts)** | **17/18** (JSON/Tool `7/8`, IFEval `10/10`, think leaks `0`) | — |

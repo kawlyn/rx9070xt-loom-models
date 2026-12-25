@@ -2,7 +2,9 @@
 
 Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchmarks vs `llama.cpp` ROCm `b12973`, and native Fish & Bash Lemonade deployment scripts tuned for the **AMD Radeon RX 9070 XT (`gfx1201`, 16 GB VRAM)** — plus verified `chat-8gb` presets on Slots 06–07 for 8 GB RDNA4 cards (e.g. RX 9060).
 
-**[Interactive Benchmark Dashboard (Core 8 + Archived History Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+**[Interactive Benchmark Dashboard (Core 8 + v2 Serving/Integrity Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+
+[![RX 9070 XT Core 8 Code Decode Throughput — Loom vs llama.cpp](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
 
 > Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`. All 8 earlier experimental Hugging Face repos remain live and untouched — see the [Archived Hugging Face Experiments](#archived-hugging-face-experiments) table below (and the collapsible drawer on the dashboard).
 
@@ -56,7 +58,30 @@ Curated **AMD Loom** (`hrx-loom v0.3.0`) model bundles, validation logs, benchma
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3 (cached across `short`/`essay`/`code`); TTFT was `260.0 ms` (Loom) vs `408.0 ms` (`llama.cpp`).
 \*\*\* `Mellum2.1-12B-A2.5B-Instruct` compared against `llama.cpp` ROCm `b12973` non-MTP. Hits **258.0 tok/s** code decode (**+85.9%**) and **11,665 tok/s** 8k-dec prefill.
 
-Detailed per-model reports and JSON results live in `benchmarks/<model>/`.
+Detailed per-model reports and JSON results live in `benchmarks/<model>/`. Re-run the full v2 suite locally with `./scripts/run-core8-v2.fish` (or `benchmarks/scripts/bench_v2.py` per model).
+
+---
+
+## Serving, Integrity & Efficiency (v2 Suite)
+
+Measured directly against standalone `loom-serve` (`v0.3.0`) and `llama-server` ROCm `b12973` on RX 9070 XT (`gfx1201`) with `amdgpu` sysfs power/VRAM polling:
+
+| Slot | Model | ITL p50 / p95 (ms) | `N=4` Agg tok/s (Loom vs `llama`) | Warm 8K TTFT (Loom vs `llama`) | NIAH (2×3) | Power (`tok/s/W` · Peak VRAM) | Usability (18) |
+| :---: | :--- | ---: | ---: | ---: | :---: | :--- | :---: |
+| **01** | **gpt-oss-20b** | **6.0 / 7.9** | **248.9** vs 214.8 | 1,103 (`1.13×`) vs **137 ms** (`13.5×`) | **6/6** (`8K/38K`) | **0.647** · 14.63 GiB | **18/18** |
+| **02** | **Gemma 4 12B MTP** | 20.8 / 24.4 *(norm 7.9)* | **165.6** vs 84.9 | 2,070 (`1.13×`) vs **545 ms** (`9.9×`) | **6/6** (`8K/11K`) | **0.487** · 14.86 GiB | **18/18** |
+| **03** | **Ministral 3 14B** | **16.2 / 18.5** | **170.0** vs 111.4 | 2,159 (`1.12×`) vs **62 ms** (`79.9×`) | **6/6** (`8K/32K`) | **0.217** · 12.67 GiB | 12/18 (`4/8` JT) |
+| **04** | **Hermes 4 14B** | **17.2** / 32.4 | **142.5** vs 97.5 | 2,320 (`1.12×`) vs **56 ms** (`90.5×`) | **6/6** (`8K/27K`) | **0.198** · 13.59 GiB | **17/18** |
+| **05** | **Qwen3.5 9B** | **13.8** / 40.5 | **205.5** vs 129.9 | 1,259 (`1.13×`) vs **376 ms** (`10.2×`) | **6/6** (`8K/64K`) | 0.242 · 10.30 GiB | **18/18** |
+| **06** | **Gemma 4 E4B MTP + Vision** | 11.8 / 16.1 *(norm 5.3)* | **347.9** vs 180.0 | 830 (`1.13×`) vs **88 ms** (`17.5×`) | **6/6** (`8K/32K`) | **0.925** · 7.62 GiB | **18/18** |
+| **07** | **Qwen3.5 4B** | **9.2** / 26.8 | **311.0** vs 183.5 | 768 (`1.14×`) vs **219 ms** (`7.3×`) | **6/6** (`8K/64K`) | **0.463** · 7.81 GiB | **17/18** |
+| **08** | **Mellum2.1 Instruct** | 11.8 / 16.9 *(norm 5.0)* | 241.7 *(N=2: **250.6**)* vs **272.5** | 795 (`1.13×`) vs **100 ms** (`13.1×`) | **6/6** (`8K/64K`) | **0.728** · 10.76 GiB | **16/18** (`8/8` JT) |
+
+> **Key v2 Findings:**
+> - **48/48 Mini-NIAH Passkey Retrieval** across every Core 8 model at both `8K` and `max_ctx - 1K` (up to `64K-1K` on DeltaNet/Mellum2.1), plus **0/144 `<think>` leaks** across the 18-prompt Usability smoke suite (`4` models scored a perfect `18/18`).
+> - **Prefix-Cache Gap:** `hrx-loom v0.3.0` currently reports `cached_tokens=1024` (reusing only the first prefill chunk, `1.12–1.14×` warm 8K speedup) vs full 8K KV caching in `llama.cpp` (`7.3×–90.5×`).
+> - **MTP ITL Bursts:** Speculative models emit multiple tokens per step, so both raw chunk ITL and normalized per-token mean ITL (`5.0 ms` on Mellum2.1, `5.3 ms` on E4B, `7.9 ms` on 12B) are reported.
+> - **PPL / Parity:** `loom-serve v0.3.0` performs device-side sampling without HTTP `logprobs` (`libloom_text_embed` only), so `ppl_probe.py` records `n/a` cleanly and tracks greedy continuation parity vs `llama.cpp` instead (`100%` on Qwen3.5-9B, `94.6%` on Qwen3.5-4B, `94.0%` on Mellum2.1, `93.8%` on E4B).
 
 ---
 
