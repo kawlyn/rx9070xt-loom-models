@@ -1,3 +1,12 @@
+# =============================================================================
+# Teaching File: bench_loom.py (early Gemma 4 12B MTP depth sweep for Loom)
+# Purpose: Compare Loom draft_depth = 0, 2, 3, and 4 on Gemma 4 12B-it + MTP
+#          to pick the fastest depth that stays inside 16 GB VRAM.
+# Plain-English Terms:
+#   - draft_depth: How many tokens ahead the small MTP head guesses per cycle.
+#   - completion_spin_ns: GPU polling wait setting for lower latency on AMD.
+# =============================================================================
+
 import json, os, subprocess, time, urllib.request, urllib.error, tempfile
 
 bin_serve = os.environ.get("LOOM_SERVE_BIN", "/var/cache/lemonade/bin/loom/releases/v0.3.0/loom-serve")
@@ -10,9 +19,11 @@ env = dict(os.environ, HAL_AMD_GPU_ASSIGNMENT=os.environ.get("HAL_AMD_GPU_ASSIGN
 words = ["apple", "river", "mountain", "forest", "planet", "engine", "silver", "bridge",
          "garden", "window", "market", "harbor", "shadow", "lantern", "desert", "copper"]
 
+# Repeat simple words to create a predictable prompt of about n tokens.
 def make_prompt(n):
     return " ".join(words[i % len(words)] for i in range(n))
 
+# Send a streaming SSE chat request and record TTFT, ITL, tokens, and text.
 def stream_chat(port, content, max_tokens=256, model="google/gemma-4-12B-it", thinking=False):
     req = urllib.request.Request(
         f"http://127.0.0.1:{port}/v1/chat/completions",
@@ -64,6 +75,7 @@ def stream_chat(port, content, max_tokens=256, model="google/gemma-4-12B-it", th
         "text": "".join(chunks),
     }
 
+# Launch Loom with one draft_depth value and run the timing suite.
 def bench_depth(depth, ctx=12288, prefill=1024, rows=4, port=8161):
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump({

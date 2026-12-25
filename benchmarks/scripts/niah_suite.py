@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: niah_suite.py
+# Purpose: Run a mini Needle-in-a-Haystack (NIAH) memory test on long prompts.
+# How it works:
+#   1. Build a long document of varied technical paragraphs ("the haystack").
+#   2. Hide one secret 6-digit passkey ("the needle") at 10%, 50%, or 90% depth.
+#   3. Ask the model for the passkey at temperature=0 (repeatable answer).
+#   4. Grade Pass/Fail by checking if the exact 6 digits appear in the reply.
+# Why this matters: Loading a large context size in VRAM does not prove the
+# model can still find facts inside it. This test checks real recall.
+# =============================================================================
+
 """Mini Needle-in-a-Haystack (NIAH) passkey retrieval suite using varied technical prose."""
 import hashlib
 import json
@@ -26,6 +38,7 @@ PARAGRAPHS = [
 ]
 
 
+# Build varied prose paragraphs and hide the secret needle at the chosen depth.
 def _build_haystack_text(approx_tokens, needle, depth, seed_tag):
     """Build deterministic varied prose around `approx_tokens` (~1.35 tok/word approx calibrated conservatively)."""
     # Conservative words/token estimate for prose (~0.72 words/token -> target_words = approx_tokens * 0.72)
@@ -51,6 +64,7 @@ def _build_haystack_text(approx_tokens, needle, depth, seed_tag):
     return "\n\n".join(chunks)
 
 
+# Build a reusable prose block for the cold-vs-warm 8K prefix cache test.
 def build_haystack_prefix(approx_tokens, seed_tag="PX"):
     """Build a reusable ~approx_tokens prose prefix (used by warm prefix-cache test)."""
     target_words = max(200, int(approx_tokens * 0.70))
@@ -66,6 +80,7 @@ def build_haystack_prefix(approx_tokens, seed_tag="PX"):
     return "\n\n".join(chunks)
 
 
+# Hash model+length+depth to get the same 6-digit passkey on every run.
 def _deterministic_passkey(model_name, ctx_len, depth):
     h = hashlib.sha256(f"{model_name}|{ctx_len}|{depth}".encode()).hexdigest()
     num = int(h[:8], 16) % 900000 + 100000
@@ -98,6 +113,7 @@ def _post_chat(port, model_name, prompt, max_tokens=32, thinking=False, reasonin
     return content, pt, elapsed_ms
 
 
+# Run 6 passkey tests: 2 lengths (8K and near-max ctx) x 3 depths (10/50/90%).
 def run_niah(port, model_name, max_ctx, thinking=False, reasoning_effort=None, depths=(0.1, 0.5, 0.9)):
     """Run 2x3 passkey NIAH probes at 8K and (max_ctx - 1K, capped at 64K-1K)."""
     short_len = min(8192, max(2048, max_ctx - 1024))

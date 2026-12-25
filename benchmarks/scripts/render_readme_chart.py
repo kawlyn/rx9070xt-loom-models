@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: render_readme_chart.py
+# Purpose: Build a crisp SVG bar chart for README.md using pure Python (no
+#          matplotlib or external packages needed).
+# Plain-English Terms:
+#   - SVG: Scalable Vector Graphics (XML text that draws sharp shapes/bars).
+#   - viewBox: The internal coordinate grid (width x height) used to place bars.
+#   - Linear mapping: sx(v) converts a tok/s number into a pixel X position.
+# Note: Handles both older and newer results.json formats so no data is lost.
+# =============================================================================
+
 """Generate a crisp CachyOS-themed SVG decode-speed comparison chart for README.md."""
 import json
 import pathlib

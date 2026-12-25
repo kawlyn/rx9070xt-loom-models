@@ -1,8 +1,17 @@
+# =============================================================================
+# Teaching File: e2e_lemonade.py (early Gemma 4 12B Lemonade smoke test)
+# Purpose: Run 5 simple end-to-end tests against Lemonade Server:
+#   1. Non-streaming chat   2. Streaming SSE chat   3. Thinking mode enabled
+#   4. Tool calling         5. Multi-turn conversation memory
+# Optional env vars: LEMONADE_URL, LEMONADE_MODEL.
+# =============================================================================
+
 import json, os, time, urllib.request
 
 URL = os.environ.get("LEMONADE_URL", "http://127.0.0.1:13305/v1/chat/completions")
 MODEL = os.environ.get("LEMONADE_MODEL", "Gemma-4-12B-it-MTP-Loom")
 
+# Helper function to send a JSON HTTP POST request and measure elapsed time.
 def post(body):
     req = urllib.request.Request(
         URL,

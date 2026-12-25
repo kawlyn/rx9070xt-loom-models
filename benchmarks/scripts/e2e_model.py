@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: e2e_model.py (End-to-End Lemonade Server test)
+# Purpose: Verify a deployed model works through Lemonade's HTTP API
+#          (http://127.0.0.1:13305/v1/chat/completions) across 6 checks:
+#   1. Cold non-streaming chat ("Paris")
+#   2. Streaming SSE chat (TTFT and live tok/s)
+#   3. Thinking/reasoning mode (when supported)
+#   4. Structured tool call (get_weather)
+#   5. Multi-turn memory ("teal")
+#   6. Server statistics endpoint (/v1/stats)
+# =============================================================================
+
 """Reusable Lemonade Server E2E verification script (chat, stream, thinking, tool call, multi-turn)."""
 import argparse
 import json
@@ -7,6 +19,7 @@ import urllib.request
 
 URL = "http://127.0.0.1:13305/v1/chat/completions"
 
+# Helper function to send a JSON HTTP POST request and measure elapsed time.
 def post(body):
     req = urllib.request.Request(
         URL,

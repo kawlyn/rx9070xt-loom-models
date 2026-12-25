@@ -1,4 +1,18 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: ppl_probe.py
+# Purpose: Check numerical quality (port integrity) between Loom and llama.cpp.
+# Plain-English Terms:
+#   - Perplexity (PPL): How "surprised" a model is by real text (lower = better).
+#   - logprobs: Log probabilities for tokens, needed to calculate exact PPL.
+#   - Greedy decoding (temperature=0): Always pick the single highest-score token.
+# Graceful fallback:
+#   hrx-loom v0.3.0 samples tokens on the GPU and does not send HTTP logprobs.
+#   When logprobs are missing, this script cleanly returns status="n/a" instead
+#   of crashing, and runs 8 greedy continuation prompts so we can measure how
+#   closely Loom matches llama.cpp on the exact same GGUF model file.
+# =============================================================================
+
 """Fixed 24-chunk PPL/logprobs probe with graceful fallback + greedy continuation parity."""
 import json
 import math
@@ -55,6 +69,7 @@ def _post(port, path, body, timeout=90):
         return json.loads(resp.read())
 
 
+# Ask for logprobs=true to detect if this server supports HTTP logprobs.
 def _probe_logprobs_chat(port, model_name, text):
     body = {
         "model": model_name,
@@ -75,6 +90,7 @@ def _probe_logprobs_chat(port, model_name, text):
     return None
 
 
+# Compute perplexity exp(average negative log-likelihood) if echo works.
 def _llama_eval_ppl(port, chunks):
     """Score exact prompt NLL using llama-server /completion with n_predict=0 & n_probs? Or /v1/completions echo."""
     total_nll = 0.0
@@ -172,6 +188,7 @@ def run_ppl_probe(port, backend, model_name, thinking=False, reasoning_effort=No
     }
 
 
+# Measure how closely Loom and llama.cpp agree word-for-word at temp=0.
 def compute_greedy_match(loom_conts, llama_conts):
     """Compute prefix-word & exact-string agreement between Loom and llama.cpp continuations."""
     if not loom_conts or not llama_conts or len(loom_conts) != len(llama_conts):

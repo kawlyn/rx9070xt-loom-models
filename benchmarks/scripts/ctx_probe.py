@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: ctx_probe.py
+# Purpose: Verify that a Loom model fits inside a strict VRAM budget at its
+#          advertised maximum context length, and safely rejects oversized input.
+# 4-step test order:
+#   1. Send a near-full prompt (context - reply margin) -> must return HTTP 200.
+#   2. Send a short sanity check ("Paris") -> confirms normal replies still work.
+#   3. Send an over-limit prompt (context + 512) -> must return HTTP 400 error.
+#   4. Send another sanity check ("Paris") -> confirms clean error recovery.
+# =============================================================================
+
 """Test Loom context admission inside a VRAM budget: full prompt -> sanity -> over-limit HTTP 400 -> sanity."""
 import argparse
 import json
@@ -16,6 +27,7 @@ WORDS = [
     "garden", "window", "market", "harbor", "shadow", "lantern", "desert", "copper",
 ]
 
+# Repeat simple words to create a predictable prompt of about n tokens.
 def make_prompt(n):
     return " ".join(WORDS[i % len(WORDS)] for i in range(n))
 

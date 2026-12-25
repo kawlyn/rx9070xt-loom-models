@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: usability_suite.py
+# Purpose: Run 18 quick, automatic usability checks (no human or AI judge).
+# Sections:
+#   - 8 JSON / Tool-Call tests: Check raw JSON output and OpenAI tool calls.
+#   - 10 mini-IFEval tests: Check strict rules (word count, bullets, case, CSV).
+#   - Think-leak check: Make sure hidden reasoning tags (<think>, <|channel>)
+#     do not spill into the user-facing "content" field when thinking is off.
+# Plain-English Terms:
+#   - Deterministic: Same input gives the same score every time (temperature=0).
+#   - Tool call: A structured JSON request telling an app to run a function.
+# =============================================================================
+
 """Deterministic 18-prompt Usability Smoke Suite: 8 JSON/Tool-Call + 10 mini-IFEval checks."""
 import json
 import re
@@ -74,6 +87,7 @@ def _parse_args(tc):
     return {}
 
 
+# Reject markdown code fences (```) so we test strict raw JSON compliance.
 def _is_raw_json(text):
     t = text.strip()
     if t.startswith("```") or t.endswith("```"):
@@ -81,12 +95,14 @@ def _is_raw_json(text):
     return json.loads(t)
 
 
+# Check whether hidden reasoning tags accidentally leaked into final text.
 def _has_think_leak(text):
     if not text:
         return False
     return bool(re.search(r"<think>|</think>|<\|channel>", text))
 
 
+# Split a reply into sentences using ending punctuation (. ! ?).
 def _sentences(text):
     t = text.strip()
     if not t:
@@ -95,6 +111,7 @@ def _sentences(text):
     return parts
 
 
+# Execute all 8 JSON/tool-call tests + 10 mini-IFEval formatting tests.
 def run_usability(port, model_name, thinking=False, reasoning_effort=None):
     def call(prompt, tools=None, max_tokens=192):
         body = {

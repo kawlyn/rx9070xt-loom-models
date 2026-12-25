@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: bench_model.py (v1 baseline benchmark harness)
+# Purpose: Measure cold server load time, TTFT (Time To First Token), decode
+#          speed (tok/s), and prefill speed (pp_tok_s) for Loom vs llama.cpp.
+# Plain-English Terms:
+#   - Prefill: Reading the user's input prompt into GPU memory (before replying).
+#   - Decode: Generating output tokens one step at a time.
+#   - Warmup: One short throwaway request so GPU kernels compile/load first.
+#   - temperature=0: Deterministic greedy output so runs are repeatable.
+# Note: For the expanded v2 suite (ITL, N=4, prefix, NIAH, power), use bench_v2.py.
+# =============================================================================
+
 """Reusable Loom vs llama.cpp ROCm b12973 benchmark harness for RX 9070 XT (gfx1201)."""
 import argparse
 import json
@@ -19,9 +31,11 @@ WORDS = [
     "garden", "window", "market", "harbor", "shadow", "lantern", "desert", "copper",
 ]
 
+# Repeat simple words to create a predictable prompt of about n tokens.
 def make_prompt(n):
     return " ".join(WORDS[i % len(WORDS)] for i in range(n))
 
+# Send a streaming SSE chat request and record TTFT, ITL, tokens, and text.
 def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reasoning_effort=None, timeout=240):
     body = {
         "model": model_name,
@@ -95,6 +109,7 @@ def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reaso
         "reasoning": "".join(rchunks),
     }
 
+# Run the standard v1 prompt set: short, essay, code, 1k, 2k, and 8k.
 def run_suite(port, model_name, ctx, thinking, reasoning_effort, long_max_tokens=256, short_max_tokens=64):
     # Warmup
     stream_chat(port, model_name, "Say hi.", max_tokens=short_max_tokens, thinking=thinking, reasoning_effort=reasoning_effort)

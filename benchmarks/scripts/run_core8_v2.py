@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: run_core8_v2.py
+# Purpose: Run bench_v2.py across all Core 8 models (Loom + llama.cpp), merge
+#          the new v2 metrics into each model's results.json, update each
+#          BENCHMARKS.md report, and regenerate the README SVG decode chart.
+# Plain-English Terms:
+#   - Manifest (CORE8 list): A table of settings for each model to test.
+#   - Merge: Add new v2 keys while keeping older v1 benchmark numbers intact.
+#   - --only: Optional filter to run just one or a few models (example: --only 07).
+# =============================================================================
+
 """Run the Unified v2 benchmark suite across all 8 Core models and update results.json + BENCHMARKS.md."""
 import argparse
 import json
@@ -108,6 +119,7 @@ CORE8 = [
 ]
 
 
+# Replace or add the v2 summary table inside the model's BENCHMARKS.md.
 def _append_v2_md(md_path: pathlib.Path, lo_v2: dict, ll_v2: dict):
     marker = "## v2 Serving, Integrity & Efficiency"
     text = md_path.read_text() if md_path.exists() else ""
@@ -147,6 +159,7 @@ def _append_v2_md(md_path: pathlib.Path, lo_v2: dict, ll_v2: dict):
     md_path.write_text(text + "\n".join(lines))
 
 
+# Benchmark one Core model on both Loom and llama.cpp, then merge results.
 def run_one(m, repo_root: pathlib.Path, log_dir: pathlib.Path, port: int):
     snap = pathlib.Path(EXTRA_DIR) / m["snap"] / "snapshots" / "local-v1"
     model_json = snap / "model.json"

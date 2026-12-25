@@ -1,3 +1,13 @@
+# =============================================================================
+# Teaching File: bench_llama.py (early Gemma 4 12B MTP sweep for llama.cpp)
+# Purpose: Test llama.cpp ROCm with draft-MTP sizes n_max = 0, 3, and 4 to
+#          compare speculative decoding acceptance rates and tok/s speed.
+# Plain-English Terms:
+#   - n_max: Maximum number of draft tokens proposed ahead per step (0 = off).
+#   - acc (acceptance rate): Share of guessed draft tokens kept by the main model.
+# Environment variables: MODEL_GGUF and DRAFT_GGUF must point to local files.
+# =============================================================================
+
 import json, os, subprocess, time, urllib.request
 
 llama_bin = os.environ.get("LLAMA_SERVER_BIN", "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server")
@@ -12,9 +22,11 @@ port = int(os.environ.get("LLAMA_PORT", "8130"))
 words = ["apple", "river", "mountain", "forest", "planet", "engine", "silver", "bridge",
          "garden", "window", "market", "harbor", "shadow", "lantern", "desert", "copper"]
 
+# Repeat simple words to create a predictable prompt of about n tokens.
 def make_prompt(n):
     return " ".join(words[i % len(words)] for i in range(n))
 
+# Send a streaming SSE chat request and record TTFT, ITL, tokens, and text.
 def stream_chat(content, max_tokens=256):
     req = urllib.request.Request(
         f"http://127.0.0.1:{port}/v1/chat/completions",

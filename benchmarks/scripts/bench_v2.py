@@ -1,4 +1,19 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: bench_v2.py
+# Purpose: Unified v2 benchmark runner for both Loom (loom-serve) and
+#          llama.cpp (llama-server) on an AMD Radeon RX 9070 XT (gfx1201).
+# Plain-English Terms:
+#   - TTFT (Time To First Token): Wait time from request sent to first output.
+#   - ITL (Inter-Token Latency): Time gap between streamed chunks during output.
+#   - p50 / p95 / p99: Median (50%), near-worst (95%), and worst-tail (99%).
+#   - SSE (Server-Sent Events): HTTP streaming format ("data: {...}\n\n").
+#   - KV Cache / Prefix Cache: Saved prompt math reused on follow-up turns.
+#   - Concurrency (N=1,2,4): How many users send requests at the exact same time.
+#   - MTP (Multi-Token Prediction): Draft-and-verify decoding for faster output.
+# Safety: Stops the server cleanly in a "finally:" block even if a test fails.
+# =============================================================================
+
 """Unified v2 benchmark harness for Loom vs llama.cpp on RX 9070 XT (gfx1201).
 
 Backward-compatible with v1 results.json: adds inline ITL (p50/p95/p99) inside each
@@ -51,10 +66,12 @@ WORDS = [
 ]
 
 
+# Repeat simple words to create a predictable prompt of about n tokens.
 def make_prompt(n):
     return " ".join(WORDS[i % len(WORDS)] for i in range(n))
 
 
+# Return the p-th percentile (for example p50=median, p95=slow tail).
 def percentile(vals, p):
     if not vals:
         return None
@@ -66,6 +83,7 @@ def percentile(vals, p):
     return round(s[lo] + (s[hi] - s[lo]) * frac, 2)
 
 
+# Calculate chunk-to-chunk gaps (ms) and mean time per generated token.
 def compute_itl(chunk_ts, total_tokens):
     if len(chunk_ts) < 2:
         return {"p50": None, "p95": None, "p99": None, "mean": None, "samples": 0, "norm_tok_mean_ms": None}
@@ -82,6 +100,7 @@ def compute_itl(chunk_ts, total_tokens):
     }
 
 
+# Send a streaming SSE chat request and record TTFT, ITL, tokens, and text.
 def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reasoning_effort=None, timeout=240):
     body = {
         "model": model_name,
@@ -157,6 +176,7 @@ def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reaso
     }
 
 
+# Start loom-serve or llama-server as a child process and wait until ready.
 def start_server(args, port, np_slots=1, override_ctx=None):
     dep_path = None
     ctx = override_ctx if override_ctx is not None else args.ctx
@@ -247,6 +267,7 @@ def start_server(args, port, np_slots=1, override_ctx=None):
         raise
 
 
+# Gracefully terminate the child server and delete any temporary JSON file.
 def stop_server(p, lf, dep_path):
     try:
         p.terminate()
@@ -267,6 +288,7 @@ def stop_server(p, lf, dep_path):
             pass
 
 
+# Fire N=1, 2, and 4 parallel 2k_dec requests to measure batch throughput.
 def run_concurrency(port, model_name, max_n, thinking, reasoning_effort, prompt_words=1800, max_tokens=160):
     results = {}
     base_prefix = "Here is a list of reference notes:\n" + make_prompt(prompt_words)
@@ -305,6 +327,7 @@ def run_concurrency(port, model_name, max_n, thinking, reasoning_effort, prompt_
     return results
 
 
+# Run two 8K requests sharing the exact same prefix to measure cache speedup.
 def run_prefix_cache(port, model_name, thinking, reasoning_effort, prefix_tokens=8000):
     prefix = niah_suite.build_haystack_prefix(prefix_tokens, seed_tag="PC")
     p_cold = f"{prefix}\n\nQuestion A: In one short sentence, summarize the main role of a paged KV cache."

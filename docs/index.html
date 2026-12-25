@@ -1,10 +1,30 @@
 <!DOCTYPE html>
+<!--
+  =============================================================================
+  Teaching File: docs/index.html
+  Purpose: Self-contained interactive benchmark dashboard for RX 9070 XT Loom.
+           Zero build tools or frameworks needed — just HTML, CSS, SVG, and JS.
+  How this page is organized:
+    1. <style>  : Theme colors (Christmas red/white & Tealdeer teal/blue),
+                  layout grids, snow caps on cards, and themed hover tooltips.
+    2. <body>   : Header, filter buttons (slicers), KPI cards, 3-tab charts,
+                  detailed sortable table, Archived drawer, and Theme picker.
+    3. <script> : Benchmark data (MODELS + V2_DATA), math helpers, SVG chart
+                  drawers, hover tooltip logic, and gentle falling snow canvas.
+  Plain-English Terms:
+    - SVG: Scalable Vector Graphics (sharp charts drawn with code).
+    - KPI: Key Performance Indicator (headline summary number).
+    - Tooltip: Small popup box that explains a button or chart bar on hover.
+    - localStorage: Small browser memory that saves your chosen theme.
+  =============================================================================
+-->
 <html lang="en" data-theme="dark" data-palette="christmas">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RX 9070 XT (gfx1201, 16 GB) — Loom Core 8 Benchmark Explorer</title>
 <style>
+  /* Default dark theme color variables ('Tealdeer' — CachyOS teal and blue). */
   :root {
     --bg: #091016;
     --surface: #0f1a24;
@@ -28,6 +48,7 @@
     --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
   }
+  /* Light mode overrides for the 'Tealdeer' palette. */
   [data-theme="light"] {
     --bg: #f1f7f9;
     --surface: #ffffff;
@@ -195,12 +216,17 @@
   .archive-toggle input { accent-color: var(--accent); cursor: pointer; margin: 0; }
   .archive-note { font-size: 0.78rem; color: var(--muted); text-align: left; white-space: normal; max-width: 300px; }
 
+  /* Shared floating tooltip box used by charts AND buttons (adapts to active theme). */
   .tooltip {
     position: fixed; pointer-events: none; z-index: 9999; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 300px; opacity: 0;
-    transition: opacity 0.1s; color: var(--text);
+    border: 1px solid var(--accent); border-left: 3px solid var(--accent);
+    border-radius: 10px; padding: 9px 12px;
+    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 310px; opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 0.12s ease, transform 0.12s ease; color: var(--text);
   }
+  .tooltip.show { opacity: 1; transform: translateY(0); }
+  .tooltip .ui-tip-title { display: block; color: var(--accent); font-weight: 700; margin-bottom: 2px; font-size: 0.76rem; }
   .tooltip strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
   .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; font-family: var(--mono); }
   .tooltip .tt-lbl { color: var(--muted); font-family: var(--sans); }
@@ -235,6 +261,7 @@
   table.show-v2 .v2-col { display: table-cell; }
 
 
+  /* 'Christmas' palette overrides (dark mode: red, rose, and snow white). */
   [data-palette="christmas"] {
     --bg: #0b0d12;
     --surface: #131720;
@@ -255,6 +282,7 @@
     --grid: rgba(226, 232, 240, 0.11);
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
+  /* 'Christmas' palette overrides (light mode: crimson and soft snow). */
   [data-theme="light"][data-palette="christmas"] {
     --bg: #f8f4f5;
     --surface: #ffffff;
@@ -286,6 +314,7 @@
   [data-palette="christmas"] details.archive-drawer { overflow: visible; }
   [data-palette="christmas"] details.archive-drawer > summary { border-radius: var(--radius); }
   [data-palette="christmas"] details.archive-drawer[open] > summary { border-radius: var(--radius) var(--radius) 0 0; }
+  /* Organic lumpy SVG snow cap resting on the TOP edge of each main card. */
   [data-palette="christmas"] .card::before {
     content: "";
     position: absolute;
@@ -304,6 +333,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q18,2 38,8 Q62,1 92,7 Q122,2 152,8 Q186,1 224,7 Q258,2 292,8 Q326,1 364,7 Q400,2 436,8 Q472,1 510,7 Q548,2 578,8 Q592,10 600,12 L600,15 Q560,18 518,14 Q474,17 424,14 Q370,18 318,14 Q268,17 216,14 Q166,18 112,14 Q58,17 0,15 Z' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='1'/%3E%3C/svg%3E");
     filter: drop-shadow(0 1px 2px rgba(28, 18, 21, 0.12));
   }
+  /* Organic tapering SVG snowdrift hugging the LEFT edge of each main card. */
   [data-palette="christmas"] .card::after {
     content: "";
     position: absolute;
@@ -328,6 +358,7 @@
   [data-palette="christmas"] .btn.active {
     color: #fff;
   }
+  /* Full-screen transparent overlay canvas for gentle falling snow. */
   #snowCanvas {
     position: fixed;
     inset: 0;
@@ -370,6 +401,7 @@
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="wrap">
+  <!-- Page Header: title, runtime baseline, GitHub link, and dark/light switch -->
   <header>
     <div class="title-block">
       <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
@@ -379,21 +411,22 @@
       </p>
     </div>
     <div class="header-actions">
-      <a class="btn" href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
-      <button class="btn" id="themeBtn" type="button">Light Mode</button>
+      <a class="btn" data-tip="Open the GitHub repository with model bundles, benchmarks, and scripts." href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
+      <button class="btn" id="themeBtn" type="button" data-tip="Switch between dark background and light background.">Light Mode</button>
     </div>
   </header>
 
+  <!-- Filter Controls (Slicers): quick presets, pill filters, sliders, and model checkboxes -->
   <section class="card slicers">
     <div class="presets-row">
       <span class="label">Presets</span>
-      <button class="btn active" data-preset="core">Core 8 Roster</button>
-      <button class="btn" data-preset="all">All 16 (incl. Archive)</button>
-      <button class="btn" data-preset="compact8g">Compact / 8 GB Ready</button>
-      <button class="btn" data-preset="coding">Coding Models</button>
-      <button class="btn" data-preset="mellum">Mellum Instruct vs Thinking</button>
-      <button class="btn" data-preset="highctx">High-Context ≥ 32K</button>
-      <button class="btn" id="resetBtn" style="margin-left:auto">Reset to Core 8</button>
+      <button class="btn active" data-preset="core" data-tip="Show only the 8 main models maintained for RX 9070 XT.">Core 8 Roster</button>
+      <button class="btn" data-preset="all" data-tip="Show all 8 Core models plus all 8 older archived experiments.">All 16 (incl. Archive)</button>
+      <button class="btn" data-preset="compact8g" data-tip="Filter to small models with verified 8 GB GPU presets (RX 9060).">Compact / 8 GB Ready</button>
+      <button class="btn" data-preset="coding" data-tip="Focus on the best models for writing and editing code.">Coding Models</button>
+      <button class="btn" data-preset="mellum" data-tip="Compare Mellum2.1 Instruct (fast) against archived Thinking side by side.">Mellum Instruct vs Thinking</button>
+      <button class="btn" data-preset="highctx" data-tip="Show only models that fit 32,768+ tokens inside 16 GB VRAM.">High-Context ≥ 32K</button>
+      <button class="btn" id="resetBtn" style="margin-left:auto" data-tip="Clear all filters and sliders back to the default Core 8 view.">Reset to Core 8</button>
     </div>
 
     <div class="slicer-grid">
@@ -428,20 +461,22 @@
       <div class="slicer-title">
         <span id="checksTitle">Active Roster Checkboxes (Core 8)</span>
         <span style="font-weight:400;text-transform:none">
-          <button class="copy-btn" id="selAllModels" type="button">All visible</button>
-          <button class="copy-btn" id="selNoneModels" type="button">None</button>
+          <button class="copy-btn" id="selAllModels" type="button" data-tip="Check every model currently listed below.">All visible</button>
+          <button class="copy-btn" id="selNoneModels" type="button" data-tip="Uncheck all models so you can pick just a few to compare.">None</button>
         </span>
       </div>
       <div class="model-checks" id="modelChecks"></div>
     </div>
   </section>
 
+  <!-- Headline KPI Summary Cards (updated automatically by JavaScript) -->
   <section class="kpis" id="kpiStrip"></section>
 
-    <div class="view-tabs" role="tablist" aria-label="Benchmark views">
-    <button class="tab-btn active" data-tab="speed" type="button">Core Speed</button>
-    <button class="tab-btn" data-tab="serving" type="button">Serving &amp; Batching</button>
-    <button class="tab-btn" data-tab="integrity" type="button">Integrity &amp; Efficiency</button>
+    <!-- 3-Tab View Switcher: keeps the main page clean by grouping v2 charts into tabs -->
+  <div class="view-tabs" role="tablist" aria-label="Benchmark views">
+    <button class="tab-btn active" data-tab="speed" type="button" data-tip="View decode speed, prefill speed, TTFT, load time, and tradeoff scatter.">Core Speed</button>
+    <button class="tab-btn" data-tab="serving" type="button" data-tip="View multi-user N=1/2/4 batch speed, ITL jitter, and 8K prefix cache.">Serving &amp; Batching</button>
+    <button class="tab-btn" data-tab="integrity" type="button" data-tip="View power efficiency (tok/s/W), peak VRAM, NIAH recall, and usability.">Integrity &amp; Efficiency</button>
     <span style="margin-left:auto;font-size:0.78rem;color:var(--muted)">v2 Suite: ITL · N=1/2/4 · 8K Prefix · NIAH · Power · Usability</span>
   </div>
 
@@ -576,7 +611,7 @@
   <section class="card">
     <div class="card-head">
       <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
-      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Essay Decode · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button">Show v2 columns</button></div>
+      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Essay Decode · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button" data-tip="Show or hide extra v2 columns (N=4, ITL p95, tok/s/W, NIAH, Usability).">Show v2 columns</button></div>
     </div>
     <div class="table-wrap">
       <table id="dataTable">
@@ -607,6 +642,7 @@
     </div>
   </section>
 
+  <!-- Collapsible Archive Drawer: hides 8 older experiments until the user opens it -->
   <details class="card archive-drawer" id="archiveDrawer">
     <summary>
       <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (8 previous experiments)</span>
@@ -641,13 +677,14 @@
     </div>
   </details>
 
+  <!-- Footer: benchmark footnotes, GitHub link, and the Theme selector dropdown -->
   <footer>
     <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. Mellum2.1 compared vs non-MTP <code>llama.cpp</code> (<code>--thinking false</code> for Thinking). Gemma 4 E4B ships with verified <code>gemma4v</code> Vision (<code>mmproj-F16.gguf</code>, 0.74s on 16 GB / 0.73s on 8 GB); Gemma 4 12B vision is blocked upstream in <code>hrx-loom v0.3.0</code> (needs bidirectional sliding-window attention).</span>
     <span class="footer-right">
       <span>Data synced with <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">kawlyn/rx9070xt-loom-models</a></span>
       <label class="theme-picker">
         <span>Theme</span>
-        <select id="paletteSel" aria-label="Color theme">
+        <select id="paletteSel" aria-label="Color theme" data-tip="Switch page colors between Christmas (red/white + snow) and Tealdeer (teal/blue).">
           <option value="christmas" selected>Christmas</option>
           <option value="tealdeer">Tealdeer</option>
         </select>
@@ -662,6 +699,8 @@
 (function () {
   "use strict";
 
+  // Main model dataset (8 Core models + 8 Archived models kept untouched on Hugging Face).
+  // Array pairs are [Loom value, llama.cpp baseline value].
   const MODELS = [
     // === CORE 8 ROSTER ===
     {
@@ -813,6 +852,7 @@
   ];
 
 
+  // Extra v2 metrics: ITL jitter, N=1/2/4 concurrency, 8K prefix cache, NIAH, power, usability.
   const V2_DATA = {"gpt-oss-20b":{"itl":[6.01,7.91,8.33,6.05],"llItl":[7.58,9.63,9.72,7.6],"conc":{"1":[125.8,167.6,1.0],"2":[193.0,123.2,0.77],"4":[248.9,76.3,0.49]},"llConc":{"1":[85.5,128.0,1.0],"2":[150.9,94.7,0.88],"4":[214.8,67.8,0.63]},"prefix":[1250.1,1103.2,1.13,1024],"llPrefix":[1847.3,137.2,13.46,7840],"power":[0.647,1.546,256.4,306.0,14.63],"llPower":[0.614,1.628,214.2,349.0,13.37],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.75,24.42,26.12,7.87],"llItl":[0.04,39.49,46.18,11.03],"conc":{"1":[87.5,124.8,1.0],"2":[99.3,57.0,0.57],"4":[165.6,50.5,0.47]},"llConc":{"1":[50.6,91.2,1.0],"2":[88.1,67.8,0.87],"4":[84.9,36.8,0.42]},"prefix":[2346.0,2070.2,1.13,1024],"llPrefix":[5373.3,544.9,9.86,8174],"power":[0.487,2.053,270.2,366.0,14.86],"llPower":[0.446,2.243,213.4,325.0,9.96],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.21,18.48,30.12,16.26],"llItl":[18.72,20.7,21.3,18.75],"conc":{"1":[52.0,62.1,1.0],"2":[101.5,58.0,0.98],"4":[170.0,51.4,0.82]},"llConc":{"1":[42.1,53.4,1.0],"2":[70.6,44.3,0.84],"4":[111.4,35.1,0.66]},"prefix":[2415.5,2158.9,1.12,1024],"llPrefix":[4947.8,61.9,79.93,8776],"power":[0.217,4.618,285.3,316.0,12.67],"llPower":[0.187,5.336,285.2,367.0,14.43],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.15,32.39,48.12,17.2],"llItl":[19.02,21.54,24.39,19.12],"conc":{"1":[44.0,57.9,1.0],"2":[77.9,54.2,0.89],"4":[142.5,46.7,0.81]},"llConc":{"1":[39.3,52.4,1.0],"2":[65.8,48.6,0.84],"4":[97.5,33.7,0.62]},"prefix":[2588.9,2319.7,1.12,1024],"llPrefix":[5102.5,56.4,90.47,8053],"power":[0.198,5.039,294.0,363.0,13.59],"llPower":[0.182,5.49,287.7,353.0,14.49],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.78,40.54,52.97,13.91],"llItl":[14.89,16.73,17.55,15.0],"conc":{"1":[62.9,72.1,1.0],"2":[119.8,65.5,0.95],"4":[205.5,59.2,0.82]},"llConc":{"1":[46.6,67.1,1.0],"2":[76.1,49.9,0.82],"4":[129.9,42.1,0.7]},"prefix":[1425.0,1259.0,1.13,1024],"llPrefix":[3819.2,376.1,10.15,7669],"power":[0.242,4.134,297.0,336.0,10.3],"llPower":[0.256,3.905,260.1,360.0,10.64],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.83,16.06,16.17,5.26],"llItl":[5.58,32.37,33.7,10.13],"conc":{"1":[144.2,178.7,1.0],"2":[200.1,113.1,0.69],"4":[347.9,104.0,0.6]},"llConc":{"1":[58.5,89.7,1.0],"2":[136.1,81.1,1.16],"4":[180.0,51.9,0.77]},"prefix":[939.8,830.3,1.13,1024],"llPrefix":[1534.6,87.9,17.46,8174],"power":[0.925,1.081,214.3,330.0,7.62],"llPower":[0.613,1.63,168.6,299.0,5.95],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[93.8,"7/8"]},"qwen3.5-4b":{"itl":[9.19,26.83,35.05,9.23],"llItl":[11.99,14.74,14.87,12.13],"conc":{"1":[96.8,109.4,1.0],"2":[183.6,99.6,0.95],"4":[311.0,88.3,0.8]},"llConc":{"1":[64.2,80.6,1.0],"2":[109.5,64.8,0.85],"4":[183.5,55.2,0.71]},"prefix":[872.4,768.2,1.14,1024],"llPrefix":[1592.4,219.2,7.26,7669],"power":[0.463,2.158,233.8,345.0,7.81],"llPower":[0.386,2.591,213.5,345.0,8.92],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.76,16.87,25.57,5.02],"llItl":[7.4,9.95,10.2,7.55],"conc":{"1":[146.6,177.6,1.0],"2":[250.6,142.4,0.85],"4":[241.7,83.3,0.41]},"llConc":{"1":[84.1,124.3,1.0],"2":[149.5,113.2,0.89],"4":[272.5,85.2,0.81]},"prefix":[896.1,794.9,1.13,1024],"llPrefix":[1307.3,99.5,13.14,8256],"power":[0.728,1.373,279.4,313.0,10.76],"llPower":[0.702,1.425,188.8,336.0,9.65],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[94.0,"6/8"]}};
   MODELS.forEach(m => { if (V2_DATA[m.id]) m.v2 = V2_DATA[m.id]; });
 
@@ -869,6 +909,7 @@
 
   const coreIds = () => MODELS.filter(m => m.core).map(m => m.id);
 
+  // Single 'state' object holding all active filters, selected tab, sort column, and toggles.
   const state = {
     includeArchived: false,
     arches: new Set(ARCHES),
@@ -900,6 +941,7 @@
     return state.includeArchived ? MODELS : MODELS.filter(m => m.core);
   }
 
+  // Compute how many times faster Loom is than llama.cpp (handles lower-is-better metrics).
   function speedup(m, key) {
     if (key === "ctx") return null;
     const [lo, ll] = m[key];
@@ -913,6 +955,7 @@
     return v.toFixed(decimals);
   }
 
+  // Return the middle value of a sorted list (less skewed by outliers than average).
   function median(arr) {
     if (!arr.length) return null;
     const s = arr.slice().sort((a, b) => a - b);
@@ -920,6 +963,7 @@
     return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
   }
 
+  // Return only the models that match every active slicer, slider, and checkbox.
   function getFiltered() {
     return visiblePool().filter(m =>
       state.arches.has(m.arch) &&
@@ -932,6 +976,7 @@
     );
   }
 
+  // Helper to create an SVG element (SVG uses a special XML namespace in the browser).
   function svgEl(tag, attrs, text) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
     if (attrs) {
@@ -941,20 +986,61 @@
     return el;
   }
 
+  // Show the floating themed tooltip near the mouse pointer (or near a focused button).
   function showTip(evt, html) {
     tooltip.innerHTML = html;
+    tooltip.classList.add("show");
     tooltip.style.opacity = "1";
     const pad = 14;
+    const r = tooltip.getBoundingClientRect();
     let x = evt.clientX + pad;
     let y = evt.clientY + pad;
-    const r = tooltip.getBoundingClientRect();
+    // Keep the tooltip inside the browser window edges.
     if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
     if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
     tooltip.style.left = Math.max(8, x) + "px";
     tooltip.style.top = Math.max(8, y) + "px";
   }
 
-  function hideTip() { tooltip.style.opacity = "0"; }
+  // Hide the floating tooltip cleanly.
+  function hideTip() {
+    tooltip.classList.remove("show");
+    tooltip.style.opacity = "0";
+  }
+
+  // Attach themed hover and keyboard-focus tooltips to every element with data-tip="...".
+  // Using event delegation on document means even newly created buttons work automatically.
+  function wireUiTooltips() {
+    let activeEl = null;
+    function placeOverElement(el) {
+      const rect = el.getBoundingClientRect();
+      const fakeEvt = { clientX: rect.left + rect.width / 2, clientY: rect.bottom + 4 };
+      showTip(fakeEvt, el.getAttribute("data-tip"));
+    }
+    document.addEventListener("pointerover", e => {
+      const el = e.target.closest && e.target.closest("[data-tip]");
+      if (!el) return;
+      activeEl = el;
+      showTip(e, el.getAttribute("data-tip"));
+    });
+    document.addEventListener("pointermove", e => {
+      if (!activeEl) return;
+      const el = e.target.closest && e.target.closest("[data-tip]");
+      if (el === activeEl) showTip(e, activeEl.getAttribute("data-tip"));
+    });
+    document.addEventListener("pointerout", e => {
+      if (!activeEl) return;
+      const related = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("[data-tip]");
+      if (related !== activeEl) { activeEl = null; hideTip(); }
+    });
+    document.addEventListener("focusin", e => {
+      const el = e.target.closest && e.target.closest("[data-tip]");
+      if (el) { activeEl = el; placeOverElement(el); }
+    });
+    document.addEventListener("focusout", e => {
+      if (activeEl) { activeEl = null; hideTip(); }
+    });
+  }
 
   function renderPills(containerId, items, setObj) {
     const el = $(containerId);
@@ -1068,6 +1154,7 @@
     ].map(c => `<div class="kpi ${c.cls}"><div class="kpi-label">${c.lbl}</div><div class="kpi-val">${c.val}</div><div class="kpi-sub">${c.sub}</div></div>`).join("");
   }
 
+  // Draw the horizontal comparison bar chart (side-by-side or speedup mode).
   function renderBarChart(rows) {
     const wrap = $("barChart");
     const leg = $("barLegend");
@@ -1194,6 +1281,7 @@
     }
   }
 
+  // Draw the X-vs-Y tradeoff scatter plot colored by architecture or quant.
   function renderScatter(rows) {
     const wrap = $("scatterChart");
     const leg = $("scatterLegend");
@@ -1307,6 +1395,7 @@
     });
   }
 
+  // Build the sortable detailed results table (with optional hidden v2 columns).
   function renderTable(rows) {
     const tbody = $("tableBody");
     tbody.innerHTML = "";
@@ -1372,13 +1461,14 @@
         `<td class="v2-col pair">${m.v2?.power?.[0] != null ? `<strong>${m.v2.power[0].toFixed(3)}</strong> <span class="base">vs ${m.v2.llPower[0].toFixed(3)}</span>` : `<span class="na">—</span>`}</td>` +
         `<td class="v2-col pair">${m.v2?.niah ? `<strong>${m.v2.niah.passed}/${m.v2.niah.total}</strong>` : `<span class="na">—</span>`}</td>` +
         `<td class="v2-col pair">${m.v2?.usable ? `<strong>${m.v2.usable.passed}/${m.v2.usable.total}</strong>` : `<span class="na">—</span>`}</td>` +
-        `<td><button class="copy-btn" type="button" data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
+        `<td><button class="copy-btn" type="button" data-tip="Copy the lemonade pull command for this Hugging Face model." data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
       tbody.appendChild(tr);
     });
 
     wireCopyButtons(tbody);
   }
 
+  // Populate the collapsible table for the 8 archived Hugging Face experiments.
   function renderArchiveDrawer() {
     const tbody = $("archiveTableBody");
     tbody.innerHTML = "";
@@ -1394,13 +1484,14 @@
         `<td class="pair"><strong>${fmtNum(m.code[0], 1)}</strong> <span class="base">vs ${fmtNum(m.code[1], 1)}</span></td>` +
         `<td class="pair"><strong>${fmtNum(m.pp1k[0], 0)}</strong> <span class="base">vs ${fmtNum(m.pp1k[1], 0)}</span></td>` +
         `<td class="archive-note">${m.archiveReason}</td>` +
-        `<td><button class="copy-btn" type="button" data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
+        `<td><button class="copy-btn" type="button" data-tip="Copy the lemonade pull command for this Hugging Face model." data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
       tbody.appendChild(tr);
     });
     wireCopyButtons(tbody);
   }
 
 
+  // Draw all v2 tab visuals: concurrency, ITL/prefix cache, power/VRAM, and NIAH scorecard.
   function renderV2Charts(rows) {
     const v2Rows = rows.filter(m => m.v2);
 
@@ -1562,6 +1653,7 @@
     }
   }
 
+  // Re-draw every slicer, KPI card, chart, and table whenever state changes.
   function render() {
     $("minCtxLabel").textContent = Math.round(state.minCtx / 1024) + "K";
     $("maxWLabel").textContent = state.maxW.toFixed(1) + " GB";
@@ -1629,6 +1721,7 @@
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    $("themeBtn").setAttribute("data-tip", next === "dark" ? "Switch to light background." : "Switch to dark background.");
   });
 
 
@@ -1649,9 +1742,11 @@
     $("toggleV2Cols").textContent = state.showV2Cols ? "Hide v2 columns" : "Show v2 columns";
   });
 
+  wireUiTooltips();
   renderArchiveDrawer();
 
   // === Theme Palette (Christmas / Tealdeer) & Gentle Falling Snow ===
+  // Respects the user's OS 'reduced motion' accessibility setting automatically.
   const snowCanvas = $("snowCanvas");
   const snowCtx = snowCanvas.getContext("2d");
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

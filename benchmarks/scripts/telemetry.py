@@ -1,4 +1,18 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Teaching File: telemetry.py
+# Purpose: Read live GPU power (watts), VRAM (video memory), busy %, and
+#          temperature on Linux while benchmarks run.
+# Plain-English Terms:
+#   - sysfs (/sys/...): Special Linux files that report live hardware numbers.
+#   - hwmon: The Linux "hardware monitoring" folder (power, temperature).
+#   - microwatts (uW): One millionth of a watt. Divide by 1,000,000 to get W.
+#   - GiB: Gibibyte (1024 x 1024 x 1024 bytes), the standard unit for VRAM.
+#   - Daemon thread: A background worker that stops automatically when main ends.
+#   - tok/s/W: Tokens per second per watt (higher = better energy efficiency).
+#   - J/tok: Joules (watt-seconds) per token (lower = less energy per token).
+# =============================================================================
+
 """Lightweight Linux amdgpu sysfs telemetry sampler (power, VRAM, GPU busy, temp)."""
 import glob
 import os
@@ -6,6 +20,7 @@ import threading
 import time
 
 
+# Scan /sys/class/drm to pick the AMD GPU with the most VRAM (skips small iGPU).
 def find_primary_amdgpu_card():
     """Return dict describing the amdgpu DRM card with the largest VRAM, or None."""
     best = None
@@ -60,6 +75,7 @@ def _read_int(path):
         return None
 
 
+# Read one instant snapshot of power (W), VRAM (GiB), busy %, and temp (C).
 def sample_once(card_info):
     if not card_info:
         return None
@@ -75,6 +91,7 @@ def sample_once(card_info):
     }
 
 
+# Background poller that samples GPU sensors while a benchmark runs.
 class PowerSampler:
     """Background thread polling amdgpu sysfs at interval_s."""
 
@@ -142,6 +159,7 @@ class PowerSampler:
         return False
 
 
+# Convert speed (tok/s) and average watts (W) into tok/s/W and J/tok.
 def efficiency_metrics(tok_s, avg_w):
     if not tok_s or not avg_w or avg_w <= 0 or tok_s <= 0:
         return None, None
