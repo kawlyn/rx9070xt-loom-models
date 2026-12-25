@@ -109,10 +109,8 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         lo_w = max(4, sx(r["lo_code"]) - left)
         ll_w = max(4, sx(r["ll_code"]) - left)
         parts.append(
-            f'<rect x="24" y="{y+9}" width="26" height="18" rx="4" fill="#0f2928" stroke="#00c896" stroke-opacity="0.45"/>'
-            f'<text x="37" y="{y+22}" text-anchor="middle" fill="#00c896" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="700">{esc(r["slot"])}</text>'
-            f'<text x="60" y="{y+18}" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">{esc(r["label"])}</text>'
-            f'<text x="60" y="{y+33}" fill="#7fa0b0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5">{esc(r["meta"])}</text>'
+            f'<text x="24" y="{y+18}" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">{esc(r["label"])}</text>'
+            f'<text x="24" y="{y+33}" fill="#7fa0b0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5">{esc(r["meta"])}</text>'
             f'<rect x="{left}" y="{y+6}" width="{lo_w:.1f}" height="14" rx="4" fill="url(#loomGrad)"/>'
             f'<rect x="{left}" y="{y+24}" width="{ll_w:.1f}" height="11" rx="3" fill="#547084" fill-opacity="0.88"/>'
             f'<text x="{left+lo_w+8:.1f}" y="{y+17}" fill="#eaf4f7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">{r["lo_code"]:.1f}</text>'

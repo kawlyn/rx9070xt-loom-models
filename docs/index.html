@@ -346,7 +346,6 @@
             <option value="speedup">Sort: Speedup</option>
             <option value="weights">Sort: Weights</option>
             <option value="ctx">Sort: Context</option>
-            <option value="slot">Sort: Slot</option>
           </select>
         </div>
       </div>
@@ -452,13 +451,13 @@
   <section class="card">
     <div class="card-head">
       <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
-      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Core Slot · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button">Show v2 columns</button></div>
+      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Essay Decode · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button">Show v2 columns</button></div>
     </div>
     <div class="table-wrap">
       <table id="dataTable">
         <thead>
           <tr>
-            <th data-col="slot" class="left">Model</th>
+            <th data-col="name" class="left">Model</th>
             <th data-col="weights">Weights</th>
             <th data-col="ctx">Context</th>
             <th data-col="load">Load (s)</th>
@@ -606,7 +605,7 @@
 
     // === ARCHIVED / EXTENDED HISTORY (8 previous experiments, untouched on HF) ===
     {
-      id: "mellum2.1-thinking", slot: "AR", core: false, archiveReason: "Instruct chosen for Slot 08 (258 vs 207 tok/s)",
+      id: "mellum2.1-thinking", slot: "AR", core: false, archiveReason: "Instruct kept in Core 8 (258 vs 207 tok/s)",
       name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
@@ -669,7 +668,7 @@
       hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
     },
     {
-      id: "gemma4-e2b-mtp", slot: "AR", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept for Slot 06",
+      id: "gemma4-e2b-mtp", slot: "AR", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 8",
       name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
       load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
@@ -735,8 +734,8 @@
     xAxis: "weights",
     yAxis: "essay",
     colorBy: "arch",
-    tableCol: "slot",
-    tableDir: 1,
+    tableCol: "essay",
+    tableDir: -1,
     activeTab: "speed",
     concN: "4",
     servingRight: "itl",
@@ -846,13 +845,9 @@
         clearActivePreset();
         render();
       });
-      const pill = document.createElement("span");
-      pill.className = "slot-pill" + (m.core ? "" : " arch");
-      pill.textContent = m.slot;
       const txt = document.createElement("span");
       txt.textContent = m.name.replace(" (MTP MXFP4)", "").replace("Mellum2.1-12B-A2.5B-", "Mellum2.1-");
       lab.appendChild(cb);
-      lab.appendChild(pill);
       lab.appendChild(txt);
       el.appendChild(lab);
     });
@@ -940,7 +935,6 @@
     const isSpeedup = mode === "speedup";
 
     const sorted = rows.slice().sort((a, b) => {
-      if (state.barSort === "slot") return a.slot.localeCompare(b.slot) || a.name.localeCompare(b.name);
       if (state.barSort === "weights") return a.weights - b.weights;
       if (state.barSort === "ctx") return b.ctx - a.ctx;
       if (state.barSort === "speedup" && !meta.single) {
@@ -991,7 +985,7 @@
 
     sorted.forEach((m, idx) => {
       const y = top + idx * rowH;
-      const labelBase = m.core ? `[${m.slot}] ${m.name}` : m.name;
+      const labelBase = m.name;
       const shortName = labelBase.length > 34 ? labelBase.slice(0, 33) + "…" : labelBase;
       svg.appendChild(svgEl("text", { x: left - 10, y: y + (isSpeedup ? 19 : 21), "text-anchor": "end", fill: m.core ? "var(--text)" : "var(--muted)", "font-size": 11.2, "font-weight": m.core ? 500 : 400 }, shortName));
 
@@ -1134,7 +1128,7 @@
 
       const sp = speedup(m, "essay");
       dot.addEventListener("mousemove", e => showTip(e,
-        `<strong>${m.core ? `[${m.slot}] ` : ""}${m.name}</strong>` +
+        `<strong>${m.name}</strong>` +
         `<div class="tt-row"><span class="tt-lbl">Arch / Quant</span><span>${m.arch} · ${m.quant}</span></div>` +
         `<div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>` +
         `<div class="tt-row"><span class="tt-lbl">Essay / Code</span><span>${m.essay[0]} / ${m.code[0]} tok/s</span></div>` +
@@ -1172,11 +1166,6 @@
     const dir = state.tableDir;
     const sorted = rows.slice().sort((a, b) => {
       let va, vb;
-      if (col === "slot") {
-        const sa = a.core ? a.slot : "ZZ_" + a.name;
-        const sb = b.core ? b.slot : "ZZ_" + b.name;
-        return dir * sa.localeCompare(sb);
-      }
       if (col === "name") return dir * a.name.localeCompare(b.name);
       if (col === "weights" || col === "ctx") { va = a[col]; vb = b[col]; }
       else if (col === "n4") { va = a.v2?.conc?.["4"]?.[0] ?? -1; vb = b.v2?.conc?.["4"]?.[0] ?? -1; }
@@ -1209,10 +1198,9 @@
     sorted.forEach(m => {
       const tr = document.createElement("tr");
       const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
-      const slotBadge = `<span class="slot-pill${m.core ? "" : " arch"}">${m.slot}</span>`;
       const roleLine = m.role ? `<div class="model-role">${m.role}</div>` : `<div class="model-meta" style="color:var(--bad)">Archived: ${m.archiveReason}</div>`;
       tr.innerHTML =
-        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${slotBadge}${m.name}</a>` +
+        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a>` +
         `${roleLine}` +
         `<div class="model-meta"><span class="tag">${m.arch}</span><span class="tag">${m.quant}</span><span class="tag ${tierCls}">${m.tier}</span></div></td>` +
         `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
@@ -1283,13 +1271,13 @@
         const y = top + idx * rowH;
         const [la, lu, le] = m.v2.conc[nKey] || [0, 0, 0];
         const [ba, bu, be] = m.v2.llConc[nKey] || [0, 0, 0];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 22, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 22, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `${m.name.split(" (")[0]}`));
         const r1 = svgEl("rect", { x: left, y: y + 6, width: Math.max(2, (la / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
         const r2 = svgEl("rect", { x: left, y: y + 21, width: Math.max(2, (ba / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
         svg.appendChild(r1); svg.appendChild(r2);
         svg.appendChild(svgEl("text", { x: left + (la / maxV) * iw + 5, y: y + 16, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${la.toFixed(0)} (eff ${le.toFixed(2)})`));
         svg.appendChild(svgEl("text", { x: left + (ba / maxV) * iw + 5, y: y + 30, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${ba.toFixed(0)} (eff ${be.toFixed(2)})`));
-        const tip = `<strong>[${m.slot}] ${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">llama agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Scaling Eff</span><span>${le.toFixed(2)} vs ${be.toFixed(2)}</span></div>`;
+        const tip = `<strong>${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">llama agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Scaling Eff</span><span>${le.toFixed(2)} vs ${be.toFixed(2)}</span></div>`;
         r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
         r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
       });
@@ -1317,14 +1305,14 @@
         const y = top + idx * rowH;
         const [p50, p95, p99, norm] = m.v2.itl;
         const xp50 = left + (p50 / maxV) * iw, xp95 = left + (p95 / maxV) * iw, xp99 = left + (p99 / maxV) * iw;
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `${m.name.split(" (")[0]}`));
         const rng = svgEl("line", { x1: xp50, y1: y + 17, x2: xp99, y2: y + 17, stroke: "var(--accent-2)", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.6 });
         const d50 = svgEl("circle", { cx: xp50, cy: y + 17, r: 5, fill: "var(--loom)" });
         const d95 = svgEl("circle", { cx: xp95, cy: y + 17, r: 4.5, fill: "var(--accent-2)" });
         const d99 = svgEl("circle", { cx: xp99, cy: y + 17, r: 4.5, fill: "var(--bad)" });
         svg.appendChild(rng); svg.appendChild(d50); svg.appendChild(d95); svg.appendChild(d99);
         svg.appendChild(svgEl("text", { x: xp99 + 7, y: y + 21, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${p50.toFixed(1)}/${p99.toFixed(1)}`));
-        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom p50 / p95 / p99</span><span>${p50} / ${p95} / ${p99} ms</span></div><div class="tt-row"><span class="tt-lbl">Normalized tok mean</span><span>${norm} ms</span></div><div class="tt-row"><span class="tt-lbl">llama p50 / p95</span><span>${m.v2.llItl[0]} / ${m.v2.llItl[1]} ms</span></div>`;
+        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom p50 / p95 / p99</span><span>${p50} / ${p95} / ${p99} ms</span></div><div class="tt-row"><span class="tt-lbl">Normalized tok mean</span><span>${norm} ms</span></div><div class="tt-row"><span class="tt-lbl">llama p50 / p95</span><span>${m.v2.llItl[0]} / ${m.v2.llItl[1]} ms</span></div>`;
         [rng, d50, d95, d99].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
       });
       srWrap.appendChild(svg);
@@ -1344,13 +1332,13 @@
         const y = top + idx * rowH;
         const [lc, lw, ls, lcat] = m.v2.prefix;
         const [bc, bw, bs, bcat] = m.v2.llPrefix;
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `${m.name.split(" (")[0]}`));
         const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lw / maxV) * iw), height: 11, rx: 3, fill: "var(--bad)" });
         const r2 = svgEl("rect", { x: left, y: y + 19, width: Math.max(2, (bw / maxV) * iw), height: 11, rx: 3, fill: "var(--loom)" });
         svg.appendChild(r1); svg.appendChild(r2);
         svg.appendChild(svgEl("text", { x: left + (lw / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)" }, `${Math.round(lw)}ms (${ls}×)`));
         svg.appendChild(svgEl("text", { x: left + (bw / maxV) * iw + 5, y: y + 28, fill: "var(--good)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${Math.round(bw)}ms (${bs}×)`));
-        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t cached)</span></div><div class="tt-row"><span class="tt-lbl">llama Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t cached)</span></div>`;
+        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t cached)</span></div><div class="tt-row"><span class="tt-lbl">llama Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t cached)</span></div>`;
         r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
         r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
       });
@@ -1386,13 +1374,13 @@
       list.forEach((m, i) => {
         const y = top + i * rowH;
         const lv = m.v2.power[idx], bv = m.v2.llPower[idx];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `[${m.slot}] ${m.name.split(" (")[0]}`));
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `${m.name.split(" (")[0]}`));
         const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lv / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
         const r2 = svgEl("rect", { x: left, y: y + 20, width: Math.max(2, (bv / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
         svg.appendChild(r1); svg.appendChild(r2);
         svg.appendChild(svgEl("text", { x: left + (lv / maxV) * iw + 5, y: y + 15, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${lv.toFixed(em === "tpw" ? 3 : 2)} ${unit}`));
         svg.appendChild(svgEl("text", { x: left + (bv / maxV) * iw + 5, y: y + 29, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, bv.toFixed(em === "tpw" ? 3 : 2)));
-        const tip = `<strong>[${m.slot}] ${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / Peak W</span><span>${m.v2.power[2]}W / ${m.v2.power[3]}W</span></div><div class="tt-row"><span class="tt-lbl">Loom Peak VRAM</span><span>${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">llama Avg / Peak W</span><span>${m.v2.llPower[2]}W / ${m.v2.llPower[3]}W</span></div><div class="tt-row"><span class="tt-lbl">llama Peak VRAM</span><span>${m.v2.llPower[4]} GiB</span></div>`;
+        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / Peak W</span><span>${m.v2.power[2]}W / ${m.v2.power[3]}W</span></div><div class="tt-row"><span class="tt-lbl">Loom Peak VRAM</span><span>${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">llama Avg / Peak W</span><span>${m.v2.llPower[2]}W / ${m.v2.llPower[3]}W</span></div><div class="tt-row"><span class="tt-lbl">llama Peak VRAM</span><span>${m.v2.llPower[4]} GiB</span></div>`;
         r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
         r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
       });
@@ -1406,13 +1394,13 @@
     if (!v2Rows.length) {
       sb.innerHTML = '<tr><td colspan="4" class="empty">v2 scorecard is available for Core 8 models.</td></tr>';
     } else {
-      v2Rows.slice().sort((a, b) => a.slot.localeCompare(b.slot)).forEach(m => {
+      v2Rows.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(m => {
         const n = m.v2.niah, u = m.v2.usable, gm = m.v2.greedyMatch;
         const cells = n.grid.map(([cl, dp, ok]) => `<span class="niah-cell ${ok ? "pass" : "fail"}" title="${Math.round(cl/1024)}K @ ${Math.round(dp*100)}%: ${ok ? "PASS" : "FAIL"}">${ok ? "✓" : "×"}</span>`).join("");
         const tr = document.createElement("tr");
         const uCls = u.passed >= 17 ? "win" : (u.passed >= 15 ? "" : "lose");
         tr.innerHTML =
-          `<td class="left"><span class="slot-pill">${m.slot}</span><strong>${m.name.split(" (")[0]}</strong></td>` +
+          `<td class="left"><strong>${m.name.split(" (")[0]}</strong></td>` +
           `<td><div class="niah-grid">${cells}</div> <span class="base" style="font-family:var(--mono);font-size:0.73rem">${n.passed}/${n.total} · ${Math.round(n.lengths[1]/1024)}K</span></td>` +
           `<td><span class="delta ${uCls}">${u.passed}/${u.total}</span> <span class="base" style="font-size:0.72rem">JT ${u.jt} · IF ${u.ife} · ${u.leaks} leak</span></td>` +
           `<td class="pair"><span class="tag">PPL n/a</span> <span class="base">${gm[0] != null ? `${gm[0]}% (${gm[1]})` : "—"}</span></td>`;
