@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RX 9070 XT (gfx1201, 16 GB) — Loom Benchmarks</title>
+<title>RX 9070 XT (gfx1201, 16 GB) — Loom Core 8 Benchmark Explorer</title>
 <style>
   :root {
     --bg: #091016;
@@ -50,15 +50,15 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
-  a { color: #60a5fa; text-decoration: none; }
-  [data-theme="light"] a { color: #2563eb; }
+  a { color: #38bdf8; text-decoration: none; }
+  [data-theme="light"] a { color: #0284c7; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1420px; margin: 0 auto; padding: 20px 20px 48px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 20px 48px; }
   header {
     display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between;
     padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
   }
-  .title-block h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .title-block h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .badge-amd {
     background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
     padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
@@ -74,7 +74,7 @@
   .btn:active { transform: translateY(1px); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .btn.primary:hover { filter: brightness(1.08); }
-  .btn.active { background: var(--loom-soft); border-color: var(--loom); color: var(--text); }
+  .btn.active { background: var(--loom-soft); border-color: var(--loom); color: var(--text); font-weight: 600; }
 
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -98,7 +98,7 @@
   .range-row label { display: flex; justify-content: space-between; color: var(--muted); }
   .range-row strong { color: var(--text); font-family: var(--mono); }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-  .model-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 6px 10px; padding-top: 4px; }
+  .model-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 6px 10px; padding-top: 4px; }
   .chk {
     display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text);
     cursor: pointer; padding: 3px 6px; border-radius: 6px; border: 1px solid transparent;
@@ -106,6 +106,14 @@
   .chk:hover { background: var(--surface); border-color: var(--border); }
   .chk input { accent-color: var(--accent); cursor: pointer; margin: 0; }
   .chk.dim { opacity: 0.45; }
+  .slot-pill {
+    display: inline-block; font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+    padding: 1px 5px; border-radius: 4px; background: var(--loom-soft); color: var(--loom);
+    border: 1px solid rgba(0, 200, 150, 0.35); margin-right: 4px;
+  }
+  .slot-pill.arch {
+    background: var(--surface-2); color: var(--muted); border-color: var(--border);
+  }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .kpi {
@@ -137,7 +145,7 @@
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
   th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
+  th:first-child, td:first-child, th.left, td.left { text-align: left; }
   th {
     position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
     font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none;
@@ -146,7 +154,8 @@
   th .sort-ind { margin-left: 3px; opacity: 0.6; }
   tr:hover td { background: var(--surface-2); }
   .model-name { font-weight: 600; color: var(--text); display: block; }
-  .model-meta { font-size: 0.72rem; color: var(--muted); display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+  .model-role { font-size: 0.72rem; color: var(--accent-2); margin-top: 1px; }
+  .model-meta { font-size: 0.72rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 3px; }
   .tag {
     font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--muted); font-family: var(--mono);
@@ -169,10 +178,35 @@
   .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
   .copy-btn.copied { border-color: var(--good); color: var(--good); }
 
+  details.archive-drawer { margin-top: 18px; padding: 0; overflow: hidden; }
+  details.archive-drawer summary {
+    list-style: none; cursor: pointer; padding: 14px 18px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; font-size: 0.96rem;
+    background: var(--surface-2); border-bottom: 1px solid transparent; user-select: none;
+  }
+  details.archive-drawer summary::-webkit-details-marker { display: none; }
+  details.archive-drawer[open] summary { border-bottom-color: var(--border); }
+  .summary-left { display: flex; align-items: center; gap: 8px; }
+  .summary-caret { display: inline-block; transition: transform 0.15s; color: var(--accent); font-size: 0.85rem; }
+  details.archive-drawer[open] .summary-caret { transform: rotate(90deg); }
+  .archive-body { padding: 14px 18px 18px; }
+  .archive-toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; font-size: 0.84rem; color: var(--muted);
+  }
+  .archive-toggle {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text);
+    background: var(--surface-2); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px;
+    font-weight: 500;
+  }
+  .archive-toggle:hover { border-color: var(--accent); }
+  .archive-toggle input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .archive-note { font-size: 0.78rem; color: var(--muted); text-align: left; white-space: normal; max-width: 300px; }
+
   .tooltip {
     position: fixed; pointer-events: none; z-index: 9999; background: var(--surface);
     border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 290px; opacity: 0;
+    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 300px; opacity: 0;
     transition: opacity 0.1s; color: var(--text);
   }
   .tooltip strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
@@ -188,7 +222,7 @@
     <div class="title-block">
       <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
       <p class="subtitle">
-        Interactive comparison of <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong> across 14 verified bundles (incl. 8 GB RX 9060 presets).
+        Curated <strong>Core 8 Roster</strong> (+ both Slot 08 Mellum2.1 candidates) comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong>, with 7 earlier experiments preserved in the drawer below.
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
@@ -201,14 +235,13 @@
   <section class="card slicers">
     <div class="presets-row">
       <span class="label">Presets</span>
-      <button class="btn active" data-preset="all">All 14</button>
+      <button class="btn active" data-preset="core">Core 8 Roster</button>
+      <button class="btn" data-preset="all">All 16 (incl. Archive)</button>
       <button class="btn" data-preset="compact8g">Compact / 8 GB Ready</button>
-      <button class="btn" data-preset="native">Native RDNA4 Only</button>
       <button class="btn" data-preset="coding">Coding Models</button>
-      <button class="btn" data-preset="devstral">Devstral Q3 vs IQ4</button>
-      <button class="btn" data-preset="ministral">Ministral Q4 vs Q6</button>
-      <button class="btn" data-preset="highctx">High-Context ≥ 24K</button>
-      <button class="btn" id="resetBtn" style="margin-left:auto">Reset All</button>
+      <button class="btn" data-preset="mellum">Mellum Instruct vs Thinking</button>
+      <button class="btn" data-preset="highctx">High-Context ≥ 32K</button>
+      <button class="btn" id="resetBtn" style="margin-left:auto">Reset to Core 8</button>
     </div>
 
     <div class="slicer-grid">
@@ -241,9 +274,9 @@
 
     <div class="slicer-group">
       <div class="slicer-title">
-        <span>Model Comparison Checkboxes</span>
+        <span id="checksTitle">Active Roster Checkboxes (Core 8 · 08a/08b candidates)</span>
         <span style="font-weight:400;text-transform:none">
-          <button class="copy-btn" id="selAllModels" type="button">All</button>
+          <button class="copy-btn" id="selAllModels" type="button">All visible</button>
           <button class="copy-btn" id="selNoneModels" type="button">None</button>
         </span>
       </div>
@@ -279,6 +312,7 @@
             <option value="speedup">Sort: Speedup</option>
             <option value="weights">Sort: Weights</option>
             <option value="ctx">Sort: Context</option>
+            <option value="slot">Sort: Slot</option>
           </select>
         </div>
       </div>
@@ -316,13 +350,13 @@
   <section class="card">
     <div class="card-head">
       <h2>Detailed Results Table (Loom vs <code>llama.cpp</code> ROCm b12973)</h2>
-      <div class="controls" style="font-size:0.78rem;color:var(--muted)">Click column headers to sort · Green badges show Loom wins</div>
+      <div class="controls" style="font-size:0.78rem;color:var(--muted)">Default order: Core Slot · Click headers to sort · Teal badges show Loom wins</div>
     </div>
     <div class="table-wrap">
       <table id="dataTable">
         <thead>
           <tr>
-            <th data-col="name">Model</th>
+            <th data-col="slot" class="left">Model</th>
             <th data-col="weights">Weights</th>
             <th data-col="ctx">Context</th>
             <th data-col="load">Load (s)</th>
@@ -342,8 +376,42 @@
     </div>
   </section>
 
+  <details class="card archive-drawer" id="archiveDrawer">
+    <summary>
+      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (7 previous experiments)</span>
+      <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">Untouched on Hugging Face · Click to expand</span>
+    </summary>
+    <div class="archive-body">
+      <div class="archive-toolbar">
+        <span>These earlier ports remain live on Hugging Face for reference, including <code>Q3_K</code> fallback comparisons and tight 8K–16K builds.</span>
+        <label class="archive-toggle">
+          <input type="checkbox" id="includeArchivedChk" />
+          <span>Include Archived in Charts &amp; Table</span>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="archiveTable">
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th class="left">Arch / Quant</th>
+              <th>Weights</th>
+              <th>Context</th>
+              <th>Essay dec</th>
+              <th>Code dec</th>
+              <th>1k pp</th>
+              <th class="left">Why Archived</th>
+              <th>Pull</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
   <footer>
-    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. For Ministral 3 and Devstral, <code>llama.cpp</code> cached the default Jinja system prompt (533t / 552t) across <code>short</code>/<code>essay</code>/<code>code</code>. Dense <code>q3_k</code> builds hit Loom v0.3.0 starter non-RDNA4 fallback matvecs.</span>
+    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. Mellum2.1 compared vs non-MTP <code>llama.cpp</code> (<code>--thinking false</code> for Thinking). Gemma 4 12B vision is blocked upstream in <code>hrx-loom v0.3.0</code> (needs bidirectional sliding-window attention; E4B is causal-supported).</span>
     <span>Data synced with <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">kawlyn/rx9070xt-loom-models</a></span>
   </footer>
 </div>
@@ -355,8 +423,19 @@
   "use strict";
 
   const MODELS = [
+    // === CORE 8 ROSTER (with both Slot 08 Mellum2.1 candidates) ===
     {
-      id: "gemma4-12b-mtp", name: "Gemma 4 12B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      id: "gpt-oss-20b", slot: "01", core: true, role: "Flagship coder & tool agent",
+      name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
+      family: "OpenAI", tier: "Native RDNA4", coding: true, weights: 11.62, ctx: 38912, rows: 4, pf: 1024,
+      load: [1.52, 8.52], ttft: [55.7, 114.4], essay: [180.9, 98.2], code: [180.4, 123.1],
+      pp1k: [5170.7, 1841.2], dec2k: [166.8, 90.0], pp2k: [5390.1, 2704.3],
+      pp8k: [7506.2, 3762.9], dec8k: [153.0, 125.1],
+      hf: "Kawlyn/gpt-oss-20b-q4_k_m-loom"
+    },
+    {
+      id: "gemma4-12b-mtp", slot: "02", core: true, role: "Daily driver (text-only on v0.3.0)",
+      name: "Gemma 4 12B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, weights: 7.59, ctx: 12288, rows: 4, pf: 1024,
       load: [3.99, 6.97], ttft: [29.9, 139.7], essay: [122.3, 81.6], code: [178.3, 134.9],
       pp1k: [3721.2, 1518.8], dec2k: [108.2, 81.4], pp2k: [3831.2, 1602.6],
@@ -364,23 +443,8 @@
       hf: "Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom"
     },
     {
-      id: "qwen3-14b", name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
-      family: "Qwen", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
-      load: [2.05, 5.83], ttft: [47.3, 109.0], essay: [62.3, 54.0], code: [62.3, 55.3],
-      pp1k: [3650.6, 2244.5], dec2k: [57.8, 52.6], pp2k: [3592.8, 2145.5],
-      pp8k: [3131.5, 2156.4], dec8k: [52.3, 47.0],
-      hf: "Kawlyn/qwen3-14b-q4_k_m-loom"
-    },
-    {
-      id: "gpt-oss-20b", name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
-      family: "OpenAI", tier: "Native RDNA4", coding: false, weights: 11.62, ctx: 38912, rows: 4, pf: 1024,
-      load: [1.52, 8.52], ttft: [55.7, 114.4], essay: [180.9, 98.2], code: [180.4, 123.1],
-      pp1k: [5170.7, 1841.2], dec2k: [166.8, 90.0], pp2k: [5390.1, 2704.3],
-      pp8k: [7506.2, 3762.9], dec8k: [153.0, 125.1],
-      hf: "Kawlyn/gpt-oss-20b-q4_k_m-loom"
-    },
-    {
-      id: "ministral-14b-q4", name: "Ministral 3 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      id: "ministral-14b-q4", slot: "03", core: true, role: "Predictable fast non-thinking instruct",
+      name: "Ministral 3 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
       family: "Mistral", tier: "Native RDNA4", coding: false, weights: 8.24, ctx: 32768, rows: 4, pf: 1024,
       load: [2.03, 4.67], ttft: [25.7, 46.5], essay: [66.1, 55.5], code: [66.0, 55.7],
       pp1k: [3904.5, 3793.8], dec2k: [61.4, 53.7], pp2k: [3905.3, 2778.4],
@@ -388,47 +452,8 @@
       hf: "Kawlyn/ministral-3-14b-q4_k_m-loom"
     },
     {
-      id: "ministral-14b-q6", name: "Ministral 3 14B (Q6_K)", quant: "Q6_K", arch: "Dense",
-      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 11.09, ctx: 16384, rows: 4, pf: 1024,
-      load: [2.52, 5.65], ttft: [36.9, 44.0], essay: [46.7, 43.7], code: [46.9, 44.2],
-      pp1k: [3659.6, 2443.5], dec2k: [44.3, 43.0], pp2k: [3659.0, 1857.3],
-      pp8k: [3266.9, 1656.2], dec8k: [41.0, 40.0],
-      hf: "Kawlyn/ministral-3-14b-q6_k-loom"
-    },
-    {
-      id: "devstral-24b-q3", name: "Devstral Small 2 24B (Q3_K_M)", quant: "Q3_K_M", arch: "Dense",
-      family: "Mistral", tier: "Q3_K Fallback", coding: true, weights: 11.47, ctx: 14336, rows: 4, pf: 1024,
-      load: [4.08, 30.94], ttft: [135.3, 56.8], essay: [32.5, 41.6], code: [32.8, 41.7],
-      pp1k: [938.6, 2258.2], dec2k: [31.4, 40.4], pp2k: [943.2, 1717.7],
-      pp8k: [880.8, 1587.7], dec8k: [29.5, 37.9],
-      hf: "Kawlyn/devstral-small-2-24b-q3_k_m-loom"
-    },
-    {
-      id: "devstral-24b-iq4", name: "Devstral Small 2 24B (IQ4_XS)", quant: "IQ4_XS", arch: "Dense",
-      family: "Mistral", tier: "Native RDNA4", coding: true, weights: 12.78, ctx: 10240, rows: 1, pf: 512,
-      load: [2.03, 9.03], ttft: [130.8, 54.5], essay: [43.2, 39.7], code: [43.0, 39.6],
-      pp1k: [1080.3, 2821.7], dec2k: [40.9, 38.6], pp2k: [1077.9, 2131.9],
-      pp8k: [1114.3, 1941.0], dec8k: [null, null],
-      hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
-    },
-    {
-      id: "qwen3-coder-reap", name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
-      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
-      load: [2.03, 10.53], ttft: [62.8, 73.3], essay: [155.4, 86.3], code: [153.6, 97.9],
-      pp1k: [5419.1, 4957.7], dec2k: [130.1, 93.4], pp2k: [5531.6, 4706.8],
-      pp8k: [null, null], dec8k: [null, null],
-      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
-    },
-    {
-      id: "qwen3.8-27b", name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
-      family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
-      load: [2.60, 7.43], ttft: [427.1, 483.5], essay: [24.8, 35.1], code: [24.7, 35.4],
-      pp1k: [656.6, 807.7], dec2k: [24.4, 35.1], pp2k: [653.4, 971.2],
-      pp8k: [689.8, 1155.8], dec8k: [23.9, 34.2],
-      hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
-    },
-    {
-      id: "hermes-4-14b", name: "Hermes 4 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      id: "hermes-4-14b", slot: "04", core: true, role: "Low-refusal personal agent & <think>",
+      name: "Hermes 4 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
       family: "Hermes", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
       load: [2.55, 64.1], ttft: [35.0, 66.7], essay: [61.7, 50.7], code: [61.3, 54.4],
       pp1k: [3294.6, 2229.2], dec2k: [57.1, 52.2], pp2k: [3593.7, 2168.0],
@@ -436,7 +461,8 @@
       hf: "Kawlyn/hermes-4-14b-q4_k_m-loom"
     },
     {
-      id: "qwen3.5-9b", name: "Qwen3.5 9B (Q6_K)", quant: "Q6_K", arch: "Hybrid GDN",
+      id: "qwen3.5-9b", slot: "05", core: true, role: "High-precision Q6_K · 64K docs",
+      name: "Qwen3.5 9B (Q6_K)", quant: "Q6_K", arch: "Hybrid GDN",
       family: "Qwen", tier: "Native RDNA4", coding: true, weights: 7.46, ctx: 65536, rows: 4, pf: 1024,
       load: [2.54, 5.02], ttft: [33.8, 185.4], essay: [74.2, 66.6], code: [73.7, 68.1],
       pp1k: [5884.5, 1897.3], dec2k: [72.7, 67.2], pp2k: [5966.7, 2129.8],
@@ -444,15 +470,8 @@
       hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
     },
     {
-      id: "qwen3.5-4b", name: "Qwen3.5 4B (Q8_0)", quant: "Q8_0", arch: "Hybrid GDN",
-      family: "Qwen", tier: "Native RDNA4", coding: true, compact8g: true, weights: 4.48, ctx: 65536, rows: 4, pf: 1024,
-      load: [2.02, 3.61], ttft: [16.5, 91.5], essay: [112.4, 81.8], code: [111.5, 85.2],
-      pp1k: [9834.8, 4484.3], dec2k: [109.3, 84.1], pp2k: [10066.0, 5463.6],
-      pp8k: [9273.8, 6413.4], dec8k: [104.4, 81.5],
-      hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
-    },
-    {
-      id: "gemma4-e4b-mtp", name: "Gemma 4 E4B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      id: "gemma4-e4b-mtp", slot: "06", core: true, role: "Ultra-fast edge router · 8 GB ready",
+      name: "Gemma 4 E4B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 5.08, ctx: 32768, rows: 4, pf: 1024,
       load: [3.66, 4.04], ttft: [16.9, 177.7], essay: [198.7, 93.7], code: [280.5, 147.7],
       pp1k: [8469.3, 5522.8], dec2k: [172.4, 83.4], pp2k: [9122.9, 6024.9],
@@ -460,7 +479,91 @@
       hf: "Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom"
     },
     {
-      id: "gemma4-e2b-mtp", name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
+      id: "qwen3.5-4b", slot: "07", core: true, role: "Pure Q8_0 precision · 8 GB 32K champ",
+      name: "Qwen3.5 4B (Q8_0)", quant: "Q8_0", arch: "Hybrid GDN",
+      family: "Qwen", tier: "Native RDNA4", coding: true, compact8g: true, weights: 4.48, ctx: 65536, rows: 4, pf: 1024,
+      load: [2.02, 3.61], ttft: [16.5, 91.5], essay: [112.4, 81.8], code: [111.5, 85.2],
+      pp1k: [9834.8, 4484.3], dec2k: [109.3, 84.1], pp2k: [10066.0, 5463.6],
+      pp8k: [9273.8, 6413.4], dec8k: [104.4, 81.5],
+      hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
+    },
+    {
+      id: "mellum2.1-instruct", slot: "08a", core: true, role: "Local coder (no-think, d=3 candidate)",
+      name: "Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
+      family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
+      load: [2.67, 4.12], ttft: [48.9, 218.1], essay: [218.2, 124.8], code: [258.0, 138.8],
+      pp1k: [9588.7, 4820.3], dec2k: [180.5, 134.5], pp2k: [10018.2, 5507.3],
+      pp8k: [10243.0, 7132.9], dec8k: [181.9, 130.2],
+      hf: "Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom"
+    },
+    {
+      id: "mellum2.1-thinking", slot: "08b", core: true, role: "Local coder (toggle <think> candidate)",
+      name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
+      family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
+      load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
+      pp1k: [8975.8, 5638.8], dec2k: [154.1, 134.6], pp2k: [10019.5, 5589.6],
+      pp8k: [10193.5, 7265.0], dec8k: [174.8, 129.5],
+      hf: "Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom"
+    },
+
+    // === ARCHIVED / EXTENDED HISTORY (7 previous experiments, untouched on HF) ===
+    {
+      id: "qwen3-14b", slot: "AR", core: false, archiveReason: "Superseded by Hermes 4 14B & Qwen3.5 9B",
+      name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
+      family: "Qwen", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
+      load: [2.05, 5.83], ttft: [47.3, 109.0], essay: [62.3, 54.0], code: [62.3, 55.3],
+      pp1k: [3650.6, 2244.5], dec2k: [57.8, 52.6], pp2k: [3592.8, 2145.5],
+      pp8k: [3131.5, 2156.4], dec8k: [52.3, 47.0],
+      hf: "Kawlyn/qwen3-14b-q4_k_m-loom"
+    },
+    {
+      id: "ministral-14b-q6", slot: "AR", core: false, archiveReason: "Half ctx (16K) & slower than Q4_K_M",
+      name: "Ministral 3 14B (Q6_K)", quant: "Q6_K", arch: "Dense",
+      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 11.09, ctx: 16384, rows: 4, pf: 1024,
+      load: [2.52, 5.65], ttft: [36.9, 44.0], essay: [46.7, 43.7], code: [46.9, 44.2],
+      pp1k: [3659.6, 2443.5], dec2k: [44.3, 43.0], pp2k: [3659.0, 1857.3],
+      pp8k: [3266.9, 1656.2], dec8k: [41.0, 40.0],
+      hf: "Kawlyn/ministral-3-14b-q6_k-loom"
+    },
+    {
+      id: "devstral-24b-q3", slot: "AR", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
+      name: "Devstral Small 2 24B (Q3_K_M)", quant: "Q3_K_M", arch: "Dense",
+      family: "Mistral", tier: "Q3_K Fallback", coding: true, weights: 11.47, ctx: 14336, rows: 4, pf: 1024,
+      load: [4.08, 30.94], ttft: [135.3, 56.8], essay: [32.5, 41.6], code: [32.8, 41.7],
+      pp1k: [938.6, 2258.2], dec2k: [31.4, 40.4], pp2k: [943.2, 1717.7],
+      pp8k: [880.8, 1587.7], dec8k: [29.5, 37.9],
+      hf: "Kawlyn/devstral-small-2-24b-q3_k_m-loom"
+    },
+    {
+      id: "devstral-24b-iq4", slot: "AR", core: false, archiveReason: "Tight 10K rows=1 headroom on 16 GB",
+      name: "Devstral Small 2 24B (IQ4_XS)", quant: "IQ4_XS", arch: "Dense",
+      family: "Mistral", tier: "Native RDNA4", coding: true, weights: 12.78, ctx: 10240, rows: 1, pf: 512,
+      load: [2.03, 9.03], ttft: [130.8, 54.5], essay: [43.2, 39.7], code: [43.0, 39.6],
+      pp1k: [1080.3, 2821.7], dec2k: [40.9, 38.6], pp2k: [1077.9, 2131.9],
+      pp8k: [1114.3, 1941.0], dec8k: [null, null],
+      hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
+    },
+    {
+      id: "qwen3-coder-reap", slot: "AR", core: false, archiveReason: "Tight 8K rows=1; eclipsed by Mellum2.1",
+      name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
+      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
+      load: [2.03, 10.53], ttft: [62.8, 73.3], essay: [155.4, 86.3], code: [153.6, 97.9],
+      pp1k: [5419.1, 4957.7], dec2k: [130.1, 93.4], pp2k: [5531.6, 4706.8],
+      pp8k: [null, null], dec8k: [null, null],
+      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
+    },
+    {
+      id: "qwen3.8-27b", slot: "AR", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
+      name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
+      family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
+      load: [2.60, 7.43], ttft: [427.1, 483.5], essay: [24.8, 35.1], code: [24.7, 35.4],
+      pp1k: [656.6, 807.7], dec2k: [24.4, 35.1], pp2k: [653.4, 971.2],
+      pp8k: [689.8, 1155.8], dec8k: [23.9, 34.2],
+      hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
+    },
+    {
+      id: "gemma4-e2b-mtp", slot: "AR", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept for Slot 06",
+      name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
       load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
       pp1k: [13691.2, 10719.8], dec2k: [199.4, 96.8], pp2k: [15338.3, 12311.9],
@@ -482,34 +585,55 @@
     ctx:   { label: "Max Context", unit: "tok", lowerBetter: false, single: true }
   };
 
-  const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP"];
-  const QUANTS = ["Q4_K_M", "Q6_K", "Q8_0", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
+  const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP", "MoE + MTP"];
+  const QUANTS = ["Q4_K_M", "Q6_K", "Q8_0", "MXFP4_MOE", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
   const TIERS = ["Native RDNA4", "Q3_K Fallback"];
-  const FAMILIES = ["Gemma", "Qwen", "Mistral", "OpenAI", "Hermes"];
+  const FAMILIES = ["OpenAI", "Gemma", "Mistral", "Hermes", "Qwen", "JetBrains"];
 
-  const COLORS_ARCH = { "Dense": "#38bdf8", "MoE": "#00c896", "Hybrid GDN": "#22d3ee", "MTP": "#60a5fa" };
-  const COLORS_QUANT = { "Q4_K_M": "#38bdf8", "Q6_K": "#00c896", "Q8_0": "#22d3ee", "IQ4_XS": "#06b6d4", "Q3_K_M": "#f59e0b", "Q3_K_S": "#818cf8" };
+  const COLORS_ARCH = {
+    "Dense": "#38bdf8",
+    "MoE": "#00c896",
+    "Hybrid GDN": "#22d3ee",
+    "MTP": "#60a5fa",
+    "MoE + MTP": "#10b981"
+  };
+  const COLORS_QUANT = {
+    "Q4_K_M": "#38bdf8",
+    "Q6_K": "#00c896",
+    "Q8_0": "#22d3ee",
+    "MXFP4_MOE": "#10b981",
+    "IQ4_XS": "#06b6d4",
+    "Q3_K_M": "#f59e0b",
+    "Q3_K_S": "#818cf8"
+  };
+
+  const coreIds = () => MODELS.filter(m => m.core).map(m => m.id);
 
   const state = {
+    includeArchived: false,
     arches: new Set(ARCHES),
     quants: new Set(QUANTS),
     tiers: new Set(TIERS),
     families: new Set(FAMILIES),
     minCtx: 8192,
     maxW: 14.0,
-    checked: new Set(MODELS.map(m => m.id)),
+    checked: new Set(coreIds()),
     metric: "essay",
     mode: "side",
     barSort: "loom",
     xAxis: "weights",
     yAxis: "essay",
     colorBy: "arch",
-    tableCol: "essay",
-    tableDir: -1
+    tableCol: "slot",
+    tableDir: 1
   };
 
   const $ = id => document.getElementById(id);
   const tooltip = $("tooltip");
+
+  function visiblePool() {
+    return state.includeArchived ? MODELS : MODELS.filter(m => m.core);
+  }
 
   function speedup(m, key) {
     if (key === "ctx") return null;
@@ -532,7 +656,7 @@
   }
 
   function getFiltered() {
-    return MODELS.filter(m =>
+    return visiblePool().filter(m =>
       state.arches.has(m.arch) &&
       state.quants.has(m.quant) &&
       state.tiers.has(m.tier) &&
@@ -588,7 +712,11 @@
   function renderModelChecks() {
     const el = $("modelChecks");
     el.innerHTML = "";
-    MODELS.forEach(m => {
+    const pool = visiblePool();
+    $("checksTitle").textContent = state.includeArchived
+      ? `Active Model Checkboxes (All ${pool.length} · Core 8 + 7 Archived)`
+      : `Active Roster Checkboxes (Core 8 · incl. 08a/08b Mellum candidates)`;
+    pool.forEach(m => {
       const lab = document.createElement("label");
       const matchesMeta = state.arches.has(m.arch) && state.quants.has(m.quant) && state.tiers.has(m.tier) &&
         state.families.has(m.family) && m.ctx >= state.minCtx && m.weights <= state.maxW + 1e-9;
@@ -602,9 +730,13 @@
         clearActivePreset();
         render();
       });
+      const pill = document.createElement("span");
+      pill.className = "slot-pill" + (m.core ? "" : " arch");
+      pill.textContent = m.slot;
       const txt = document.createElement("span");
-      txt.textContent = m.name;
+      txt.textContent = m.name.replace(" (MTP MXFP4)", "").replace("Mellum2.1-12B-A2.5B-", "Mellum2.1-");
       lab.appendChild(cb);
+      lab.appendChild(pill);
       lab.appendChild(txt);
       el.appendChild(lab);
     });
@@ -621,15 +753,29 @@
     state.families = new Set(FAMILIES);
     state.minCtx = 8192;
     state.maxW = 14.0;
-    state.checked = new Set(MODELS.map(m => m.id));
 
-    if (name === "native") state.tiers = new Set(["Native RDNA4"]);
-    else if (name === "compact8g") state.checked = new Set(MODELS.filter(m => m.compact8g).map(m => m.id));
-    else if (name === "coding") state.checked = new Set(MODELS.filter(m => m.coding).map(m => m.id));
-    else if (name === "devstral") state.checked = new Set(["devstral-24b-q3", "devstral-24b-iq4"]);
-    else if (name === "ministral") state.checked = new Set(["ministral-14b-q4", "ministral-14b-q6"]);
-    else if (name === "highctx") state.minCtx = 24576;
+    if (name === "core") {
+      state.includeArchived = false;
+      state.checked = new Set(coreIds());
+    } else if (name === "all") {
+      state.includeArchived = true;
+      state.checked = new Set(MODELS.map(m => m.id));
+    } else if (name === "compact8g") {
+      state.includeArchived = false;
+      state.checked = new Set(MODELS.filter(m => m.core && m.compact8g).map(m => m.id));
+    } else if (name === "coding") {
+      state.includeArchived = false;
+      state.checked = new Set(MODELS.filter(m => m.core && m.coding).map(m => m.id));
+    } else if (name === "mellum") {
+      state.includeArchived = false;
+      state.checked = new Set(["mellum2.1-instruct", "mellum2.1-thinking"]);
+    } else if (name === "highctx") {
+      state.includeArchived = false;
+      state.minCtx = 32768;
+      state.checked = new Set(coreIds());
+    }
 
+    $("includeArchivedChk").checked = state.includeArchived;
     $("minCtx").value = String(state.minCtx);
     $("maxW").value = String(state.maxW);
     document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
@@ -638,6 +784,7 @@
 
   function renderKPIs(rows) {
     const kpi = $("kpiStrip");
+    const pool = visiblePool();
     const essaySp = rows.map(m => speedup(m, "essay")).filter(Boolean);
     const loadSp = rows.map(m => speedup(m, "load")).filter(Boolean);
     const peakDec = rows.reduce((acc, m) => {
@@ -652,7 +799,7 @@
     const medLoad = median(loadSp);
 
     kpi.innerHTML = [
-      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${MODELS.length}`, sub: "RX 9070 XT (16 GB VRAM)" },
+      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 8 + 7 Archived" : "Core 8 Roster (7 archived)" },
       { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: "Loom vs llama.cpp ROCm" },
       { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
       { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },
@@ -677,6 +824,7 @@
     const isSpeedup = mode === "speedup";
 
     const sorted = rows.slice().sort((a, b) => {
+      if (state.barSort === "slot") return a.slot.localeCompare(b.slot) || a.name.localeCompare(b.name);
       if (state.barSort === "weights") return a.weights - b.weights;
       if (state.barSort === "ctx") return b.ctx - a.ctx;
       if (state.barSort === "speedup" && !meta.single) {
@@ -688,7 +836,7 @@
       return meta.lowerBetter ? va - vb : vb - va;
     });
 
-    const W = 740, left = 230, right = 88, top = 22, rowH = isSpeedup ? 34 : 40;
+    const W = 740, left = 240, right = 92, top = 22, rowH = isSpeedup ? 34 : 40;
     const H = top + sorted.length * rowH + 34;
     const innerW = W - left - right;
 
@@ -710,7 +858,6 @@
 
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${meta.label} comparison chart` });
 
-    // Gridlines
     const ticks = 5;
     for (let i = 0; i <= ticks; i++) {
       const val = (maxVal / ticks) * i;
@@ -720,7 +867,6 @@
       svg.appendChild(svgEl("text", { x, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5 }, lbl));
     }
 
-    // 1.0x reference line in speedup mode
     if (isSpeedup) {
       const x1 = left + (1 / maxVal) * innerW;
       svg.appendChild(svgEl("line", { x1, y1: top - 6, x2: x1, y2: H - 26, stroke: "var(--accent-2)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
@@ -729,8 +875,9 @@
 
     sorted.forEach((m, idx) => {
       const y = top + idx * rowH;
-      const shortName = m.name.length > 32 ? m.name.slice(0, 31) + "…" : m.name;
-      svg.appendChild(svgEl("text", { x: left - 10, y: y + (isSpeedup ? 19 : 21), "text-anchor": "end", fill: "var(--text)", "font-size": 11.5, "font-weight": 500 }, shortName));
+      const labelBase = m.core ? `[${m.slot}] ${m.name}` : m.name;
+      const shortName = labelBase.length > 34 ? labelBase.slice(0, 33) + "…" : labelBase;
+      svg.appendChild(svgEl("text", { x: left - 10, y: y + (isSpeedup ? 19 : 21), "text-anchor": "end", fill: m.core ? "var(--text)" : "var(--muted)", "font-size": 11.2, "font-weight": m.core ? 500 : 400 }, shortName));
 
       if (meta.single) {
         const bw = (m.ctx / maxVal) * innerW;
@@ -828,7 +975,6 @@
 
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${yMeta.label} vs ${xMeta.label} scatter plot` });
 
-    // Grid
     for (let i = 0; i <= 4; i++) {
       const xv = xMin + ((xMax - xMin) / 4) * i;
       const yv = yMin + ((yMax - yMin) / 4) * i;
@@ -856,17 +1002,23 @@
       const col = palette[ck] || "#94a3b8";
       seenKeys.add(ck);
 
-      const dot = svgEl("circle", { cx, cy, r: 7.5, fill: col, stroke: "var(--surface)", "stroke-width": 2, opacity: 0.92, style: "cursor:pointer" });
+      const dot = svgEl("circle", { cx, cy, r: m.core ? 7.5 : 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, opacity: m.core ? 0.94 : 0.72, style: "cursor:pointer" });
       svg.appendChild(dot);
 
-      const shortLbl = m.name.replace("Small 2 ", "").replace("Instruct ", "").replace("Qwen3-Coder-REAP-25B-A3B", "Q3-REAP-25B").replace(" (Q4_K_M)", " Q4").replace(" (Q6_K)", " Q6").replace(" (IQ4_XS)", " IQ4").replace(" (Q3_K_M)", " Q3M").replace(" (Q3_K_S)", " Q3S");
+      const shortLbl = m.name
+        .replace("Small 2 ", "")
+        .replace("Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", "Mellum-Inst")
+        .replace("Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", "Mellum-Think")
+        .replace("Qwen3-Coder-REAP-25B-A3B", "Q3-REAP-25B")
+        .replace(" (Q4_K_M)", " Q4").replace(" (Q6_K)", " Q6").replace(" (Q8_0)", " Q8")
+        .replace(" (IQ4_XS)", " IQ4").replace(" (Q3_K_M)", " Q3M").replace(" (Q3_K_S)", " Q3S");
       const anchor = cx > left + iw * 0.72 ? "end" : "start";
       const dx = anchor === "end" ? -10 : 10;
       svg.appendChild(svgEl("text", { x: cx + dx, y: cy + 3, "text-anchor": anchor, fill: "var(--text)", "font-size": 9.5, opacity: 0.9 }, shortLbl));
 
       const sp = speedup(m, "essay");
       dot.addEventListener("mousemove", e => showTip(e,
-        `<strong>${m.name}</strong>` +
+        `<strong>${m.core ? `[${m.slot}] ` : ""}${m.name}</strong>` +
         `<div class="tt-row"><span class="tt-lbl">Arch / Quant</span><span>${m.arch} · ${m.quant}</span></div>` +
         `<div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>` +
         `<div class="tt-row"><span class="tt-lbl">Essay / Code</span><span>${m.essay[0]} / ${m.code[0]} tok/s</span></div>` +
@@ -878,6 +1030,18 @@
 
     wrap.appendChild(svg);
     leg.innerHTML = Array.from(seenKeys).map(k => `<span class="legend-item"><span class="swatch" style="background:${palette[k]}"></span>${k}</span>`).join("");
+  }
+
+  function wireCopyButtons(container) {
+    container.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(btn.dataset.cmd).then(() => {
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = "Copy pull"; btn.classList.remove("copied"); }, 1400);
+        }).catch(() => { prompt("Copy command:", btn.dataset.cmd); });
+      });
+    });
   }
 
   function renderTable(rows) {
@@ -892,6 +1056,11 @@
     const dir = state.tableDir;
     const sorted = rows.slice().sort((a, b) => {
       let va, vb;
+      if (col === "slot") {
+        const sa = a.core ? a.slot : "ZZ_" + a.name;
+        const sb = b.core ? b.slot : "ZZ_" + b.name;
+        return dir * sa.localeCompare(sb);
+      }
       if (col === "name") return dir * a.name.localeCompare(b.name);
       if (col === "weights" || col === "ctx") { va = a[col]; vb = b[col]; }
       else { va = a[col] ? (a[col][0] ?? -1) : -1; vb = b[col] ? (b[col][0] ?? -1) : -1; }
@@ -921,8 +1090,11 @@
     sorted.forEach(m => {
       const tr = document.createElement("tr");
       const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
+      const slotBadge = `<span class="slot-pill${m.core ? "" : " arch"}">${m.slot}</span>`;
+      const roleLine = m.role ? `<div class="model-role">${m.role}</div>` : `<div class="model-meta" style="color:var(--bad)">Archived: ${m.archiveReason}</div>`;
       tr.innerHTML =
-        `<td><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a>` +
+        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${slotBadge}${m.name}</a>` +
+        `${roleLine}` +
         `<div class="model-meta"><span class="tag">${m.arch}</span><span class="tag">${m.quant}</span><span class="tag ${tierCls}">${m.tier}</span></div></td>` +
         `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
         `<td class="pair">${(m.ctx / 1024).toFixed(0)}K <span class="base">(${m.rows}r/${m.pf})</span></td>` +
@@ -939,15 +1111,28 @@
       tbody.appendChild(tr);
     });
 
-    tbody.querySelectorAll(".copy-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        navigator.clipboard?.writeText(btn.dataset.cmd).then(() => {
-          btn.textContent = "Copied!";
-          btn.classList.add("copied");
-          setTimeout(() => { btn.textContent = "Copy pull"; btn.classList.remove("copied"); }, 1400);
-        }).catch(() => { prompt("Copy command:", btn.dataset.cmd); });
-      });
+    wireCopyButtons(tbody);
+  }
+
+  function renderArchiveDrawer() {
+    const tbody = $("archiveTableBody");
+    tbody.innerHTML = "";
+    MODELS.filter(m => !m.core).forEach(m => {
+      const tr = document.createElement("tr");
+      const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
+      tr.innerHTML =
+        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a></td>` +
+        `<td class="left"><span class="tag">${m.arch}</span> <span class="tag">${m.quant}</span> <span class="tag ${tierCls}">${m.tier}</span></td>` +
+        `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
+        `<td class="pair">${(m.ctx / 1024).toFixed(0)}K <span class="base">(${m.rows}r/${m.pf})</span></td>` +
+        `<td class="pair"><strong>${fmtNum(m.essay[0], 1)}</strong> <span class="base">vs ${fmtNum(m.essay[1], 1)}</span></td>` +
+        `<td class="pair"><strong>${fmtNum(m.code[0], 1)}</strong> <span class="base">vs ${fmtNum(m.code[1], 1)}</span></td>` +
+        `<td class="pair"><strong>${fmtNum(m.pp1k[0], 0)}</strong> <span class="base">vs ${fmtNum(m.pp1k[1], 0)}</span></td>` +
+        `<td class="archive-note">${m.archiveReason}</td>` +
+        `<td><button class="copy-btn" type="button" data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
+      tbody.appendChild(tr);
     });
+    wireCopyButtons(tbody);
   }
 
   function render() {
@@ -966,13 +1151,30 @@
     renderTable(rows);
   }
 
-  // Wire events
   document.querySelectorAll("[data-preset]").forEach(btn => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
   });
-  $("resetBtn").addEventListener("click", () => applyPreset("all"));
-  $("selAllModels").addEventListener("click", () => { state.checked = new Set(MODELS.map(m => m.id)); clearActivePreset(); render(); });
-  $("selNoneModels").addEventListener("click", () => { state.checked.clear(); clearActivePreset(); render(); });
+  $("resetBtn").addEventListener("click", () => applyPreset("core"));
+  $("selAllModels").addEventListener("click", () => {
+    state.checked = new Set(visiblePool().map(m => m.id));
+    clearActivePreset();
+    render();
+  });
+  $("selNoneModels").addEventListener("click", () => {
+    state.checked.clear();
+    clearActivePreset();
+    render();
+  });
+  $("includeArchivedChk").addEventListener("change", e => {
+    state.includeArchived = e.target.checked;
+    if (state.includeArchived) {
+      MODELS.filter(m => !m.core).forEach(m => state.checked.add(m.id));
+    } else {
+      MODELS.filter(m => !m.core).forEach(m => state.checked.delete(m.id));
+    }
+    clearActivePreset();
+    render();
+  });
   $("minCtx").addEventListener("input", e => { state.minCtx = Number(e.target.value); clearActivePreset(); render(); });
   $("maxW").addEventListener("input", e => { state.maxW = Number(e.target.value); clearActivePreset(); render(); });
   $("metricSel").addEventListener("change", e => { state.metric = e.target.value; render(); });
@@ -986,7 +1188,10 @@
     if (th.dataset.col === "hf") return;
     th.addEventListener("click", () => {
       if (state.tableCol === th.dataset.col) state.tableDir *= -1;
-      else { state.tableCol = th.dataset.col; state.tableDir = (th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1; }
+      else {
+        state.tableCol = th.dataset.col;
+        state.tableDir = (th.dataset.col === "slot" || th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1;
+      }
       renderTable(getFiltered());
     });
   });
@@ -998,6 +1203,7 @@
     $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
   });
 
+  renderArchiveDrawer();
   render();
 })();
 </script>

@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "origin": "@checkpoint/mtp/Mellum2.1-12B-A2.5B-Instruct-MTP-MXFP4_MOE.gguf",
+      "sha256": "b8161ff975c3e6168639e85fc6bba02af7c3b54c15d3bdef9e60312851400e74",
+      "size": 7274582208
+    },
+    {
+      "origin": "tokenizer.json",
+      "sha256": "287370d3d856b58cd399d9fc63d47196b85823b1ceb77ebf6609ccf499a5e2c0",
+      "size": 3559384
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF",
+        "revision": "a7b59537ac5f9405d641b1dbef6ba3a6ba8c0ab1"
+      },
+      "resolved": {
+        "revision": "a7b59537ac5f9405d641b1dbef6ba3a6ba8c0ab1"
+      }
+    }
+  },
+  "schema_version": 2,
+  "scope": "assets"
+}

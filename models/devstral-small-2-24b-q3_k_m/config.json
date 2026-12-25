@@ -1,9 +1,0 @@
-{
-  "library": "hrx-loom",
-  "format": "loom-package",
-  "sdk": {
-    "hrx_loom": "0.3.0",
-    "source": "pypi"
-  },
-  "note": "Local RX 9070 XT Loom port for Devstral Small 2 24B Instruct 2512 (Q3_K_M)."
-}
