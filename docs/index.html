@@ -38,6 +38,7 @@
     --loom: #00c896;
     --loom-soft: rgba(0, 200, 150, 0.16);
     --llama: #547084;
+    --vulkan: #f59e0b; /* Warm amber for Vulkan bars in Tealdeer dark mode. */
     --good: #22d3a6;
     --good-soft: rgba(34, 211, 166, 0.14);
     --bad: #f59e0b;
@@ -62,6 +63,7 @@
     --loom: #00997a;
     --loom-soft: rgba(0, 153, 122, 0.12);
     --llama: #64748b;
+    --vulkan: #d97706; /* Deep amber for Vulkan bars in Tealdeer light mode. */
     --good: #059669;
     --good-soft: rgba(5, 150, 105, 0.12);
     --bad: #d97706;
@@ -275,6 +277,7 @@
     --loom: #ef4444;
     --loom-soft: rgba(239, 68, 68, 0.16);
     --llama: #64748b;
+    --vulkan: #eab308; /* Festive gold for Vulkan bars in Christmas dark mode. */
     --good: #fb7185;
     --good-soft: rgba(244, 63, 94, 0.18);
     --bad: #cbd5e1;
@@ -296,6 +299,7 @@
     --loom: #dc2626;
     --loom-soft: rgba(220, 38, 38, 0.12);
     --llama: #64748b;
+    --vulkan: #ca8a04; /* Rich gold for Vulkan bars in Christmas light mode. */
     --good: #be123c;
     --good-soft: rgba(190, 18, 60, 0.12);
     --bad: #475569;
@@ -406,7 +410,7 @@
     <div class="title-block">
       <h1><span class="badge-amd">gfx1201 · 16 GB</span> RX 9070 XT Loom Benchmark Explorer</h1>
       <p class="subtitle">
-        Curated <strong>Core 8 Roster</strong> comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm b12973</strong>, with <strong>Gemma 4 E4B Vision</strong> and 8 earlier experiments preserved in the drawer below.
+        Curated <strong>Core 8 Roster</strong> comparing <strong>hrx-loom v0.3.0</strong> vs <strong>llama.cpp ROCm</strong> &amp; <strong>Vulkan b12973</strong> (Mesa RADV), with <strong>Gemma 4 E4B Vision</strong> and 8 earlier experiments preserved in the drawer below.
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
@@ -477,7 +481,7 @@
     <button class="tab-btn active" data-tab="speed" type="button" data-tip="View decode speed, prefill speed, TTFT, load time, and tradeoff scatter.">Core Speed</button>
     <button class="tab-btn" data-tab="serving" type="button" data-tip="View multi-user N=1/2/4 batch speed, ITL jitter, and 8K prefix cache.">Serving &amp; Batching</button>
     <button class="tab-btn" data-tab="integrity" type="button" data-tip="View power efficiency (tok/s/W), peak VRAM, NIAH recall, and usability.">Integrity &amp; Efficiency</button>
-    <span style="margin-left:auto;font-size:0.78rem;color:var(--muted)">v2 Suite: ITL · N=1/2/4 · 8K Prefix · NIAH · Power · Usability</span>
+    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted)"><span>Compare vs</span><select id="baseSel" aria-label="Baseline backend for speedup and table deltas" data-tip="Choose whether speedup badges compare Loom against llama.cpp ROCm or Vulkan (RADV). Charts always show all 3 bars."><option value="rocm" selected>ROCm b12973</option><option value="vulkan">Vulkan b12973</option></select></span>
   </div>
 
   <section class="charts-grid tab-panel active" id="panel-speed">
@@ -852,6 +856,11 @@
   ];
 
 
+
+  // 3rd backend data: llama.cpp Vulkan b12973 on Mesa 26.3.2 RADV GFX1201.
+  const VULKAN_DATA = {"gpt-oss-20b":{"load":11.14,"ttft":249.5,"essay":150.0,"code":164.6,"pp1k":2112.4,"dec2k":156.0,"pp2k":3441.8,"pp8k":4965.6,"dec8k":162.7,"itl":[6.36,7.09,7.51,6.32],"conc":{"1":[97.2,151.6,1.0],"2":[96.3,91.9,0.5],"4":[196.0,67.1,0.5]},"prefix":[1904.7,116.2,16.39,7840],"power":[1.046,0.956,151.3,336.0,14.01]},"gemma4-12b-mtp":{"load":15.98,"ttft":115.8,"essay":100.8,"code":120.4,"pp1k":539.2,"dec2k":85.0,"pp2k":1012.5,"pp8k":1884.0,"dec8k":89.9,"itl":[0.05,36.07,37.59,10.28],"conc":{"1":[44.5,84.4,1.0],"2":[56.9,42.4,0.64],"4":[70.9,33.4,0.4]},"prefix":[4781.8,740.7,6.46,8174],"power":[0.671,1.491,147.6,359.0,10.49]},"ministral-14b-q4":{"load":7.24,"ttft":54.8,"essay":52.5,"code":51.9,"pp1k":2485.9,"dec2k":53.2,"pp2k":1715.2,"pp8k":2145.2,"dec8k":48.8,"itl":[19.17,22.47,22.67,19.4],"conc":{"1":[41.3,54.5,1.0],"2":[77.1,44.8,0.93],"4":[111.3,40.5,0.67]},"prefix":[5311.1,76.0,69.88,8776],"power":[0.326,3.068,158.3,378.0,15.1]},"hermes-4-14b":{"load":9.35,"ttft":71.2,"essay":61.5,"code":61.9,"pp1k":1964.8,"dec2k":59.7,"pp2k":1560.3,"pp8k":1913.0,"dec8k":54.0,"itl":[16.84,18.85,19.74,16.9],"conc":{"1":[42.6,58.9,1.0],"2":[71.1,55.1,0.83],"4":[129.2,47.1,0.76]},"prefix":[4796.6,69.5,69.02,8053],"power":[0.229,4.366,258.8,344.0,15.0]},"qwen3.5-9b":{"load":8.76,"ttft":185.3,"essay":70.4,"code":71.9,"pp1k":1895.3,"dec2k":71.0,"pp2k":2236.1,"pp8k":2894.8,"dec8k":68.9,"itl":[14.09,15.1,15.34,14.16],"conc":{"1":[49.8,70.6,1.0],"2":[93.6,63.6,0.94],"4":[126.1,49.0,0.63]},"prefix":[3472.8,323.4,10.74,7669],"power":[0.279,3.582,252.7,324.0,10.94]},"gemma4-e4b-mtp":{"load":10.91,"ttft":62.1,"essay":120.5,"code":178.5,"pp1k":2390.4,"dec2k":100.7,"pp2k":4734.5,"pp8k":6303.3,"dec8k":131.1,"itl":[4.46,20.88,21.77,7.87],"conc":{"1":[79.3,101.3,1.0],"2":[85.5,49.6,0.54],"4":[153.4,46.8,0.48]},"prefix":[1695.2,79.7,21.27,8174],"power":[1.311,0.763,101.2,172.0,6.23]},"qwen3.5-4b":{"load":3.16,"ttft":146.0,"essay":96.2,"code":97.4,"pp1k":1298.9,"dec2k":94.0,"pp2k":2665.1,"pp8k":5045.6,"dec8k":93.3,"itl":[10.4,11.28,11.75,10.51],"conc":{"1":[69.0,92.5,1.0],"2":[106.3,74.6,0.77],"4":[179.9,60.6,0.65]},"prefix":[2006.8,290.3,6.91,7669],"power":[0.529,1.889,179.9,314.0,8.92]},"mellum2.1-instruct":{"load":6.34,"ttft":57.6,"essay":167.6,"code":183.4,"pp1k":2462.4,"dec2k":154.1,"pp2k":3347.3,"pp8k":5435.3,"dec8k":170.4,"itl":[5.9,6.87,10.06,5.93],"conc":{"1":[104.6,155.8,1.0],"2":[185.5,132.9,0.89],"4":[220.0,72.1,0.53]},"prefix":[1729.5,142.8,12.11,8256],"power":[1.462,0.684,115.5,229.0,9.98]}};
+  MODELS.forEach(m => { if (VULKAN_DATA[m.id]) m.vk = VULKAN_DATA[m.id]; });
+
   // Extra v2 metrics: ITL jitter, N=1/2/4 concurrency, 8K prefix cache, NIAH, power, usability.
   const V2_DATA = {"gpt-oss-20b":{"itl":[6.01,7.91,8.33,6.05],"llItl":[7.58,9.63,9.72,7.6],"conc":{"1":[125.8,167.6,1.0],"2":[193.0,123.2,0.77],"4":[248.9,76.3,0.49]},"llConc":{"1":[85.5,128.0,1.0],"2":[150.9,94.7,0.88],"4":[214.8,67.8,0.63]},"prefix":[1250.1,1103.2,1.13,1024],"llPrefix":[1847.3,137.2,13.46,7840],"power":[0.647,1.546,256.4,306.0,14.63],"llPower":[0.614,1.628,214.2,349.0,13.37],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.75,24.42,26.12,7.87],"llItl":[0.04,39.49,46.18,11.03],"conc":{"1":[87.5,124.8,1.0],"2":[99.3,57.0,0.57],"4":[165.6,50.5,0.47]},"llConc":{"1":[50.6,91.2,1.0],"2":[88.1,67.8,0.87],"4":[84.9,36.8,0.42]},"prefix":[2346.0,2070.2,1.13,1024],"llPrefix":[5373.3,544.9,9.86,8174],"power":[0.487,2.053,270.2,366.0,14.86],"llPower":[0.446,2.243,213.4,325.0,9.96],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.21,18.48,30.12,16.26],"llItl":[18.72,20.7,21.3,18.75],"conc":{"1":[52.0,62.1,1.0],"2":[101.5,58.0,0.98],"4":[170.0,51.4,0.82]},"llConc":{"1":[42.1,53.4,1.0],"2":[70.6,44.3,0.84],"4":[111.4,35.1,0.66]},"prefix":[2415.5,2158.9,1.12,1024],"llPrefix":[4947.8,61.9,79.93,8776],"power":[0.217,4.618,285.3,316.0,12.67],"llPower":[0.187,5.336,285.2,367.0,14.43],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.15,32.39,48.12,17.2],"llItl":[19.02,21.54,24.39,19.12],"conc":{"1":[44.0,57.9,1.0],"2":[77.9,54.2,0.89],"4":[142.5,46.7,0.81]},"llConc":{"1":[39.3,52.4,1.0],"2":[65.8,48.6,0.84],"4":[97.5,33.7,0.62]},"prefix":[2588.9,2319.7,1.12,1024],"llPrefix":[5102.5,56.4,90.47,8053],"power":[0.198,5.039,294.0,363.0,13.59],"llPower":[0.182,5.49,287.7,353.0,14.49],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.78,40.54,52.97,13.91],"llItl":[14.89,16.73,17.55,15.0],"conc":{"1":[62.9,72.1,1.0],"2":[119.8,65.5,0.95],"4":[205.5,59.2,0.82]},"llConc":{"1":[46.6,67.1,1.0],"2":[76.1,49.9,0.82],"4":[129.9,42.1,0.7]},"prefix":[1425.0,1259.0,1.13,1024],"llPrefix":[3819.2,376.1,10.15,7669],"power":[0.242,4.134,297.0,336.0,10.3],"llPower":[0.256,3.905,260.1,360.0,10.64],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.83,16.06,16.17,5.26],"llItl":[5.58,32.37,33.7,10.13],"conc":{"1":[144.2,178.7,1.0],"2":[200.1,113.1,0.69],"4":[347.9,104.0,0.6]},"llConc":{"1":[58.5,89.7,1.0],"2":[136.1,81.1,1.16],"4":[180.0,51.9,0.77]},"prefix":[939.8,830.3,1.13,1024],"llPrefix":[1534.6,87.9,17.46,8174],"power":[0.925,1.081,214.3,330.0,7.62],"llPower":[0.613,1.63,168.6,299.0,5.95],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[93.8,"7/8"]},"qwen3.5-4b":{"itl":[9.19,26.83,35.05,9.23],"llItl":[11.99,14.74,14.87,12.13],"conc":{"1":[96.8,109.4,1.0],"2":[183.6,99.6,0.95],"4":[311.0,88.3,0.8]},"llConc":{"1":[64.2,80.6,1.0],"2":[109.5,64.8,0.85],"4":[183.5,55.2,0.71]},"prefix":[872.4,768.2,1.14,1024],"llPrefix":[1592.4,219.2,7.26,7669],"power":[0.463,2.158,233.8,345.0,7.81],"llPower":[0.386,2.591,213.5,345.0,8.92],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.76,16.87,25.57,5.02],"llItl":[7.4,9.95,10.2,7.55],"conc":{"1":[146.6,177.6,1.0],"2":[250.6,142.4,0.85],"4":[241.7,83.3,0.41]},"llConc":{"1":[84.1,124.3,1.0],"2":[149.5,113.2,0.89],"4":[272.5,85.2,0.81]},"prefix":[896.1,794.9,1.13,1024],"llPrefix":[1307.3,99.5,13.14,8256],"power":[0.728,1.373,279.4,313.0,10.76],"llPower":[0.702,1.425,188.8,336.0,9.65],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[94.0,"6/8"]}};
   MODELS.forEach(m => { if (V2_DATA[m.id]) m.v2 = V2_DATA[m.id]; });
@@ -931,7 +940,8 @@
     concN: "4",
     servingRight: "itl",
     effMetric: "tpw",
-    showV2Cols: false
+    showV2Cols: false,
+    baseline: "rocm" /* "rocm" or "vulkan" for speedup badges and table deltas. */
   };
 
   const $ = id => document.getElementById(id);
@@ -942,11 +952,20 @@
   }
 
   // Compute how many times faster Loom is than llama.cpp (handles lower-is-better metrics).
+  // Return the selected comparison value (ROCm or Vulkan; falls back to ROCm for archived models).
+  function baseVal(m, key) {
+    if (state.baseline === "vulkan" && m.vk && m.vk[key] != null) return m.vk[key];
+    return m[key][1];
+  }
+  function baseLabel(m) {
+    return (state.baseline === "vulkan" && m.vk) ? "Vulkan" : "ROCm";
+  }
   function speedup(m, key) {
     if (key === "ctx") return null;
-    const [lo, ll] = m[key];
-    if (lo == null || ll == null || lo === 0 || ll === 0) return null;
-    return METRICS[key].lowerBetter ? ll / lo : lo / ll;
+    const lo = m[key][0];
+    const base = baseVal(m, key);
+    if (lo == null || base == null || lo === 0 || base === 0) return null;
+    return METRICS[key].lowerBetter ? base / lo : lo / base;
   }
 
   function fmtNum(v, decimals = 1) {
@@ -1147,7 +1166,7 @@
 
     kpi.innerHTML = [
       { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 8 + 8 Archived" : "Core 8 Roster (8 archived)" },
-      { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: "Loom vs llama.cpp ROCm" },
+      { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: `Loom vs llama.cpp ${state.baseline === "vulkan" ? "Vulkan" : "ROCm"}` },
       { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
       { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },
       { cls: "good", lbl: "Median Load Speedup", val: medLoad ? medLoad.toFixed(2) + "×" : "—", sub: "Cold server-ready time" }
@@ -1183,7 +1202,8 @@
       return meta.lowerBetter ? va - vb : vb - va;
     });
 
-    const W = 740, left = 240, right = 92, top = 22, rowH = isSpeedup ? 34 : 40;
+    const hasAnyVk = !isSpeedup && !meta.single && rows.some(m => m.vk && m.vk[key] != null);
+    const W = 740, left = 240, right = 92, top = 22, rowH = isSpeedup ? 34 : (hasAnyVk ? 48 : 40);
     const H = top + sorted.length * rowH + 34;
     const innerW = W - left - right;
 
@@ -1197,8 +1217,10 @@
     } else {
       sorted.forEach(m => {
         const [lo, ll] = m[key];
+        const vk = (m.vk && m.vk[key] != null) ? m.vk[key] : null;
         if (lo != null && lo > maxVal) maxVal = lo;
         if (ll != null && ll > maxVal) maxVal = ll;
+        if (vk != null && vk > maxVal) maxVal = vk;
       });
       maxVal *= 1.12;
     }
@@ -1254,19 +1276,30 @@
         bar.addEventListener("mousemove", e => showTip(e, `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">llama.cpp</span><span>${fmtNum(ll)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">Speedup</span><span>${sp.toFixed(2)}×</span></div>`));
         bar.addEventListener("mouseleave", hideTip);
       } else {
+        const vk = (m.vk && m.vk[key] != null) ? m.vk[key] : null;
+        const bh = hasAnyVk ? 10 : 12;
         const bwLo = Math.max(2, (lo / maxVal) * innerW);
         const bwLl = Math.max(2, (ll / maxVal) * innerW);
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: bwLo, height: 12, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 20, width: bwLl, height: 12, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: bwLo, height: bh, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + (hasAnyVk ? 17 : 20), width: bwLl, height: bh, rx: 3, fill: "var(--llama)", opacity: 0.85 });
         svg.appendChild(r1);
         svg.appendChild(r2);
-        svg.appendChild(svgEl("text", { x: left + bwLo + 5, y: y + 15, fill: "var(--text)", "font-size": 10.5, "font-family": "var(--mono)", "font-weight": 600 }, fmtNum(lo)));
-        svg.appendChild(svgEl("text", { x: left + bwLl + 5, y: y + 30, fill: "var(--muted)", "font-size": 10, "font-family": "var(--mono)" }, fmtNum(ll)));
-        const tipHtml = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">llama.cpp</span><span>${fmtNum(ll)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">Speedup</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div><div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>`;
+        svg.appendChild(svgEl("text", { x: left + bwLo + 5, y: y + (hasAnyVk ? 14 : 15), fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, fmtNum(lo)));
+        svg.appendChild(svgEl("text", { x: left + bwLl + 5, y: y + (hasAnyVk ? 26 : 30), fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, fmtNum(ll)));
+        const tipVk = vk != null ? `<div class="tt-row"><span class="tt-lbl">Vulkan (RADV)</span><span>${fmtNum(vk)} ${meta.unit}</span></div>` : "";
+        const tipHtml = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">ROCm</span><span>${fmtNum(ll)} ${meta.unit}</span></div>${tipVk}<div class="tt-row"><span class="tt-lbl">vs ${baseLabel(m)}</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div><div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>`;
         r1.addEventListener("mousemove", e => showTip(e, tipHtml));
         r2.addEventListener("mousemove", e => showTip(e, tipHtml));
         r1.addEventListener("mouseleave", hideTip);
         r2.addEventListener("mouseleave", hideTip);
+        if (vk != null) {
+          const bwVk = Math.max(2, (vk / maxVal) * innerW);
+          const r3 = svgEl("rect", { x: left, y: y + 29, width: bwVk, height: bh, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
+          svg.appendChild(r3);
+          svg.appendChild(svgEl("text", { x: left + bwVk + 5, y: y + 38, fill: "var(--vulkan)", "font-size": 9.8, "font-family": "var(--mono)" }, fmtNum(vk)));
+          r3.addEventListener("mousemove", e => showTip(e, tipHtml));
+          r3.addEventListener("mouseleave", hideTip);
+        }
       }
     });
 
@@ -1277,7 +1310,7 @@
     } else if (isSpeedup) {
       leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--good)"></span>Loom faster (≥ 1.0×)</span><span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>llama.cpp faster (&lt; 1.0×)</span>`;
     } else {
-      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm b12973</span>`;
+      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm b12973</span>${hasAnyVk ? `<span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan b12973 (RADV)</span>` : ""}`;
     }
   }
 
@@ -1429,12 +1462,13 @@
     });
 
     function pairCell(m, key, decimals = 1) {
-      const [lo, ll] = m[key];
+      const lo = m[key][0];
+      const bv = baseVal(m, key);
       if (lo == null) return '<span class="na">—</span>';
       const sp = speedup(m, key);
       const win = sp != null && sp >= 1;
-      const pct = sp != null ? (METRICS[key].lowerBetter ? ((ll / lo).toFixed(1) + "×") : ((sp >= 1 ? "+" : "") + ((sp - 1) * 100).toFixed(0) + "%")) : "";
-      return `<div class="pair"><strong>${fmtNum(lo, decimals)}</strong> <span class="base">vs ${fmtNum(ll, decimals)}</span>${sp != null ? `<span class="delta ${win ? "win" : "lose"}">${pct}</span>` : ""}</div>`;
+      const pct = sp != null ? (METRICS[key].lowerBetter ? ((bv / lo).toFixed(1) + "×") : ((sp >= 1 ? "+" : "") + ((sp - 1) * 100).toFixed(0) + "%")) : "";
+      return `<div class="pair"><strong>${fmtNum(lo, decimals)}</strong> <span class="base">vs ${fmtNum(bv, decimals)}</span>${sp != null ? `<span class="delta ${win ? "win" : "lose"}">${pct}</span>` : ""}</div>`;
     }
 
     sorted.forEach(m => {
@@ -1503,8 +1537,8 @@
     } else {
       const nKey = state.concN;
       const list = v2Rows.slice().sort((a, b) => (b.v2.conc[nKey]?.[0] || 0) - (a.v2.conc[nKey]?.[0] || 0));
-      const maxV = Math.max(...list.flatMap(m => [m.v2.conc[nKey]?.[0] || 0, m.v2.llConc[nKey]?.[0] || 0]), 1) * 1.16;
-      const W = 700, left = 220, right = 115, top = 18, rowH = 42, H = top + list.length * rowH + 30, iw = W - left - right;
+      const maxV = Math.max(...list.flatMap(m => [m.v2.conc[nKey]?.[0] || 0, m.v2.llConc[nKey]?.[0] || 0, m.vk?.conc[nKey]?.[0] || 0]), 1) * 1.16;
+      const W = 700, left = 220, right = 120, top = 18, rowH = 50, H = top + list.length * rowH + 30, iw = W - left - right;
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
       for (let i = 0; i <= 4; i++) {
         const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
@@ -1515,18 +1549,20 @@
         const y = top + idx * rowH;
         const [la, lu, le] = m.v2.conc[nKey] || [0, 0, 0];
         const [ba, bu, be] = m.v2.llConc[nKey] || [0, 0, 0];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 22, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 6, width: Math.max(2, (la / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 21, width: Math.max(2, (ba / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        svg.appendChild(r1); svg.appendChild(r2);
-        svg.appendChild(svgEl("text", { x: left + (la / maxV) * iw + 5, y: y + 16, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${la.toFixed(0)} (eff ${le.toFixed(2)})`));
-        svg.appendChild(svgEl("text", { x: left + (ba / maxV) * iw + 5, y: y + 30, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${ba.toFixed(0)} (eff ${be.toFixed(2)})`));
-        const tip = `<strong>${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">llama agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Scaling Eff</span><span>${le.toFixed(2)} vs ${be.toFixed(2)}</span></div>`;
-        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
-        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+        const [va, vu, ve] = m.vk?.conc[nKey] || [0, 0, 0];
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 25, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (la / maxV) * iw), height: 10, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 18, width: Math.max(2, (ba / maxV) * iw), height: 10, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        const r3 = svgEl("rect", { x: left, y: y + 31, width: Math.max(2, (va / maxV) * iw), height: 10, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
+        svg.appendChild(r1); svg.appendChild(r2); svg.appendChild(r3);
+        svg.appendChild(svgEl("text", { x: left + (la / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${la.toFixed(0)} (eff ${le.toFixed(2)})`));
+        svg.appendChild(svgEl("text", { x: left + (ba / maxV) * iw + 5, y: y + 27, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--mono)" }, `${ba.toFixed(0)} (eff ${be.toFixed(2)})`));
+        svg.appendChild(svgEl("text", { x: left + (va / maxV) * iw + 5, y: y + 40, fill: "var(--vulkan)", "font-size": 9.5, "font-family": "var(--mono)" }, `${va.toFixed(0)} (eff ${ve.toFixed(2)})`));
+        const tip = `<strong>${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">ROCm agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Vulkan agg / user</span><span>${va.toFixed(1)} / ${vu.toFixed(1)} tok/s</span></div>`;
+        [r1, r2, r3].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
       });
       cWrap.appendChild(svg);
-      cLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0 (rows=4)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm (-np 4)</span>`;
+      cLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom v0.3.0 (rows=4)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm (-np 4)</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan (-np 4)</span>`;
     }
 
     // Serving right chart: ITL jitter OR 8K Prefix Cache
@@ -1564,8 +1600,8 @@
     } else {
       $("servingRightTitle").textContent = "8K Prefix Cache: Warm TTFT (ms, lower is better)";
       const list = v2Rows.slice().sort((a, b) => (a.v2.prefix[1] || 9999) - (b.v2.prefix[1] || 9999));
-      const maxV = Math.max(...list.flatMap(m => [m.v2.prefix[1] || 0, m.v2.llPrefix[1] || 0]), 100) * 1.18;
-      const W = 560, left = 190, right = 88, top = 18, rowH = 38, H = top + list.length * rowH + 30, iw = W - left - right;
+      const maxV = Math.max(...list.flatMap(m => [m.v2.prefix[1] || 0, m.v2.llPrefix[1] || 0, m.vk?.prefix[1] || 0]), 100) * 1.18;
+      const W = 560, left = 190, right = 92, top = 18, rowH = 46, H = top + list.length * rowH + 30, iw = W - left - right;
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
       for (let i = 0; i <= 4; i++) {
         const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
@@ -1576,18 +1612,20 @@
         const y = top + idx * rowH;
         const [lc, lw, ls, lcat] = m.v2.prefix;
         const [bc, bw, bs, bcat] = m.v2.llPrefix;
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lw / maxV) * iw), height: 11, rx: 3, fill: "var(--bad)" });
-        const r2 = svgEl("rect", { x: left, y: y + 19, width: Math.max(2, (bw / maxV) * iw), height: 11, rx: 3, fill: "var(--loom)" });
-        svg.appendChild(r1); svg.appendChild(r2);
-        svg.appendChild(svgEl("text", { x: left + (lw / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)" }, `${Math.round(lw)}ms (${ls}×)`));
-        svg.appendChild(svgEl("text", { x: left + (bw / maxV) * iw + 5, y: y + 28, fill: "var(--good)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${Math.round(bw)}ms (${bs}×)`));
-        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t cached)</span></div><div class="tt-row"><span class="tt-lbl">llama Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t cached)</span></div>`;
-        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
-        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+        const [vc, vw, vs, vcat] = m.vk?.prefix || [0, 0, 0, 0];
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 24, "text-anchor": "end", fill: "var(--text)", "font-size": 10.6 }, `${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lw / maxV) * iw), height: 9, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 17, width: Math.max(2, (bw / maxV) * iw), height: 9, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        const r3 = svgEl("rect", { x: left, y: y + 29, width: Math.max(2, (vw / maxV) * iw), height: 9, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
+        svg.appendChild(r1); svg.appendChild(r2); svg.appendChild(r3);
+        svg.appendChild(svgEl("text", { x: left + (lw / maxV) * iw + 5, y: y + 13, fill: "var(--text)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(lw)}ms (${ls}×)`));
+        svg.appendChild(svgEl("text", { x: left + (bw / maxV) * iw + 5, y: y + 25, fill: "var(--muted)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(bw)}ms (${bs}×)`));
+        svg.appendChild(svgEl("text", { x: left + (vw / maxV) * iw + 5, y: y + 37, fill: "var(--vulkan)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(vw)}ms (${vs}×)`));
+        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t)</span></div><div class="tt-row"><span class="tt-lbl">ROCm Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t)</span></div><div class="tt-row"><span class="tt-lbl">Vulkan Cold → Warm</span><span>${vc} → ${vw} ms (${vcat}t)</span></div>`;
+        [r1, r2, r3].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
       });
       srWrap.appendChild(svg);
-      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>Loom v0.3.0 (1,024t chunk cap)</span><span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>llama.cpp (full 8K cache)</span>`;
+      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom (1,024t cap)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm (full 8K)</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan (full 8K)</span>`;
     }
 
     // Efficiency chart
@@ -1602,8 +1640,8 @@
       const unit = em === "tpw" ? "tok/s/W" : (em === "jpt" ? "J/tok" : "GiB");
       $("effTitle").textContent = em === "tpw" ? "Power Efficiency (tok/s/W, higher is better)" : (em === "jpt" ? "Energy per Token (J/tok, lower is better)" : "Peak VRAM Footprint (GiB / 15.92 GiB)");
       const list = v2Rows.slice().sort((a, b) => lowerBetter ? (a.v2.power[idx] - b.v2.power[idx]) : (b.v2.power[idx] - a.v2.power[idx]));
-      const maxV = em === "vram" ? 16.5 : Math.max(...list.flatMap(m => [m.v2.power[idx] || 0, m.v2.llPower[idx] || 0]), 0.1) * 1.16;
-      const W = 680, left = 220, right = 95, top = 18, rowH = 40, H = top + list.length * rowH + 30, iw = W - left - right;
+      const maxV = em === "vram" ? 16.5 : Math.max(...list.flatMap(m => [m.v2.power[idx] || 0, m.v2.llPower[idx] || 0, m.vk?.power[idx] || 0]), 0.1) * 1.16;
+      const W = 680, left = 220, right = 100, top = 18, rowH = 48, H = top + list.length * rowH + 30, iw = W - left - right;
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
       for (let i = 0; i <= 4; i++) {
         const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
@@ -1617,19 +1655,21 @@
       }
       list.forEach((m, i) => {
         const y = top + i * rowH;
-        const lv = m.v2.power[idx], bv = m.v2.llPower[idx];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lv / maxV) * iw), height: 12, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 20, width: Math.max(2, (bv / maxV) * iw), height: 11, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        svg.appendChild(r1); svg.appendChild(r2);
-        svg.appendChild(svgEl("text", { x: left + (lv / maxV) * iw + 5, y: y + 15, fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, `${lv.toFixed(em === "tpw" ? 3 : 2)} ${unit}`));
-        svg.appendChild(svgEl("text", { x: left + (bv / maxV) * iw + 5, y: y + 29, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, bv.toFixed(em === "tpw" ? 3 : 2)));
-        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / Peak W</span><span>${m.v2.power[2]}W / ${m.v2.power[3]}W</span></div><div class="tt-row"><span class="tt-lbl">Loom Peak VRAM</span><span>${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">llama Avg / Peak W</span><span>${m.v2.llPower[2]}W / ${m.v2.llPower[3]}W</span></div><div class="tt-row"><span class="tt-lbl">llama Peak VRAM</span><span>${m.v2.llPower[4]} GiB</span></div>`;
-        r1.addEventListener("mousemove", e => showTip(e, tip)); r2.addEventListener("mousemove", e => showTip(e, tip));
-        r1.addEventListener("mouseleave", hideTip); r2.addEventListener("mouseleave", hideTip);
+        const lv = m.v2.power[idx], bv = m.v2.llPower[idx], vv = m.vk?.power[idx] ?? null;
+        svg.appendChild(svgEl("text", { x: left - 10, y: y + 25, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `${m.name.split(" (")[0]}`));
+        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lv / maxV) * iw), height: 10, rx: 3, fill: "var(--loom)" });
+        const r2 = svgEl("rect", { x: left, y: y + 18, width: Math.max(2, (bv / maxV) * iw), height: 10, rx: 3, fill: "var(--llama)", opacity: 0.85 });
+        const r3 = vv != null ? svgEl("rect", { x: left, y: y + 31, width: Math.max(2, (vv / maxV) * iw), height: 10, rx: 3, fill: "var(--vulkan)", opacity: 0.92 }) : null;
+        svg.appendChild(r1); svg.appendChild(r2); if (r3) svg.appendChild(r3);
+        svg.appendChild(svgEl("text", { x: left + (lv / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${lv.toFixed(em === "tpw" ? 3 : 2)} ${unit}`));
+        svg.appendChild(svgEl("text", { x: left + (bv / maxV) * iw + 5, y: y + 27, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--mono)" }, bv.toFixed(em === "tpw" ? 3 : 2)));
+        if (vv != null) svg.appendChild(svgEl("text", { x: left + (vv / maxV) * iw + 5, y: y + 40, fill: "var(--vulkan)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 600 }, vv.toFixed(em === "tpw" ? 3 : 2)));
+        const tipVk = m.vk ? `<div class="tt-row"><span class="tt-lbl">Vulkan Avg / VRAM</span><span>${m.vk.power[2]}W · ${m.vk.power[4]} GiB</span></div>` : "";
+        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / VRAM</span><span>${m.v2.power[2]}W · ${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">ROCm Avg / VRAM</span><span>${m.v2.llPower[2]}W · ${m.v2.llPower[4]} GiB</span></div>${tipVk}`;
+        [r1, r2, r3].filter(Boolean).forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
       });
       eWrap.appendChild(svg);
-      eLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>llama.cpp ROCm b12973</span>`;
+      eLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm b12973</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan b12973 (RADV)</span>`;
     }
 
     // Integrity & Usability scorecard
@@ -1736,6 +1776,7 @@
   $("concNSel").addEventListener("change", e => { state.concN = e.target.value; renderV2Charts(getFiltered()); });
   $("servingRightSel").addEventListener("change", e => { state.servingRight = e.target.value; renderV2Charts(getFiltered()); });
   $("effSel").addEventListener("change", e => { state.effMetric = e.target.value; renderV2Charts(getFiltered()); });
+  $("baseSel").addEventListener("change", e => { state.baseline = e.target.value; render(); });
   $("toggleV2Cols").addEventListener("click", () => {
     state.showV2Cols = !state.showV2Cols;
     $("dataTable").classList.toggle("show-v2", state.showV2Cols);

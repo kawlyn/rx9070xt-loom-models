@@ -53,18 +53,21 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
             lo_essay = (lo_b.get("essay") or {}).get("tok_s") or lo_b.get("essay_tok_s") or 122.3
         else:
             continue
+        vk_code = ((d.get("llamacpp_vulkan") or {}).get("metrics") or {}).get("code", {}).get("tok_s")
         rows.append({
             "slot": slot,
             "label": label,
             "meta": meta,
             "lo_code": lo_code,
             "ll_code": ll_code,
+            "vk_code": vk_code,
             "lo_essay": lo_essay,
             "speedup": lo_code / ll_code if ll_code else 1.0,
         })
 
     rows.sort(key=lambda r: r["lo_code"], reverse=True)
-    max_val = max(max(r["lo_code"], r["ll_code"]) for r in rows) * 1.15
+    has_vk = any(r["vk_code"] is not None for r in rows)
+    max_val = max(max(r["lo_code"], r["ll_code"], r["vk_code"] or 0) for r in rows) * 1.15
     peak = max(r["lo_code"] for r in rows)
     med_sp = statistics.median(r["speedup"] for r in rows)
     peak_name = next(r["label"] for r in rows if r["lo_code"] == peak)
@@ -72,8 +75,8 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
     W = 920
     left = 250
     right = 128
-    top = 96
-    row_h = 46
+    top = 100
+    row_h = 56 if has_vk else 46
     H = top + len(rows) * row_h + 74
     inner_w = W - left - right
 
@@ -97,12 +100,18 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         f'<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
         '<text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>',
         '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">RX 9070 XT Core 8 — Code Decode Throughput (tok/s)</text>',
-        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">hrx-loom v0.3.0 vs llama.cpp ROCm b12973 · CachyOS Linux · sorted by Loom code tok/s</text>',
-        # Legend top-right
-        f'<rect x="{W-262}" y="70" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
-        f'<text x="{W-244}" y="79" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
-        f'<rect x="{W-148}" y="70" width="12" height="10" rx="3" fill="#547084"/>',
-        f'<text x="{W-130}" y="79" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">llama.cpp ROCm</text>',
+        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">hrx-loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 · Mesa 26.3.2 RADV · sorted by Loom code tok/s</text>',
+        # Legend top-right (3-way when Vulkan results are present)
+        f'<rect x="{W-390 if has_vk else W-262}" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
+        f'<text x="{W-372 if has_vk else W-244}" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
+        f'<rect x="{W-276 if has_vk else W-148}" y="72" width="12" height="10" rx="3" fill="#547084"/>',
+        f'<text x="{W-258 if has_vk else W-130}" y="81" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">ROCm b12973</text>',
+        *(
+            [
+                f'<rect x="{W-152}" y="72" width="12" height="10" rx="3" fill="#f59e0b"/>',
+                f'<text x="{W-134}" y="81" fill="#fbbf24" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Vulkan b12973</text>',
+            ] if has_vk else []
+        ),
     ]
 
     # Grid lines
@@ -119,13 +128,21 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         y = top + i * row_h
         lo_w = max(4, sx(r["lo_code"]) - left)
         ll_w = max(4, sx(r["ll_code"]) - left)
+        vk_svg = ""
+        if r["vk_code"] is not None:
+            vk_w = max(4, sx(r["vk_code"]) - left)
+            vk_svg = (
+                f'<rect x="{left}" y="{y+36}" width="{vk_w:.1f}" height="10" rx="3" fill="#f59e0b" fill-opacity="0.92"/>'
+                f'<text x="{left+vk_w+8:.1f}" y="{y+45}" fill="#fbbf24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{r["vk_code"]:.1f}</text>'
+            )
         parts.append(
-            f'<text x="24" y="{y+18}" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">{esc(r["label"])}</text>'
-            f'<text x="24" y="{y+33}" fill="#7fa0b0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5">{esc(r["meta"])}</text>'
-            f'<rect x="{left}" y="{y+6}" width="{lo_w:.1f}" height="14" rx="4" fill="url(#loomGrad)"/>'
-            f'<rect x="{left}" y="{y+24}" width="{ll_w:.1f}" height="11" rx="3" fill="#547084" fill-opacity="0.88"/>'
-            f'<text x="{left+lo_w+8:.1f}" y="{y+17}" fill="#eaf4f7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">{r["lo_code"]:.1f}</text>'
-            f'<text x="{left+ll_w+8:.1f}" y="{y+33}" fill="#8fb0bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">{r["ll_code"]:.1f}</text>'
+            f'<text x="24" y="{y+21}" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">{esc(r["label"])}</text>'
+            f'<text x="24" y="{y+37}" fill="#7fa0b0" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5">{esc(r["meta"])}</text>'
+            f'<rect x="{left}" y="{y+5}" width="{lo_w:.1f}" height="13" rx="4" fill="url(#loomGrad)"/>'
+            f'<rect x="{left}" y="{y+22}" width="{ll_w:.1f}" height="10" rx="3" fill="#547084" fill-opacity="0.88"/>'
+            f'<text x="{left+lo_w+8:.1f}" y="{y+15}" fill="#eaf4f7" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">{r["lo_code"]:.1f}</text>'
+            f'<text x="{left+ll_w+8:.1f}" y="{y+31}" fill="#8fb0bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{r["ll_code"]:.1f}</text>'
+            f'{vk_svg}'
         )
         # Speedup badge on right edge
         bx = W - 92

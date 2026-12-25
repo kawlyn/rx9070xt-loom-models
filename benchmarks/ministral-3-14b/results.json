@@ -647,5 +647,200 @@
       }
     },
     "load_s": 4.55
+  },
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "mistralai/Ministral-3-14B-Instruct-2512",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 7.24,
+    "metrics": {
+      "short": {
+        "pt": 548,
+        "ct": 3,
+        "ttft_ms": 54.8,
+        "content_ttft_ms": 54.8,
+        "total_s": 0.09,
+        "tok_s": 52.1,
+        "pp_tok_s": 10004.6,
+        "itl_ms": {
+          "p50": 19.3,
+          "p95": 19.3,
+          "p99": 19.3,
+          "mean": 19.3,
+          "samples": 1,
+          "norm_tok_mean_ms": 9.65
+        }
+      },
+      "essay": {
+        "pt": 555,
+        "ct": 256,
+        "ttft_ms": 59.7,
+        "content_ttft_ms": 59.7,
+        "total_s": 4.92,
+        "tok_s": 52.5,
+        "pp_tok_s": 9300.9,
+        "itl_ms": {
+          "p50": 18.94,
+          "p95": 20.61,
+          "p99": 21.1,
+          "mean": 19.06,
+          "samples": 255,
+          "norm_tok_mean_ms": 19.06
+        }
+      },
+      "code": {
+        "pt": 562,
+        "ct": 256,
+        "ttft_ms": 62.2,
+        "content_ttft_ms": 62.2,
+        "total_s": 4.97,
+        "tok_s": 51.9,
+        "pp_tok_s": 9035.5,
+        "itl_ms": {
+          "p50": 18.93,
+          "p95": 21.27,
+          "p99": 21.42,
+          "mean": 19.26,
+          "samples": 255,
+          "norm_tok_mean_ms": 19.26
+        }
+      },
+      "1k_pp": {
+        "pt": 1548,
+        "ct": 39,
+        "ttft_ms": 622.7,
+        "content_ttft_ms": 622.7,
+        "total_s": 1.35,
+        "tok_s": 52.4,
+        "pp_tok_s": 2485.9,
+        "itl_ms": {
+          "p50": 18.8,
+          "p95": 20.99,
+          "p99": 21.42,
+          "mean": 19.08,
+          "samples": 37,
+          "norm_tok_mean_ms": 18.58
+        }
+      },
+      "2k_dec": {
+        "pt": 2559,
+        "ct": 256,
+        "ttft_ms": 1491.9,
+        "content_ttft_ms": 1491.9,
+        "total_s": 6.29,
+        "tok_s": 53.2,
+        "pp_tok_s": 1715.2,
+        "itl_ms": {
+          "p50": 18.6,
+          "p95": 20.82,
+          "p99": 21.19,
+          "mean": 18.81,
+          "samples": 255,
+          "norm_tok_mean_ms": 18.81
+        }
+      },
+      "8k_pp": {
+        "pt": 8548,
+        "ct": 27,
+        "ttft_ms": 3984.8,
+        "content_ttft_ms": 3984.8,
+        "total_s": 4.5,
+        "tok_s": 50.1,
+        "pp_tok_s": 2145.2,
+        "itl_ms": {
+          "p50": 19.88,
+          "p95": 20.96,
+          "p99": 21.36,
+          "mean": 19.97,
+          "samples": 25,
+          "norm_tok_mean_ms": 19.2
+        }
+      },
+      "8k_dec": {
+        "pt": 8561,
+        "ct": 256,
+        "ttft_ms": 4871.5,
+        "content_ttft_ms": 4871.5,
+        "total_s": 10.09,
+        "tok_s": 48.8,
+        "pp_tok_s": 1757.3,
+        "itl_ms": {
+          "p50": 20.2,
+          "p95": 22.47,
+          "p99": 22.67,
+          "mean": 20.48,
+          "samples": 255,
+          "norm_tok_mean_ms": 20.48
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris.",
+      "essay": "# **Virtual Memory and Page Tables in Modern Operating Systems**\n\n## **Introduction**\nModern operating systems (OS) use **virtual memory** to provide each process with an isolated, contiguous memory space while efficiently managing physical RAM. A key mechanism enabling this is the **page table**, which maps virtual addresses to physical addresses. This essay explains how virtual memory and page tables work, their benefits, and their role in memory management.\n\n---\n\n## **1. Virtual Memory: The Abstraction Layer**\nVirtual memory allows a process to use a **logical address space** (virtual addresses) that is independent of the actual physical RAM. This abstraction provides several advantages:\n\n- **Memory Isolation:** Prevents one process from accessing or corrupting another\u2019s memory.\n- **Efficient Memory Usage:** Enables **paging** and **swapping**, where only actively used data resides in RAM, while the rest is stored on disk (e.g., in a **swap file**).\n- **Large Address Space:** Allows processes to use more memory than physically available (e.g., 64-bit systems can address terabytes of virtual memory).\n- **Simplified Programming:** Developers work with a consistent memory model without worrying about physical constraints.\n\n### **Key Concepts:**\n- **",
+      "code": "Here's a clean Python implementation of an LRU (Least Recently Used) cache using a doubly linked list and a hash map (dictionary) with proper type hints and docstrings:\n\n```python\nfrom typing import Any, Dict, Generic, Optional, TypeVar\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass Node(Generic[K, V]):\n    \"\"\"Node for doubly linked list in LRU cache.\"\"\"\n    def __init__(self, key: K, value: V) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node[K, V]'] = None\n        self.next: Optional['Node[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"LRU Cache implementation using doubly linked list and hash map.\n\n    The cache evicts the least recently used item when it reaches capacity.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold\n        cache: Dictionary mapping keys to nodes\n        head: Dummy head node of the doubly linked list\n        tail: Dummy tail node of the doubly linked list\n    \"\"\"\n\n    def __init__(self",
+      "1k_pp": "The word **\"bridge\"** refers to a structure built to span physical obstacles like rivers, valleys, or roads, providing a path for vehicles, pedestrians, or utilities to cross over them.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism designed to regulate the transmission rate of data packets in a network to prevent overwhelming routers and switches, which could lead to packet loss and degraded performance. The primary goal is to ensure that the sender does not inject more data into the network than it can handle, thereby maintaining stability and efficiency.\n\nTCP congestion control operates through a combination of algorithms that dynamically adjust the **congestion window (cwnd)**\u2014the amount of data that can be sent before requiring an acknowledgment (ACK). The key algorithms include:\n\n1. **Slow Start**: Initially, the congestion window grows exponentially (doubling for every ACK received) to quickly probe the network's capacity. This phase continues until either a loss event (e.g., timeout or duplicate ACK) occurs or the congestion window reaches a threshold (**ssthresh**).\n\n2. **Congestion Avoidance**: After slow start, the congestion window grows linearly (typically by 1 segment per round-trip time, RTT) to avoid overwhelming the network. If packet loss is detected (e.g., via duplicate ACKs or timeouts), the algorithm reduces the congestion window and adjusts **ssthresh** to a more conservative value (often set",
+      "8k_pp": "The word **\"harbor\"** refers to a sheltered place along a shore where vessels can dock and find protection from rough waters.",
+      "8k_dec": "Transport Layer Security (TLS) **1.3** is a major revision of the TLS protocol, designed to improve performance, security, and simplicity compared to its predecessor, TLS 1.2. One of its most significant improvements is in the **handshake process**, which is now more efficient and streamlined. Below is a step-by-step breakdown of how a **TLS 1.3 handshake** works:\n\n---\n\n### **Key Goals of TLS 1.3 Handshake**\n1. **Faster negotiation**: Reduce round trips between client and server.\n2. **Simpler cipher suites**: Eliminate obsolete or weak options.\n3. **Forward secrecy by default**: All handshakes include ephemeral key exchange.\n4. **0-RTT (zero-round-trip time) data**: Optional early data for repeated connections.\n\n---\n\n### **TLS 1.3 Handshake Phases**\nThe handshake consists of **1\u20132 round trips** (depending on configuration) and can be divided into the following phases:\n\n---\n\n#### **1. Client Hello**\n- The **client** sends a `ClientHello` message to the server, containing:\n  - **Supported cipher suites** (now limited to modern, secure options like `"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 19.17,
+        "p95_ms": 22.47,
+        "p99_ms": 22.67,
+        "norm_tok_mean_ms": 19.4
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 47.0,
+        "decode_avg_w": 158.3,
+        "decode_peak_w": 378.0,
+        "prefill_avg_w": 181.3,
+        "tok_per_watt": 0.326,
+        "j_per_tok": 3.068,
+        "peak_vram_gib": 15.1,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8795,
+        "cold_ttft_ms": 5311.1,
+        "warm_ttft_ms": 76.0,
+        "speedup_x": 69.88,
+        "cached_tokens_reported": 8776,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 41.3,
+          "per_user_tok_s": 54.5,
+          "ttft_p50_ms": 953.1,
+          "ttft_p95_ms": 953.1,
+          "wall_s": 3.88,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 77.1,
+          "per_user_tok_s": 44.8,
+          "ttft_p50_ms": 521.85,
+          "ttft_p95_ms": 967.12,
+          "wall_s": 4.15,
+          "total_ct": 320,
+          "scaling_eff": 0.93
+        },
+        "4": {
+          "agg_tok_s": 111.3,
+          "per_user_tok_s": 40.5,
+          "ttft_p50_ms": 1766.85,
+          "ttft_p95_ms": 1920.26,
+          "wall_s": 5.75,
+          "total_ct": 640,
+          "scaling_eff": 0.67
+        }
+      }
+    }
   }
 }

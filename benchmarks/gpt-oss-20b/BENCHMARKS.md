@@ -20,15 +20,15 @@
 
 ## v2 Serving, Integrity & Efficiency
 
-| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |
-| :--- | :--- | :--- |
-| **ITL (p50 / p95 / p99 ms)** | 6.01 / 7.91 / 8.33 | 7.58 / 9.63 / 9.72 |
-| **Concurrency `N=1` agg / user** | 125.8 / 167.6 tok/s | 85.5 / 128.0 tok/s |
-| **Concurrency `N=2` agg / user** | 193.0 / 123.2 tok/s (`eff=0.77`) | 150.9 / 94.7 tok/s (`eff=0.88`) |
-| **Concurrency `N=4` agg / user** | 248.9 / 76.3 tok/s (`eff=0.49`) | 214.8 / 67.8 tok/s (`eff=0.63`) |
-| **8K Prefix Cache (Cold → Warm TTFT)** | 1250.1 → **1103.2 ms** (`1.13×`, cached=`1024`) | 1847.3 → **137.2 ms** (`13.46×`) |
-| **Mini-NIAH (Passkey 2×3)** | **6/6** (`lengths=[8192, 37888]`) | — |
-| **Power (`tok/s/W` · `J/tok` · Avg W)** | **0.647** · 1.546 · 256.4W (peak 306.0W) | 0.614 · 1.628 · 214.2W |
-| **Peak VRAM** | **14.63 GiB** / 15.92 GiB | 13.37 GiB / 15.92 GiB |
-| **PPL / Greedy Parity** | `n/a` (greedy prefix match `53.0%`, exact `2/8`) | PPL `None` (`n/a`) |
-| **Usability Smoke (18 prompts)** | **18/18** (JSON/Tool `8/8`, IFEval `10/10`, think leaks `0`) | — |
+| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` | `llama.cpp` Vulkan `b12973` |
+| :--- | :--- | :--- | :--- |
+| **ITL (p50 / p95 / p99 ms)** | 6.01 / 7.91 / 8.33 | 7.58 / 9.63 / 9.72 | 6.36 / 7.09 / 7.51 |
+| **Concurrency `N=1` agg / user** | 125.8 / 167.6 tok/s | 85.5 / 128.0 tok/s | 97.2 / 151.6 tok/s |
+| **Concurrency `N=2` agg / user** | 193.0 / 123.2 tok/s (`eff=0.77`) | 150.9 / 94.7 tok/s (`eff=0.88`) | 96.3 / 91.9 tok/s (`eff=0.5`) |
+| **Concurrency `N=4` agg / user** | 248.9 / 76.3 tok/s (`eff=0.49`) | 214.8 / 67.8 tok/s (`eff=0.63`) | 196.0 / 67.1 tok/s (`eff=0.5`) |
+| **8K Prefix Cache (Cold → Warm TTFT)** | 1250.1 → **1103.2 ms** (`1.13×`, cached=`1024`) | 1847.3 → **137.2 ms** (`13.46×`) | 1904.7 → **116.2 ms** (`16.39×`) |
+| **Mini-NIAH (Passkey 2×3)** | **6/6** (`lengths=[8192, 37888]`) | — | — |
+| **Power (`tok/s/W` · `J/tok` · Avg W)** | **0.647** · 1.546 · 256.4W (peak 306.0W) | **0.614** · 1.628 · 214.2W | **1.046** · 0.956 · 151.3W |
+| **Peak VRAM** | **14.63 GiB / 15.92 GiB** | 13.37 GiB / 15.92 GiB | 14.01 GiB / 15.92 GiB |
+| **PPL / Greedy Parity** | `n/a` (greedy prefix match `53.0%`, exact `2/8`) | PPL `None` (`n/a`) | — |
+| **Usability Smoke (18 prompts)** | **18/18** (JSON/Tool `8/8`, IFEval `10/10`, think leaks `0`) | — | — |

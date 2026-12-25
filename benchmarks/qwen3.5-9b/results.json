@@ -601,5 +601,200 @@
         }
       }
     }
+  },
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "Qwen/Qwen3.5-9B",
+    "ctx": 65536,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 8.76,
+    "metrics": {
+      "short": {
+        "pt": 24,
+        "ct": 2,
+        "ttft_ms": 185.3,
+        "content_ttft_ms": 185.3,
+        "total_s": 0.2,
+        "tok_s": 57.0,
+        "pp_tok_s": 129.5,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 31,
+        "ct": 256,
+        "ttft_ms": 173.3,
+        "content_ttft_ms": 173.3,
+        "total_s": 3.8,
+        "tok_s": 70.4,
+        "pp_tok_s": 178.9,
+        "itl_ms": {
+          "p50": 14.07,
+          "p95": 15.1,
+          "p99": 15.34,
+          "mean": 14.21,
+          "samples": 255,
+          "norm_tok_mean_ms": 14.21
+        }
+      },
+      "code": {
+        "pt": 37,
+        "ct": 256,
+        "ttft_ms": 195.1,
+        "content_ttft_ms": 195.1,
+        "total_s": 3.74,
+        "tok_s": 71.9,
+        "pp_tok_s": 189.7,
+        "itl_ms": {
+          "p50": 13.85,
+          "p95": 14.21,
+          "p99": 14.53,
+          "mean": 13.9,
+          "samples": 255,
+          "norm_tok_mean_ms": 13.9
+        }
+      },
+      "1k_pp": {
+        "pt": 1024,
+        "ct": 33,
+        "ttft_ms": 540.3,
+        "content_ttft_ms": 540.3,
+        "total_s": 1.0,
+        "tok_s": 69.7,
+        "pp_tok_s": 1895.3,
+        "itl_ms": {
+          "p50": 14.21,
+          "p95": 14.73,
+          "p99": 16.9,
+          "mean": 14.34,
+          "samples": 31,
+          "norm_tok_mean_ms": 13.89
+        }
+      },
+      "2k_dec": {
+        "pt": 2036,
+        "ct": 254,
+        "ttft_ms": 910.5,
+        "content_ttft_ms": 910.5,
+        "total_s": 4.48,
+        "tok_s": 71.0,
+        "pp_tok_s": 2236.1,
+        "itl_ms": {
+          "p50": 14.03,
+          "p95": 14.37,
+          "p99": 15.06,
+          "mean": 14.09,
+          "samples": 252,
+          "norm_tok_mean_ms": 14.03
+        }
+      },
+      "8k_pp": {
+        "pt": 8024,
+        "ct": 28,
+        "ttft_ms": 2771.8,
+        "content_ttft_ms": 2771.8,
+        "total_s": 3.17,
+        "tok_s": 68.5,
+        "pp_tok_s": 2894.8,
+        "itl_ms": {
+          "p50": 14.47,
+          "p95": 14.71,
+          "p99": 17.22,
+          "mean": 14.59,
+          "samples": 26,
+          "norm_tok_mean_ms": 14.05
+        }
+      },
+      "8k_dec": {
+        "pt": 8038,
+        "ct": 256,
+        "ttft_ms": 2883.3,
+        "content_ttft_ms": 2883.3,
+        "total_s": 6.58,
+        "tok_s": 68.9,
+        "pp_tok_s": 2787.7,
+        "itl_ms": {
+          "p50": 14.42,
+          "p95": 14.86,
+          "p99": 15.22,
+          "mean": 14.51,
+          "samples": 255,
+          "norm_tok_mean_ms": 14.51
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "**Bridging the Gap: How Virtual Memory and Page Tables Enable Modern Computing**\n\nModern operating systems rely on a sophisticated mechanism known as **virtual memory** to create the illusion that each process has access to a vast, contiguous block of RAM, regardless of the physical hardware's actual limitations. This abstraction allows multiple programs to run simultaneously without interfering with one another and enables the execution of applications larger than the available physical memory. The engine driving this illusion is the **page table**, a critical data structure that maps virtual addresses used by programs to physical addresses in the computer's main memory.\n\nAt its core, virtual memory decouples the address space of a program from the physical layout of the computer's memory. When a program executes, it generates **virtual addresses**. These addresses are not directly usable by the hardware; instead, they must be translated into **physical addresses** before the CPU can access the actual data. This translation happens automatically and transparently via the Memory Management Unit (MMU), a hardware component within the CPU. The MMU consults the page table to perform this conversion, ensuring that the program believes it is reading from a specific location in its own address space, while the system actually retrieves data from a potentially different physical location.\n\nThe **page table**",
+      "code": "```python\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Generic, Optional, TypeVar\n\n# Type variable for the key and value types\nK = TypeVar('K')\nV = TypeVar('V')\n\n\nclass Node(Generic[K, V]):\n    \"\"\"\n    A node in the doubly linked list.\n    \n    Each node stores a key-value pair and references to the previous and next nodes.\n    \"\"\"\n    def __init__(self, key: K, value: V):\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node[K, V]'] = None\n        self.next: Optional['Node[K, V]'] = None\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    An LRU (Least Recently Used) Cache implementation using a doubly linked list \n    and a hash map (dictionary).\n    \n    The cache maintains a fixed capacity. When the cache reaches its capacity, \n    the least recently used item is evicted.\n    \n    Time Complexity:\n        - get: O(1)\n        - put: O(1)\n    \n    Space Complexity: O(capacity)\n    \"\"\"\n    \n",
+      "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a river or road, allowing people and vehicles to cross from one side to the other.",
+      "2k_dec": "TCP congestion control is a mechanism designed to prevent network congestion by dynamically adjusting the rate at which data is sent across a network. The process primarily relies on two key variables: the Congestion Window (cwnd) and the Slow Start Threshold (ssthresh). When a connection begins, TCP enters the **Slow Start** phase, where the congestion window grows exponentially with each successful acknowledgment received, allowing the sender to probe the network's capacity rapidly. Once the window size reaches the ssthresh, the algorithm transitions to **Congestion Avoidance**, where growth becomes linear (incrementing by one Maximum Segment Size per round-trip time) to cautiously approach the network's limits. If the sender detects packet loss\u2014typically inferred from duplicate acknowledgments or a timeout\u2014it assumes the network is congested. In response, it triggers a **Fast Retransmit** and **Fast Recovery** strategy: the ssthresh is halved, and the congestion window is reset to this new threshold (or a value slightly higher in modern implementations like CUBIC) to reduce the sending rate significantly. This cycle of probing, detecting loss, and backing off ensures that the total data injected into the network does not exceed its available bandwidth, thereby maintaining stability and fairness among competing flows.",
+      "8k_pp": "A harbor is a sheltered body of water where ships, boats, and other vessels can anchor safely to avoid rough seas and storms.",
+      "8k_dec": "The TLS 1.3 handshake is a streamlined, secure process designed to establish an encrypted connection between a client (like your browser) and a server. Unlike previous versions, TLS 1.3 removes outdated cryptographic algorithms, reduces the number of round trips required to establish a secure session, and implements **0-RTT (Zero Round Trip Time)** for certain data to improve performance.\n\nHere is a step-by-step breakdown of how the TLS 1.3 handshake works:\n\n### 1. ClientHello (Client \u2192 Server)\nThe process begins when the client initiates the connection.\n*   **ClientHello**: The client sends a message containing:\n    *   The TLS version it supports (TLS 1.3).\n    *   A list of supported **cipher suites** (encryption algorithms).\n    *   A list of supported **elliptic curves** for key exchange.\n    *   A random number (client random) used later to generate the session key.\n    *   **Early Data (Optional)**: If the client has previously cached session tickets from the server, it can send encrypted application data immediately here. This is the core of 0-RTT.\n\n### 2. ServerHello (Server"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 14.09,
+        "p95_ms": 15.1,
+        "p99_ms": 15.34,
+        "norm_tok_mean_ms": 14.16
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 59.0,
+        "decode_avg_w": 252.7,
+        "decode_peak_w": 324.0,
+        "prefill_avg_w": 208.0,
+        "tok_per_watt": 0.279,
+        "j_per_tok": 3.582,
+        "peak_vram_gib": 10.94,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8185,
+        "cold_ttft_ms": 3472.8,
+        "warm_ttft_ms": 323.4,
+        "speedup_x": 10.74,
+        "cached_tokens_reported": 7669,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 49.8,
+          "per_user_tok_s": 70.6,
+          "ttft_p50_ms": 951.4,
+          "ttft_p95_ms": 951.4,
+          "wall_s": 3.22,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 93.6,
+          "per_user_tok_s": 63.6,
+          "ttft_p50_ms": 907.1,
+          "ttft_p95_ms": 944.36,
+          "wall_s": 3.42,
+          "total_ct": 320,
+          "scaling_eff": 0.94
+        },
+        "4": {
+          "agg_tok_s": 126.1,
+          "per_user_tok_s": 49.0,
+          "ttft_p50_ms": 1911.05,
+          "ttft_p95_ms": 1983.24,
+          "wall_s": 5.08,
+          "total_ct": 640,
+          "scaling_eff": 0.63
+        }
+      }
+    }
   }
 }

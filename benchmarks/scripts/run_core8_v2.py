@@ -120,56 +120,156 @@ CORE8 = [
 
 
 # Replace or add the v2 summary table inside the model's BENCHMARKS.md.
-def _append_v2_md(md_path: pathlib.Path, lo_v2: dict, ll_v2: dict):
+def _append_v2_md(md_path: pathlib.Path, lo_v2: dict, ll_v2: dict, vk_v2: dict = None):
     marker = "## v2 Serving, Integrity & Efficiency"
     text = md_path.read_text() if md_path.exists() else ""
     if marker in text:
         text = text.split(marker)[0].rstrip() + "\n"
     itl = lo_v2.get("itl_summary") or {}
     ll_itl = ll_v2.get("itl_summary") or {}
+    vk_itl = (vk_v2 or {}).get("itl_summary") or {}
     conc = lo_v2.get("concurrency") or {}
     ll_conc = ll_v2.get("concurrency") or {}
+    vk_conc = (vk_v2 or {}).get("concurrency") or {}
     pc = lo_v2.get("prefix_cache") or {}
     ll_pc = ll_v2.get("prefix_cache") or {}
+    vk_pc = (vk_v2 or {}).get("prefix_cache") or {}
     niah = lo_v2.get("niah") or {}
     pw = lo_v2.get("power") or {}
     ll_pw = ll_v2.get("power") or {}
+    vk_pw = (vk_v2 or {}).get("power") or {}
     ppl = lo_v2.get("ppl") or {}
     ll_ppl = ll_v2.get("ppl") or {}
     us = lo_v2.get("usability") or {}
 
-    lines = [
-        "",
-        marker,
-        "",
-        "| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |",
-        "| :--- | :--- | :--- |",
-        f"| **ITL (p50 / p95 / p99 ms)** | {itl.get('p50_ms')} / {itl.get('p95_ms')} / {itl.get('p99_ms')} | {ll_itl.get('p50_ms')} / {ll_itl.get('p95_ms')} / {ll_itl.get('p99_ms')} |",
-        f"| **Concurrency `N=1` agg / user** | {(conc.get('1') or {}).get('agg_tok_s')} / {(conc.get('1') or {}).get('per_user_tok_s')} tok/s | {(ll_conc.get('1') or {}).get('agg_tok_s')} / {(ll_conc.get('1') or {}).get('per_user_tok_s')} tok/s |",
-        f"| **Concurrency `N=2` agg / user** | {(conc.get('2') or {}).get('agg_tok_s')} / {(conc.get('2') or {}).get('per_user_tok_s')} tok/s (`eff={(conc.get('2') or {}).get('scaling_eff')}`) | {(ll_conc.get('2') or {}).get('agg_tok_s')} / {(ll_conc.get('2') or {}).get('per_user_tok_s')} tok/s (`eff={(ll_conc.get('2') or {}).get('scaling_eff')}`) |",
-        f"| **Concurrency `N=4` agg / user** | {(conc.get('4') or {}).get('agg_tok_s')} / {(conc.get('4') or {}).get('per_user_tok_s')} tok/s (`eff={(conc.get('4') or {}).get('scaling_eff')}`) | {(ll_conc.get('4') or {}).get('agg_tok_s')} / {(ll_conc.get('4') or {}).get('per_user_tok_s')} tok/s (`eff={(ll_conc.get('4') or {}).get('scaling_eff')}`) |",
-        f"| **8K Prefix Cache (Cold → Warm TTFT)** | {pc.get('cold_ttft_ms')} → **{pc.get('warm_ttft_ms')} ms** (`{pc.get('speedup_x')}×`, cached=`{pc.get('cached_tokens_reported')}`) | {ll_pc.get('cold_ttft_ms')} → **{ll_pc.get('warm_ttft_ms')} ms** (`{ll_pc.get('speedup_x')}×`) |",
-        f"| **Mini-NIAH (Passkey 2×3)** | **{niah.get('passed')}/{niah.get('total')}** (`lengths={niah.get('lengths')}`) | — |",
-        f"| **Power (`tok/s/W` · `J/tok` · Avg W)** | **{pw.get('tok_per_watt')}** · {pw.get('j_per_tok')} · {pw.get('decode_avg_w')}W (peak {pw.get('decode_peak_w')}W) | {ll_pw.get('tok_per_watt')} · {ll_pw.get('j_per_tok')} · {ll_pw.get('decode_avg_w')}W |",
-        f"| **Peak VRAM** | **{pw.get('peak_vram_gib')} GiB** / {pw.get('total_vram_gib')} GiB | {ll_pw.get('peak_vram_gib')} GiB / {ll_pw.get('total_vram_gib')} GiB |",
-        f"| **PPL / Greedy Parity** | `{ppl.get('status')}` (greedy prefix match `{ppl.get('greedy_match_pct')}%`, exact `{ppl.get('greedy_exact')}`) | PPL `{ll_ppl.get('ppl')}` (`{ll_ppl.get('status')}`) |",
-        f"| **Usability Smoke (18 prompts)** | **{us.get('passed')}/{us.get('total')}** (JSON/Tool `{us.get('json_tool')}`, IFEval `{us.get('ifeval')}`, think leaks `{us.get('think_leaks')}`) | — |",
-        "",
-    ]
+    def _fmt_conc(d, k):
+        x = d.get(k) or {}
+        if not x:
+            return "—"
+        eff = f" (`eff={x.get('scaling_eff')}`)" if k != "1" else ""
+        return f"{x.get('agg_tok_s')} / {x.get('per_user_tok_s')} tok/s{eff}"
+
+    def _fmt_itl(d):
+        return f"{d.get('p50_ms')} / {d.get('p95_ms')} / {d.get('p99_ms')}" if d else "—"
+
+    def _fmt_pc(d, show_cached=False):
+        if not d:
+            return "—"
+        extra = f", cached=`{d.get('cached_tokens_reported')}`" if show_cached else ""
+        return f"{d.get('cold_ttft_ms')} → **{d.get('warm_ttft_ms')} ms** (`{d.get('speedup_x')}×`{extra})"
+
+    def _fmt_pw(d):
+        if not d:
+            return "—"
+        return f"**{d.get('tok_per_watt')}** · {d.get('j_per_tok')} · {d.get('decode_avg_w')}W"
+
+    def _fmt_vr(d):
+        if not d:
+            return "—"
+        return f"{d.get('peak_vram_gib')} GiB / {d.get('total_vram_gib')} GiB"
+
+    if vk_v2:
+        lines = [
+            "",
+            marker,
+            "",
+            "| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` | `llama.cpp` Vulkan `b12973` |",
+            "| :--- | :--- | :--- | :--- |",
+            f"| **ITL (p50 / p95 / p99 ms)** | {_fmt_itl(itl)} | {_fmt_itl(ll_itl)} | {_fmt_itl(vk_itl)} |",
+            f"| **Concurrency `N=1` agg / user** | {_fmt_conc(conc, '1')} | {_fmt_conc(ll_conc, '1')} | {_fmt_conc(vk_conc, '1')} |",
+            f"| **Concurrency `N=2` agg / user** | {_fmt_conc(conc, '2')} | {_fmt_conc(ll_conc, '2')} | {_fmt_conc(vk_conc, '2')} |",
+            f"| **Concurrency `N=4` agg / user** | {_fmt_conc(conc, '4')} | {_fmt_conc(ll_conc, '4')} | {_fmt_conc(vk_conc, '4')} |",
+            f"| **8K Prefix Cache (Cold → Warm TTFT)** | {_fmt_pc(pc, True)} | {_fmt_pc(ll_pc)} | {_fmt_pc(vk_pc)} |",
+            f"| **Mini-NIAH (Passkey 2×3)** | **{niah.get('passed')}/{niah.get('total')}** (`lengths={niah.get('lengths')}`) | — | — |",
+            f"| **Power (`tok/s/W` · `J/tok` · Avg W)** | {_fmt_pw(pw)} (peak {pw.get('decode_peak_w')}W) | {_fmt_pw(ll_pw)} | {_fmt_pw(vk_pw)} |",
+            f"| **Peak VRAM** | **{_fmt_vr(pw)}** | {_fmt_vr(ll_pw)} | {_fmt_vr(vk_pw)} |",
+            f"| **PPL / Greedy Parity** | `{ppl.get('status')}` (greedy prefix match `{ppl.get('greedy_match_pct')}%`, exact `{ppl.get('greedy_exact')}`) | PPL `{ll_ppl.get('ppl')}` (`{ll_ppl.get('status')}`) | — |",
+            f"| **Usability Smoke (18 prompts)** | **{us.get('passed')}/{us.get('total')}** (JSON/Tool `{us.get('json_tool')}`, IFEval `{us.get('ifeval')}`, think leaks `{us.get('think_leaks')}`) | — | — |",
+            "",
+        ]
+    else:
+        lines = [
+            "",
+            marker,
+            "",
+            "| Metric | Loom (`v0.3.0`) | `llama.cpp` ROCm `b12973` |",
+            "| :--- | :--- | :--- |",
+            f"| **ITL (p50 / p95 / p99 ms)** | {_fmt_itl(itl)} | {_fmt_itl(ll_itl)} |",
+            f"| **Concurrency `N=1` agg / user** | {_fmt_conc(conc, '1')} | {_fmt_conc(ll_conc, '1')} |",
+            f"| **Concurrency `N=2` agg / user** | {_fmt_conc(conc, '2')} | {_fmt_conc(ll_conc, '2')} |",
+            f"| **Concurrency `N=4` agg / user** | {_fmt_conc(conc, '4')} | {_fmt_conc(ll_conc, '4')} |",
+            f"| **8K Prefix Cache (Cold → Warm TTFT)** | {_fmt_pc(pc, True)} | {_fmt_pc(ll_pc)} |",
+            f"| **Mini-NIAH (Passkey 2×3)** | **{niah.get('passed')}/{niah.get('total')}** (`lengths={niah.get('lengths')}`) | — |",
+            f"| **Power (`tok/s/W` · `J/tok` · Avg W)** | {_fmt_pw(pw)} (peak {pw.get('decode_peak_w')}W) | {_fmt_pw(ll_pw)} |",
+            f"| **Peak VRAM** | **{_fmt_vr(pw)}** | {_fmt_vr(ll_pw)} |",
+            f"| **PPL / Greedy Parity** | `{ppl.get('status')}` (greedy prefix match `{ppl.get('greedy_match_pct')}%`, exact `{ppl.get('greedy_exact')}`) | PPL `{ll_ppl.get('ppl')}` (`{ll_ppl.get('status')}`) |",
+            f"| **Usability Smoke (18 prompts)** | **{us.get('passed')}/{us.get('total')}** (JSON/Tool `{us.get('json_tool')}`, IFEval `{us.get('ifeval')}`, think leaks `{us.get('think_leaks')}`) | — |",
+            "",
+        ]
     md_path.write_text(text + "\n".join(lines))
 
 
-# Benchmark one Core model on both Loom and llama.cpp, then merge results.
-def run_one(m, repo_root: pathlib.Path, log_dir: pathlib.Path, port: int):
+# Benchmark one Core model on Loom + ROCm (or Vulkan only), then merge results.
+def run_one(m, repo_root: pathlib.Path, log_dir: pathlib.Path, port: int, vulkan_only: bool = False):
     snap = pathlib.Path(EXTRA_DIR) / m["snap"] / "snapshots" / "local-v1"
     model_json = snap / "model.json"
     gguf_path = snap / "parameter" / m["gguf"]
     lo_out = log_dir / f"{m['key']}_loom_v2.json"
     ll_out = log_dir / f"{m['key']}_llama_v2.json"
+    vk_out = log_dir / f"{m['key']}_vulkan_v2.json"
     lo_log = log_dir / f"{m['key']}_loom_v2.log"
     ll_log = log_dir / f"{m['key']}_llama_v2.log"
+    vk_log = log_dir / f"{m['key']}_vulkan_v2.log"
 
     bench_py = os.path.join(HERE, "bench_v2.py")
+    bdir = repo_root / "benchmarks" / m["bench_dir"]
+    bdir.mkdir(parents=True, exist_ok=True)
+    res_path = bdir / "results.json"
+
+    if vulkan_only:
+        cmd_vk = [
+            sys.executable, bench_py,
+            "--backend", "vulkan",
+            "--model-path", str(gguf_path),
+            "--model-name", m["model_id"],
+            "--ctx", str(m["ctx"]),
+            "--rows", str(m["rows"]),
+            "--prefill", str(m["pf"]),
+            "--thinking", m["thinking"],
+            "--skip-niah", "--skip-usability", "--skip-ppl",
+            "--port", str(port + 20),
+            "--out", str(vk_out),
+            "--log", str(vk_log),
+        ]
+        if m["draft_gguf"]:
+            cmd_vk += ["--draft-gguf", str(snap / "parameter" / m["draft_gguf"])]
+        if m["reasoning_effort"] is not None:
+            cmd_vk += ["--reasoning-effort", m["reasoning_effort"]]
+        print(f"\n########## {m['key']} (VULKAN) ##########", flush=True)
+        subprocess.run(cmd_vk, check=True)
+        vk = json.loads(vk_out.read_text())
+        existing = json.loads(res_path.read_text()) if res_path.exists() else {}
+        # Store Vulkan under its own key so Loom and ROCm numbers stay untouched.
+        existing["llamacpp_vulkan"] = {
+            "backend": "vulkan",
+            "model": m["model_id"],
+            "ctx": m["ctx"],
+            "rows": m["rows"],
+            "prefill": m["pf"],
+            "load_s": vk.get("load_s"),
+            "metrics": vk.get("metrics", {}),
+            "outputs": vk.get("outputs", {}),
+            "v2": vk.get("v2", {}),
+        }
+        res_path.write_text(json.dumps(existing, indent=2) + "\n")
+        _append_v2_md(
+            bdir / "BENCHMARKS.md",
+            (existing.get("loom") or {}).get("v2") or {},
+            (existing.get("llamacpp") or {}).get("v2") or {},
+            vk.get("v2") or {},
+        )
+        print(f"MERGED_VULKAN {res_path}", flush=True)
+        return
     cmd_lo = [
         sys.executable, bench_py,
         "--backend", "loom",
@@ -261,6 +361,7 @@ def run_one(m, repo_root: pathlib.Path, log_dir: pathlib.Path, port: int):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="Comma-separated model keys or slots (e.g. 07 or qwen3.5-4b)")
+    ap.add_argument("--vulkan-only", action="store_true", help="Run only the llama.cpp Vulkan pass and merge into results.json")
     ap.add_argument("--log-dir", default="/tmp/bench_v2_logs")
     ap.add_argument("--port", type=int, default=8210)
     args = ap.parse_args()
@@ -275,7 +376,7 @@ def main():
         raise SystemExit(f"No matching Core 8 targets for --only={args.only!r}")
 
     for m in targets:
-        run_one(m, repo_root, log_dir, args.port)
+        run_one(m, repo_root, log_dir, args.port, vulkan_only=args.vulkan_only)
 
     render_readme_chart.render(repo_root, repo_root / "docs" / "assets" / "core8-decode-speed.svg")
 

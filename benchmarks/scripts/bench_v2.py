@@ -55,6 +55,11 @@ LLAMA_SERVER = (
     os.environ.get("LLAMA_SERVER")
     or "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server"
 )
+# Vulkan build of llama.cpp (uses Mesa RADV driver on Linux instead of ROCm HIP).
+LLAMA_VULKAN_SERVER = (
+    os.environ.get("LLAMA_VULKAN_SERVER")
+    or "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server"
+)
 ROCM_PATHS_FILE = (
     os.environ.get("ROCM_PATHS_FILE")
     or "/var/cache/lemonade/bin/therock-wheels/gfx1201-10.2.0/runtime_paths.txt"
@@ -212,11 +217,29 @@ def start_server(args, port, np_slots=1, override_ctx=None):
             "--workers=8",
         ]
     else:
-        rocm_paths = [l.strip() for l in open(ROCM_PATHS_FILE) if l.strip()] if os.path.exists(ROCM_PATHS_FILE) else []
-        ld_path = ":".join(rocm_paths + [os.path.dirname(LLAMA_SERVER)])
-        env = dict(os.environ, HIP_VISIBLE_DEVICES="0", LD_LIBRARY_PATH=ld_path)
+        # Both 'llama' (ROCm HIP) and 'vulkan' (Mesa RADV) run llama-server.
+        if args.backend == "vulkan":
+            # GGML_VK_VISIBLE_DEVICES=0 pins the RX 9070 XT and avoids the 780M iGPU.
+            # Disable implicit Vulkan layers (like MangoHud overlays) so they cannot crash compute servers.
+            server_bin = LLAMA_VULKAN_SERVER
+            ld_path = os.path.dirname(server_bin)
+            if os.environ.get("LD_LIBRARY_PATH"):
+                ld_path = f"{ld_path}:{os.environ['LD_LIBRARY_PATH']}"
+            env = dict(
+                os.environ,
+                GGML_VK_VISIBLE_DEVICES=os.environ.get("GGML_VK_VISIBLE_DEVICES", "0"),
+                LD_LIBRARY_PATH=ld_path,
+                DISABLE_MANGOHUD="1",
+                VK_LOADER_LAYERS_DISABLE="~implicit~",
+            )
+            env.pop("MANGOHUD", None)
+        else:
+            server_bin = LLAMA_SERVER
+            rocm_paths = [l.strip() for l in open(ROCM_PATHS_FILE) if l.strip()] if os.path.exists(ROCM_PATHS_FILE) else []
+            ld_path = ":".join(rocm_paths + [os.path.dirname(server_bin)])
+            env = dict(os.environ, HIP_VISIBLE_DEVICES="0", LD_LIBRARY_PATH=ld_path)
         cmd = [
-            LLAMA_SERVER,
+            server_bin,
             "-m", args.model_path,
             "-ngl", "999",
             "-fa", "on",
@@ -347,7 +370,7 @@ def run_prefix_cache(port, model_name, thinking, reasoning_effort, prefix_tokens
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--backend", choices=["loom", "llama"], required=True)
+    ap.add_argument("--backend", choices=["loom", "llama", "vulkan"], required=True)
     ap.add_argument("--model-path", required=True)
     ap.add_argument("--model-name", required=True)
     ap.add_argument("--ctx", type=int, required=True)
@@ -365,6 +388,7 @@ def main():
     ap.add_argument("--skip-niah", action="store_true")
     ap.add_argument("--skip-usability", action="store_true")
     ap.add_argument("--skip-concurrency", action="store_true")
+    ap.add_argument("--skip-ppl", action="store_true")
     ap.add_argument("--port", type=int, default=8165)
     ap.add_argument("--out", required=True)
     ap.add_argument("--log", required=True)
@@ -379,6 +403,8 @@ def main():
         want.discard("usability")
     if args.skip_concurrency:
         want.discard("concurrency")
+    if args.skip_ppl:
+        want.discard("ppl")
 
     thinking = {"true": True, "false": False, "omit": None}[args.thinking]
     card = telemetry.find_primary_amdgpu_card()
@@ -513,8 +539,8 @@ def main():
     finally:
         stop_server(p, lf, dep_path)
 
-    # 2b. Concurrency on llama-server requires -np 4 (separate clean pass so 8K/NIAH get full slot ctx).
-    if "concurrency" in want and args.backend == "llama":
+    # 2b. Concurrency on llama-server (ROCm or Vulkan) requires -np 4 (separate clean pass so 8K/NIAH get full slot ctx).
+    if "concurrency" in want and args.backend in ("llama", "vulkan"):
         conc_ctx = max(12288, min(args.ctx, 16384))
         p2, lf2, dep2, _ = start_server(args, args.port + 1, np_slots=4, override_ctx=conc_ctx)
         try:

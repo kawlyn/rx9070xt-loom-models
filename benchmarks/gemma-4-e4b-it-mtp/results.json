@@ -604,5 +604,200 @@
       }
     }
   },
-  "depth": 3
+  "depth": 3,
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "google/gemma-4-E4B-it",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 10.91,
+    "metrics": {
+      "short": {
+        "pt": 21,
+        "ct": 2,
+        "ttft_ms": 62.1,
+        "content_ttft_ms": 62.1,
+        "total_s": 0.08,
+        "tok_s": 48.3,
+        "pp_tok_s": 338.0,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 28,
+        "ct": 256,
+        "ttft_ms": 56.1,
+        "content_ttft_ms": 56.1,
+        "total_s": 2.17,
+        "tok_s": 120.5,
+        "pp_tok_s": 499.0,
+        "itl_ms": {
+          "p50": 0.07,
+          "p95": 18.38,
+          "p99": 19.45,
+          "mean": 8.3,
+          "samples": 255,
+          "norm_tok_mean_ms": 8.3
+        }
+      },
+      "code": {
+        "pt": 34,
+        "ct": 256,
+        "ttft_ms": 61.5,
+        "content_ttft_ms": 61.5,
+        "total_s": 1.49,
+        "tok_s": 178.5,
+        "pp_tok_s": 553.0,
+        "itl_ms": {
+          "p50": 0.05,
+          "p95": 18.92,
+          "p99": 19.78,
+          "mean": 5.6,
+          "samples": 255,
+          "norm_tok_mean_ms": 5.6
+        }
+      },
+      "1k_pp": {
+        "pt": 1021,
+        "ct": 31,
+        "ttft_ms": 427.1,
+        "content_ttft_ms": 427.1,
+        "total_s": 0.69,
+        "tok_s": 113.3,
+        "pp_tok_s": 2390.4,
+        "itl_ms": {
+          "p50": 0.07,
+          "p95": 19.42,
+          "p99": 23.4,
+          "mean": 8.5,
+          "samples": 29,
+          "norm_tok_mean_ms": 8.21
+        }
+      },
+      "2k_dec": {
+        "pt": 2033,
+        "ct": 188,
+        "ttft_ms": 429.4,
+        "content_ttft_ms": 429.4,
+        "total_s": 2.29,
+        "tok_s": 100.7,
+        "pp_tok_s": 4734.5,
+        "itl_ms": {
+          "p50": 17.68,
+          "p95": 19.13,
+          "p99": 20.43,
+          "mean": 9.98,
+          "samples": 186,
+          "norm_tok_mean_ms": 9.93
+        }
+      },
+      "8k_pp": {
+        "pt": 8021,
+        "ct": 16,
+        "ttft_ms": 1272.5,
+        "content_ttft_ms": 1272.5,
+        "total_s": 1.41,
+        "tok_s": 110.1,
+        "pp_tok_s": 6303.3,
+        "itl_ms": {
+          "p50": 15.74,
+          "p95": 18.85,
+          "p99": 21.15,
+          "mean": 9.72,
+          "samples": 14,
+          "norm_tok_mean_ms": 9.07
+        }
+      },
+      "8k_dec": {
+        "pt": 8034,
+        "ct": 256,
+        "ttft_ms": 1296.8,
+        "content_ttft_ms": 1296.8,
+        "total_s": 3.24,
+        "tok_s": 131.1,
+        "pp_tok_s": 6195.3,
+        "itl_ms": {
+          "p50": 0.06,
+          "p95": 20.88,
+          "p99": 21.77,
+          "mean": 7.63,
+          "samples": 255,
+          "norm_tok_mean_ms": 7.63
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "## The Illusion of Infinite Memory: How Virtual Memory and Page Tables Work\n\nModern operating systems (OS) rely on a sophisticated illusion: the ability to run programs that require more memory than physically exists in the computer. This illusion is maintained by **virtual memory**, a memory management technique that decouples the memory addresses used by a program from the actual physical addresses in RAM. The mechanism that translates these abstract addresses into concrete locations is the **page table**. Together, these components allow for efficient multitasking, memory protection, and the seamless execution of large applications.\n\nAt its core, virtual memory operates by dividing both the logical address space (what the program \"sees\") and the physical memory (RAM) into fixed-size blocks. The logical blocks are called **pages**, and the physical blocks are called **frames**. When a program runs, it operates within its own private, contiguous virtual address space, unaware of where its data is actually stored in RAM or if it resides on the slower secondary storage (like an SSD).\n\nThe critical component enabling this translation is the **page table**. Every running process has its own dedicated page table, maintained by the OS. This table acts as a lookup dictionary. When the CPU attempts to access a memory address, it doesn't go directly to",
+      "code": "Here is a clean, well-documented, and type-hinted Python implementation of an LRU Cache using a doubly linked list and a hash map.\n\n```python\nfrom typing import Any, Optional, Dict, Generic, TypeVar\n\n# Define type variables for generic usage\nK = TypeVar('K')  # Key type\nV = TypeVar('V')  # Value type\n\nclass Node(Generic[K, V]):\n    \"\"\"\n    Represents a node in the doubly linked list.\n    Each node stores a key-value pair.\n    \"\"\"\n    def __init__(self, key: K, value: V):\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional[Node[K, V]] = None\n        self.next: Optional[Node[K, V]] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    Implements a Least Recently Used (LRU) Cache.\n\n    The cache uses a combination of a hash map (dictionary) for O(1) lookups\n    and a doubly linked list to maintain the order of usage (recency).\n    The head",
+      "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a body of water or a road, allowing passage from one side to another.",
+      "2k_dec": "TCP congestion control is a sophisticated mechanism designed to prevent a network from becoming overwhelmed by too much data being sent at once. When a sender transmits data, it doesn't just blast it out; it starts conservatively, sending only a small amount of data into the network. As the sender receives acknowledgments (ACKs) from the receiver, it gradually increases the rate at which it sends data\u2014a process known as slow start. This allows the connection to probe the available capacity of the network path. If the sender detects signs of congestion\u2014typically by receiving duplicate ACKs or timeouts, which indicate packet loss\u2014it assumes the network is overloaded. In response, TCP drastically reduces its sending rate, often by cutting its congestion window in half. This reduction signals to the network that it needs to slow down. After a period of reduced transmission, TCP cautiously probes for more available bandwidth again, ensuring that data flows efficiently without causing network collapse.",
+      "8k_pp": "A harbor is a place on the coast where ships may anchor or dock.",
+      "8k_dec": "## How TLS 1.3 Handshakes Work\n\nTLS (Transport Layer Security) is the cryptographic protocol that provides secure communication over a network, most commonly used to secure HTTPS traffic. TLS 1.3 is the latest and most streamlined version, offering significant performance improvements and enhanced security over its predecessors.\n\nThe TLS 1.3 handshake is a complex, multi-step process designed to achieve three main goals:\n\n1. **Authentication:** Verifying the identity of the server (and optionally the client).\n2. **Key Exchange:** Securely agreeing upon the symmetric encryption keys that will be used for the rest of the session.\n3. **Cipher Negotiation:** Agreeing on the cryptographic algorithms (ciphersuites) to be used.\n\nHere is a detailed breakdown of the process, which is heavily optimized for speed in TLS 1.3:\n\n---\n\n### Phase 1: The Initial Exchange (The \"Hello\" Messages)\n\nThe handshake begins with the client initiating contact with the server.\n\n#### 1. ClientHello\nThe client sends the first message, the `ClientHello`. This message contains crucial information about the client's capabilities:\n\n* **TLS Version:** Specifies that the client supports TLS 1.3."
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 4.46,
+        "p95_ms": 20.88,
+        "p99_ms": 21.77,
+        "norm_tok_mean_ms": 7.87
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 47.0,
+        "decode_avg_w": 101.2,
+        "decode_peak_w": 172.0,
+        "prefill_avg_w": 107.2,
+        "tok_per_watt": 1.311,
+        "j_per_tok": 0.763,
+        "peak_vram_gib": 6.23,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8197,
+        "cold_ttft_ms": 1695.2,
+        "warm_ttft_ms": 79.7,
+        "speedup_x": 21.27,
+        "cached_tokens_reported": 8174,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 79.3,
+          "per_user_tok_s": 101.3,
+          "ttft_p50_ms": 430.6,
+          "ttft_p95_ms": 430.6,
+          "wall_s": 2.02,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 85.5,
+          "per_user_tok_s": 49.6,
+          "ttft_p50_ms": 478.0,
+          "ttft_p95_ms": 868.96,
+          "wall_s": 3.74,
+          "total_ct": 320,
+          "scaling_eff": 0.54
+        },
+        "4": {
+          "agg_tok_s": 153.4,
+          "per_user_tok_s": 46.8,
+          "ttft_p50_ms": 694.1,
+          "ttft_p95_ms": 742.24,
+          "wall_s": 4.17,
+          "total_ct": 640,
+          "scaling_eff": 0.48
+        }
+      }
+    }
+  }
 }

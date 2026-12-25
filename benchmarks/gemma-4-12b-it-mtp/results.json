@@ -1078,5 +1078,200 @@
       }
     },
     "load_s": 6.41
+  },
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "google/gemma-4-12B-it",
+    "ctx": 12288,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 15.98,
+    "metrics": {
+      "short": {
+        "pt": 25,
+        "ct": 2,
+        "ttft_ms": 115.8,
+        "content_ttft_ms": 115.8,
+        "total_s": 0.15,
+        "tok_s": 27.8,
+        "pp_tok_s": 215.9,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 32,
+        "ct": 256,
+        "ttft_ms": 121.6,
+        "content_ttft_ms": 121.6,
+        "total_s": 2.65,
+        "tok_s": 100.8,
+        "pp_tok_s": 263.2,
+        "itl_ms": {
+          "p50": 0.05,
+          "p95": 33.02,
+          "p99": 34.2,
+          "mean": 9.92,
+          "samples": 255,
+          "norm_tok_mean_ms": 9.92
+        }
+      },
+      "code": {
+        "pt": 38,
+        "ct": 256,
+        "ttft_ms": 373.3,
+        "content_ttft_ms": 373.3,
+        "total_s": 2.49,
+        "tok_s": 120.4,
+        "pp_tok_s": 101.8,
+        "itl_ms": {
+          "p50": 0.04,
+          "p95": 35.97,
+          "p99": 36.85,
+          "mean": 8.31,
+          "samples": 255,
+          "norm_tok_mean_ms": 8.31
+        }
+      },
+      "1k_pp": {
+        "pt": 1025,
+        "ct": 29,
+        "ttft_ms": 1901.1,
+        "content_ttft_ms": 1901.1,
+        "total_s": 2.39,
+        "tok_s": 57.4,
+        "pp_tok_s": 539.2,
+        "itl_ms": {
+          "p50": 33.25,
+          "p95": 36.49,
+          "p99": 38.9,
+          "mean": 18.05,
+          "samples": 27,
+          "norm_tok_mean_ms": 17.41
+        }
+      },
+      "2k_dec": {
+        "pt": 2037,
+        "ct": 247,
+        "ttft_ms": 2011.8,
+        "content_ttft_ms": 2011.8,
+        "total_s": 4.91,
+        "tok_s": 85.0,
+        "pp_tok_s": 1012.5,
+        "itl_ms": {
+          "p50": 0.06,
+          "p95": 34.97,
+          "p99": 36.23,
+          "mean": 11.81,
+          "samples": 245,
+          "norm_tok_mean_ms": 11.77
+        }
+      },
+      "8k_pp": {
+        "pt": 8025,
+        "ct": 24,
+        "ttft_ms": 4259.6,
+        "content_ttft_ms": 4259.6,
+        "total_s": 4.65,
+        "tok_s": 58.4,
+        "pp_tok_s": 1884.0,
+        "itl_ms": {
+          "p50": 17.34,
+          "p95": 35.75,
+          "p99": 40.5,
+          "mean": 17.88,
+          "samples": 22,
+          "norm_tok_mean_ms": 17.1
+        }
+      },
+      "8k_dec": {
+        "pt": 8038,
+        "ct": 256,
+        "ttft_ms": 4276.4,
+        "content_ttft_ms": 4276.4,
+        "total_s": 7.11,
+        "tok_s": 89.9,
+        "pp_tok_s": 1879.6,
+        "itl_ms": {
+          "p50": 0.05,
+          "p95": 36.07,
+          "p99": 37.59,
+          "mean": 11.12,
+          "samples": 255,
+          "norm_tok_mean_ms": 11.12
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "### Virtual Memory and Page Tables: The Architecture of Modern Memory Management\n\nIn modern computing, the way a program interacts with physical RAM is governed by a sophisticated abstraction called **Virtual Memory**. Rather than allowing software to access physical hardware directly, the operating system (OS) creates a \"virtual\" address space for every running process. This system is made possible through a mechanism known as **Page Tables**.\n\n#### The Concept of Virtual Memory\nVirtual memory serves two primary purposes: isolation and expansion. \n\nFirst, it provides **isolation**. By giving each process its own private virtual address space, the OS ensures that Process A cannot read or write to the memory of Process B. This prevents crashes and security breaches. Second, it allows for **expansion**. Virtual memory tricks a program into believing it has access to a much larger pool of memory than is physically available. If a program requires more memory than the system has in RAM, the OS can move inactive portions of memory to the hard drive (a process called \"swapping\" or \"paging\").\n\n#### Paging: Dividing Memory\nTo manage this abstraction efficiently, the OS divides memory into fixed-size blocks. In virtual memory, these blocks are called **Pages**, and the corresponding blocks in physical RAM are called **Page Frames",
+      "code": "To implement an LRU (Least Recently Used) cache efficiently, we use two data structures:\n1.  **A Hash Map (Dictionary):** Provides $O(1)$ access to any node in the cache.\n2.  **A Doubly Linked List:** Maintains the order of usage. The most recently used items are moved to the \"head,\" and the least recently used items are removed from the \"tail.\"\n\nHere is the clean, production-ready Python implementation:\n\n```python\nfrom typing import Any, Dict, Optional\n\nclass Node:\n    \"\"\"A node in the doubly linked list.\"\"\"\n    def __init__(self, key: Any, value: Any):\n        self.key: Any = key\n        self.value: Any = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\nclass LRUCache:\n    \"\"\"\n    An LRU Cache implementation using a Hash Map and a Doubly Linked List.\n    \n    Time Complexity:\n        - Get: O(1)\n        - Put: O(1)\n    Space Complexity: O(capacity)\n    \"\"\"\n    def __init__(self,",
+      "1k_pp": "A bridge is a structure built over a body of water or a gap to provide a path for people, vehicles, or trains to cross.",
+      "2k_dec": "TCP congestion control is a fundamental mechanism used to ensure that data transmission remains stable and efficient over a network by preventing the sender from overwhelming the network's capacity. It operates by dynamically adjusting the rate at which data is sent based on perceived network conditions. The process typically begins with \"Slow Start,\" where the sender starts with a small amount of data and exponentially increases the amount sent in each successive round-trip time until a threshold is reached or packet loss occurs. Once the threshold is met, the protocol enters \"Congestion Avoidance,\" where the transmission rate increases linearly to cautiously probe for available bandwidth.\n\nThe mechanism relies heavily on feedback, primarily through the detection of packet loss or increased latency. When a packet is lost (often signaled by a timeout or triple duplicate acknowledgments), the TCP algorithm interprets this as a sign of network congestion. In response, it drastically reduces the congestion window\u2014the amount of data allowed in flight\u2014and then resumes the growth process. Modern variations, such as TCP Reno or CUBIC, use different mathematical models to determine how quickly the window should recover, balancing the need for high throughput with the necessity of maintaining a stable, \"fair\" flow of traffic alongside other users on the same network.",
+      "8k_pp": "A harbor is a sheltered body of water where ships and boats can anchor safely from the open sea or large lakes.",
+      "8k_dec": "TLS 1.3 is the modern standard for establishing secure communications over a computer network. Compared to its predecessor (TLS 1.2), the 1.3 handshake is significantly faster and more secure because it reduces the number of round-trips required to establish a connection and removes obsolete, insecure cryptographic algorithms.\n\nHere is a step-by-step explanation of how the TLS 1.3 handshake works.\n\n---\n\n### 1. The \"Hello\" Phase (Client & Server)\nIn TLS 1.3, the goal is to establish keys as quickly as possible. This is done by combining the initial greeting with the key exchange parameters.\n\n*   **Client Hello:** The client sends a message to the server. This includes:\n    *   **Supported Versions:** Explicitly stating TLS 1.3.\n    *   **Cipher Suites:** A list of supported symmetric encryption algorithms.\n    *   **Client Random:** A random number used to prevent replay attacks.\n    *   **Key Share (The \"Fast\" part):** Unlike older versions, the client *guesses* which key exchange algorithm the server will prefer (usually Elliptic Curve Diffie-Hellman) and sends its public key share immediately.\n"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 0.05,
+        "p95_ms": 36.07,
+        "p99_ms": 37.59,
+        "norm_tok_mean_ms": 10.28
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 49.0,
+        "decode_avg_w": 147.6,
+        "decode_peak_w": 359.0,
+        "prefill_avg_w": 145.2,
+        "tok_per_watt": 0.671,
+        "j_per_tok": 1.491,
+        "peak_vram_gib": 10.49,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8201,
+        "cold_ttft_ms": 4781.8,
+        "warm_ttft_ms": 740.7,
+        "speedup_x": 6.46,
+        "cached_tokens_reported": 8174,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 44.5,
+          "per_user_tok_s": 84.4,
+          "ttft_p50_ms": 1703.9,
+          "ttft_p95_ms": 1703.9,
+          "wall_s": 3.6,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 56.9,
+          "per_user_tok_s": 42.4,
+          "ttft_p50_ms": 1806.9,
+          "ttft_p95_ms": 2215.14,
+          "wall_s": 5.63,
+          "total_ct": 320,
+          "scaling_eff": 0.64
+        },
+        "4": {
+          "agg_tok_s": 70.9,
+          "per_user_tok_s": 33.4,
+          "ttft_p50_ms": 4007.9,
+          "ttft_p95_ms": 4337.73,
+          "wall_s": 9.03,
+          "total_ct": 640,
+          "scaling_eff": 0.4
+        }
+      }
+    }
   }
 }

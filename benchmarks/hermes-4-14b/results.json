@@ -601,5 +601,200 @@
         }
       }
     }
+  },
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "NousResearch/Hermes-4-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 9.35,
+    "metrics": {
+      "short": {
+        "pt": 34,
+        "ct": 2,
+        "ttft_ms": 71.2,
+        "content_ttft_ms": 71.2,
+        "total_s": 0.09,
+        "tok_s": 50.1,
+        "pp_tok_s": 477.7,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 41,
+        "ct": 256,
+        "ttft_ms": 65.9,
+        "content_ttft_ms": 65.9,
+        "total_s": 4.21,
+        "tok_s": 61.5,
+        "pp_tok_s": 622.4,
+        "itl_ms": {
+          "p50": 16.11,
+          "p95": 17.12,
+          "p99": 17.34,
+          "mean": 16.27,
+          "samples": 255,
+          "norm_tok_mean_ms": 16.27
+        }
+      },
+      "code": {
+        "pt": 47,
+        "ct": 256,
+        "ttft_ms": 166.3,
+        "content_ttft_ms": 166.3,
+        "total_s": 4.28,
+        "tok_s": 61.9,
+        "pp_tok_s": 282.7,
+        "itl_ms": {
+          "p50": 16.08,
+          "p95": 16.48,
+          "p99": 16.76,
+          "mean": 16.15,
+          "samples": 255,
+          "norm_tok_mean_ms": 16.15
+        }
+      },
+      "1k_pp": {
+        "pt": 1034,
+        "ct": 31,
+        "ttft_ms": 526.3,
+        "content_ttft_ms": 526.3,
+        "total_s": 1.02,
+        "tok_s": 60.2,
+        "pp_tok_s": 1964.8,
+        "itl_ms": {
+          "p50": 16.38,
+          "p95": 16.71,
+          "p99": 20.56,
+          "mean": 16.6,
+          "samples": 29,
+          "norm_tok_mean_ms": 16.05
+        }
+      },
+      "2k_dec": {
+        "pt": 2045,
+        "ct": 204,
+        "ttft_ms": 1310.6,
+        "content_ttft_ms": 1310.6,
+        "total_s": 4.71,
+        "tok_s": 59.7,
+        "pp_tok_s": 1560.3,
+        "itl_ms": {
+          "p50": 16.68,
+          "p95": 17.08,
+          "p99": 19.74,
+          "mean": 16.75,
+          "samples": 202,
+          "norm_tok_mean_ms": 16.67
+        }
+      },
+      "8k_pp": {
+        "pt": 8034,
+        "ct": 24,
+        "ttft_ms": 4199.8,
+        "content_ttft_ms": 4199.8,
+        "total_s": 4.63,
+        "tok_s": 53.6,
+        "pp_tok_s": 1913.0,
+        "itl_ms": {
+          "p50": 18.36,
+          "p95": 18.83,
+          "p99": 23.3,
+          "mean": 18.68,
+          "samples": 22,
+          "norm_tok_mean_ms": 17.87
+        }
+      },
+      "8k_dec": {
+        "pt": 8047,
+        "ct": 256,
+        "ttft_ms": 4995.0,
+        "content_ttft_ms": 4995.0,
+        "total_s": 9.72,
+        "tok_s": 54.0,
+        "pp_tok_s": 1611.0,
+        "itl_ms": {
+          "p50": 18.47,
+          "p95": 18.85,
+          "p99": 19.05,
+          "mean": 18.52,
+          "samples": 255,
+          "norm_tok_mean_ms": 18.52
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a memory management technique used in modern operating systems to provide an illusion of a large, contiguous address space to each process, even when the physical memory is limited. It allows processes to use more memory than is physically available by swapping data between the main memory (RAM) and secondary storage (disk). Page tables play a crucial role in managing virtual memory by mapping virtual addresses to physical addresses.\n\nIn a virtual memory system, the address space of a process is divided into fixed-size blocks called pages. Similarly, the physical memory is divided into blocks of the same size called frames. The page table is a data structure maintained by the operating system that maps each virtual page to a physical frame. Each entry in the page table contains the physical frame number corresponding to the virtual page, along with additional information such as access permissions and dirty bit.\n\nWhen a process generates a virtual address, the operating system uses the page table to translate the virtual address into a physical address. The virtual address is divided into two parts: the page number and the offset within the page. The page number is used as an index into the page table to find the corresponding physical frame number. The offset is then added to the physical frame number to obtain the physical address.\n\nIf the requested page is not present in",
+      "code": "Here's a clean Python implementation of an LRU cache using a doubly linked list and a hash map, with docstrings and type hints:\n\n```python\nfrom typing import Any, Dict, Optional\n\nclass Node:\n    \"\"\"Doubly linked list node.\"\"\"\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\nclass LRUCache:\n    \"\"\"LRU cache implementation using a doubly linked list and a hash map.\"\"\"\n    __slots__ = ('capacity', 'cache', 'head', 'tail')\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with a given capacity.\n\n        Args:\n            capacity: The maximum number of items the cache can hold.\n        \"\"\"\n        self.capacity = capacity\n        self.cache: Dict[Any, Node] = {}\n        self.head: Optional[Node] = None\n        self.tail: Optional[Node] = None\n\n    def get(self, key: Any) -> Optional[Any]:\n        \"\"\"\n        Retrieve the value",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a body of water, valley, or road, providing a passage over the obstacle.",
+      "2k_dec": "TCP (Transmission Control Protocol) congestion control is a mechanism that helps prevent network congestion by regulating the amount of data sent over a network. When a sender transmits data, it waits for an acknowledgment (ACK) from the receiver. If the ACK is not received within a certain time frame, the sender assumes that the data has been lost or delayed due to network congestion. In response, the sender reduces its transmission rate to alleviate the congestion. This process is known as congestion avoidance.\n\nAs the sender continues to receive ACKs, it gradually increases its transmission rate, a process called slow start. However, if the sender detects packet loss, it reduces its transmission rate again, a process called fast retransmit and fast recovery. This helps to prevent further congestion and allows the network to recover.\n\nTCP congestion control is an essential mechanism for ensuring reliable and efficient data transmission over the internet. By regulating the amount of data sent, it helps to prevent network congestion and ensures that data is delivered in a timely and reliable manner.",
+      "8k_pp": "A harbor is a sheltered area of water where ships can dock, unload, and seek protection from rough seas.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, which provides secure communication over a network. The TLS handshake is the process by which a client and server establish a secure connection and agree on the cryptographic parameters to be used for the session. Here's a step-by-step explanation of how TLS 1.3 handshakes work:\n\n1. ClientHello: The client initiates the handshake by sending a ClientHello message to the server. This message includes the TLS version the client supports, a list of cipher suites it supports, and a random value (ClientRandom).\n\n2. ServerHello: The server responds with a ServerHello message, which includes the TLS version it will use, the selected cipher suite, and a random value (ServerRandom). The server also sends its digital certificate, which contains its public key and identity information.\n\n3. ServerKeyExchange (optional): If the selected cipher suite requires it, the server sends a ServerKeyExchange message containing additional key exchange parameters.\n\n4. CertificateRequest (optional): If the server requires client authentication, it sends a CertificateRequest message, specifying the types of certificates it accepts.\n\n5. ServerHelloDone: The server sends a ServerHelloDone message, indicating that it has finished sending its messages.\n\n6"
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 16.84,
+        "p95_ms": 18.85,
+        "p99_ms": 19.74,
+        "norm_tok_mean_ms": 16.9
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 63.0,
+        "decode_avg_w": 258.8,
+        "decode_peak_w": 344.0,
+        "prefill_avg_w": 253.9,
+        "tok_per_watt": 0.229,
+        "j_per_tok": 4.366,
+        "peak_vram_gib": 15.0,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8076,
+        "cold_ttft_ms": 4796.6,
+        "warm_ttft_ms": 69.5,
+        "speedup_x": 69.02,
+        "cached_tokens_reported": 8053,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 42.6,
+          "per_user_tok_s": 58.9,
+          "ttft_p50_ms": 1047.9,
+          "ttft_p95_ms": 1047.9,
+          "wall_s": 3.75,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 71.1,
+          "per_user_tok_s": 55.1,
+          "ttft_p50_ms": 862.55,
+          "ttft_p95_ms": 863.5,
+          "wall_s": 3.71,
+          "total_ct": 264,
+          "scaling_eff": 0.83
+        },
+        "4": {
+          "agg_tok_s": 129.2,
+          "per_user_tok_s": 47.1,
+          "ttft_p50_ms": 1574.6,
+          "ttft_p95_ms": 1576.01,
+          "wall_s": 4.95,
+          "total_ct": 640,
+          "scaling_eff": 0.76
+        }
+      }
+    }
   }
 }

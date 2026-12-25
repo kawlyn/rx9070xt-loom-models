@@ -647,5 +647,207 @@
       }
     },
     "load_s": 7.39
+  },
+  "llamacpp_vulkan": {
+    "backend": "vulkan",
+    "model": "openai/gpt-oss-20b",
+    "ctx": 38912,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 11.14,
+    "metrics": {
+      "short": {
+        "pt": 79,
+        "ct": 17,
+        "ttft_ms": 249.5,
+        "content_ttft_ms": 329.8,
+        "total_s": 0.34,
+        "tok_s": 183.7,
+        "pp_tok_s": 316.6,
+        "itl_ms": {
+          "p50": 6.75,
+          "p95": 36.83,
+          "p99": 44.85,
+          "mean": 13.38,
+          "samples": 6,
+          "norm_tok_mean_ms": 5.02
+        }
+      },
+      "essay": {
+        "pt": 86,
+        "ct": 256,
+        "ttft_ms": 177.1,
+        "content_ttft_ms": 244.4,
+        "total_s": 1.88,
+        "tok_s": 150.0,
+        "pp_tok_s": 485.7,
+        "itl_ms": {
+          "p50": 6.76,
+          "p95": 7.09,
+          "p99": 7.51,
+          "mean": 6.91,
+          "samples": 246,
+          "norm_tok_mean_ms": 6.66
+        }
+      },
+      "code": {
+        "pt": 93,
+        "ct": 256,
+        "ttft_ms": 123.3,
+        "content_ttft_ms": 180.9,
+        "total_s": 1.67,
+        "tok_s": 164.6,
+        "pp_tok_s": 754.4,
+        "itl_ms": {
+          "p50": 6.11,
+          "p95": 6.53,
+          "p99": 6.69,
+          "mean": 6.3,
+          "samples": 246,
+          "norm_tok_mean_ms": 6.08
+        }
+      },
+      "1k_pp": {
+        "pt": 1079,
+        "ct": 49,
+        "ttft_ms": 510.8,
+        "content_ttft_ms": 620.7,
+        "total_s": 0.82,
+        "tok_s": 154.9,
+        "pp_tok_s": 2112.4,
+        "itl_ms": {
+          "p50": 6.88,
+          "p95": 7.03,
+          "p99": 32.83,
+          "mean": 7.97,
+          "samples": 38,
+          "norm_tok_mean_ms": 6.31
+        }
+      },
+      "2k_dec": {
+        "pt": 2090,
+        "ct": 256,
+        "ttft_ms": 607.2,
+        "content_ttft_ms": 696.3,
+        "total_s": 2.24,
+        "tok_s": 156.0,
+        "pp_tok_s": 3441.8,
+        "itl_ms": {
+          "p50": 6.39,
+          "p95": 6.97,
+          "p99": 7.15,
+          "mean": 6.64,
+          "samples": 246,
+          "norm_tok_mean_ms": 6.41
+        }
+      },
+      "8k_pp": {
+        "pt": 8079,
+        "ct": 64,
+        "ttft_ms": 1627.0,
+        "content_ttft_ms": 1684.4,
+        "total_s": 2.0,
+        "tok_s": 168.4,
+        "pp_tok_s": 4965.6,
+        "itl_ms": {
+          "p50": 6.2,
+          "p95": 6.55,
+          "p99": 24.42,
+          "mean": 6.93,
+          "samples": 54,
+          "norm_tok_mean_ms": 5.94
+        }
+      },
+      "8k_dec": {
+        "pt": 8092,
+        "ct": 256,
+        "ttft_ms": 1721.0,
+        "content_ttft_ms": 1783.9,
+        "total_s": 3.29,
+        "tok_s": 162.7,
+        "pp_tok_s": 4701.9,
+        "itl_ms": {
+          "p50": 6.17,
+          "p95": 6.66,
+          "p99": 6.84,
+          "mean": 6.37,
+          "samples": 246,
+          "norm_tok_mean_ms": 6.14
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "short_reasoning": "Need one word: Paris.",
+      "essay": "**Virtual Memory and Page Tables in Modern Operating Systems**\n\n---\n\n### 1.  What is Virtual Memory?\n\nVirtual memory is an abstraction that lets each process think it owns a contiguous block of addresses (the *virtual address space*).  \nThe operating system maps these virtual addresses to physical RAM through a *page table*.  \nBenefits:\n\n| Benefit | Why it matters |\n|---------|----------------|\n| **Isolation** | Processes cannot read or write each other\u2019s memory. |\n| **Protection** | Permissions (read/write/execute) are enforced by the MMU. |\n| **Convenience** | Programs can use large address spaces even if the machine has less RAM. |\n| **Swapping** | Pages that are idle can be moved to disk (swap) and re\u2011loaded later. |\n\n---\n\n### 2.  Paging \u2013 the basic unit\n\n* **Page** \u2013 a fixed\u2011size block (commonly 4\u202fKiB).  \n* **Page frame** \u2013 a physical RAM block that can hold one page.  \n* **Page fault** \u2013 when a process accesses a virtual page that is not in RAM.\n\nThe MMU (Memory Management Unit) translates a virtual address to a",
+      "essay_reasoning": "Need concise essay.",
+      "code": "```python\nfrom __future__ import annotations\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Iterable, Optional, Tuple\n\nclass Node:\n    \"\"\"A node in a doubly\u2011linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: Any, value: Any) -> None:\n        self.key: Any = key\n        self.value: Any = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\n\nclass LRUCache:\n    \"\"\"\n    Least\u2011Recently\u2011Used (LRU) cache.\n\n    The cache keeps at most ``capacity`` items.  When the capacity is\n    exceeded the least recently used item is evicted.  All operations\n    run in O(1) time.\n\n    Parameters\n    ----------\n    capacity : int\n        Maximum number of items the cache can hold.  Must be > 0.\n\n    Examples\n    --------\n    >>> cache = LRUCache(2)\n    >>> cache.put(1, \"one\")\n    >>> cache.put(2, \"two\")\n    >>> cache.get",
+      "code_reasoning": "Need code.",
+      "1k_pp": "A bridge is a structure that spans a gap\u2014such as a river, valley, or obstacle\u2014to provide a passage or connection between two points.",
+      "1k_pp_reasoning": "Need one sentence describing what the word bridge means.",
+      "2k_dec": "TCP congestion control is a set of algorithms that a TCP sender uses to probe the network for available bandwidth while avoiding congestion collapse.  The most common scheme is **TCP Reno**, which combines three mechanisms: slow\u2011start, congestion avoidance, and fast retransmit/fast recovery.\n\n1. **Slow\u2011start** \u2013 When a connection begins, the congestion window (cwnd) is set to one segment.  For each ACK received, cwnd is increased by one segment (i.e., cwnd grows exponentially).  This continues until cwnd reaches a threshold called *ssthresh* (slow\u2011start threshold).  The exponential growth quickly probes the network.\n\n2. **Congestion avoidance** \u2013 Once cwnd \u2265 ssthresh, the growth becomes linear: cwnd is increased by roughly one segment per round\u2011trip time (RTT).  This is usually implemented as cwnd += MSS\u00b2 / cwnd for each ACK, which approximates a linear increase.\n\n3. **Fast retransmit / fast recovery** \u2013 If the sender receives three duplicate ACKs (indicating a packet loss), it assumes a loss has occurred.  It immediately retransmits the missing segment, sets s",
+      "2k_dec_reasoning": "Need to explain TCP congestion control.",
+      "8k_pp": "**Harbor** (likely a typo of *harbor*?) is a misspelling of \u201charbor\u201d but if intended as \u201charbor\u201d meaning \u201charbor\u201d? Actually the word is \u201charbor\u201d? The correct word is **",
+      "8k_pp_reasoning": "Need definition.",
+      "8k_dec": "**TLS\u202f1.3 handshake \u2013 a quick, secure, and privacy\u2011preserving exchange**\n\nA TLS\u202f1.3 handshake is the process by which a client and a server agree on a cryptographic session and establish a secure channel.  \nThe handshake is a series of short, authenticated messages that are designed to be fast, resistant to downgrade attacks, and to provide forward secrecy and perfect forward secrecy (PFS). Below is a step\u2011by\u2011step outline of the most common \u201cfull handshake\u201d flow (the \u201c0\u2011RTT\u201d and \u201c1\u2011RTT\u201d variations are optimisations that skip or shorten some steps).\n\n---\n\n### 1.  ClientHello\n\n| What it contains | Why |\n|-------------------|------|\n| **Client random** \u2013 a fresh 32\u2011byte value | Provides entropy for key derivation |\n| **Supported cipher suites** (e.g. `TLS_AES_128_GCM_SHA256`) | Lets server pick the strongest suite it supports |\n| **Supported versions** (`0x0304` for TLS\u202f1.3) | Prevents downgrade to older TLS |\n| **Extensions** \u2013 `supported_versions`, `key_share`, `supported",
+      "8k_dec_reasoning": "Need concise explanation."
+    },
+    "v2": {
+      "schema_version": 2,
+      "itl_summary": {
+        "p50_ms": 6.36,
+        "p95_ms": 7.09,
+        "p99_ms": 7.51,
+        "norm_tok_mean_ms": 6.32
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 34.0,
+        "decode_avg_w": 151.3,
+        "decode_peak_w": 336.0,
+        "prefill_avg_w": 158.1,
+        "tok_per_watt": 1.046,
+        "j_per_tok": 0.956,
+        "peak_vram_gib": 14.01,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 7861,
+        "cold_ttft_ms": 1904.7,
+        "warm_ttft_ms": 116.2,
+        "speedup_x": 16.39,
+        "cached_tokens_reported": 7840,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 97.2,
+          "per_user_tok_s": 151.6,
+          "ttft_p50_ms": 592.7,
+          "ttft_p95_ms": 592.7,
+          "wall_s": 1.65,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 96.3,
+          "per_user_tok_s": 91.9,
+          "ttft_p50_ms": 1585.55,
+          "ttft_p95_ms": 1595.67,
+          "wall_s": 3.32,
+          "total_ct": 320,
+          "scaling_eff": 0.5
+        },
+        "4": {
+          "agg_tok_s": 196.0,
+          "per_user_tok_s": 67.1,
+          "ttft_p50_ms": 873.1,
+          "ttft_p95_ms": 895.0,
+          "wall_s": 3.27,
+          "total_ct": 640,
+          "scaling_eff": 0.5
+        }
+      }
+    }
   }
 }
