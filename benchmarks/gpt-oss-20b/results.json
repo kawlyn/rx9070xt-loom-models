@@ -3,91 +3,95 @@
   "loom_runtime": "hrx-loom 0.3.0 (e2c41a720363911c04606ce0f4417e2d55630352)",
   "llamacpp_baseline": "llama.cpp ROCm b12973 (TheRock 10.2.0 gfx1201)",
   "loom": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "loom",
+    "lemonade_model": "gpt-oss-20b-Q4_K_M-Loom",
+    "model": "openai/gpt-oss-20b",
     "ctx": 38912,
     "rows": 4,
     "prefill": 1024,
-    "load_s": 1.52,
+    "load_s": 2.17,
     "metrics": {
       "short": {
         "pt": 68,
         "ct": 15,
-        "ttft_ms": 55.7,
-        "content_ttft_ms": 109.9,
-        "total_s": 0.12,
-        "tok_s": 233.8,
-        "pp_tok_s": 1219.9,
+        "ttft_ms": 92.7,
+        "content_ttft_ms": 173.4,
+        "total_s": 0.18,
+        "tok_s": 157.9,
+        "pp_tok_s": 733.9,
         "itl_ms": {
-          "p50": 8.39,
-          "p95": 50.74,
-          "p99": 56.7,
-          "mean": 20.79,
+          "p50": 8.09,
+          "p95": 49.34,
+          "p99": 55.15,
+          "mean": 20.19,
           "samples": 4,
-          "norm_tok_mean_ms": 5.94
+          "norm_tok_mean_ms": 5.77
         }
       },
       "essay": {
         "pt": 75,
-        "ct": 512,
-        "ttft_ms": 56.6,
-        "content_ttft_ms": 106.0,
-        "total_s": 2.88,
-        "tok_s": 180.9,
-        "pp_tok_s": 1325.6,
+        "ct": 256,
+        "ttft_ms": 93.3,
+        "content_ttft_ms": 163.0,
+        "total_s": 1.58,
+        "tok_s": 172.0,
+        "pp_tok_s": 804.2,
         "itl_ms": {
-          "p50": 5.9,
-          "p95": 7.91,
-          "p99": 8.33,
-          "mean": 6.33,
+          "p50": 5.65,
+          "p95": 7.13,
+          "p99": 7.79,
+          "mean": 6.03,
           "samples": 246,
-          "norm_tok_mean_ms": 6.11
+          "norm_tok_mean_ms": 5.81
         }
       },
       "code": {
         "pt": 82,
-        "ct": 512,
-        "ttft_ms": 57.1,
-        "content_ttft_ms": 106.5,
-        "total_s": 2.89,
-        "tok_s": 180.4,
-        "pp_tok_s": 1435.8,
+        "ct": 256,
+        "ttft_ms": 56.4,
+        "content_ttft_ms": 105.3,
+        "total_s": 1.46,
+        "tok_s": 181.9,
+        "pp_tok_s": 1454.3,
         "itl_ms": {
-          "p50": 5.57,
-          "p95": 6.16,
-          "p99": 6.46,
-          "mean": 5.78,
+          "p50": 5.54,
+          "p95": 5.81,
+          "p99": 7.34,
+          "mean": 5.7,
           "samples": 246,
-          "norm_tok_mean_ms": 5.58
+          "norm_tok_mean_ms": 5.5
         }
       },
       "1k_pp": {
         "pt": 1068,
         "ct": 49,
-        "ttft_ms": 206.6,
-        "content_ttft_ms": 298.4,
-        "total_s": 0.47,
-        "tok_s": 185.3,
-        "pp_tok_s": 5170.7,
+        "ttft_ms": 207.4,
+        "content_ttft_ms": 298.0,
+        "total_s": 0.46,
+        "tok_s": 189.9,
+        "pp_tok_s": 5149.7,
         "itl_ms": {
-          "p50": 5.64,
-          "p95": 5.88,
-          "p99": 27.64,
-          "mean": 6.56,
+          "p50": 5.59,
+          "p95": 5.86,
+          "p99": 27.42,
+          "mean": 6.51,
           "samples": 38,
-          "norm_tok_mean_ms": 5.19
+          "norm_tok_mean_ms": 5.15
         }
       },
       "2k_dec": {
         "pt": 2079,
-        "ct": 313,
-        "ttft_ms": 385.7,
-        "content_ttft_ms": 463.3,
-        "total_s": 2.26,
-        "tok_s": 166.8,
-        "pp_tok_s": 5390.1,
+        "ct": 256,
+        "ttft_ms": 386.7,
+        "content_ttft_ms": 464.8,
+        "total_s": 1.91,
+        "tok_s": 167.0,
+        "pp_tok_s": 5376.3,
         "itl_ms": {
-          "p50": 6.04,
-          "p95": 6.42,
-          "p99": 6.67,
+          "p50": 6.01,
+          "p95": 6.24,
+          "p99": 8.52,
           "mean": 6.21,
           "samples": 246,
           "norm_tok_mean_ms": 5.99
@@ -96,61 +100,78 @@
       "8k_pp": {
         "pt": 8068,
         "ct": 37,
-        "ttft_ms": 1074.8,
-        "content_ttft_ms": 1145.5,
+        "ttft_ms": 1078.6,
+        "content_ttft_ms": 1149.9,
         "total_s": 1.29,
-        "tok_s": 168.4,
-        "pp_tok_s": 7506.2,
+        "tok_s": 169.3,
+        "pp_tok_s": 7479.8,
         "itl_ms": {
-          "p50": 6.58,
-          "p95": 7.32,
-          "p99": 36.97,
-          "mean": 8.21,
+          "p50": 6.43,
+          "p95": 6.59,
+          "p99": 35.83,
+          "mean": 7.92,
           "samples": 26,
-          "norm_tok_mean_ms": 5.93
+          "norm_tok_mean_ms": 5.72
         }
       },
       "8k_dec": {
         "pt": 8081,
-        "ct": 512,
-        "ttft_ms": 1071.8,
-        "content_ttft_ms": 1162.5,
-        "total_s": 4.41,
-        "tok_s": 153.0,
-        "pp_tok_s": 7540.0,
+        "ct": 256,
+        "ttft_ms": 1078.3,
+        "content_ttft_ms": 1169.2,
+        "total_s": 2.7,
+        "tok_s": 157.3,
+        "pp_tok_s": 7494.3,
         "itl_ms": {
-          "p50": 6.54,
-          "p95": 7.05,
+          "p50": 6.41,
+          "p95": 6.64,
           "p99": 7.25,
-          "mean": 6.75,
+          "mean": 6.59,
           "samples": 246,
-          "norm_tok_mean_ms": 6.51
+          "norm_tok_mean_ms": 6.36
         }
       }
     },
+    "outputs": {
+      "short": "Paris",
+      "short_reasoning": "Answer: Paris.",
+      "essay": "**Virtual Memory and Page Tables in Modern Operating Systems**\n\n---\n\n### 1.  What is virtual memory?\n\nA computer\u2019s **physical memory** (RAM) is limited and shared by all running programs.  \nA **virtual address space** gives each process the illusion that it owns a contiguous block of memory, usually 4\u202fGB or more, regardless of how much RAM is actually available.  \n\nThe operating system translates a program\u2019s *virtual address* into a *physical address* through a two\u2011level mapping called a **page table**.  The translation is performed by the hardware (the Memory Management Unit, MMU) with the help of software.\n\n---\n\n### 2.  Why pages?\n\n* **Fixed size** \u2013 All virtual memory is divided into equal\u2011sized blocks called *pages* (commonly 4\u202fKiB).  \n* **Simplicity** \u2013 A page can be moved as a whole unit between RAM and disk.  \n* **Protection** \u2013 Each page can have its own permission bits (read, write, execute).  \n\nThe virtual address is split into two parts:\n\n| Bits | Meaning |\n|------|---------|\n| **VPN** (Virtual Page Number)",
+      "essay_reasoning": "Need essay.",
+      "code": "```python\nfrom __future__ import annotations\nfrom dataclasses import dataclass\nfrom typing import Any, Dict, Optional, Tuple\n\n\n@dataclass\nclass _Node:\n    \"\"\"Internal node of the doubly\u2011linked list.\"\"\"\n    key: Any\n    value: Any\n    prev: Optional[\"_Node\"] = None\n    next: Optional[\"_Node\"] = None\n\n\nclass LRUCache:\n    \"\"\"\n    Least\u2011Recently\u2011Used (LRU) cache.\n\n    The cache keeps at most ``capacity`` items.  When a new item is added\n    and the cache is full, the least recently used item is evicted.\n    Items are accessed via :py:meth:`get` and :py:meth:`put`.\n\n    Parameters\n    ----------\n    capacity : int\n        Maximum number of items the cache can hold.  Must be > 0.\n\n    Examples\n    --------\n    >>> cache = LRUCache(2)\n    >>> cache.put(1, 'a')\n    >>> cache.put(2, 'b')\n    >>> cache.get(1)\n    'a'\n    >>> cache.put(3, 'c')          # evicts key 2\n   ",
+      "code_reasoning": "Need code.",
+      "1k_pp": "A bridge is a structure that spans a gap\u2014such as a river, valley, or obstacle\u2014to provide a passage or connection between two points.",
+      "1k_pp_reasoning": "Need one sentence describing what the word bridge means.",
+      "2k_dec": "TCP congestion control is a set of algorithms that let a sender adjust its sending rate so that it does not overwhelm the network.  The most common scheme is **TCP Reno** (and its successors), which combines three mechanisms:\n\n1. **Slow start** \u2013 when a connection begins, the congestion window (cwnd) starts at one segment and doubles every round\u2011trip time (RTT) as long as no loss is seen.  This exponential growth quickly probes the available bandwidth.\n\n2. **Congestion avoidance** \u2013 once cwnd reaches a threshold (ssthresh), the growth becomes linear: cwnd is increased by roughly one segment per RTT.  This keeps the sending rate steady while still probing for extra capacity.\n\n3. **Loss reaction** \u2013 when a packet loss is detected (by a timeout or duplicate ACKs), the sender assumes congestion.  It cuts cwnd in half (or to one segment in the case of a timeout) and sets ssthresh to the new cwnd value.  After the loss, slow start resumes until cwnd again reaches ssthresh.\n\nModern TCP variants (e.g., Cubic, BBR) replace or augment these rules with",
+      "2k_dec_reasoning": "Need to explain TCP congestion control.",
+      "8k_pp": "**Harbor** is a noun meaning a sheltered place where ships can rest and be protected from the elements.",
+      "8k_pp_reasoning": "Need one sentence definition.",
+      "8k_dec": "**TLS\u202f1.3 Handshake \u2013 a quick\u2011look**\n\nTLS\u202f1.3 (Transport Layer Security) is the latest version of the TLS protocol, designed to be faster, simpler, and more secure than its predecessors.  \nBelow is a concise, step\u2011by\u2011step description of how a TLS\u202f1.3 handshake works, from the client\u2019s first packet to the establishment of a secure session.\n\n---\n\n## 1.  What the handshake does\n\n1. **Client \u2192 Server**  \n   *ClientHello* \u2013 the client announces what it wants to do:  \n   * supported cipher suites, supported key\u2011exchange algorithms, supported compression (none in TLS\u202f1.3), supported extensions (e.g. server name indication, supported groups, supported versions), and a random value.\n\n2. **Server \u2192 Client**  \n   *ServerHello* \u2013 the server picks the best cipher suite, key\u2011exchange algorithm, and sends its own random value.  \n   * Server sends its certificate (or a certificate chain).  \n   * Server may send *CertificateVerify* if it wants to prove possession of the private key (e.g. for *ECDHE*",
+      "8k_dec_reasoning": "Need explain TLS1.3 handshake."
+    },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 6.01,
-        "p95_ms": 7.91,
-        "p99_ms": 8.33,
-        "norm_tok_mean_ms": 6.05
+        "p50_ms": 5.9,
+        "p95_ms": 7.13,
+        "p99_ms": 8.52,
+        "norm_tok_mean_ms": 5.92
       },
       "power": {
         "card": "card1",
-        "idle_w": 36.0,
-        "decode_avg_w": 256.4,
-        "decode_peak_w": 306.0,
-        "prefill_avg_w": 296.5,
-        "tok_per_watt": 0.647,
-        "j_per_tok": 1.546,
-        "peak_vram_gib": 14.63,
+        "idle_w": 35.0,
+        "decode_avg_w": 263.1,
+        "decode_peak_w": 332.0,
+        "prefill_avg_w": 296.2,
+        "tok_per_watt": 0.644,
+        "j_per_tok": 1.552,
+        "peak_vram_gib": 14.66,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 7850,
-        "cold_ttft_ms": 1250.1,
-        "warm_ttft_ms": 1103.2,
+        "cold_ttft_ms": 1255.7,
+        "warm_ttft_ms": 1111.9,
         "speedup_x": 1.13,
         "cached_tokens_reported": 1024,
         "cache_hit": false
@@ -171,56 +192,56 @@
           {
             "ctx": 8192,
             "depth": 0.1,
-            "pt": 7706,
+            "pt": 7717,
             "pass": true,
-            "total_ms": 1492.8,
-            "expected": "315117",
-            "reply": "315117"
+            "total_ms": 1498.3,
+            "expected": "255133",
+            "reply": "255133"
           },
           {
             "ctx": 8192,
             "depth": 0.5,
-            "pt": 7687,
+            "pt": 7692,
             "pass": true,
-            "total_ms": 1493.5,
-            "expected": "895372",
-            "reply": "895372"
+            "total_ms": 1488.3,
+            "expected": "819301",
+            "reply": "819301"
           },
           {
             "ctx": 8192,
             "depth": 0.9,
             "pt": 7669,
             "pass": true,
-            "total_ms": 1616.6,
-            "expected": "806670",
-            "reply": "806670"
+            "total_ms": 1496.1,
+            "expected": "809030",
+            "reply": "809030"
           },
           {
             "ctx": 37888,
             "depth": 0.1,
-            "pt": 34098,
+            "pt": 34091,
             "pass": true,
-            "total_ms": 7106.0,
-            "expected": "334103",
-            "reply": "334103"
+            "total_ms": 7164.1,
+            "expected": "180420",
+            "reply": "180420"
           },
           {
             "ctx": 37888,
             "depth": 0.5,
             "pt": 34091,
             "pass": true,
-            "total_ms": 7105.0,
-            "expected": "758705",
-            "reply": "758705"
+            "total_ms": 7114.4,
+            "expected": "699996",
+            "reply": "699996"
           },
           {
             "ctx": 37888,
             "depth": 0.9,
-            "pt": 34091,
+            "pt": 34104,
             "pass": true,
-            "total_ms": 7101.4,
-            "expected": "599639",
-            "reply": "599639"
+            "total_ms": 7098.0,
+            "expected": "229427",
+            "reply": "229427"
           }
         ]
       },
@@ -267,19 +288,19 @@
             "id": "tool_weather",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_29_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit"
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\\":\\\"celsius\\\"}\", \"name\": \"get_weather\"}, \"id\": \"call_29_0\", \""
           },
           {
             "id": "tool_search_files",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_30_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pa"
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max_results\\\":5,\\\"pattern\\\":\\\"*.conf\\\"}\", \"name\": \"search_files\"}"
           },
           {
             "id": "tool_create_ticket",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_31_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"title\\\":\\\"GPU hang on wake\\\"}\", \"name\": \"create_ticket\"}, \"id\": \"c"
           },
           {
             "id": "tool_abstain",
@@ -358,30 +379,30 @@
       "concurrency": {
         "1": {
           "agg_tok_s": 125.8,
-          "per_user_tok_s": 167.6,
-          "ttft_p50_ms": 318.0,
-          "ttft_p95_ms": 318.0,
+          "per_user_tok_s": 167.0,
+          "ttft_p50_ms": 317.4,
+          "ttft_p95_ms": 317.4,
           "wall_s": 1.27,
           "total_ct": 160,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 193.0,
-          "per_user_tok_s": 123.2,
-          "ttft_p50_ms": 363.85,
-          "ttft_p95_ms": 367.68,
-          "wall_s": 1.66,
+          "agg_tok_s": 140.4,
+          "per_user_tok_s": 117.9,
+          "ttft_p50_ms": 925.75,
+          "ttft_p95_ms": 930.48,
+          "wall_s": 2.28,
           "total_ct": 320,
-          "scaling_eff": 0.77
+          "scaling_eff": 0.56
         },
         "4": {
-          "agg_tok_s": 248.9,
-          "per_user_tok_s": 76.3,
-          "ttft_p50_ms": 585.6,
-          "ttft_p95_ms": 613.32,
-          "wall_s": 2.57,
+          "agg_tok_s": 203.4,
+          "per_user_tok_s": 63.0,
+          "ttft_p50_ms": 754.85,
+          "ttft_p95_ms": 782.37,
+          "wall_s": 3.15,
           "total_ct": 640,
-          "scaling_eff": 0.49
+          "scaling_eff": 0.4
         }
       }
     }
@@ -460,151 +481,176 @@
   "rows": 4,
   "prefill": 1024,
   "llamacpp": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "llama",
+    "lemonade_model": "Core8-gpt-oss-20b-GGUF",
+    "model": "openai/gpt-oss-20b",
+    "ctx": 38912,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 10.59,
     "metrics": {
       "short": {
         "pt": 79,
         "ct": 17,
-        "ttft_ms": 106.7,
-        "content_ttft_ms": 222.5,
-        "total_s": 0.23,
-        "tok_s": 126.9,
-        "pp_tok_s": 740.4,
+        "ttft_ms": 114.5,
+        "content_ttft_ms": 236.7,
+        "total_s": 0.25,
+        "tok_s": 120.6,
+        "pp_tok_s": 689.7,
         "itl_ms": {
-          "p50": 9.7,
-          "p95": 53.02,
-          "p99": 64.55,
-          "mean": 19.31,
+          "p50": 10.21,
+          "p95": 56.09,
+          "p99": 68.32,
+          "mean": 20.35,
           "samples": 6,
-          "norm_tok_mean_ms": 7.24
+          "norm_tok_mean_ms": 7.63
         }
       },
       "essay": {
         "pt": 86,
         "ct": 256,
-        "ttft_ms": 107.8,
-        "content_ttft_ms": 204.3,
-        "total_s": 2.11,
-        "tok_s": 127.4,
-        "pp_tok_s": 798.0,
+        "ttft_ms": 114.5,
+        "content_ttft_ms": 217.3,
+        "total_s": 2.2,
+        "tok_s": 122.3,
+        "pp_tok_s": 751.3,
         "itl_ms": {
-          "p50": 7.54,
-          "p95": 9.63,
-          "p99": 9.72,
-          "mean": 8.13,
+          "p50": 8.07,
+          "p95": 9.99,
+          "p99": 10.48,
+          "mean": 8.48,
           "samples": 246,
-          "norm_tok_mean_ms": 7.85
+          "norm_tok_mean_ms": 8.18
         }
       },
       "code": {
         "pt": 93,
         "ct": 256,
-        "ttft_ms": 101.6,
-        "content_ttft_ms": 168.2,
-        "total_s": 1.96,
-        "tok_s": 136.9,
-        "pp_tok_s": 915.3,
+        "ttft_ms": 98.0,
+        "content_ttft_ms": 166.4,
+        "total_s": 2.02,
+        "tok_s": 132.9,
+        "pp_tok_s": 948.8,
         "itl_ms": {
-          "p50": 7.37,
-          "p95": 7.6,
-          "p99": 8.36,
-          "mean": 7.57,
+          "p50": 7.52,
+          "p95": 8.27,
+          "p99": 9.2,
+          "mean": 7.8,
           "samples": 246,
-          "norm_tok_mean_ms": 7.3
+          "norm_tok_mean_ms": 7.52
         }
       },
       "1k_pp": {
         "pt": 1079,
         "ct": 49,
-        "ttft_ms": 257.0,
-        "content_ttft_ms": 375.5,
+        "ttft_ms": 247.8,
+        "content_ttft_ms": 368.2,
         "total_s": 0.59,
-        "tok_s": 143.6,
-        "pp_tok_s": 4198.4,
+        "tok_s": 141.8,
+        "pp_tok_s": 4353.9,
         "itl_ms": {
-          "p50": 7.42,
-          "p95": 7.6,
-          "p99": 35.4,
-          "mean": 8.59,
+          "p50": 7.5,
+          "p95": 8.09,
+          "p99": 35.62,
+          "mean": 8.7,
           "samples": 38,
-          "norm_tok_mean_ms": 6.8
+          "norm_tok_mean_ms": 6.89
         }
       },
       "2k_dec": {
         "pt": 2090,
         "ct": 256,
-        "ttft_ms": 417.3,
-        "content_ttft_ms": 515.2,
-        "total_s": 2.31,
-        "tok_s": 134.5,
-        "pp_tok_s": 5007.9,
+        "ttft_ms": 415.5,
+        "content_ttft_ms": 513.9,
+        "total_s": 2.37,
+        "tok_s": 130.7,
+        "pp_tok_s": 5030.2,
         "itl_ms": {
-          "p50": 7.49,
-          "p95": 7.77,
-          "p99": 8.16,
-          "mean": 7.7,
+          "p50": 7.67,
+          "p95": 8.45,
+          "p99": 8.6,
+          "mean": 7.93,
           "samples": 246,
-          "norm_tok_mean_ms": 7.43
+          "norm_tok_mean_ms": 7.65
         }
       },
       "8k_pp": {
         "pt": 8079,
         "ct": 45,
-        "ttft_ms": 1382.8,
-        "content_ttft_ms": 1469.7,
-        "total_s": 1.71,
-        "tok_s": 135.6,
-        "pp_tok_s": 5842.5,
+        "ttft_ms": 1406.7,
+        "content_ttft_ms": 1494.2,
+        "total_s": 1.73,
+        "tok_s": 134.5,
+        "pp_tok_s": 5743.2,
         "itl_ms": {
-          "p50": 7.92,
-          "p95": 8.12,
-          "p99": 39.71,
-          "mean": 9.3,
+          "p50": 7.97,
+          "p95": 8.39,
+          "p99": 40.42,
+          "mean": 9.37,
           "samples": 34,
-          "norm_tok_mean_ms": 7.18
+          "norm_tok_mean_ms": 7.24
         }
       },
       "8k_dec": {
         "pt": 8092,
         "ct": 256,
-        "ttft_ms": 1520.7,
-        "content_ttft_ms": 1600.5,
-        "total_s": 3.52,
-        "tok_s": 127.6,
-        "pp_tok_s": 5321.2,
+        "ttft_ms": 1406.4,
+        "content_ttft_ms": 1487.7,
+        "total_s": 3.48,
+        "tok_s": 122.7,
+        "pp_tok_s": 5753.9,
         "itl_ms": {
-          "p50": 7.9,
-          "p95": 8.15,
-          "p99": 8.54,
-          "mean": 8.12,
+          "p50": 8.13,
+          "p95": 8.93,
+          "p99": 9.28,
+          "mean": 8.44,
           "samples": 246,
-          "norm_tok_mean_ms": 7.83
+          "norm_tok_mean_ms": 8.15
         }
       }
     },
+    "outputs": {
+      "short": "Paris",
+      "short_reasoning": "Need one word: Paris.",
+      "essay": "**Virtual Memory and Page Tables in Modern Operating Systems**\n\n---\n\n### 1.  What is Virtual Memory?\n\nVirtual memory is a memory\u2011management technique that gives each process the illusion of owning a contiguous, private address space that is usually larger than the physical RAM available. The operating system (OS) maps these virtual addresses to physical memory through a translation layer. The benefits are:\n\n* **Isolation** \u2013 Processes cannot read or write each other\u2019s memory.  \n* **Protection** \u2013 The OS can mark pages as read\u2011only, no\u2011exec, etc.  \n* **Convenience** \u2013 Programs can use large data structures without caring about actual RAM size.  \n* **Swapping** \u2013 Pages that are idle can be moved to disk (swap space) and brought back when needed.\n\n---\n\n### 2.  The Role of Page Tables\n\nThe OS keeps a *page table* for each process. A page table is a data structure that records, for every virtual page, the physical frame it occupies (or that it is not in RAM). Modern systems use a **multi\u2011level page table** (e.g., two\u2011 or three\u2011level tables) to keep the table itself small and to",
+      "essay_reasoning": "Need concise essay.",
+      "code": "```python\nfrom __future__ import annotations\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Iterable, Optional, Tuple\n\nclass Node:\n    \"\"\"A node in a doubly\u2011linked list.\"\"\"\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: Any, value: Any) -> None:\n        self.key: Any = key\n        self.value: Any = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\n\nclass LRUCache:\n    \"\"\"\n    Least\u2011Recently\u2011Used (LRU) cache.\n\n    The cache keeps at most ``capacity`` items.  When the capacity is\n    exceeded the least recently used item is evicted.  All operations\n    run in O(1) time.\n\n    Parameters\n    ----------\n    capacity : int\n        Maximum number of items the cache can hold.  Must be > 0.\n\n    Examples\n    --------\n    >>> cache = LRUCache(2)\n    >>> cache.put(1, \"one\")\n    >>> cache.put(2, \"two\")\n    >>> cache.get",
+      "code_reasoning": "Need code.",
+      "1k_pp": "A bridge is a structure that spans a gap\u2014such as a river, valley, or obstacle\u2014to provide a passage or connection between two points.",
+      "1k_pp_reasoning": "Need one sentence describing what the word bridge means.",
+      "2k_dec": "TCP congestion control is a set of algorithms that a TCP sender uses to probe the network for available bandwidth while avoiding congestion collapse.  The most common scheme is **TCP Reno**, which combines three mechanisms: slow\u2011start, congestion avoidance, and fast retransmit/recovery.  \n\n1. **Slow\u2011start** \u2013 When a connection begins, the congestion window (cwnd) is set to one segment.  For every ACK received, cwnd is increased by one segment, so cwnd grows exponentially (doubling each round\u2011trip time).  This quickly probes the network until a threshold (ssthresh) is reached.  \n\n2. **Congestion avoidance** \u2013 Once cwnd \u2265 ssthresh, the growth becomes linear: cwnd is increased by roughly one segment per round\u2011trip time (i.e., cwnd += MSS\u00b2 / cwnd).  This keeps the sending rate more conservative as the network saturates.  \n\n3. **Fast retransmit / recovery** \u2013 If three duplicate ACKs are seen, the sender assumes a packet was lost and retransmits it immediately (without waiting for a timeout).  It then halves ssthresh and sets cwnd to ssth",
+      "2k_dec_reasoning": "Need to explain TCP congestion control.",
+      "8k_pp": "**Harbor** (archaic spelling of *harbor*): a place where ships or boats are sheltered, a safe haven or anchorage.",
+      "8k_pp_reasoning": "Need one sentence definition.",
+      "8k_dec": "**TLS\u202f1.3 handshake \u2013 a quick, secure, and privacy\u2011preserving exchange**\n\nTLS\u202f1.3 (Transport Layer Security) is the latest version of the TLS protocol, used to secure HTTP, SMTP, MQTT, and many other network protocols.  \nIts handshake is the part of the connection that negotiates keys, verifies identities, and establishes the encrypted session.  \nBelow is a step\u2011by\u2011step description of the most common \u201cfull handshake\u201d flow, followed by the \u201c0\u2011RTT\u201d (early data) variant.\n\n---\n\n## 1.  Pre\u2011handshake: ClientHello\n\n| Step | What happens | Why |\n|------|---------------|------|\n| **1.1** | **Client sends `ClientHello`** | \u2022 Random `client_random` (32\u202fbytes). <br>\u2022 List of supported cipher suites (e.g., `TLS_AES_128_GCM_SHA256`). <br>\u2022 List of supported key exchange groups (elliptic\u2011curve groups). <br>\u2022 Optional extensions: `supported_versions`, `supported_groups`, `key_share`, `pre_shared_key`, `signature_algorithms`, `supported_versions`, `",
+      "8k_dec_reasoning": "Need concise explanation."
+    },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 7.58,
-        "p95_ms": 9.63,
-        "p99_ms": 9.72,
-        "norm_tok_mean_ms": 7.6
+        "p50_ms": 7.85,
+        "p95_ms": 9.99,
+        "p99_ms": 10.48,
+        "norm_tok_mean_ms": 7.88
       },
       "power": {
         "card": "card1",
-        "idle_w": 56.0,
-        "decode_avg_w": 214.2,
-        "decode_peak_w": 349.0,
-        "prefill_avg_w": 268.5,
-        "tok_per_watt": 0.614,
-        "j_per_tok": 1.628,
-        "peak_vram_gib": 13.37,
+        "idle_w": 50.0,
+        "decode_avg_w": 213.8,
+        "decode_peak_w": 348.0,
+        "prefill_avg_w": 270.5,
+        "tok_per_watt": 0.595,
+        "j_per_tok": 1.681,
+        "peak_vram_gib": 13.89,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 7861,
-        "cold_ttft_ms": 1847.3,
-        "warm_ttft_ms": 137.2,
-        "speedup_x": 13.46,
+        "cold_ttft_ms": 1748.7,
+        "warm_ttft_ms": 120.8,
+        "speedup_x": 14.48,
         "cached_tokens_reported": 7840,
         "cache_hit": true
       },
@@ -618,158 +664,159 @@
       },
       "concurrency": {
         "1": {
-          "agg_tok_s": 85.5,
-          "per_user_tok_s": 128.0,
-          "ttft_p50_ms": 626.1,
-          "ttft_p95_ms": 626.1,
-          "wall_s": 1.87,
+          "agg_tok_s": 86.3,
+          "per_user_tok_s": 128.9,
+          "ttft_p50_ms": 614.0,
+          "ttft_p95_ms": 614.0,
+          "wall_s": 1.85,
           "total_ct": 160,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 150.9,
-          "per_user_tok_s": 94.7,
-          "ttft_p50_ms": 429.95,
-          "ttft_p95_ms": 440.17,
+          "agg_tok_s": 150.7,
+          "per_user_tok_s": 95.1,
+          "ttft_p50_ms": 440.85,
+          "ttft_p95_ms": 451.88,
           "wall_s": 2.12,
           "total_ct": 320,
-          "scaling_eff": 0.88
+          "scaling_eff": 0.87
         },
         "4": {
-          "agg_tok_s": 214.8,
-          "per_user_tok_s": 67.8,
-          "ttft_p50_ms": 613.6,
-          "ttft_p95_ms": 634.83,
-          "wall_s": 2.98,
+          "agg_tok_s": 210.9,
+          "per_user_tok_s": 66.2,
+          "ttft_p50_ms": 613.05,
+          "ttft_p95_ms": 634.36,
+          "wall_s": 3.03,
           "total_ct": 640,
-          "scaling_eff": 0.63
+          "scaling_eff": 0.61
         }
       }
-    },
-    "load_s": 7.39
+    }
   },
   "llamacpp_vulkan": {
+    "harness": "lemonade-server 2026.51.5",
     "backend": "vulkan",
+    "lemonade_model": "Core8-gpt-oss-20b-GGUF",
     "model": "openai/gpt-oss-20b",
     "ctx": 38912,
     "rows": 4,
     "prefill": 1024,
-    "load_s": 11.14,
+    "load_s": 7.63,
     "metrics": {
       "short": {
         "pt": 79,
         "ct": 17,
-        "ttft_ms": 249.5,
-        "content_ttft_ms": 329.8,
+        "ttft_ms": 250.1,
+        "content_ttft_ms": 333.2,
         "total_s": 0.34,
-        "tok_s": 183.7,
-        "pp_tok_s": 316.6,
+        "tok_s": 177.2,
+        "pp_tok_s": 315.9,
         "itl_ms": {
-          "p50": 6.75,
-          "p95": 36.83,
-          "p99": 44.85,
-          "mean": 13.38,
+          "p50": 6.98,
+          "p95": 38.17,
+          "p99": 46.44,
+          "mean": 13.86,
           "samples": 6,
-          "norm_tok_mean_ms": 5.02
+          "norm_tok_mean_ms": 5.2
         }
       },
       "essay": {
         "pt": 86,
         "ct": 256,
-        "ttft_ms": 177.1,
-        "content_ttft_ms": 244.4,
-        "total_s": 1.88,
-        "tok_s": 150.0,
-        "pp_tok_s": 485.7,
+        "ttft_ms": 130.9,
+        "content_ttft_ms": 200.0,
+        "total_s": 1.83,
+        "tok_s": 150.5,
+        "pp_tok_s": 657.1,
         "itl_ms": {
-          "p50": 6.76,
-          "p95": 7.09,
-          "p99": 7.51,
-          "mean": 6.91,
+          "p50": 6.78,
+          "p95": 7.12,
+          "p99": 7.42,
+          "mean": 6.89,
           "samples": 246,
-          "norm_tok_mean_ms": 6.66
+          "norm_tok_mean_ms": 6.64
         }
       },
       "code": {
         "pt": 93,
         "ct": 256,
-        "ttft_ms": 123.3,
-        "content_ttft_ms": 180.9,
-        "total_s": 1.67,
-        "tok_s": 164.6,
-        "pp_tok_s": 754.4,
+        "ttft_ms": 120.6,
+        "content_ttft_ms": 179.1,
+        "total_s": 1.62,
+        "tok_s": 169.7,
+        "pp_tok_s": 771.4,
         "itl_ms": {
-          "p50": 6.11,
-          "p95": 6.53,
-          "p99": 6.69,
-          "mean": 6.3,
+          "p50": 5.9,
+          "p95": 6.4,
+          "p99": 6.67,
+          "mean": 6.11,
           "samples": 246,
-          "norm_tok_mean_ms": 6.08
+          "norm_tok_mean_ms": 5.89
         }
       },
       "1k_pp": {
         "pt": 1079,
         "ct": 49,
-        "ttft_ms": 510.8,
-        "content_ttft_ms": 620.7,
-        "total_s": 0.82,
-        "tok_s": 154.9,
-        "pp_tok_s": 2112.4,
+        "ttft_ms": 462.3,
+        "content_ttft_ms": 575.5,
+        "total_s": 0.77,
+        "tok_s": 154.3,
+        "pp_tok_s": 2333.9,
         "itl_ms": {
-          "p50": 6.88,
-          "p95": 7.03,
-          "p99": 32.83,
-          "mean": 7.97,
+          "p50": 6.92,
+          "p95": 7.31,
+          "p99": 33.58,
+          "mean": 8.0,
           "samples": 38,
-          "norm_tok_mean_ms": 6.31
+          "norm_tok_mean_ms": 6.33
         }
       },
       "2k_dec": {
         "pt": 2090,
         "ct": 256,
-        "ttft_ms": 607.2,
-        "content_ttft_ms": 696.3,
-        "total_s": 2.24,
-        "tok_s": 156.0,
-        "pp_tok_s": 3441.8,
+        "ttft_ms": 552.4,
+        "content_ttft_ms": 635.8,
+        "total_s": 2.11,
+        "tok_s": 163.9,
+        "pp_tok_s": 3783.2,
         "itl_ms": {
-          "p50": 6.39,
-          "p95": 6.97,
-          "p99": 7.15,
-          "mean": 6.64,
+          "p50": 6.17,
+          "p95": 6.5,
+          "p99": 6.97,
+          "mean": 6.33,
           "samples": 246,
-          "norm_tok_mean_ms": 6.41
+          "norm_tok_mean_ms": 6.1
         }
       },
       "8k_pp": {
         "pt": 8079,
         "ct": 64,
-        "ttft_ms": 1627.0,
-        "content_ttft_ms": 1684.4,
-        "total_s": 2.0,
-        "tok_s": 168.4,
-        "pp_tok_s": 4965.6,
+        "ttft_ms": 1464.8,
+        "content_ttft_ms": 1521.6,
+        "total_s": 1.84,
+        "tok_s": 168.1,
+        "pp_tok_s": 5515.4,
         "itl_ms": {
-          "p50": 6.2,
+          "p50": 6.25,
           "p95": 6.55,
-          "p99": 24.42,
-          "mean": 6.93,
+          "p99": 24.35,
+          "mean": 6.94,
           "samples": 54,
-          "norm_tok_mean_ms": 5.94
+          "norm_tok_mean_ms": 5.95
         }
       },
       "8k_dec": {
         "pt": 8092,
         "ct": 256,
-        "ttft_ms": 1721.0,
-        "content_ttft_ms": 1783.9,
-        "total_s": 3.29,
+        "ttft_ms": 1565.2,
+        "content_ttft_ms": 1626.7,
+        "total_s": 3.13,
         "tok_s": 162.7,
-        "pp_tok_s": 4701.9,
+        "pp_tok_s": 5169.9,
         "itl_ms": {
-          "p50": 6.17,
-          "p95": 6.66,
-          "p99": 6.84,
+          "p50": 6.21,
+          "p95": 6.52,
+          "p99": 6.71,
           "mean": 6.37,
           "samples": 246,
           "norm_tok_mean_ms": 6.14
@@ -794,60 +841,62 @@
     },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 6.36,
-        "p95_ms": 7.09,
-        "p99_ms": 7.51,
-        "norm_tok_mean_ms": 6.32
+        "p50_ms": 6.27,
+        "p95_ms": 7.12,
+        "p99_ms": 7.42,
+        "norm_tok_mean_ms": 6.19
       },
       "power": {
         "card": "card1",
-        "idle_w": 34.0,
-        "decode_avg_w": 151.3,
-        "decode_peak_w": 336.0,
-        "prefill_avg_w": 158.1,
-        "tok_per_watt": 1.046,
-        "j_per_tok": 0.956,
-        "peak_vram_gib": 14.01,
+        "idle_w": 46.0,
+        "decode_avg_w": 165.9,
+        "decode_peak_w": 341.0,
+        "prefill_avg_w": 177.3,
+        "tok_per_watt": 0.975,
+        "j_per_tok": 1.026,
+        "peak_vram_gib": 13.52,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 7861,
-        "cold_ttft_ms": 1904.7,
-        "warm_ttft_ms": 116.2,
-        "speedup_x": 16.39,
+        "cold_ttft_ms": 1858.6,
+        "warm_ttft_ms": 115.6,
+        "speedup_x": 16.08,
         "cached_tokens_reported": 7840,
         "cache_hit": true
       },
       "concurrency": {
         "1": {
-          "agg_tok_s": 97.2,
-          "per_user_tok_s": 151.6,
-          "ttft_p50_ms": 592.7,
-          "ttft_p95_ms": 592.7,
-          "wall_s": 1.65,
+          "agg_tok_s": 100.4,
+          "per_user_tok_s": 161.6,
+          "ttft_p50_ms": 606.9,
+          "ttft_p95_ms": 606.9,
+          "wall_s": 1.59,
           "total_ct": 160,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 96.3,
-          "per_user_tok_s": 91.9,
-          "ttft_p50_ms": 1585.55,
-          "ttft_p95_ms": 1595.67,
-          "wall_s": 3.32,
+          "agg_tok_s": 141.6,
+          "per_user_tok_s": 90.8,
+          "ttft_p50_ms": 488.55,
+          "ttft_p95_ms": 577.88,
+          "wall_s": 2.26,
           "total_ct": 320,
-          "scaling_eff": 0.5
+          "scaling_eff": 0.71
         },
         "4": {
-          "agg_tok_s": 196.0,
-          "per_user_tok_s": 67.1,
-          "ttft_p50_ms": 873.1,
-          "ttft_p95_ms": 895.0,
-          "wall_s": 3.27,
+          "agg_tok_s": 157.3,
+          "per_user_tok_s": 66.6,
+          "ttft_p50_ms": 1660.45,
+          "ttft_p95_ms": 1685.33,
+          "wall_s": 4.07,
           "total_ct": 640,
-          "scaling_eff": 0.5
+          "scaling_eff": 0.39
         }
       }
     }
-  }
+  },
+  "harness": "lemonade-server 2026.51.5"
 }

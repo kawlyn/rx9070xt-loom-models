@@ -91,14 +91,15 @@ def _probe_logprobs_chat(port, model_name, text):
 
 
 # Compute perplexity exp(average negative log-likelihood) if echo works.
-def _llama_eval_ppl(port, chunks):
-    """Score exact prompt NLL using llama-server /completion with n_predict=0 & n_probs? Or /v1/completions echo."""
+def _llama_eval_ppl(port, model_name, chunks):
+    """Score exact prompt NLL using llama-server /v1/completions echo+logprobs via Lemonade."""
     total_nll = 0.0
     total_toks = 0
     for chunk in chunks:
-        # Try llama.cpp OpenAI /v1/completions with echo+logprobs first.
+        # Try OpenAI /v1/completions with echo+logprobs (includes "model" so Lemonade can route it).
         try:
             r = _post(port, "/v1/completions", {
+                "model": model_name,
                 "prompt": chunk,
                 "max_tokens": 1,
                 "temperature": 0,
@@ -144,7 +145,7 @@ def run_ppl_probe(port, backend, model_name, thinking=False, reasoning_effort=No
     """Attempt PPL/logprobs measurement; gracefully fall back to greedy continuation parity."""
     continuations = _run_greedy_continuations(port, model_name, thinking=thinking, reasoning_effort=reasoning_effort)
     if backend == "llama":
-        ppl, toks = _llama_eval_ppl(port, PPL_CHUNKS)
+        ppl, toks = _llama_eval_ppl(port, model_name, PPL_CHUNKS)
         if ppl is not None:
             return {
                 "status": "ok",

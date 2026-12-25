@@ -100,7 +100,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         f'<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
         '<text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>',
         '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">Lemonade Backends on RX 9070 XT — Code Decode (tok/s)</text>',
-        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Off-the-shelf 16 GB gaming GPU · Loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973 (Mesa 26.3.2 RADV)</text>',
+        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Measured end-to-end via Lemonade Server 2026.51.5 · Loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973</text>',
         # Legend top-right (3-way when Vulkan results are present)
         f'<rect x="{W-390 if has_vk else W-262}" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
         f'<text x="{W-372 if has_vk else W-244}" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',

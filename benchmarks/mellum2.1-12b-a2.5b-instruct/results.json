@@ -6,22 +6,23 @@
   "prefill": 1024,
   "depth": 3,
   "loom": {
-    "backend": "loom-d3",
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "loom",
+    "lemonade_model": "Mellum2.1-12B-A2.5B-Instruct-MTP-Loom",
     "model": "JetBrains/Mellum2.1-12B-A2.5B-Instruct",
     "ctx": 65536,
     "rows": 4,
     "prefill": 1024,
-    "depth": 3,
     "load_s": 2.67,
     "metrics": {
       "short": {
         "pt": 20,
         "ct": 2,
-        "ttft_ms": 48.9,
-        "content_ttft_ms": 48.9,
-        "total_s": 0.06,
-        "tok_s": 90.3,
-        "pp_tok_s": 408.7,
+        "ttft_ms": 91.1,
+        "content_ttft_ms": 91.1,
+        "total_s": 0.11,
+        "tok_s": 60.2,
+        "pp_tok_s": 219.5,
         "itl_ms": {
           "p50": null,
           "p95": null,
@@ -34,103 +35,103 @@
       "essay": {
         "pt": 28,
         "ct": 256,
-        "ttft_ms": 51.1,
-        "content_ttft_ms": 51.1,
-        "total_s": 1.22,
-        "tok_s": 218.2,
-        "pp_tok_s": 548.3,
+        "ttft_ms": 80.2,
+        "content_ttft_ms": 80.2,
+        "total_s": 1.35,
+        "tok_s": 200.6,
+        "pp_tok_s": 349.0,
         "itl_ms": {
-          "p50": 11.27,
-          "p95": 16.87,
-          "p99": 17.6,
-          "mean": 12.37,
+          "p50": 11.52,
+          "p95": 14.53,
+          "p99": 19.09,
+          "mean": 11.99,
           "samples": 106,
-          "norm_tok_mean_ms": 5.14
+          "norm_tok_mean_ms": 4.98
         }
       },
       "code": {
         "pt": 34,
         "ct": 256,
-        "ttft_ms": 24.6,
-        "content_ttft_ms": 24.6,
-        "total_s": 1.01,
-        "tok_s": 258.0,
-        "pp_tok_s": 1384.8,
+        "ttft_ms": 25.2,
+        "content_ttft_ms": 25.2,
+        "total_s": 1.02,
+        "tok_s": 256.4,
+        "pp_tok_s": 1346.6,
         "itl_ms": {
-          "p50": 10.94,
-          "p95": 12.0,
-          "p99": 21.98,
-          "mean": 11.38,
+          "p50": 10.98,
+          "p95": 11.97,
+          "p99": 21.9,
+          "mean": 11.43,
           "samples": 87,
-          "norm_tok_mean_ms": 3.88
+          "norm_tok_mean_ms": 3.9
         }
       },
       "1k_pp": {
         "pt": 1021,
         "ct": 17,
-        "ttft_ms": 106.5,
-        "content_ttft_ms": 106.5,
-        "total_s": 0.19,
-        "tok_s": 192.6,
-        "pp_tok_s": 9588.7,
+        "ttft_ms": 111.4,
+        "content_ttft_ms": 111.4,
+        "total_s": 0.2,
+        "tok_s": 182.6,
+        "pp_tok_s": 9163.3,
         "itl_ms": {
-          "p50": 11.76,
-          "p95": 12.12,
-          "p99": 12.22,
-          "mean": 11.81,
+          "p50": 12.44,
+          "p95": 12.81,
+          "p99": 12.87,
+          "mean": 12.5,
           "samples": 7,
-          "norm_tok_mean_ms": 5.17
+          "norm_tok_mean_ms": 5.47
         }
       },
       "2k_dec": {
         "pt": 2035,
         "ct": 165,
-        "ttft_ms": 203.1,
-        "content_ttft_ms": 203.1,
-        "total_s": 1.11,
-        "tok_s": 180.5,
-        "pp_tok_s": 10018.2,
+        "ttft_ms": 212.9,
+        "content_ttft_ms": 212.9,
+        "total_s": 1.13,
+        "tok_s": 179.7,
+        "pp_tok_s": 9559.3,
         "itl_ms": {
-          "p50": 12.09,
-          "p95": 12.4,
-          "p99": 12.89,
-          "mean": 12.13,
+          "p50": 12.16,
+          "p95": 12.45,
+          "p99": 12.53,
+          "mean": 12.17,
           "samples": 75,
-          "norm_tok_mean_ms": 5.55
+          "norm_tok_mean_ms": 5.57
         }
       },
       "8k_pp": {
         "pt": 8021,
         "ct": 19,
-        "ttft_ms": 783.1,
-        "content_ttft_ms": 783.1,
-        "total_s": 0.89,
-        "tok_s": 174.6,
-        "pp_tok_s": 10243.0,
+        "ttft_ms": 794.7,
+        "content_ttft_ms": 794.7,
+        "total_s": 0.9,
+        "tok_s": 165.4,
+        "pp_tok_s": 10093.6,
         "itl_ms": {
-          "p50": 12.79,
-          "p95": 13.09,
-          "p99": 13.14,
-          "mean": 12.79,
+          "p50": 13.45,
+          "p95": 14.14,
+          "p99": 14.2,
+          "mean": 13.6,
           "samples": 8,
-          "norm_tok_mean_ms": 5.69
+          "norm_tok_mean_ms": 6.04
         }
       },
       "8k_dec": {
         "pt": 8034,
         "ct": 256,
-        "ttft_ms": 688.7,
-        "content_ttft_ms": 688.7,
-        "total_s": 2.09,
-        "tok_s": 181.9,
-        "pp_tok_s": 11665.4,
+        "ttft_ms": 700.5,
+        "content_ttft_ms": 700.5,
+        "total_s": 2.13,
+        "tok_s": 178.6,
+        "pp_tok_s": 11469.0,
         "itl_ms": {
-          "p50": 12.74,
-          "p95": 13.05,
-          "p99": 25.57,
-          "mean": 13.22,
+          "p50": 12.87,
+          "p95": 13.96,
+          "p99": 26.44,
+          "mean": 13.47,
           "samples": 106,
-          "norm_tok_mean_ms": 5.5
+          "norm_tok_mean_ms": 5.6
         }
       }
     },
@@ -145,28 +146,29 @@
     },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 11.76,
-        "p95_ms": 16.87,
-        "p99_ms": 25.57,
-        "norm_tok_mean_ms": 5.02
+        "p50_ms": 11.88,
+        "p95_ms": 14.53,
+        "p99_ms": 26.44,
+        "norm_tok_mean_ms": 5.01
       },
       "power": {
         "card": "card1",
-        "idle_w": 47.0,
-        "decode_avg_w": 279.4,
-        "decode_peak_w": 313.0,
-        "prefill_avg_w": 295.2,
-        "tok_per_watt": 0.728,
-        "j_per_tok": 1.373,
-        "peak_vram_gib": 10.76,
+        "idle_w": 46.0,
+        "decode_avg_w": 285.3,
+        "decode_peak_w": 310.0,
+        "prefill_avg_w": 281.9,
+        "tok_per_watt": 0.714,
+        "j_per_tok": 1.4,
+        "peak_vram_gib": 10.98,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 8279,
-        "cold_ttft_ms": 896.1,
-        "warm_ttft_ms": 794.9,
-        "speedup_x": 1.13,
+        "cold_ttft_ms": 903.1,
+        "warm_ttft_ms": 811.1,
+        "speedup_x": 1.11,
         "cached_tokens_reported": 1024,
         "cache_hit": false
       },
@@ -186,56 +188,56 @@
           {
             "ctx": 8192,
             "depth": 0.1,
-            "pt": 8588,
+            "pt": 8563,
             "pass": true,
-            "total_ms": 951.6,
-            "expected": "168319",
-            "reply": "168319"
+            "total_ms": 958.4,
+            "expected": "904058",
+            "reply": "904058"
           },
           {
             "ctx": 8192,
             "depth": 0.5,
-            "pt": 8611,
+            "pt": 8579,
             "pass": true,
-            "total_ms": 957.0,
-            "expected": "549196",
-            "reply": "549196"
+            "total_ms": 970.5,
+            "expected": "422024",
+            "reply": "422024"
           },
           {
             "ctx": 8192,
             "depth": 0.9,
-            "pt": 8559,
+            "pt": 8563,
             "pass": true,
-            "total_ms": 946.9,
-            "expected": "377506",
-            "reply": "377506"
+            "total_ms": 959.2,
+            "expected": "640734",
+            "reply": "640734"
           },
           {
             "ctx": 64512,
             "depth": 0.1,
-            "pt": 64921,
+            "pt": 64927,
             "pass": true,
-            "total_ms": 11524.2,
-            "expected": "725471",
-            "reply": "725471"
+            "total_ms": 11667.3,
+            "expected": "424465",
+            "reply": "424465"
           },
           {
             "ctx": 64512,
             "depth": 0.5,
-            "pt": 64944,
+            "pt": 64970,
             "pass": true,
-            "total_ms": 11597.0,
-            "expected": "330886",
-            "reply": "330886"
+            "total_ms": 11737.1,
+            "expected": "588456",
+            "reply": "588456"
           },
           {
             "ctx": 64512,
             "depth": 0.9,
-            "pt": 64944,
+            "pt": 64970,
             "pass": true,
-            "total_ms": 11576.5,
-            "expected": "409518",
-            "reply": "409518"
+            "total_ms": 11778.2,
+            "expected": "537704",
+            "reply": "537704"
           }
         ]
       },
@@ -246,8 +248,8 @@
         "ppl": null,
         "delta_ppl": null,
         "reason": "loom-serve omits HTTP logprobs (device-side sampling; logits readback requires libloom_text_embed)",
-        "greedy_match_pct": 94.0,
-        "greedy_exact": "6/8"
+        "greedy_match_pct": 86.2,
+        "greedy_exact": "4/8"
       },
       "usability": {
         "passed": 16,
@@ -282,19 +284,19 @@
             "id": "tool_weather",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_29_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"un"
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"unit\\\": \\\"celsius\\\"}\", \"name\": \"get_weather\"}, \"id\": \"call_29_0\""
           },
           {
             "id": "tool_search_files",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_30_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\""
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"max_results\\\": 5, \\\"pattern\\\": \\\"*.conf\\\"}\", \"name\": \"search_fi"
           },
           {
             "id": "tool_create_ticket",
             "category": "json_tool",
             "pass": true,
-            "detail": "[{\"id\": \"call_31_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"priority\\\": \\\"high\\\", \\\"title\\\": \\\"GPU hang on wake\\\"}\", \"name\": \"create_ticket\"}, \"id\":"
           },
           {
             "id": "tool_abstain",
@@ -372,52 +374,53 @@
       },
       "concurrency": {
         "1": {
-          "agg_tok_s": 146.6,
-          "per_user_tok_s": 177.6,
-          "ttft_p50_ms": 192.8,
-          "ttft_p95_ms": 192.8,
-          "wall_s": 1.09,
+          "agg_tok_s": 144.6,
+          "per_user_tok_s": 175.1,
+          "ttft_p50_ms": 196.7,
+          "ttft_p95_ms": 196.7,
+          "wall_s": 1.11,
           "total_ct": 160,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 250.6,
-          "per_user_tok_s": 142.4,
-          "ttft_p50_ms": 151.95,
-          "ttft_p95_ms": 188.62,
-          "wall_s": 1.28,
+          "agg_tok_s": 245.0,
+          "per_user_tok_s": 139.0,
+          "ttft_p50_ms": 159.95,
+          "ttft_p95_ms": 199.14,
+          "wall_s": 1.31,
           "total_ct": 320,
           "scaling_eff": 0.85
         },
         "4": {
-          "agg_tok_s": 241.7,
-          "per_user_tok_s": 83.3,
-          "ttft_p50_ms": 326.6,
-          "ttft_p95_ms": 429.53,
-          "wall_s": 2.31,
-          "total_ct": 559,
-          "scaling_eff": 0.41
+          "agg_tok_s": 295.3,
+          "per_user_tok_s": 89.6,
+          "ttft_p50_ms": 385.75,
+          "ttft_p95_ms": 490.27,
+          "wall_s": 2.17,
+          "total_ct": 640,
+          "scaling_eff": 0.51
         }
       }
     }
   },
   "llamacpp": {
-    "backend": "llama-nomtp",
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "llama",
+    "lemonade_model": "Core8-Mellum2.1-Instruct-GGUF",
     "model": "JetBrains/Mellum2.1-12B-A2.5B-Instruct",
     "ctx": 65536,
     "rows": 4,
     "prefill": 1024,
-    "depth": 3,
-    "load_s": 4.12,
+    "load_s": 7.28,
     "metrics": {
       "short": {
         "pt": 20,
         "ct": 2,
-        "ttft_ms": 218.1,
-        "content_ttft_ms": 218.1,
+        "ttft_ms": 207.8,
+        "content_ttft_ms": 207.8,
         "total_s": 0.23,
-        "tok_s": 81.2,
-        "pp_tok_s": 91.7,
+        "tok_s": 46.8,
+        "pp_tok_s": 96.2,
         "itl_ms": {
           "p50": null,
           "p95": null,
@@ -430,139 +433,140 @@
       "essay": {
         "pt": 28,
         "ct": 256,
-        "ttft_ms": 47.2,
-        "content_ttft_ms": 47.2,
-        "total_s": 2.09,
-        "tok_s": 124.8,
-        "pp_tok_s": 593.2,
+        "ttft_ms": 54.2,
+        "content_ttft_ms": 54.2,
+        "total_s": 1.93,
+        "tok_s": 136.0,
+        "pp_tok_s": 517.0,
         "itl_ms": {
-          "p50": 7.44,
-          "p95": 9.95,
-          "p99": 10.16,
-          "mean": 7.98,
+          "p50": 0.06,
+          "p95": 20.4,
+          "p99": 21.08,
+          "mean": 7.35,
           "samples": 255,
-          "norm_tok_mean_ms": 7.98
+          "norm_tok_mean_ms": 7.35
         }
       },
       "code": {
         "pt": 34,
         "ct": 256,
-        "ttft_ms": 47.6,
-        "content_ttft_ms": 47.6,
-        "total_s": 1.88,
-        "tok_s": 138.8,
-        "pp_tok_s": 714.6,
+        "ttft_ms": 47.5,
+        "content_ttft_ms": 47.5,
+        "total_s": 1.33,
+        "tok_s": 198.9,
+        "pp_tok_s": 716.2,
         "itl_ms": {
-          "p50": 7.15,
-          "p95": 7.38,
-          "p99": 7.99,
-          "mean": 7.18,
+          "p50": 0.05,
+          "p95": 15.62,
+          "p99": 16.47,
+          "mean": 5.03,
           "samples": 255,
-          "norm_tok_mean_ms": 7.18
+          "norm_tok_mean_ms": 5.03
         }
       },
       "1k_pp": {
         "pt": 1021,
-        "ct": 24,
-        "ttft_ms": 211.8,
-        "content_ttft_ms": 211.8,
-        "total_s": 0.39,
-        "tok_s": 130.2,
-        "pp_tok_s": 4820.3,
+        "ct": 21,
+        "ttft_ms": 204.2,
+        "content_ttft_ms": 204.2,
+        "total_s": 0.33,
+        "tok_s": 161.1,
+        "pp_tok_s": 4999.7,
         "itl_ms": {
-          "p50": 7.32,
-          "p95": 9.4,
-          "p99": 9.52,
-          "mean": 7.56,
-          "samples": 22,
-          "norm_tok_mean_ms": 7.23
+          "p50": 0.05,
+          "p95": 16.92,
+          "p99": 18.56,
+          "mean": 6.53,
+          "samples": 19,
+          "norm_tok_mean_ms": 6.2
         }
       },
       "2k_dec": {
         "pt": 2035,
-        "ct": 162,
-        "ttft_ms": 369.5,
-        "content_ttft_ms": 369.5,
-        "total_s": 1.57,
-        "tok_s": 134.5,
-        "pp_tok_s": 5507.3,
+        "ct": 149,
+        "ttft_ms": 372.7,
+        "content_ttft_ms": 372.7,
+        "total_s": 1.41,
+        "tok_s": 142.4,
+        "pp_tok_s": 5460.6,
         "itl_ms": {
-          "p50": 7.36,
-          "p95": 7.6,
-          "p99": 8.91,
-          "mean": 7.4,
-          "samples": 160,
-          "norm_tok_mean_ms": 7.36
+          "p50": 0.06,
+          "p95": 16.47,
+          "p99": 17.83,
+          "mean": 7.07,
+          "samples": 147,
+          "norm_tok_mean_ms": 7.02
         }
       },
       "8k_pp": {
         "pt": 8021,
         "ct": 17,
-        "ttft_ms": 1124.5,
-        "content_ttft_ms": 1124.5,
-        "total_s": 1.25,
-        "tok_s": 125.1,
-        "pp_tok_s": 7132.9,
+        "ttft_ms": 1233.9,
+        "content_ttft_ms": 1233.9,
+        "total_s": 1.39,
+        "tok_s": 100.7,
+        "pp_tok_s": 6500.8,
         "itl_ms": {
-          "p50": 7.7,
-          "p95": 8.97,
-          "p99": 9.7,
-          "mean": 7.9,
+          "p50": 16.67,
+          "p95": 19.21,
+          "p99": 20.07,
+          "mean": 10.58,
           "samples": 15,
-          "norm_tok_mean_ms": 7.41
+          "norm_tok_mean_ms": 9.92
         }
       },
       "8k_dec": {
         "pt": 8034,
         "ct": 256,
-        "ttft_ms": 1061.1,
-        "content_ttft_ms": 1061.1,
-        "total_s": 3.02,
-        "tok_s": 130.2,
-        "pp_tok_s": 7571.7,
+        "ttft_ms": 1138.4,
+        "content_ttft_ms": 1138.4,
+        "total_s": 2.79,
+        "tok_s": 154.3,
+        "pp_tok_s": 7057.0,
         "itl_ms": {
-          "p50": 7.65,
-          "p95": 7.86,
-          "p99": 10.2,
-          "mean": 7.76,
+          "p50": 0.06,
+          "p95": 16.98,
+          "p99": 18.22,
+          "mean": 6.56,
           "samples": 252,
-          "norm_tok_mean_ms": 7.67
+          "norm_tok_mean_ms": 6.48
         }
       }
     },
     "outputs": {
       "short": "Paris",
-      "essay": "Virtual memory and page tables are fundamental mechanisms in modern operating systems that enable efficient memory management and isolation between processes.\n\nVirtual memory is a memory management capability that provides an idealized abstraction of the availableRAM or storage. Each process operates as if it has a large, contiguous address space, even though the physical memory may be fragmented or smaller than the virtual space required. This abstraction allows processes to use more memory than is physically available by temporarily swapping data between RAM and disk storage.\n\nTo implement virtual memory, the operating system uses page tables. A page table is a data structure used by the memory management unit (MMU) to translate virtual addresses used by a process into physical addresses in RAM. The virtual address space is divided into fixed-size blocks called pages, and physical memory is divided into corresponding blocks called frames. Each entry in the page table maps a virtual page to a physical frame. If a page is not currently in RAM, a page fault occurs, and the operating system loads the required page from disk into a free frame.\n\nTogether, virtual memory and page tables enable features such as memory protection, efficient use of physical memory, and the ability to run multiple processes simultaneously without interference. This system greatly enhances the flexibility",
+      "essay": "Virtual memory and page tables are fundamental mechanisms in modern operating systems that enable efficient memory management and isolation between processes.\n\nVirtual memory is a memory management capability that provides an idealized abstraction of the availableRAM or storage. Each process operates as if it has a large, contiguous address space, even though the physical memory may be fragmented or smaller than the virtual space required. This abstraction allows processes to use more memory than is physically available by temporarily swapping data between RAM and disk storage.\n\nTo implement virtual memory, the operating system uses page tables. A page table is a data structure used by the memory management unit (MMU) to translate virtual addresses used by a process into physical addresses in RAM. The virtual address space is divided into fixed-size blocks called pages, and physical memory is divided into corresponding blocks called frames. Each entry in the page table maps a virtual page to a physical frame, along with additional information such as permission bits (read, write, execute) and presence bits (indicating whether the page is currently in memory).\n\nWhen a process accesses a virtual address, the MMU uses the page table to translate it into a physical address. If the requested page is not in RAM\u2014a situation known as a",
       "code": "```python\nfrom typing import Any, Dict, Optional\n\n\nclass Node:\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\n\nclass LRUCache:\n    \"\"\"\n    LRU (Least Recently Used) Cache implementation using a doubly linked list and hash map.\n    \n    The cache maintains O(1) time complexity for both get and put operations.\n    \"\"\"\n    \n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n        self.capacity = capacity\n        self.cache: Dict[Any, Node] = {}\n        self.head: Optional[Node] = None  # Most recently used\n        self.tail: Optional[Node] = None  # Least recently",
-      "1k_pp": "A bridge is a structure that spans a physical obstacle such as a river, road, or valley.",
-      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage the rate at which data is sent over a network, ensuring that network congestion is avoided and that data is transmitted efficiently. It operates by monitoring the network's behavior, particularly through feedback such as packet loss or delay, which indicates congestion. Based on this feedback, TCP adjusts its transmission rate using algorithms like slow start, congestion avoidance, fast retransmit, and fast recovery. During slow start, the sender increases the transmission rate exponentially until a threshold is reached or packet loss occurs. In congestion avoidance, the rate increases linearly. When packet loss is detected\u2014often via duplicate acknowledgments\u2014TCP reduces its window size and enters a recovery phase. This dynamic adjustment helps maintain stability and fairness in shared network environments.",
+      "1k_pp": "A bridge is a structure that spans over an obstacle, such as a river or road.",
+      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage the rate at which data is sent over a network, ensuring that network congestion is avoided and that data is transmitted efficiently. It operates by monitoring the network's response to data transmission, particularly through the use of packet loss and round-trip time measurements. When congestion is detected\u2014often indicated by packet loss or increased latency\u2014TCP reduces the transmission rate, or \"window size,\" to ease the burden on the network. As conditions improve, TCP gradually increases the transmission rate again, following algorithms such as slow start, congestion avoidance, fast retransmit, and fast recovery. This adaptive behavior helps maintain reliable and efficient communication between devices on a network.",
       "8k_pp": "The word \"harbor\" means a safe port where ships can dock.",
-      "8k_dec": "TLS 1.3 (Transport Layer Security version 1.3) is a cryptographic protocol designed to provide secure communication over a network. It improves upon earlier versions of TLS (like TLS 1.2) by offering better security, faster handshakes, and stronger encryption.\n\nHere\u2019s how a TLS 1.3 handshake works, step by step:\n\n---\n\n### \ud83d\udd10 **1. Client Hello**\n- The client (e.g., a web browser) initiates the connection.\n- It sends a **Client Hello** message that includes:\n  - Supported TLS versions (only TLS 1.3).\n  - List of supported cipher suites (e.g., AES-GCM, ChaCha20).\n  - A random number (client random).\n  - Extensions (e.g., supported groups, application layer protocol negotiation).\n\n---\n\n### \ud83d\udda5\ufe0f **2. Server Hello**\n- The server responds with a **Server Hello** message:\n  - Chooses the cipher suite and key exchange method.\n  - Sends its own random number (server random).\n  - Includes its certificate (if using authentication).\n  - May"
+      "8k_dec": "TLS 1.3 (Transport Layer Security version 1.3) is a cryptographic protocol designed to provide secure communication over a network. It improves upon earlier versions of TLS (like TLS 1.2) by offering better security, faster handshakes, and reduced latency.\n\nHere\u2019s how a TLS 1.3 handshake works:\n\n---\n\n### \ud83d\udd10 **1. Client Hello**\nThe client (e.g., a web browser) starts the handshake by sending a `Client Hello` message that includes:\n- Supported TLS versions (only TLS 1.3 is listed).\n- List of supported cipher suites (e.g., `TLS_AES_128_GCM_SHA256`).\n- A random number (client random).\n- Optionally, extensions (e.g., supported groups, application layer protocol negotiation).\n\n---\n\n### \ud83d\udda5\ufe0f **2. Server Hello**\nThe server responds with a `Server Hello` message containing:\n- Selected cipher suite.\n- Selected cryptographic parameters (e.g., key exchange method).\n- Server random number.\n- Session ID (if resuming a session).\n\n---\n"
     },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 7.4,
-        "p95_ms": 9.95,
-        "p99_ms": 10.2,
-        "norm_tok_mean_ms": 7.55
+        "p50_ms": 0.06,
+        "p95_ms": 20.4,
+        "p99_ms": 21.08,
+        "norm_tok_mean_ms": 6.47
       },
       "power": {
         "card": "card1",
-        "idle_w": 54.0,
-        "decode_avg_w": 188.8,
-        "decode_peak_w": 336.0,
-        "prefill_avg_w": 253.2,
-        "tok_per_watt": 0.702,
-        "j_per_tok": 1.425,
-        "peak_vram_gib": 9.65,
+        "idle_w": 50.0,
+        "decode_avg_w": 206.7,
+        "decode_peak_w": 324.0,
+        "prefill_avg_w": 234.8,
+        "tok_per_watt": 0.764,
+        "j_per_tok": 1.309,
+        "peak_vram_gib": 9.98,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 8279,
-        "cold_ttft_ms": 1307.3,
-        "warm_ttft_ms": 99.5,
-        "speedup_x": 13.14,
+        "cold_ttft_ms": 1503.0,
+        "warm_ttft_ms": 109.0,
+        "speedup_x": 13.79,
         "cached_tokens_reported": 8256,
         "cache_hit": true
       },
@@ -576,51 +580,53 @@
       },
       "concurrency": {
         "1": {
-          "agg_tok_s": 84.1,
-          "per_user_tok_s": 124.3,
-          "ttft_p50_ms": 575.8,
-          "ttft_p95_ms": 575.8,
+          "agg_tok_s": 87.0,
+          "per_user_tok_s": 130.9,
+          "ttft_p50_ms": 592.9,
+          "ttft_p95_ms": 592.9,
           "wall_s": 1.76,
-          "total_ct": 148,
+          "total_ct": 153,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 149.5,
-          "per_user_tok_s": 113.2,
-          "ttft_p50_ms": 351.3,
-          "ttft_p95_ms": 370.83,
-          "wall_s": 1.7,
-          "total_ct": 254,
-          "scaling_eff": 0.89
+          "agg_tok_s": 164.5,
+          "per_user_tok_s": 100.2,
+          "ttft_p50_ms": 328.95,
+          "ttft_p95_ms": 410.35,
+          "wall_s": 1.93,
+          "total_ct": 318,
+          "scaling_eff": 0.95
         },
         "4": {
-          "agg_tok_s": 272.5,
-          "per_user_tok_s": 85.2,
-          "ttft_p50_ms": 496.2,
-          "ttft_p95_ms": 534.88,
-          "wall_s": 2.35,
-          "total_ct": 640,
-          "scaling_eff": 0.81
+          "agg_tok_s": 174.3,
+          "per_user_tok_s": 63.6,
+          "ttft_p50_ms": 577.7,
+          "ttft_p95_ms": 636.59,
+          "wall_s": 3.17,
+          "total_ct": 552,
+          "scaling_eff": 0.5
         }
       }
     }
   },
   "llamacpp_vulkan": {
+    "harness": "lemonade-server 2026.51.5",
     "backend": "vulkan",
+    "lemonade_model": "Core8-Mellum2.1-Instruct-GGUF",
     "model": "JetBrains/Mellum2.1-12B-A2.5B-Instruct",
     "ctx": 65536,
     "rows": 4,
     "prefill": 1024,
-    "load_s": 6.34,
+    "load_s": 4.87,
     "metrics": {
       "short": {
         "pt": 20,
         "ct": 2,
-        "ttft_ms": 57.6,
-        "content_ttft_ms": 57.6,
-        "total_s": 0.07,
-        "tok_s": 97.3,
-        "pp_tok_s": 347.0,
+        "ttft_ms": 60.6,
+        "content_ttft_ms": 60.6,
+        "total_s": 0.08,
+        "tok_s": 47.5,
+        "pp_tok_s": 330.1,
         "itl_ms": {
           "p50": null,
           "p95": null,
@@ -633,171 +639,173 @@
       "essay": {
         "pt": 28,
         "ct": 256,
-        "ttft_ms": 55.5,
-        "content_ttft_ms": 55.5,
-        "total_s": 1.58,
-        "tok_s": 167.6,
-        "pp_tok_s": 504.9,
+        "ttft_ms": 64.3,
+        "content_ttft_ms": 64.3,
+        "total_s": 1.85,
+        "tok_s": 142.8,
+        "pp_tok_s": 435.3,
         "itl_ms": {
-          "p50": 5.96,
-          "p95": 6.21,
-          "p99": 6.34,
-          "mean": 5.96,
+          "p50": 0.06,
+          "p95": 18.3,
+          "p99": 19.35,
+          "mean": 7.0,
           "samples": 255,
-          "norm_tok_mean_ms": 5.96
+          "norm_tok_mean_ms": 7.0
         }
       },
       "code": {
         "pt": 34,
         "ct": 256,
-        "ttft_ms": 74.0,
-        "content_ttft_ms": 74.0,
-        "total_s": 1.46,
-        "tok_s": 183.4,
-        "pp_tok_s": 459.2,
+        "ttft_ms": 77.0,
+        "content_ttft_ms": 77.0,
+        "total_s": 1.51,
+        "tok_s": 178.5,
+        "pp_tok_s": 441.3,
         "itl_ms": {
-          "p50": 5.38,
-          "p95": 5.93,
-          "p99": 7.3,
-          "mean": 5.45,
+          "p50": 0.06,
+          "p95": 17.0,
+          "p99": 17.58,
+          "mean": 5.6,
           "samples": 255,
-          "norm_tok_mean_ms": 5.45
+          "norm_tok_mean_ms": 5.6
         }
       },
       "1k_pp": {
         "pt": 1021,
         "ct": 17,
-        "ttft_ms": 414.6,
-        "content_ttft_ms": 414.6,
-        "total_s": 0.52,
-        "tok_s": 146.9,
-        "pp_tok_s": 2462.4,
+        "ttft_ms": 459.9,
+        "content_ttft_ms": 459.9,
+        "total_s": 0.59,
+        "tok_s": 121.4,
+        "pp_tok_s": 2220.2,
         "itl_ms": {
-          "p50": 6.33,
-          "p95": 10.4,
-          "p99": 10.52,
-          "mean": 6.83,
+          "p50": 0.06,
+          "p95": 19.74,
+          "p99": 22.01,
+          "mean": 8.78,
           "samples": 15,
-          "norm_tok_mean_ms": 6.4
+          "norm_tok_mean_ms": 8.23
         }
       },
       "2k_dec": {
         "pt": 2035,
-        "ct": 182,
-        "ttft_ms": 607.9,
-        "content_ttft_ms": 608.0,
-        "total_s": 1.78,
-        "tok_s": 154.1,
-        "pp_tok_s": 3347.3,
+        "ct": 212,
+        "ttft_ms": 658.2,
+        "content_ttft_ms": 658.2,
+        "total_s": 2.37,
+        "tok_s": 123.6,
+        "pp_tok_s": 3091.8,
         "itl_ms": {
-          "p50": 6.42,
-          "p95": 6.87,
-          "p99": 7.8,
-          "mean": 6.49,
-          "samples": 180,
-          "norm_tok_mean_ms": 6.45
+          "p50": 0.06,
+          "p95": 19.14,
+          "p99": 20.54,
+          "mean": 8.13,
+          "samples": 210,
+          "norm_tok_mean_ms": 8.09
         }
       },
       "8k_pp": {
         "pt": 8021,
         "ct": 19,
-        "ttft_ms": 1475.7,
-        "content_ttft_ms": 1475.7,
-        "total_s": 1.58,
-        "tok_s": 169.6,
-        "pp_tok_s": 5435.3,
+        "ttft_ms": 1742.9,
+        "content_ttft_ms": 1742.9,
+        "total_s": 1.85,
+        "tok_s": 168.0,
+        "pp_tok_s": 4602.2,
         "itl_ms": {
-          "p50": 5.63,
-          "p95": 6.87,
-          "p99": 9.28,
-          "mean": 5.9,
+          "p50": 0.09,
+          "p95": 16.38,
+          "p99": 19.16,
+          "mean": 6.29,
           "samples": 17,
-          "norm_tok_mean_ms": 5.57
+          "norm_tok_mean_ms": 5.94
         }
       },
       "8k_dec": {
         "pt": 8034,
         "ct": 256,
-        "ttft_ms": 1547.7,
-        "content_ttft_ms": 1547.7,
-        "total_s": 3.04,
-        "tok_s": 170.4,
-        "pp_tok_s": 5190.9,
+        "ttft_ms": 1661.4,
+        "content_ttft_ms": 1661.4,
+        "total_s": 3.27,
+        "tok_s": 158.3,
+        "pp_tok_s": 4835.8,
         "itl_ms": {
-          "p50": 5.83,
-          "p95": 6.37,
-          "p99": 10.06,
-          "mean": 5.94,
+          "p50": 0.06,
+          "p95": 17.17,
+          "p99": 19.46,
+          "mean": 6.39,
           "samples": 252,
-          "norm_tok_mean_ms": 5.87
+          "norm_tok_mean_ms": 6.32
         }
       }
     },
     "outputs": {
       "short": "Paris",
-      "essay": "Virtual memory and page tables are fundamental mechanisms in modern operating systems that enable efficient memory management and isolation between processes.\n\nVirtual memory is a memory management capability that provides an idealized abstraction of the availableRAM (or swap space) to users. It allows each process to operate as if it has a large, contiguous address space, even when the physical memory is limited or fragmented. This abstraction simplifies programming and enhances security by isolating processes from one another.\n\nTo implement virtual memory, the operating system uses a data structure called a *page table*. The virtual address space of a process is divided into fixed-size blocks called *pages*, and the physical memory is divided into corresponding *frames*. The page table maps virtual pages to physical frames. Each entry in the page table contains information such as the physical frame number, permission bits (read/write/execute), and a valid bit indicating whether the page is currently in physical memory.\n\nWhen a process accesses a virtual address, the memory management unit (MMU) translates it into a physical address using the page table. If the requested page is not in physical memory (a *page fault*), the operating system loads the required page from disk into a free frame and updates the page",
-      "code": "```python\nfrom typing import Any, Dict, Optional\n\n\nclass Node:\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\n\nclass LRUCache:\n    \"\"\"\n    LRU (Least Recently Used) Cache implementation using a doubly linked list and hash map.\n    \n    The cache maintains O(1) time complexity for both get and put operations.\n    \"\"\"\n    \n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n        self.capacity = capacity\n        self.cache: Dict[Any, Node] = {}\n        # Dummy head and tail nodes to simplify list operations\n        self.head = Node(None, None)  # Most recently used\n        self.",
+      "essay": "Virtual memory and page tables are fundamental mechanisms in modern operating systems that enable efficient memory management and isolation between processes.\n\nVirtual memory is a memory management capability that provides an \"idealized abstraction of the storage resources\" available. It allows each process to operate as if it has a large, contiguous block of memory, even when physical RAM is limited. This abstraction is achieved through the use of page tables.\n\nA page table is a data structure used by the operating system and the hardware to translate virtual addresses used by a process into physical addresses in RAM. Memory is divided into fixed-size blocks called pages, and the virtual address space is similarly divided into page frames. Each entry in the page table corresponds to a page and contains information such as the physical page number, permission bits (read, write, execute), and a valid bit indicating whether the page is currently in memory.\n\nWhen a process accesses a virtual address, the memory management unit (MMU) uses the page table to translate that address into a physical one. If the requested page is not currently in physical memory\u2014a situation known as a page fault\u2014the operating system loads the required page from disk (typically from a swap area or file) into",
+      "code": "```python\nfrom typing import Any, Dict, Optional\n\n\nclass Node:\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\n\nclass LRUCache:\n    \"\"\"\n    LRU (Least Recently Used) Cache implementation using a doubly linked list and hash map.\n    \n    The cache maintains O(1) time complexity for both get and put operations.\n    \"\"\"\n    \n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n        self.capacity = capacity\n        self.cache: Dict[Any, Node] = {}\n        self.head: Optional[Node] = None  # Most recently used\n        self.tail: Optional[Node] = None  # Least recently",
       "1k_pp": "A bridge is a structure built to span physical obstacles like rivers or roads.",
-      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage the rate at which data is sent over a network, ensuring that network congestion is avoided and that data is transmitted efficiently. It operates by monitoring the network's behavior, particularly through feedback such as packet loss or delay, which indicates congestion. When congestion is detected\u2014often via retransmitted packets\u2014the TCP sender reduces its transmission rate. This is typically done using algorithms that adjust the congestion window size, which limits the amount of data that can be in transit. Common methods include slow start, where the window size increases gradually at the beginning of a connection, and congestion avoidance, where the increase is more gradual. Upon detecting packet loss, TCP may enter a congestion recovery phase, halving the window size and resuming transmission at a reduced rate. This adaptive behavior helps maintain stability and fairness in shared network environments.",
+      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage the rate at which data is sent over a network, ensuring that network congestion is avoided and that data is transmitted efficiently. It operates by monitoring the network's behavior, particularly through the measurement of packet loss and round-trip time. When congestion is detected\u2014often indicated by packet loss or increased latency\u2014TCP reduces the transmission rate. This is typically done using algorithms such as slow start, congestion avoidance, fast retransmit, and fast recovery. During slow start, the sender gradually increases the window size (the amount of data that can be sent before an acknowledgment is required), allowing for rapid initial transmission. Once a threshold is reached, congestion avoidance takes over, where the window size increases more slowly. If multiple packets are lost, fast retransmit triggers a retransmission of the missing packet without waiting for a timeout, and fast recovery helps resume transmission quickly. Overall, TCP congestion control adapts dynamically to network conditions, balancing throughput and fairness among competing flows.",
       "8k_pp": "The word \"harbor\" means a safe place where ships can dock and rest.",
-      "8k_dec": "TLS 1.3 (Transport Layer Security version 1.3) is a cryptographic protocol designed to provide secure communication over a network. It improves upon earlier versions of TLS (like TLS 1.2) by offering better security, faster handshakes, and reduced latency.\n\nHere\u2019s how a TLS 1.3 handshake works:\n\n---\n\n### \ud83d\udd10 **1. Client Hello**\nThe client (e.g., a web browser) starts the handshake by sending a `Client Hello` message that includes:\n- Supported TLS versions (only TLS 1.3 is listed).\n- List of supported cipher suites (e.g., `TLS_AES_128_GCM_SHA256`).\n- A random number (client random).\n- Optionally, extensions (e.g., supported groups, application layer protocol negotiation).\n\n---\n\n### \ud83d\udda5\ufe0f **2. Server Hello**\nThe server responds with a `Server Hello` message containing:\n- Selected cipher suite.\n- Selected cryptographic parameters (e.g., key exchange method).\n- Server random number.\n- Session ID (if resuming a session).\n\n---\n"
+      "8k_dec": "TLS 1.3 (Transport Layer Security version 1.3) is a cryptographic protocol designed to provide secure communication over a network. It improves upon earlier versions of TLS (like TLS 1.2) by offering better security, faster handshakes, and reduced latency.\n\nHere\u2019s how a TLS 1.3 handshake works:\n\n---\n\n### \ud83d\udd10 **1. Client Hello**\nThe client (e.g., a web browser) starts the handshake by sending a `Client Hello` message that includes:\n- Supported TLS versions (only TLS 1.3 is listed).\n- List of supported cipher suites (e.g., AES-GCM, ChaCha20).\n- A random number (client random).\n- Optionally, supported extensions (e.g., Application Layer Protocol Negotiation (ALPN) for HTTP/2).\n\n---\n\n### \ud83d\udda5\ufe0f **2. Server Hello**\nThe server responds with a `Server Hello` message containing:\n- Selected cipher suite.\n- Selected TLS version (1.3).\n- Server random number.\n- Session ID (if resuming a session).\n- Extensions (e.g.,"
     },
     "v2": {
       "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
       "itl_summary": {
-        "p50_ms": 5.9,
-        "p95_ms": 6.87,
-        "p99_ms": 10.06,
-        "norm_tok_mean_ms": 5.93
+        "p50_ms": 0.06,
+        "p95_ms": 19.14,
+        "p99_ms": 20.54,
+        "norm_tok_mean_ms": 6.75
       },
       "power": {
         "card": "card1",
-        "idle_w": 46.0,
-        "decode_avg_w": 115.5,
-        "decode_peak_w": 229.0,
-        "prefill_avg_w": 133.9,
-        "tok_per_watt": 1.462,
-        "j_per_tok": 0.684,
-        "peak_vram_gib": 9.98,
+        "idle_w": 48.0,
+        "decode_avg_w": 109.1,
+        "decode_peak_w": 214.0,
+        "prefill_avg_w": 120.5,
+        "tok_per_watt": 1.382,
+        "j_per_tok": 0.723,
+        "peak_vram_gib": 9.51,
         "total_vram_gib": 15.92
       },
       "prefix_cache": {
         "prefix_tokens": 8279,
-        "cold_ttft_ms": 1729.5,
-        "warm_ttft_ms": 142.8,
-        "speedup_x": 12.11,
+        "cold_ttft_ms": 1890.5,
+        "warm_ttft_ms": 134.0,
+        "speedup_x": 14.11,
         "cached_tokens_reported": 8256,
         "cache_hit": true
       },
       "concurrency": {
         "1": {
-          "agg_tok_s": 104.6,
-          "per_user_tok_s": 155.8,
-          "ttft_p50_ms": 506.8,
-          "ttft_p95_ms": 506.8,
-          "wall_s": 1.53,
+          "agg_tok_s": 80.9,
+          "per_user_tok_s": 116.0,
+          "ttft_p50_ms": 603.3,
+          "ttft_p95_ms": 603.3,
+          "wall_s": 1.98,
           "total_ct": 160,
           "scaling_eff": 1.0
         },
         "2": {
-          "agg_tok_s": 185.5,
-          "per_user_tok_s": 132.9,
-          "ttft_p50_ms": 470.45,
-          "ttft_p95_ms": 491.01,
-          "wall_s": 1.66,
-          "total_ct": 308,
-          "scaling_eff": 0.89
+          "agg_tok_s": 132.5,
+          "per_user_tok_s": 84.9,
+          "ttft_p50_ms": 502.0,
+          "ttft_p95_ms": 616.3,
+          "wall_s": 2.42,
+          "total_ct": 320,
+          "scaling_eff": 0.82
         },
         "4": {
-          "agg_tok_s": 220.0,
-          "per_user_tok_s": 72.1,
-          "ttft_p50_ms": 662.15,
-          "ttft_p95_ms": 825.95,
-          "wall_s": 2.91,
-          "total_ct": 640,
-          "scaling_eff": 0.53
+          "agg_tok_s": 166.2,
+          "per_user_tok_s": 54.5,
+          "ttft_p50_ms": 789.8,
+          "ttft_p95_ms": 1017.45,
+          "wall_s": 3.74,
+          "total_ct": 621,
+          "scaling_eff": 0.51
         }
       }
     }
-  }
+  },
+  "harness": "lemonade-server 2026.51.5"
 }

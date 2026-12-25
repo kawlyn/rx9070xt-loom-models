@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # =============================================================================
 # Teaching File: bench_v2.py
-# Purpose: Unified v2 benchmark runner for both Loom (loom-serve) and
-#          llama.cpp (llama-server) on an AMD Radeon RX 9070 XT (gfx1201).
+# Purpose: Unified v2 benchmark runner that drives all three runtimes
+#          (Loom, llama.cpp ROCm, and llama.cpp Vulkan) end-to-end through
+#          Lemonade Server (http://127.0.0.1:13305) on an AMD Radeon RX 9070 XT.
 # Plain-English Terms:
 #   - TTFT (Time To First Token): Wait time from request sent to first output.
 #   - ITL (Inter-Token Latency): Time gap between streamed chunks during output.
@@ -11,10 +12,12 @@
 #   - KV Cache / Prefix Cache: Saved prompt math reused on follow-up turns.
 #   - Concurrency (N=1,2,4): How many users send requests at the exact same time.
 #   - MTP (Multi-Token Prediction): Draft-and-verify decoding for faster output.
-# Safety: Stops the server cleanly in a "finally:" block even if a test fails.
+#   - Harness: The program that loads models and sends test requests. Here it is
+#     Lemonade Server itself, so cold load time and HTTP routing are included.
+# Safety: Unloads Lemonade cleanly in a "finally:" block even if a test fails.
 # =============================================================================
 
-"""Unified v2 benchmark harness for Loom vs llama.cpp on RX 9070 XT (gfx1201).
+"""Unified v2 benchmark harness running Loom, ROCm, and Vulkan via Lemonade Server.
 
 Backward-compatible with v1 results.json: adds inline ITL (p50/p95/p99) inside each
 metrics.<case> and appends a structured `v2` object covering:
@@ -30,10 +33,8 @@ import argparse
 import concurrent.futures
 import json
 import os
-import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.request
 
@@ -45,25 +46,6 @@ import niah_suite  # noqa: E402
 import ppl_probe  # noqa: E402
 import telemetry  # noqa: E402
 import usability_suite  # noqa: E402
-
-LOOM_SERVE = (
-    os.environ.get("LOOM_SERVE")
-    or shutil.which("loom-serve")
-    or "/var/cache/lemonade/bin/loom/releases/v0.3.0/loom-serve"
-)
-LLAMA_SERVER = (
-    os.environ.get("LLAMA_SERVER")
-    or "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server"
-)
-# Vulkan build of llama.cpp (uses Mesa RADV driver on Linux instead of ROCm HIP).
-LLAMA_VULKAN_SERVER = (
-    os.environ.get("LLAMA_VULKAN_SERVER")
-    or "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server"
-)
-ROCM_PATHS_FILE = (
-    os.environ.get("ROCM_PATHS_FILE")
-    or "/var/cache/lemonade/bin/therock-wheels/gfx1201-10.2.0/runtime_paths.txt"
-)
 
 WORDS = [
     "apple", "river", "mountain", "forest", "planet", "engine", "silver", "bridge",
@@ -105,7 +87,66 @@ def compute_itl(chunk_ts, total_tokens):
     }
 
 
-# Send a streaming SSE chat request and record TTFT, ITL, tokens, and text.
+# Read Lemonade Server's version string from /api/v1/health so results record it.
+def get_lemonade_version(port):
+    try:
+        data = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/health", timeout=5).read())
+        return data.get("version") or "unknown"
+    except Exception:
+        return "unknown"
+
+
+# Unload any active model in Lemonade Server and pause briefly so VRAM frees up.
+def lemonade_unload(port=None):
+    cmd = ["lemonade"]
+    if port is not None:
+        cmd += ["--port", str(port)]
+    cmd.append("unload")
+    # Ignore non-zero exit codes in case nothing was loaded yet.
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    time.sleep(1.0)
+
+
+# Cold-load a model through Lemonade Server and return load time in seconds.
+def lemonade_load(args, np_slots=1, override_ctx=None):
+    model_id = args.lemonade_model or args.model_name
+    ctx = override_ctx if override_ctx is not None else args.ctx
+    # Always start from an empty GPU so every run measures a true cold load.
+    lemonade_unload(args.port)
+
+    cmd = ["lemonade", "--port", str(args.port), "load", model_id]
+    if args.backend == "loom":
+        # Registered Loom bundles already point to their chat-16gb model.json config.
+        pass
+    elif args.backend == "llama":
+        # Pass flash attention (-fa on) and parallel slot count (-np) to llama-server.
+        # Lemonade adds --ctx-size, --port, --jinja, and --model-draft automatically.
+        ll_args = f"-np {np_slots} -fa on"
+        cmd += ["--llamacpp", "rocm", "--ctx-size", str(ctx), "--llamacpp-args", ll_args]
+    elif args.backend == "vulkan":
+        # Pin Vulkan0 (RX 9070 XT discrete GPU) so Lemonade avoids the 780M iGPU.
+        ll_args = f"-np {np_slots} -fa on"
+        cmd += [
+            "--llamacpp", "vulkan",
+            "--llamacpp-device", os.environ.get("LEMONADE_VULKAN_DEVICE", "Vulkan0"),
+            "--ctx-size", str(ctx),
+            "--llamacpp-args", ll_args,
+        ]
+
+    log_path = args.log if np_slots == 1 else f"{args.log}.np{np_slots}"
+    t0 = time.perf_counter()
+    with open(log_path, "w") as lf:
+        lf.write(f"CMD: {' '.join(cmd)}\n")
+        lf.flush()
+        proc = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=240)
+    elapsed = round(time.perf_counter() - t0, 2)
+    if proc.returncode != 0:
+        tail = open(log_path).read()[-2000:] if os.path.exists(log_path) else ""
+        raise RuntimeError(f"lemonade load failed for {args.backend}/{model_id} (rc={proc.returncode}):\n{tail}")
+    return elapsed
+
+
+# Send a streaming SSE chat request through Lemonade Server and record TTFT, ITL, tokens, and text.
 def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reasoning_effort=None, timeout=240):
     body = {
         "model": model_name,
@@ -181,136 +222,6 @@ def stream_chat(port, model_name, content, max_tokens=256, thinking=False, reaso
     }
 
 
-# Start loom-serve or llama-server as a child process and wait until ready.
-def start_server(args, port, np_slots=1, override_ctx=None):
-    dep_path = None
-    ctx = override_ctx if override_ctx is not None else args.ctx
-    if args.backend == "loom":
-        env = dict(os.environ, HAL_AMD_GPU_ASSIGNMENT=os.environ.get("HAL_AMD_GPU_ASSIGNMENT", "linux_device:226:128"))
-        cmd = [LOOM_SERVE, f"--model={args.model_path}"]
-        if args.use_definition or not args.preset:
-            model_spec = {"path": args.model_path}
-            if args.preset:
-                model_spec["preset"] = args.preset
-            defn = {
-                "kind": "text",
-                "rows": args.rows,
-                "context_capacity": ctx,
-                "prefill_capacity": args.prefill,
-                "max_tokens": args.max_tokens,
-            }
-            if args.draft_depth is not None:
-                defn["draft_depth"] = args.draft_depth
-            dep = {"name": args.model_name, "model": model_spec, "definition": defn}
-            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-                json.dump(dep, f)
-                dep_path = f.name
-            cmd = [LOOM_SERVE, f"--model={dep_path}"]
-        else:
-            cmd.append(f"--preset={args.preset}")
-        cmd += [
-            "--device=amdgpu://?completion_spin_ns=4294967295",
-            f"--memory_bytes={args.memory_bytes}",
-            "--state_slab_bytes=4mib",
-            "--weight_slab_bytes=64mib",
-            f"--listen=127.0.0.1:{port}",
-            "--workers=8",
-        ]
-    else:
-        # Both 'llama' (ROCm HIP) and 'vulkan' (Mesa RADV) run llama-server.
-        if args.backend == "vulkan":
-            # GGML_VK_VISIBLE_DEVICES=0 pins the RX 9070 XT and avoids the 780M iGPU.
-            # Disable implicit Vulkan layers (like MangoHud overlays) so they cannot crash compute servers.
-            server_bin = LLAMA_VULKAN_SERVER
-            ld_path = os.path.dirname(server_bin)
-            if os.environ.get("LD_LIBRARY_PATH"):
-                ld_path = f"{ld_path}:{os.environ['LD_LIBRARY_PATH']}"
-            env = dict(
-                os.environ,
-                GGML_VK_VISIBLE_DEVICES=os.environ.get("GGML_VK_VISIBLE_DEVICES", "0"),
-                LD_LIBRARY_PATH=ld_path,
-                DISABLE_MANGOHUD="1",
-                VK_LOADER_LAYERS_DISABLE="~implicit~",
-            )
-            env.pop("MANGOHUD", None)
-        else:
-            server_bin = LLAMA_SERVER
-            rocm_paths = [l.strip() for l in open(ROCM_PATHS_FILE) if l.strip()] if os.path.exists(ROCM_PATHS_FILE) else []
-            ld_path = ":".join(rocm_paths + [os.path.dirname(server_bin)])
-            env = dict(os.environ, HIP_VISIBLE_DEVICES="0", LD_LIBRARY_PATH=ld_path)
-        cmd = [
-            server_bin,
-            "-m", args.model_path,
-            "-ngl", "999",
-            "-fa", "on",
-            "-c", str(ctx),
-            "-np", str(np_slots),
-            "--host", "127.0.0.1",
-            "--port", str(port),
-        ]
-        if args.draft_gguf:
-            cmd += ["-md", args.draft_gguf, "--spec-type", "draft-mtp", "-ngld", "999", "--spec-draft-n-max", "4"]
-
-    log_path = args.log if np_slots == 1 else f"{args.log}.np{np_slots}"
-    lf = open(log_path, "w")
-    p = subprocess.Popen(cmd, env=env, stdout=lf, stderr=subprocess.STDOUT)
-    t0 = time.time()
-    ok = False
-    try:
-        while time.time() - t0 < 150:
-            if p.poll() is not None:
-                break
-            try:
-                if args.backend == "loom":
-                    st = json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/status", timeout=2).read())
-                    if st.get("data"):
-                        reg = st["data"][0]["loom"]["registration"]
-                        if reg == "ready":
-                            ok = True
-                            break
-                        if reg == "failed":
-                            raise RuntimeError(f"loom registration failed: {json.dumps(st['data'][0]['loom'].get('error'))}")
-                else:
-                    h = urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=2)
-                    if h.status == 200:
-                        ok = True
-                        break
-            except RuntimeError:
-                raise
-            except Exception:
-                pass
-            time.sleep(0.3)
-        if not ok:
-            lf.flush()
-            tail = open(log_path).read()[-2000:] if os.path.exists(log_path) else ""
-            raise RuntimeError(f"{args.backend} (np={np_slots}) failed to become ready (rc={p.poll()}):\n{tail}")
-        return p, lf, dep_path, round(time.time() - t0, 2)
-    except Exception:
-        stop_server(p, lf, dep_path)
-        raise
-
-
-# Gracefully terminate the child server and delete any temporary JSON file.
-def stop_server(p, lf, dep_path):
-    try:
-        p.terminate()
-        p.wait(timeout=10)
-    except Exception:
-        try:
-            p.kill()
-        except Exception:
-            pass
-    try:
-        lf.close()
-    except Exception:
-        pass
-    if dep_path and os.path.exists(dep_path):
-        try:
-            os.remove(dep_path)
-        except Exception:
-            pass
-
-
 # Fire N=1, 2, and 4 parallel 2k_dec requests to measure batch throughput.
 def run_concurrency(port, model_name, max_n, thinking, reasoning_effort, prompt_words=1800, max_tokens=160):
     results = {}
@@ -322,7 +233,7 @@ def run_concurrency(port, model_name, max_n, thinking, reasoning_effort, prompt_
             f"{base_prefix}\n\n[Req {i}] Ignore the words above and briefly explain how TCP congestion control works."
             for i in range(n)
         ]
-        # Distinct tiny prefix per request ensures real batching rather than collapsing into identical cache line.
+        # Distinct tiny suffix per request encourages real batching instead of identical prompt reuse.
         t0 = time.perf_counter()
         with concurrent.futures.ThreadPoolExecutor(max_workers=n) as ex:
             futs = [
@@ -371,28 +282,28 @@ def run_prefix_cache(port, model_name, thinking, reasoning_effort, prefix_tokens
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", choices=["loom", "llama", "vulkan"], required=True)
-    ap.add_argument("--model-path", required=True)
-    ap.add_argument("--model-name", required=True)
+    ap.add_argument("--model-path", default=None, help="Unused when routing via Lemonade Server (kept for compatibility)")
+    ap.add_argument("--model-name", required=True, help="Display/logical model ID recorded in results.json")
+    ap.add_argument("--lemonade-model", default=None, help="Exact registered Lemonade model name (defaults to --model-name)")
     ap.add_argument("--ctx", type=int, required=True)
     ap.add_argument("--rows", type=int, default=4)
     ap.add_argument("--prefill", type=int, default=1024)
     ap.add_argument("--max-tokens", type=int, default=4096)
-    ap.add_argument("--memory-bytes", type=int, default=15000000000)
     ap.add_argument("--draft-depth", type=int, default=None)
-    ap.add_argument("--draft-gguf", default=None)
     ap.add_argument("--thinking", choices=["true", "false", "omit"], default="false")
     ap.add_argument("--reasoning-effort", default=None)
-    ap.add_argument("--preset", default="chat-16gb")
-    ap.add_argument("--use-definition", action="store_true")
     ap.add_argument("--sections", default="all", help="Comma list: core,itl,concurrency,prefix,niah,power,ppl,usability or all")
     ap.add_argument("--skip-niah", action="store_true")
     ap.add_argument("--skip-usability", action="store_true")
     ap.add_argument("--skip-concurrency", action="store_true")
     ap.add_argument("--skip-ppl", action="store_true")
-    ap.add_argument("--port", type=int, default=8165)
+    ap.add_argument("--port", type=int, default=13305, help="Lemonade Server HTTP port (default: 13305)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--log", required=True)
     args = ap.parse_args()
+
+    model_id = args.lemonade_model or args.model_name
+    lemonade_ver = get_lemonade_version(args.port)
 
     want = set(s.strip().lower() for s in args.sections.split(",") if s.strip())
     if "all" in want:
@@ -412,7 +323,9 @@ def main():
     idle_w = round(idle_sample["power_w"], 1) if (idle_sample and idle_sample["power_w"] is not None) else None
 
     out = {
+        "harness": f"lemonade-server {lemonade_ver}",
         "backend": args.backend,
+        "lemonade_model": model_id,
         "model": args.model_name,
         "ctx": args.ctx,
         "rows": args.rows,
@@ -421,17 +334,21 @@ def main():
         "load_s": None,
         "metrics": {},
         "outputs": {},
-        "v2": {"schema_version": 2},
+        "v2": {"schema_version": 2, "harness": f"lemonade-server {lemonade_ver}"},
     }
 
-    p, lf, dep_path, load_s = start_server(args, args.port, np_slots=1)
+    load_s = lemonade_load(args, np_slots=1)
     try:
         out["load_s"] = load_s
-        print(f"=== [v2] {args.backend} {args.model_name} ctx={args.ctx} load={load_s}s sections={sorted(want)} ===", flush=True)
-        # Warmup
-        stream_chat(args.port, args.model_name, "Say hi.", max_tokens=16, thinking=thinking, reasoning_effort=args.reasoning_effort)
+        print(
+            f"=== [v2 via Lemonade {lemonade_ver}] {args.backend} {model_id} ctx={args.ctx} "
+            f"load={load_s}s sections={sorted(want)} ===",
+            flush=True,
+        )
+        # Warmup request so GPU kernels settle before timed measurements.
+        stream_chat(args.port, model_id, "Say hi.", max_tokens=16, thinking=thinking, reasoning_effort=args.reasoning_effort)
 
-        # 1. Core + ITL + Power
+        # 1. Core speed + ITL + GPU power telemetry
         decode_powers = []
         prefill_powers = []
         peak_vram = None
@@ -452,7 +369,7 @@ def main():
 
             for name, prompt, max_t, kind in core_cases:
                 ps = telemetry.PowerSampler(card, interval_s=0.1).start() if ("power" in want and card) else None
-                r = stream_chat(args.port, args.model_name, prompt, max_tokens=max_t, thinking=thinking, reasoning_effort=args.reasoning_effort)
+                r = stream_chat(args.port, model_id, prompt, max_tokens=max_t, thinking=thinking, reasoning_effort=args.reasoning_effort)
                 ps_sum = ps.stop() if ps else None
                 if ps_sum:
                     if ps_sum["peak_vram_gib"] is not None:
@@ -507,49 +424,49 @@ def main():
             }
             print(f"  power  : dec_avg={dec_avg_w}W peak={dec_pk_w}W tok/s/W={tpw} J/tok={jpt} peak_vram={peak_vram}GiB", flush=True)
 
-        # 3. Warm-Prefix TTFT
+        # 3. Warm-Prefix TTFT (8K KV prefix-cache reuse)
         if "prefix" in want and args.ctx >= 10240:
-            pc = run_prefix_cache(args.port, args.model_name, thinking, args.reasoning_effort, prefix_tokens=8000)
+            pc = run_prefix_cache(args.port, model_id, thinking, args.reasoning_effort, prefix_tokens=8000)
             out["v2"]["prefix_cache"] = pc
             print(f"  prefix : pt={pc['prefix_tokens']} cold={pc['cold_ttft_ms']}ms warm={pc['warm_ttft_ms']}ms ({pc['speedup_x']}x) cached={pc['cached_tokens_reported']}", flush=True)
 
-        # 4. Mini-NIAH
+        # 4. Mini-NIAH passkey retrieval
         if "niah" in want:
-            niah_res = niah_suite.run_niah(args.port, args.model_name, args.ctx, thinking=thinking, reasoning_effort=args.reasoning_effort)
+            niah_res = niah_suite.run_niah(args.port, model_id, args.ctx, thinking=thinking, reasoning_effort=args.reasoning_effort)
             out["v2"]["niah"] = niah_res
             print(f"  niah   : {niah_res['passed']}/{niah_res['total']} lengths={niah_res['lengths']}", flush=True)
 
         # 6. PPL / Logprobs probe + greedy parity continuations
         if "ppl" in want:
-            ppl_res = ppl_probe.run_ppl_probe(args.port, args.backend, args.model_name, thinking=thinking, reasoning_effort=args.reasoning_effort)
+            ppl_res = ppl_probe.run_ppl_probe(args.port, args.backend, model_id, thinking=thinking, reasoning_effort=args.reasoning_effort)
             out["v2"]["ppl"] = ppl_res
             print(f"  ppl    : status={ppl_res['status']} ppl={ppl_res['ppl']} note={ppl_res['reason']}", flush=True)
 
-        # 7. Usability Smoke Suite
+        # 7. Usability Smoke Suite (18 deterministic JSON/tool-call + mini-IFEval prompts)
         if "usability" in want:
-            us_res = usability_suite.run_usability(args.port, args.model_name, thinking=thinking, reasoning_effort=args.reasoning_effort)
+            us_res = usability_suite.run_usability(args.port, model_id, thinking=thinking, reasoning_effort=args.reasoning_effort)
             out["v2"]["usability"] = us_res
             print(f"  usable : {us_res['passed']}/{us_res['total']} (json_tool={us_res['json_tool']}, ifeval={us_res['ifeval']}, think_leaks={us_res['think_leaks']})", flush=True)
 
-        # 2. Concurrency on Loom (already supports rows=4 in the same server instance!)
+        # 2. Concurrency on Loom (already supports rows=4 in the same loaded instance)
         if "concurrency" in want and args.backend == "loom":
-            conc = run_concurrency(args.port, args.model_name, min(args.rows, 4), thinking, args.reasoning_effort)
+            conc = run_concurrency(args.port, model_id, min(args.rows, 4), thinking, args.reasoning_effort)
             out["v2"]["concurrency"] = conc
             print("  conc   :", " | ".join(f"N={k}: agg={v['agg_tok_s']} user={v['per_user_tok_s']} eff={v['scaling_eff']}" for k, v in conc.items()), flush=True)
     finally:
-        stop_server(p, lf, dep_path)
+        lemonade_unload(args.port)
 
-    # 2b. Concurrency on llama-server (ROCm or Vulkan) requires -np 4 (separate clean pass so 8K/NIAH get full slot ctx).
+    # 2b. Concurrency on llama.cpp (ROCm or Vulkan) reloads through Lemonade with -np 4.
     if "concurrency" in want and args.backend in ("llama", "vulkan"):
         conc_ctx = max(12288, min(args.ctx, 16384))
-        p2, lf2, dep2, _ = start_server(args, args.port + 1, np_slots=4, override_ctx=conc_ctx)
+        lemonade_load(args, np_slots=4, override_ctx=conc_ctx)
         try:
-            stream_chat(args.port + 1, args.model_name, "Say hi.", max_tokens=8, thinking=thinking, reasoning_effort=args.reasoning_effort)
-            conc = run_concurrency(args.port + 1, args.model_name, 4, thinking, args.reasoning_effort)
+            stream_chat(args.port, model_id, "Say hi.", max_tokens=8, thinking=thinking, reasoning_effort=args.reasoning_effort)
+            conc = run_concurrency(args.port, model_id, 4, thinking, args.reasoning_effort)
             out["v2"]["concurrency"] = conc
             print("  conc   :", " | ".join(f"N={k}: agg={v['agg_tok_s']} user={v['per_user_tok_s']} eff={v['scaling_eff']}" for k, v in conc.items()), flush=True)
         finally:
-            stop_server(p2, lf2, dep2)
+            lemonade_unload(args.port)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as outf:

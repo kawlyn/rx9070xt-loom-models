@@ -14,7 +14,7 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 
 - **GPU:** AMD Radeon RX 9070 XT (`gfx1201`, Navi 48, 64 CUs, 15.92 GiB VRAM)
 - **Host:** CachyOS Linux (`7.3.10-1-cachyos`), AMD Ryzen 7 255 w/ Radeon 780M iGPU (`gfx1103`), 29.15 GB RAM
-- **Lemonade Server:** `lemonade-server 2026.51.5` (unified model server & multi-backend launcher)
+- **Lemonade Server:** `lemonade-server 2026.51.5` (all 3 backends measured end-to-end via `http://127.0.0.1:13305`)
 - **Backend 1 (`Loom`):** `hrx-loom 0.3.0` (commit `e2c41a720363911c04606ce0f4417e2d55630352`)
 - **Backend 2 (`ROCm`):** `llama.cpp` ROCm `b12973` (commit `59b716523`, TheRock `10.2.0` `gfx1201` runtime)
 - **Backend 3 (`Vulkan`):** `llama.cpp` Vulkan `b12973` (commit `59b716523`, Mesa `26.3.2-arch3.3` RADV `GFX1201`, implicit layers disabled)
@@ -36,50 +36,50 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 
 > **Vision Note:** Upstream `hrx-loom v0.3.0`'s `vision/add_vision.py` supports Gemma 4 vision **only** for `hidden in (1536, 2560)` (`E2B`/`E4B`), because 12B/26B/31B require bidirectional (non-causal) attention over image tokens on sliding-window layers. **`Gemma 4 12B-it`** stays text-only for now, while **`Gemma 4 E4B-it`** ships with full **`gemma4v` Vision (`mmproj-F16.gguf`)** verified on both `chat-16gb` (`0.74s`) and `chat-8gb` (`0.73s`).
 
-> **Mellum2.1 Note:** The roster keeps **`Mellum2.1-12B-A2.5B-Instruct`** for peak non-reasoning coding speed (**258.0 tok/s** code decode vs `207.1 tok/s` for Thinking). The `Thinking` flavor remains live on Hugging Face in the Archived table below.
+> **Mellum2.1 Note:** The roster keeps **`Mellum2.1-12B-A2.5B-Instruct`** for peak non-reasoning coding speed (**256.4 tok/s** code decode vs `207.1 tok/s` for Thinking). The `Thinking` flavor remains live on Hugging Face in the Archived table below.
 
 ---
 
-## 3-Way Backend Speed (Loom / `ROCm` / `Vulkan` `b12973`)
+## 3-Way Backend Speed (Lemonade Server `2026.51.5` · Loom / `ROCm` / `Vulkan`)
 
-> Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
+> Measured end-to-end through **Lemonade Server `2026.51.5`** (`http://127.0.0.1:13305`), including real server load/unload lifecycle and OpenAI-compatible HTTP routing. Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
 
 | Model | Load (s) | Essay dec (tok/s) | Code dec (tok/s) | 1k pp (tok/s) | 2k pp (tok/s) | 8k pp (tok/s) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **gpt-oss-20b (`Q4_K_M`)**\* | **1.52** / 8.52 / 11.14 | **180.9** / 98.2 / 150.0 | **180.4** / 123.1 / 164.6 | **5,171** / 1,841 / 2,112 | **5,390** / 2,704 / 3,442 | **7,506** / 3,763 / 4,966 |
-| **Gemma 4 12B MTP (`d=3`)** | **3.99** / 6.97 / 15.98 | **122.3** / 81.6 / 100.8 | **178.3** / 134.9 / 120.4 | **3,721** / 1,519 / 539 | **3,831** / 1,603 / 1,013 | **3,528** / 1,951 / 1,884 |
-| **Ministral 3 14B (`Q4_K_M`)** | **2.03** / 4.67 / 7.24 | **66.1** / 55.5 / 52.5 | **66.0** / 55.7 / 51.9 | **3,905** / 3,794\*\* / 2,486 | **3,905** / 2,778 / 1,715 | **3,465** / 2,516 / 2,145 |
-| **Hermes 4 14B (`Q4_K_M`)** | **2.55** / 64.1 / 9.35 | **61.7** / 50.7 / 61.5 | 61.3 / 54.4 / **61.9** | **3,295** / 2,229 / 1,965 | **3,594** / 2,168 / 1,560 | **3,127** / 2,140 / 1,913 |
-| **Qwen3.5 9B (`Q6_K`)** | **2.54** / 5.02 / 8.76 | **74.2** / 66.6 / 70.4 | **73.7** / 68.1 / 71.9 | **5,885** / 1,897 / 1,895 | **5,967** / 2,130 / 2,236 | **5,705** / 2,616 / 2,895 |
-| **Gemma 4 E4B MTP + Vision (`d=3`)** | **3.66** / 4.04 / 10.91 | **198.7** / 93.7 / 120.5 | **280.5** / 147.7 / 178.5 | **8,469** / 5,523 / 2,390 | **9,123** / 6,025 / 4,735 | **8,500** / 6,558 / 6,303 |
-| **Qwen3.5 4B (`Q8_0`)** | **2.02** / 3.61 / 3.16 | **112.4** / 81.8 / 96.2 | **111.5** / 85.2 / 97.4 | **9,835** / 4,484 / 1,299 | **10,066** / 5,464 / 2,665 | **9,274** / 6,413 / 5,046 |
-| **Mellum2.1 Instruct (`MXFP4_MOE`, `d=3`)**\*\*\* | **2.67** / 4.12 / 6.34 | **218.2** / 124.8 / 167.6 | **258.0** / 138.8 / 183.4 | **9,589** / 4,820 / 2,462 | **10,018** / 5,507 / 3,347 | **10,243** / 7,133 / 5,435 |
+| **gpt-oss-20b (`Q4_K_M`)**\* | **2.17** / 10.59 / 7.63 | **172.0** / 122.3 / 150.5 | **181.9** / 132.9 / 169.7 | **5,150** / 4,354 / 2,334 | **5,376** / 5,030 / 3,783 | **7,480** / 5,743 / 5,515 |
+| **Gemma 4 12B MTP (`d=3`)** | **3.87** / 9.23 / 8.78 | **115.6** / 79.7 / 94.8 | **177.0** / 121.7 / 141.9 | **3,729** / 1,103 / 995 | **3,794** / 1,062 / 1,175 | **3,516** / 1,701 / 1,993 |
+| **Ministral 3 14B (`Q4_K_M`)** | **2.67** / 8.08 / 5.53 | **65.4** / 55.2 / 51.9 | **65.7** / 55.8 / 52.2 | **3,886** / 3,766\*\* / 2,459 | **3,889** / 2,278 / 2,086 | **3,463** / 2,293 / 2,176 |
+| **Hermes 4 14B (`Q4_K_M`)** | **2.22** / 5.38 / 6.08 | 61.2 / 54.3 / **61.7** | 62.1 / 55.1 / **62.2** | **3,303** / 2,255 / 2,100 | **3,591** / 2,109 / 2,072 | **3,133** / 2,021 / 2,075 |
+| **Qwen3.5 9B (`Q6_K`)** | **2.67** / 4.83 / 5.23 | **72.1** / 64.2 / 69.3 | **73.8** / 66.0 / 70.5 | **5,847** / 1,860 / 2,173 | **5,985** / 2,250 / 2,713 | **5,608** / 2,573 / 2,887 |
+| **Gemma 4 E4B MTP + Vision (`d=3`)** | **3.82** / 5.13 / 4.67 | **164.2** / 98.3 / 124.2 | **273.0** / 152.4 / 168.8 | **8,517** / 5,505 / 3,251 | **9,014** / 6,094 / 4,858 | **8,374** / 6,621 / 6,389 |
+| **Qwen3.5 4B (`Q8_0`)** | **2.67** / 4.57 / 3.82 | **110.5** / 80.9 / 96.3 | **110.0** / 84.1 / 98.8 | **9,687** / 4,171 / 2,777 | **9,958** / 5,374 / 4,135 | **9,225** / 6,273 / 5,419 |
+| **Mellum2.1 Instruct (`MXFP4_MOE`, `d=3`)**\*\*\* | **2.67** / 7.28 / 4.87 | **200.6** / 136.0 / 142.8 | **256.4** / 198.9 / 178.5 | **9,163** / 5,000 / 2,220 | **9,559** / 5,461 / 3,092 | **10,094** / 6,501 / 4,602 |
 
 \* `gpt-oss-20b` benchmarked with `reasoning_effort=low`.
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3.
-\*\*\* `Mellum2.1-12B-A2.5B-Instruct` compared against non-MTP `llama.cpp` ROCm & Vulkan `b12973`.
+\*\*\* Lemonade automatically runs `--jinja --metrics` and wires native `--model-draft ... --spec-type draft-mtp` on Gemma 4 MTP models.
 
 ---
 
 ## Serving, Integrity & Efficiency Across Backends
 
-Format: **Loom / ROCm / Vulkan** (where applicable), measured with `amdgpu` sysfs power/VRAM polling:
+Format: **Loom / ROCm / Vulkan** (where applicable), measured end-to-end via Lemonade Server with `amdgpu` sysfs power/VRAM polling:
 
 | Model | `N=4` Agg tok/s | Warm 8K TTFT (ms) | Power `tok/s/W` | Peak VRAM (GiB) | NIAH (2×3) | Usability (18) |
 | :--- | ---: | ---: | ---: | ---: | :---: | :---: |
-| **gpt-oss-20b** | **248.9** / 214.8 / 196.0 | 1,103 / 137 / **116** | 0.647 / 0.614 / **1.046** | 14.63 / **13.37** / 14.01 | **6/6** (`8K/38K`) | **18/18** |
-| **Gemma 4 12B MTP** | **165.6** / 84.9 / 70.9 | 2,070 / **545** / 741 | 0.487 / 0.446 / **0.671** | 14.86 / **9.96** / 10.49 | **6/6** (`8K/11K`) | **18/18** |
-| **Ministral 3 14B** | **170.0** / 111.4 / 111.3 | 2,159 / **62** / 76 | 0.217 / 0.187 / **0.326** | **12.67** / 14.43 / 15.10 | **6/6** (`8K/32K`) | 12/18 (`4/8` JT) |
-| **Hermes 4 14B** | **142.5** / 97.5 / 129.2 | 2,320 / **56** / 70 | 0.198 / 0.182 / **0.229** | **13.59** / 14.49 / 15.00 | **6/6** (`8K/27K`) | **17/18** |
-| **Qwen3.5 9B** | **205.5** / 129.9 / 126.1 | 1,259 / 376 / **323** | 0.242 / 0.256 / **0.279** | **10.30** / 10.64 / 10.94 | **6/6** (`8K/64K`) | **18/18** |
-| **Gemma 4 E4B MTP + Vision** | **347.9** / 180.0 / 153.4 | 830 / 88 / **80** | 0.925 / 0.613 / **1.311** | 7.62 / **5.95** / 6.23 | **6/6** (`8K/32K`) | **18/18** |
-| **Qwen3.5 4B** | **311.0** / 183.5 / 179.9 | 768 / **219** / 290 | 0.463 / 0.386 / **0.529** | **7.81** / 8.92 / 8.92 | **6/6** (`8K/64K`) | **17/18** |
-| **Mellum2.1 Instruct** | 241.7 / **272.5** / 220.0 | 795 / **100** / 143 | 0.728 / 0.702 / **1.462** | 10.76 / **9.65** / 9.98 | **6/6** (`8K/64K`) | **16/18** (`8/8` JT) |
+| **gpt-oss-20b** | 203.4 / **210.9** / 157.3 | 1,112 / 121 / **116** | 0.644 / 0.595 / **0.975** | 14.66 / 13.89 / **13.52** | **6/6** (`8K/38K`) | **18/18** |
+| **Gemma 4 12B MTP** | **164.1** / 97.0 / 82.4 | 2,062 / 715 / **687** | 0.490 / 0.438 / **0.515** | 15.13 / 9.98 / **9.58** | **6/6** (`8K/11K`) | **18/18** |
+| **Ministral 3 14B** | **169.7** / 110.9 / 113.4 | 2,166 / 73 / **71** | 0.215 / 0.190 / **0.339** | **12.71** / 14.59 / 14.46 | **6/6** (`8K/32K`) | 12/18 (`4/8` JT) |
+| **Hermes 4 14B** | **146.3** / 113.6 / 132.5 | 2,306 / **61** / 73 | 0.201 / 0.185 / **0.214** | **13.74** / 14.58 / 14.42 | **6/6** (`8K/27K`) | **17/18** |
+| **Qwen3.5 9B** | **203.9** / 119.7 / 133.5 | 1,250 / 375 / **327** | 0.242 / 0.255 / **0.256** | 10.56 / 10.84 / **10.44** | **6/6** (`8K/64K`) | **18/18** |
+| **Gemma 4 E4B MTP + Vision** | **345.2** / 202.0 / 154.7 | 831 / **84** / 91 | 0.943 / 0.638 / **1.217** | 7.70 / 6.11 / **5.76** | **6/6** (`8K/32K`) | **18/18** |
+| **Qwen3.5 4B** | **309.3** / 184.4 / 174.0 | 774 / **201** / 205 | 0.454 / 0.379 / **0.456** | **7.98** / 9.00 / 8.66 | **6/6** (`8K/64K`) | **17/18** |
+| **Mellum2.1 Instruct** | **295.3** / 174.3 / 166.2 | 811 / **109** / 134 | 0.714 / 0.764 / **1.382** | 10.98 / 9.98 / **9.51** | **6/6** (`8K/64K`) | **16/18** (`8/8` JT) |
 
-> **3-Way Takeaways on RX 9070 XT (`gfx1201`):**
-> - **Where Loom wins:** Cold load (`1.5–4.0s`), prompt prefill (**`2×–4×` faster**, up to `10.2K tok/s`), single-user peak decode (`MTP` **`280.5 tok/s`**), and `N=4` concurrency (**7/8 models**, up to **`347.9 tok/s`**).
-> - **Where Vulkan (`Mesa 26.3.2 RADV`) wins:** **Power efficiency (`tok/s/W`) on ALL 8 models** — hitting **`1.462 tok/s/W` (`115.5W`)** on `Mellum2.1`, **`1.311` (`101.2W`)** on `E4B`, and **`1.046` (`151.3W`)** on `gpt-oss-20b` — and beats ROCm HIP decode speed on 6 of 8 models! *(Note: disable implicit Vulkan layers like MangoHud via `VK_LOADER_LAYERS_DISABLE=~implicit~` for headless `llama-server`.)*
-> - **Where ROCm & Vulkan both beat Loom `v0.3.0`:** Full 8K KV prefix caching (`6.5×–90.5×` warm speedup vs Loom's current `1,024t` chunk cap at `1.12–1.14×`).
+> **3-Way Takeaways Through Lemonade Server `2026.51.5` (`gfx1201`):**
+> - **Where Loom wins:** Cold load on **ALL 8** (`2.17–3.87s`), prompt prefill on **ALL 8** (up to **`10,094 tok/s`**), peak single-user decode (**`273.0 tok/s`** E4B, **`256.4 tok/s`** Mellum2.1), and `N=4` concurrency (**7/8 models**, up to **`345.2 tok/s`**).
+> - **Where Vulkan (`Mesa 26.3.2 RADV`) wins:** **Power efficiency (`tok/s/W`) on ALL 8 models** — hitting **`1.382 tok/s/W` (`109.1W`)** on `Mellum2.1`, **`1.217` (`108.1W`)** on `E4B`, and **`0.975` (`165.9W`)** on `gpt-oss-20b` — beats ROCm decode on 6 of 8 models, and runs cleanly under `lemond.service` with zero extra flags!
+> - **Where ROCm & Vulkan both beat Loom `v0.3.0`:** Full 8K KV prefix caching (`6.6×–89.7×` warm speedup vs Loom's current `1,024t` chunk cap at `1.11–1.14×`).
 > - **Integrity:** **48/48 Mini-NIAH Passkey Retrieval** (`8K` to `64K-1K`) and **0/144 `<think>` leaks**.
 
 ---

@@ -8,7 +8,8 @@
 #   - Decode: Generating output tokens one step at a time.
 #   - Warmup: One short throwaway request so GPU kernels compile/load first.
 #   - temperature=0: Deterministic greedy output so runs are repeatable.
-# Note: For the expanded v2 suite (ITL, N=4, prefix, NIAH, power), use bench_v2.py.
+# Note: Legacy v1 direct-binary script (spawns loom-serve / llama-server directly).
+#       For the official Lemonade Server harness (all 3 runtimes), use bench_v2.py.
 # =============================================================================
 
 """Reusable Loom vs llama.cpp ROCm b12973 benchmark harness for RX 9070 XT (gfx1201)."""
