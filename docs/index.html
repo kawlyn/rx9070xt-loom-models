@@ -106,14 +106,6 @@
   .chk:hover { background: var(--surface); border-color: var(--border); }
   .chk input { accent-color: var(--accent); cursor: pointer; margin: 0; }
   .chk.dim { opacity: 0.45; }
-  .slot-pill {
-    display: inline-block; font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
-    padding: 1px 5px; border-radius: 4px; background: var(--loom-soft); color: var(--loom);
-    border: 1px solid rgba(0, 200, 150, 0.35); margin-right: 4px;
-  }
-  .slot-pill.arch {
-    background: var(--surface-2); color: var(--muted); border-color: var(--border);
-  }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .kpi {
@@ -230,7 +222,8 @@
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: grid; }
-  .scorecard-table td, .scorecard-table th { padding: 8px 8px; }
+  .scorecard-table { font-size: 0.76rem; }
+  .scorecard-table td, .scorecard-table th { padding: 7px 6px; }
   .niah-grid { display: inline-grid; grid-template-columns: repeat(3, 20px); gap: 3px; vertical-align: middle; }
   .niah-cell {
     width: 20px; height: 14px; border-radius: 3px; font-size: 8px; display: inline-flex;
@@ -531,7 +524,7 @@
   const MODELS = [
     // === CORE 8 ROSTER ===
     {
-      id: "gpt-oss-20b", slot: "01", core: true, role: "Flagship coder & tool agent",
+      id: "gpt-oss-20b", core: true, role: "Flagship coder & tool agent",
       name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
       family: "OpenAI", tier: "Native RDNA4", coding: true, weights: 11.62, ctx: 38912, rows: 4, pf: 1024,
       load: [1.52, 8.52], ttft: [55.7, 114.4], essay: [180.9, 98.2], code: [180.4, 123.1],
@@ -540,7 +533,7 @@
       hf: "Kawlyn/gpt-oss-20b-q4_k_m-loom"
     },
     {
-      id: "gemma4-12b-mtp", slot: "02", core: true, role: "Daily driver (text-only on v0.3.0)",
+      id: "gemma4-12b-mtp", core: true, role: "Daily driver (text-only on v0.3.0)",
       name: "Gemma 4 12B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, weights: 7.59, ctx: 12288, rows: 4, pf: 1024,
       load: [3.99, 6.97], ttft: [29.9, 139.7], essay: [122.3, 81.6], code: [178.3, 134.9],
@@ -549,7 +542,7 @@
       hf: "Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom"
     },
     {
-      id: "ministral-14b-q4", slot: "03", core: true, role: "Predictable fast non-thinking instruct",
+      id: "ministral-14b-q4", core: true, role: "Predictable fast non-thinking instruct",
       name: "Ministral 3 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
       family: "Mistral", tier: "Native RDNA4", coding: false, weights: 8.24, ctx: 32768, rows: 4, pf: 1024,
       load: [2.03, 4.67], ttft: [25.7, 46.5], essay: [66.1, 55.5], code: [66.0, 55.7],
@@ -558,7 +551,7 @@
       hf: "Kawlyn/ministral-3-14b-q4_k_m-loom"
     },
     {
-      id: "hermes-4-14b", slot: "04", core: true, role: "Low-refusal personal agent & <think>",
+      id: "hermes-4-14b", core: true, role: "Low-refusal personal agent & &lt;think&gt;",
       name: "Hermes 4 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
       family: "Hermes", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
       load: [2.55, 64.1], ttft: [35.0, 66.7], essay: [61.7, 50.7], code: [61.3, 54.4],
@@ -567,7 +560,7 @@
       hf: "Kawlyn/hermes-4-14b-q4_k_m-loom"
     },
     {
-      id: "qwen3.5-9b", slot: "05", core: true, role: "High-precision Q6_K · 64K docs",
+      id: "qwen3.5-9b", core: true, role: "High-precision Q6_K · 64K docs",
       name: "Qwen3.5 9B (Q6_K)", quant: "Q6_K", arch: "Hybrid GDN",
       family: "Qwen", tier: "Native RDNA4", coding: true, weights: 7.46, ctx: 65536, rows: 4, pf: 1024,
       load: [2.54, 5.02], ttft: [33.8, 185.4], essay: [74.2, 66.6], code: [73.7, 68.1],
@@ -576,7 +569,7 @@
       hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
     },
     {
-      id: "gemma4-e4b-mtp", slot: "06", core: true, role: "Edge vision router · +Vision · 8 GB ready",
+      id: "gemma4-e4b-mtp", core: true, role: "Edge vision router · +Vision · 8 GB ready",
       name: "Gemma 4 E4B MTP + Vision (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 6.07, ctx: 32768, rows: 4, pf: 1024,
       load: [3.66, 4.04], ttft: [16.9, 177.7], essay: [198.7, 93.7], code: [280.5, 147.7],
@@ -585,7 +578,7 @@
       hf: "Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom"
     },
     {
-      id: "qwen3.5-4b", slot: "07", core: true, role: "Pure Q8_0 precision · 8 GB 32K champ",
+      id: "qwen3.5-4b", core: true, role: "Pure Q8_0 precision · 8 GB 32K champ",
       name: "Qwen3.5 4B (Q8_0)", quant: "Q8_0", arch: "Hybrid GDN",
       family: "Qwen", tier: "Native RDNA4", coding: true, compact8g: true, weights: 4.48, ctx: 65536, rows: 4, pf: 1024,
       load: [2.02, 3.61], ttft: [16.5, 91.5], essay: [112.4, 81.8], code: [111.5, 85.2],
@@ -594,7 +587,7 @@
       hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
     },
     {
-      id: "mellum2.1-instruct", slot: "08", core: true, role: "Dedicated fast local coder (no-think, d=3)",
+      id: "mellum2.1-instruct", core: true, role: "Dedicated fast local coder (no-think, d=3)",
       name: "Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.67, 4.12], ttft: [48.9, 218.1], essay: [218.2, 124.8], code: [258.0, 138.8],
@@ -605,7 +598,7 @@
 
     // === ARCHIVED / EXTENDED HISTORY (8 previous experiments, untouched on HF) ===
     {
-      id: "mellum2.1-thinking", slot: "AR", core: false, archiveReason: "Instruct kept in Core 8 (258 vs 207 tok/s)",
+      id: "mellum2.1-thinking", core: false, archiveReason: "Instruct kept in Core 8 (258 vs 207 tok/s)",
       name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
@@ -614,7 +607,7 @@
       hf: "Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom"
     },
     {
-      id: "qwen3-14b", slot: "AR", core: false, archiveReason: "Superseded by Hermes 4 14B & Qwen3.5 9B",
+      id: "qwen3-14b", core: false, archiveReason: "Superseded by Hermes 4 14B & Qwen3.5 9B",
       name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
       family: "Qwen", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
       load: [2.05, 5.83], ttft: [47.3, 109.0], essay: [62.3, 54.0], code: [62.3, 55.3],
@@ -623,7 +616,7 @@
       hf: "Kawlyn/qwen3-14b-q4_k_m-loom"
     },
     {
-      id: "ministral-14b-q6", slot: "AR", core: false, archiveReason: "Half ctx (16K) & slower than Q4_K_M",
+      id: "ministral-14b-q6", core: false, archiveReason: "Half ctx (16K) & slower than Q4_K_M",
       name: "Ministral 3 14B (Q6_K)", quant: "Q6_K", arch: "Dense",
       family: "Mistral", tier: "Native RDNA4", coding: false, weights: 11.09, ctx: 16384, rows: 4, pf: 1024,
       load: [2.52, 5.65], ttft: [36.9, 44.0], essay: [46.7, 43.7], code: [46.9, 44.2],
@@ -632,7 +625,7 @@
       hf: "Kawlyn/ministral-3-14b-q6_k-loom"
     },
     {
-      id: "devstral-24b-q3", slot: "AR", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
+      id: "devstral-24b-q3", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
       name: "Devstral Small 2 24B (Q3_K_M)", quant: "Q3_K_M", arch: "Dense",
       family: "Mistral", tier: "Q3_K Fallback", coding: true, weights: 11.47, ctx: 14336, rows: 4, pf: 1024,
       load: [4.08, 30.94], ttft: [135.3, 56.8], essay: [32.5, 41.6], code: [32.8, 41.7],
@@ -641,7 +634,7 @@
       hf: "Kawlyn/devstral-small-2-24b-q3_k_m-loom"
     },
     {
-      id: "devstral-24b-iq4", slot: "AR", core: false, archiveReason: "Tight 10K rows=1 headroom on 16 GB",
+      id: "devstral-24b-iq4", core: false, archiveReason: "Tight 10K rows=1 headroom on 16 GB",
       name: "Devstral Small 2 24B (IQ4_XS)", quant: "IQ4_XS", arch: "Dense",
       family: "Mistral", tier: "Native RDNA4", coding: true, weights: 12.78, ctx: 10240, rows: 1, pf: 512,
       load: [2.03, 9.03], ttft: [130.8, 54.5], essay: [43.2, 39.7], code: [43.0, 39.6],
@@ -650,7 +643,7 @@
       hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
     },
     {
-      id: "qwen3-coder-reap", slot: "AR", core: false, archiveReason: "Tight 8K rows=1; eclipsed by Mellum2.1",
+      id: "qwen3-coder-reap", core: false, archiveReason: "Tight 8K rows=1; eclipsed by Mellum2.1",
       name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
       family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
       load: [2.03, 10.53], ttft: [62.8, 73.3], essay: [155.4, 86.3], code: [153.6, 97.9],
@@ -659,7 +652,7 @@
       hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
     },
     {
-      id: "qwen3.8-27b", slot: "AR", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
+      id: "qwen3.8-27b", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
       name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
       family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
       load: [2.60, 7.43], ttft: [427.1, 483.5], essay: [24.8, 35.1], code: [24.7, 35.4],
@@ -668,7 +661,7 @@
       hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
     },
     {
-      id: "gemma4-e2b-mtp", slot: "AR", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 8",
+      id: "gemma4-e2b-mtp", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 8",
       name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
       load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
@@ -1400,7 +1393,7 @@
         const tr = document.createElement("tr");
         const uCls = u.passed >= 17 ? "win" : (u.passed >= 15 ? "" : "lose");
         tr.innerHTML =
-          `<td class="left"><strong>${m.name.split(" (")[0]}</strong></td>` +
+          `<td class="left"><strong>${m.name.split(" (")[0].replace("Mellum2.1-12B-A2.5B-Instruct", "Mellum2.1 Instruct")}</strong></td>` +
           `<td><div class="niah-grid">${cells}</div> <span class="base" style="font-family:var(--mono);font-size:0.73rem">${n.passed}/${n.total} · ${Math.round(n.lengths[1]/1024)}K</span></td>` +
           `<td><span class="delta ${uCls}">${u.passed}/${u.total}</span> <span class="base" style="font-size:0.72rem">JT ${u.jt} · IF ${u.ife} · ${u.leaks} leak</span></td>` +
           `<td class="pair"><span class="tag">PPL n/a</span> <span class="base">${gm[0] != null ? `${gm[0]}% (${gm[1]})` : "—"}</span></td>`;
@@ -1465,7 +1458,7 @@
       if (state.tableCol === th.dataset.col) state.tableDir *= -1;
       else {
         state.tableCol = th.dataset.col;
-        state.tableDir = (th.dataset.col === "slot" || th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1;
+        state.tableDir = (th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1;
       }
       renderTable(getFiltered());
     });
