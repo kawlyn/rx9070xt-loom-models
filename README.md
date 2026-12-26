@@ -138,7 +138,45 @@ Because every Core 8 `.loom` bundle ships both `@rdna3` (`gfx11-generic`) and `@
 | **Hermes 4 14B** (`Q4_K_M`) | 9.00 GB | *JIT err*\* / **7.24** | — / **4.5** | — / **4.5** | — / **155.1** |
 
 \* `Hermes 4 14B` hit a `gfx1103` Loom JIT error (`AMDGPU/052` on `g_mv_q4_k_k17408_*`, not an OOM); Vulkan ran it cleanly. `ROCm1` on `gfx1103` hit missing `gfx1103` `rocBLAS` Tensile kernels in the cached `gfx1201` TheRock wheel, and Lemonade's `BackendWatchdog` automatically failed over to Vulkan.
-> **Handheld / APU Takeaway:** On an RDNA3 `gfx1103` APU pulling `~40–42 GB/s` effective bandwidth, **MoE + MTP** completely beats dense size (`gpt-oss-20b` at `16.1 tok/s` is **3.3× faster** than 14B dense), and **Loom `@rdna3`** won 7/7 over Vulkan (up to `+34%` decode and `+94%` prefill). Higher-bandwidth `gfx1103` handhelds (like **Ryzen Z1 Extreme / Legion Go** on LPDDR5X-7500) should push `Mellum2.1` and `Gemma 4 E4B` even further — especially once KV cache quantization lands.
+> **Handheld / APU Takeaway:** On an RDNA3 `gfx1103` APU pulling `~40–42 GB/s` effective bandwidth, **MoE + MTP** completely beats dense size (`gpt-oss-20b` at `16.1 tok/s` is **3.3× faster** than 14B dense), and **Loom `@rdna3`** won 7/7 over Vulkan (up to `+34%` decode and `+94%` prefill).
+
+---
+
+## Handheld Benchmark: Lenovo Legion Go (`Ryzen Z1 Extreme · gfx1103` · `12.5 GB` Dynamic GTT)
+
+By setting BIOS UMA to **`Auto` (`0.5 GB`)**, unlocking **`12.0 GB` dynamic GTT** via Linux kernel parameters (`amdgpu.gttsize=12288 ttm.pages_limit=3145728`), booting headless (`multi-user.target`, zero Gamescope overhead), and pinning `powerprofilesctl set performance`, the **16 GB Legion Go** exposes **`12.5 GB` GPU-addressable memory** (`13 GiB` free at idle!) and runs **9 of 10 Refreshed Core 10 models** cleanly through **Lemonade Server `2026.52.0`** + standalone **`loom-serve v0.3.0` (`@rdna3`)**.
+
+Raw data: [`benchmarks/legion-go-z1e/results_12g_perf.json`](benchmarks/legion-go-z1e/results_12g_perf.json) (`22/22` pass) · [`benchmarks/legion-go-z1e/results_12g_perf_kvq.json`](benchmarks/legion-go-z1e/results_12g_perf_kvq.json) (`36/36` pass).
+
+### Performance Mode (`~23–32 W` · `8K` ctx · `FP16` KV)
+
+| Model | Size | **Loom `@rdna3`** (Load · Code / 1K pp · `W`) | **Vulkan `b12973`** (Load · Code / 1K pp) | **ROCm `gfx1103`** (Load · Code / 1K pp) |
+| :--- | ---: | :--- | :--- | :--- |
+| **Ling-mini-2.0** (`Q4_K_M`, 16B-A1.4B) | 9.91 GB | **2.15 s** · 78.5 / **1,610.6** (`24.1 W`, **3.26/W**) | 4.39 s · **97.7** / 1,311.6 | 4.11 s · 93.6 / 1,422.3 |
+| **Gemma 4 E4B MTP** (`Q4_K_M`) | 5.08 GB | **3.25 s** · **61.1** / **739.0** (`24.0 W`, **2.55/W**) | 6.33 s · 56.5 / 519.1 | 4.87 s · 44.5 / 693.9 |
+| **MiniCPM5-15B-A2.5B** (`Q4_K_M`) | 8.49 GB | — | 3.93 s · **52.3** / 560.1 | **3.88 s** · 45.4 / **593.0** |
+| **gpt-oss-20b** (`Q4_K_M`) | 11.62 GB | — | 5.17 s · **38.3** / **520.9** | **5.06 s** · 33.5 / 495.8 |
+| **Mellum2.1 Instruct** (`MXFP4_MOE`) | 7.27 GB | **3.19 s** · 35.8 / **849.0** (`22.7 W`, 1.58/W) | 4.11 s · 35.0 / 553.2 | 4.15 s · **37.9** / 641.9 |
+| **Gemma 4 12B MTP** (`Q4_K_M`) | 7.59 GB | — | 5.42 s · 21.1 / 166.8 | **5.18 s** · **24.3** / **187.7** |
+| **Qwen3.5 4B** (`Q8_0`) | 4.48 GB | **2.13 s** · **21.9** / **976.0** (`32.3 W`, 0.68/W) | 3.08 s · 20.7 / 486.6 | 3.14 s · 18.3 / 594.3 |
+| **IBM Granite-4.2-8B** (`Q4_K_M`, Mamba-2) | 4.98 GB | — | **3.23 s** · **18.3** / 274.4 | 3.32 s · 16.7 / **287.1** |
+| **Qwen3-14B** (`Q4_K_M`) | 9.00 GB | — | 4.58 s · **10.8** / 149.6 | **4.32 s** · 9.7 / **167.4** |
+
+### KV Cache Quantization (`FP16 → q8_0 → q4_0` · `8K` ctx · Performance Mode)
+
+| Model | **Vulkan Code** (`tok/s`) | **Vulkan 1K pp** (`tok/s`) | **ROCm Code** (`tok/s`) | **ROCm 1K pp** (`tok/s`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ling-mini-2.0** | `97.7 → 95.4 → 97.6` | **`1,311.6 → 1,398.3 → 1,468.1`** (+12%) | `93.6 → 90.2 → 91.6` | **`1,422.3 → 1,400.5 → 1,484.7`** |
+| **Gemma 4 E4B MTP** | `56.5 → 54.8 → 54.5` | **`519.1 → 710.9 → 726.2`** (+40%) | `44.5 → 45.6 → 42.3` | **`693.9 → 731.7 → 743.3`** |
+| **MiniCPM5-15B-A2.5B** | `52.3 → 52.0 → 52.1` | `560.1 → 561.1 → 566.5` | `45.4 → 44.2 → 44.5` | `593.0 → 591.4 → 586.1` |
+| **gpt-oss-20b** | `38.3 → 38.1 → 37.8` | `520.9 → 536.6 → 518.4` | `33.5 → 32.8 → 32.6` | `495.8 → 484.3 → 489.6` |
+| **Mellum2.1 Instruct** | `35.0 → 34.2 → 34.7` | `553.2 → 562.7 → 571.8` | `37.9 → 37.4 → 36.2` | `641.9 → 665.7 → 656.5` |
+| **Gemma 4 12B MTP** | `21.1 → 21.6 → 22.4` | `166.8 → 165.4 → 168.8` | `24.3 → 23.1 → 22.8` | `187.7 → 187.4 → 188.2` |
+| **Qwen3.5 4B** | `20.7 → 20.6 → 20.6` | `486.6 → 501.7 → 509.7` | `18.3 → 18.2 → 17.8` | `594.3 → 647.6 → 553.4` |
+| **IBM Granite-4.2-8B** | `18.3 → 17.6 → 17.5` | `274.4 → 245.5 → 245.3` | `16.7 → 16.0 → 16.0` | `287.1 → 270.0 → 268.9` |
+| **Qwen3-14B** | `10.8 → 10.8 → 10.8` | `149.6 → 150.8 → 151.1` | `9.7 → 9.7 → 9.8` | `167.4 → 166.2 → 165.9` |
+
+> **Legion Go Takeaways:** Unlocking `12.5 GB` dynamic GTT via `amdgpu.gttsize=12288 ttm.pages_limit=3145728` puts **`Ling-mini-2.0` (`16B-A1.4B`)** at **`97.7 tok/s` code on Vulkan** and **`1,610.6 tok/s` 1K prefill / `3.26 tok/s/W` on Loom `@rdna3`**, while **`q8_0`/`q4_0` KV cache quant** costs **~0–3% decode** and actually *speeds up* Vulkan 1K prefill by **`+40%`** on `Gemma 4 E4B MTP` and **`+12%`** on `Ling-mini-2.0` (keep Mamba-2 `Granite-4.2-8B` on `FP16`).
 
 ---
 
