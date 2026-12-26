@@ -48,30 +48,37 @@
   }
   .btn:hover, select.btn:hover { border-color: var(--accent); color: var(--accent); }
   .intro-strip {
-    display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: stretch; margin-bottom: 18px;
+    display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: stretch;
+    min-height: 118px; margin-bottom: 16px;
   }
-  @media (max-width: 860px) { .intro-strip { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .intro-strip { grid-template-columns: 1fr; min-height: 0; } }
   .intro-box {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    align-items: start; align-content: start;
     padding: 4px 2px; color: var(--text); font-size: 13.5px;
   }
   @media (max-width: 720px) { .intro-box { grid-template-columns: 1fr; gap: 10px; } }
   .intro-col-title {
     font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
-    color: var(--accent); margin-bottom: 5px;
+    color: var(--accent); margin-bottom: 6px;
   }
-  .intro-col ul { margin: 0; padding-left: 16px; color: var(--text); font-size: 13px; line-height: 1.5; }
-  .intro-col li { margin-bottom: 3px; }
+  .intro-col ul { margin: 0; padding-left: 16px; color: var(--text); font-size: 13px; line-height: 1.65; }
+  .intro-col li { margin-bottom: 4px; }
   .surprise-box {
+    display: flex; flex-direction: column; justify-content: center;
     background: var(--card-2); border: 1px solid var(--border); border-right: 4px solid var(--accent);
     border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
   }
   .surprise-tag {
     font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
-    color: var(--accent); margin-bottom: 5px;
+    color: var(--accent); margin-bottom: 6px;
   }
-  .surprise-box p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.5; }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 18px; }
+  .surprise-box p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.55; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 10px 0; margin-bottom: 18px;
+  }
   .tab { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .tab.active { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow); }
   .panel { display: none; }
