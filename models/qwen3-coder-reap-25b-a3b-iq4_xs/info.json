@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "card": "qwen3-coder-reap-25b-a3b-iq4_xs-loom",
+  "sources": {
+    "gguf_repo": "bartowski/cerebras_Qwen3-Coder-REAP-25B-A3B-GGUF",
+    "gguf_revision": "c279f99e1b6bd4b4afd300c07d4cb0614c67452b",
+    "tokenizer_repo": "cerebras/Qwen3-Coder-REAP-25B-A3B"
+  },
+  "devices": {
+    "gfx1201-16gb": {
+      "state": "supported",
+      "quick_start": {
+        "preset": "chat-16gb",
+        "device": "amdgpu://?completion_spin_ns=4294967295",
+        "args": [
+          "--memory_bytes=15000000000",
+          "--state_slab_bytes=4mib",
+          "--weight_slab_bytes=64mib"
+        ]
+      }
+    }
+  }
+}

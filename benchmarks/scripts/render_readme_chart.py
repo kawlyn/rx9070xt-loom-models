@@ -24,6 +24,8 @@ CORE8 = [
     ("06", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
     ("07", "Qwen3.5 4B", "Q8_0 Hybrid", "qwen3.5-4b-q8_0"),
     ("08", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
+    ("09", "Qwen3-Coder-REAP-25B", "IQ4_XS MoE · 8K", "qwen3-coder-reap-25b-a3b"),
+    ("10", "Ling-mini-2.0", "Q4_K_M MoE · 1.4B act", "ling-mini-2.0"),
 ]
 
 

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "card": "ling-mini-2.0-q4_k_m-loom",
+  "id": "inclusionAI/Ling-mini-2.0",
+  "name": "Ling-mini-2.0 (Q4_K_M, Loom)",
+  "sources": {
+    "gguf_repo": "inclusionAI/Ling-mini-2.0-GGUF",
+    "gguf_revision": "eaf4868610e601298e6f00381b2f7e6946a0e432",
+    "tokenizer_repo": "inclusionAI/Ling-mini-2.0"
+  },
+  "devices": {
+    "gfx1201-16gb": {
+      "state": "supported",
+      "quick_start": {
+        "preset": "chat-16gb",
+        "device": "amdgpu://?completion_spin_ns=4294967295",
+        "args": [
+          "--memory_bytes=15000000000",
+          "--state_slab_bytes=4mib",
+          "--weight_slab_bytes=64mib"
+        ]
+      }
+    }
+  }
+}

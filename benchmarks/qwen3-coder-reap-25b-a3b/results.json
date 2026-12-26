@@ -1,0 +1,573 @@
+{
+  "model": "cerebras/Qwen3-Coder-REAP-25B-A3B",
+  "ctx": 8192,
+  "rows": 1,
+  "prefill": 512,
+  "harness": "lemonade-server 2026.51.5",
+  "loom": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "loom",
+    "lemonade_model": "Qwen3-Coder-REAP-25B-A3B-IQ4_XS-Loom",
+    "model": "cerebras/Qwen3-Coder-REAP-25B-A3B",
+    "ctx": 8192,
+    "rows": 1,
+    "prefill": 512,
+    "load_s": 1.67,
+    "metrics": {
+      "short": {
+        "pt": 20,
+        "ct": 2,
+        "ttft_ms": 65.4,
+        "content_ttft_ms": 65.4,
+        "total_s": 0.07,
+        "tok_s": 161.8,
+        "pp_tok_s": 306.0,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 27,
+        "ct": 256,
+        "ttft_ms": 66.3,
+        "content_ttft_ms": 66.3,
+        "total_s": 1.7,
+        "tok_s": 156.0,
+        "pp_tok_s": 407.5,
+        "itl_ms": {
+          "p50": 6.37,
+          "p95": 6.73,
+          "p99": 11.31,
+          "mean": 6.49,
+          "samples": 252,
+          "norm_tok_mean_ms": 6.41
+        }
+      },
+      "code": {
+        "pt": 33,
+        "ct": 256,
+        "ttft_ms": 41.0,
+        "content_ttft_ms": 41.0,
+        "total_s": 1.68,
+        "tok_s": 155.7,
+        "pp_tok_s": 804.8,
+        "itl_ms": {
+          "p50": 6.38,
+          "p95": 18.87,
+          "p99": 19.56,
+          "mean": 7.58,
+          "samples": 216,
+          "norm_tok_mean_ms": 6.42
+        }
+      },
+      "1k_pp": {
+        "pt": 1020,
+        "ct": 26,
+        "ttft_ms": 192.5,
+        "content_ttft_ms": 192.5,
+        "total_s": 0.36,
+        "tok_s": 147.1,
+        "pp_tok_s": 5298.2,
+        "itl_ms": {
+          "p50": 6.76,
+          "p95": 6.98,
+          "p99": 7.21,
+          "mean": 6.79,
+          "samples": 24,
+          "norm_tok_mean_ms": 6.52
+        }
+      },
+      "2k_dec": {
+        "pt": 2031,
+        "ct": 225,
+        "ttft_ms": 373.6,
+        "content_ttft_ms": 373.6,
+        "total_s": 2.09,
+        "tok_s": 130.5,
+        "pp_tok_s": 5436.2,
+        "itl_ms": {
+          "p50": 7.66,
+          "p95": 7.93,
+          "p99": 8.02,
+          "mean": 7.66,
+          "samples": 223,
+          "norm_tok_mean_ms": 7.63
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "# Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a fundamental memory management concept that allows operating systems to provide each process with an illusion of having a large, contiguous address space, even when physical memory is limited. This capability is essential for modern computing systems, enabling efficient memory utilization and process isolation.\n\n## How Virtual Memory Works\n\nVirtual memory operates by creating a mapping between virtual addresses used by programs and physical addresses in actual RAM. Each process operates within its own virtual address space, which is typically much larger than available physical memory. The operating system's memory management unit (MMU) translates virtual addresses to physical addresses using page tables.\n\n## Page Tables and Memory Translation\n\nPage tables are data structures that store the mapping between virtual and physical memory pages. In most modern systems, virtual addresses are divided into three components: virtual page number (VPN), page offset, and page table entry (PTE). The VPN serves as an index into the page table, which contains the physical page number (PPN) and additional control bits.\n\nWhen a process accesses memory, the MMU uses the VPN to look up the corresponding PTE in the page table. If the page is present in physical memory, the PTE provides the physical address. If not, a page fault",
+      "code": "```python\nfrom typing import Optional, TypeVar, Generic\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass ListNode(Generic[K, V]):\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: K, value: V) -> None:\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional['ListNode[K, V]'] = None\n        self.next: Optional['ListNode[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    An LRU (Least Recently Used) cache implementation using a doubly linked list\n    and hash map for O(1) operations.\n    \n    Time Complexity: O(1) for get and put operations\n    Space Complexity: O(capacity)\n    \"\"\"\n    \n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n            \n        Raises:\n            ValueError: If capacity is not positive\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n        self.capacity:",
+      "1k_pp": "A bridge is a structure that connects two separate things, like a physical link between two points or a logical connection between ideas.",
+      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage network traffic and prevent congestion collapse. It works by dynamically adjusting the amount of data sent over a network based on feedback from the receiving end and the network conditions. The primary algorithm used is the **Additive Increase Multiplicative Decrease (AIMD)** approach, where the sender gradually increases the transmission rate until congestion is detected, then sharply reduces it. When packets are acknowledged successfully, the congestion window (cwnd) increases slowly (additive increase), but when packet loss or timeouts occur, the cwnd is reduced significantly (multiplicative decrease). This process is governed by the **slow start** phase, where the cwnd doubles each round trip time until it reaches a threshold, followed by **congestion avoidance**, where the cwnd increases linearly. Additional mechanisms like **fast retransmit** and **fast recovery** help quickly detect and respond to packet loss without waiting for timeouts. These strategies collectively ensure that TCP adapts to network capacity, avoids overwhelming routers and links, and maintains efficient data transfer across varying network conditions."
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 6.8,
+        "p95_ms": 18.87,
+        "p99_ms": 19.56,
+        "norm_tok_mean_ms": 6.82
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 35.0,
+        "decode_avg_w": 266.6,
+        "decode_peak_w": 357.0,
+        "prefill_avg_w": 285.2,
+        "tok_per_watt": 0.553,
+        "j_per_tok": 1.809,
+        "peak_vram_gib": 14.96,
+        "total_vram_gib": 15.92
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7310,
+            "pass": true,
+            "total_ms": 1795.5,
+            "expected": "165258",
+            "reply": "165258"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7341,
+            "pass": true,
+            "total_ms": 1807.8,
+            "expected": "336504",
+            "reply": "336504"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7320,
+            "pass": true,
+            "total_ms": 1777.2,
+            "expected": "790013",
+            "reply": "790013"
+          }
+        ]
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "loom-serve omits HTTP logprobs (device-side sampling; logits readback requires libloom_text_embed)",
+        "greedy_match_pct": 91.0,
+        "greedy_exact": "6/8"
+      },
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"database\",\n  \"confidence\": 0.95\n}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\\":\\\"celsius\\\"}\", \"name\": \"get_weather\"}, \"id\": \"call_22_0\", \""
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max_results\\\":5,\\\"pattern\\\":\\\"*.conf\\\"}\", \"name\": \"search_files\"}"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"title\\\":\\\"GPU hang on wake\\\"}\", \"name\": \"create_ticket\"}, \"id\": \"c"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=23"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage enables developers to compile code, load applications, and access f"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE MAKES EVERYTHING BETTER."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the sky poured down heavy drops all day long."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are essential for protecting critical data from loss due to har"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, JavaScript, C++, Ruby"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 103.1,
+          "per_user_tok_s": 132.9,
+          "ttft_p50_ms": 351.6,
+          "ttft_p95_ms": 351.6,
+          "wall_s": 1.55,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        }
+      }
+    }
+  },
+  "llamacpp": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "llama",
+    "lemonade_model": "REAP-Qwen3-Coder-25B-A3B-GGUF",
+    "model": "cerebras/Qwen3-Coder-REAP-25B-A3B",
+    "ctx": 8192,
+    "rows": 1,
+    "prefill": 512,
+    "load_s": 10.74,
+    "metrics": {
+      "short": {
+        "pt": 20,
+        "ct": 2,
+        "ttft_ms": 86.3,
+        "content_ttft_ms": 86.3,
+        "total_s": 0.11,
+        "tok_s": 46.9,
+        "pp_tok_s": 231.6,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 27,
+        "ct": 256,
+        "ttft_ms": 53.8,
+        "content_ttft_ms": 53.8,
+        "total_s": 2.94,
+        "tok_s": 88.2,
+        "pp_tok_s": 501.7,
+        "itl_ms": {
+          "p50": 10.26,
+          "p95": 17.07,
+          "p99": 17.37,
+          "mean": 11.33,
+          "samples": 255,
+          "norm_tok_mean_ms": 11.33
+        }
+      },
+      "code": {
+        "pt": 33,
+        "ct": 256,
+        "ttft_ms": 64.5,
+        "content_ttft_ms": 64.5,
+        "total_s": 2.66,
+        "tok_s": 98.4,
+        "pp_tok_s": 511.9,
+        "itl_ms": {
+          "p50": 10.07,
+          "p95": 10.42,
+          "p99": 12.28,
+          "mean": 10.16,
+          "samples": 255,
+          "norm_tok_mean_ms": 10.16
+        }
+      },
+      "1k_pp": {
+        "pt": 1020,
+        "ct": 26,
+        "ttft_ms": 212.9,
+        "content_ttft_ms": 212.9,
+        "total_s": 0.48,
+        "tok_s": 94.4,
+        "pp_tok_s": 4790.2,
+        "itl_ms": {
+          "p50": 10.24,
+          "p95": 13.19,
+          "p99": 13.61,
+          "mean": 10.58,
+          "samples": 24,
+          "norm_tok_mean_ms": 10.16
+        }
+      },
+      "2k_dec": {
+        "pt": 2031,
+        "ct": 210,
+        "ttft_ms": 443.6,
+        "content_ttft_ms": 443.6,
+        "total_s": 2.64,
+        "tok_s": 95.2,
+        "pp_tok_s": 4578.0,
+        "itl_ms": {
+          "p50": 10.44,
+          "p95": 10.68,
+          "p99": 11.69,
+          "mean": 10.5,
+          "samples": 208,
+          "norm_tok_mean_ms": 10.45
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "# Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a fundamental memory management concept that allows operating systems to provide each process with its own isolated address space, creating the illusion of having more memory available than physically installed. This capability is essential for modern computing systems, enabling efficient memory utilization and process isolation.\n\n## How Virtual Memory Works\n\nVirtual memory operates by mapping virtual addresses used by programs to physical addresses in actual system memory. The operating system's memory management unit (MMU) handles this translation transparently, allowing programs to reference memory using virtual addresses without knowing the physical location. This abstraction enables multiple processes to run simultaneously while maintaining memory isolation between them.\n\nThe key advantage of virtual memory is that it allows processes to use more memory than physically available by swapping less-used pages to disk storage. This creates a larger virtual address space that can be much larger than physical RAM, while the OS manages which pages remain in memory based on usage patterns.\n\n## Page Tables and Memory Translation\n\nPage tables are data structures that store the mapping between virtual and physical addresses. In most modern systems, virtual addresses are divided into two parts: a virtual page number (VPN) and an offset within that page. The page table uses the VPN as an index to locate the corresponding physical page frame number",
+      "code": "```python\nfrom typing import Optional, TypeVar, Generic, Dict, Any\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass ListNode(Generic[K, V]):\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: K, value: V) -> None:\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional['ListNode[K, V]'] = None\n        self.next: Optional['ListNode[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    An LRU (Least Recently Used) cache implementation using a doubly linked list\n    and hash map for O(1) operations.\n    \n    Time Complexity: O(1) for get and put operations\n    Space Complexity: O(capacity)\n    \"\"\"\n    \n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n            \n        Raises:\n            ValueError: If capacity is not positive\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n",
+      "1k_pp": "A bridge is a structure that connects two separate things, like a physical link between two places or a logical connection between ideas.",
+      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage network traffic and prevent congestion collapse. It works by dynamically adjusting the amount of data sent over a network based on feedback from the receiving end and the network conditions. The primary algorithm used is the **Additive Increase Multiplicative Decrease (AIMD)** approach, where the sender gradually increases the transmission rate until congestion is detected, then sharply reduces it. When packets are acknowledged successfully, the sender increases the congestion window (cwnd) by one segment per acknowledgment, allowing more data to be sent. However, when packet loss occurs\u2014typically signaled by duplicate acknowledgments or timeouts\u2014the cwnd is halved, and the slow start phase begins again. This process ensures that the network isn't overwhelmed by too much data at once, maintaining stable and efficient communication between hosts. Additionally, modern TCP implementations use techniques like **Selective Acknowledgment (SACK)** and **Congestion Avoidance** to further refine this behavior, improving performance and reducing unnecessary retransmissions."
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 10.26,
+        "p95_ms": 17.07,
+        "p99_ms": 17.37,
+        "norm_tok_mean_ms": 10.65
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 46.0,
+        "decode_avg_w": 190.2,
+        "decode_peak_w": 321.0,
+        "prefill_avg_w": 231.2,
+        "tok_per_watt": 0.494,
+        "j_per_tok": 2.025,
+        "peak_vram_gib": 15.28,
+        "total_vram_gib": 15.92
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "llama-server did not return echo token_logprobs"
+      }
+    }
+  },
+  "llamacpp_vulkan": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "vulkan",
+    "lemonade_model": "REAP-Qwen3-Coder-25B-A3B-GGUF",
+    "model": "cerebras/Qwen3-Coder-REAP-25B-A3B",
+    "ctx": 8192,
+    "rows": 1,
+    "prefill": 512,
+    "load_s": 8.58,
+    "metrics": {
+      "short": {
+        "pt": 20,
+        "ct": 2,
+        "ttft_ms": 60.0,
+        "content_ttft_ms": 60.0,
+        "total_s": 0.07,
+        "tok_s": 67.1,
+        "pp_tok_s": 333.5,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 27,
+        "ct": 256,
+        "ttft_ms": 62.7,
+        "content_ttft_ms": 62.7,
+        "total_s": 1.74,
+        "tok_s": 151.9,
+        "pp_tok_s": 430.6,
+        "itl_ms": {
+          "p50": 6.68,
+          "p95": 7.13,
+          "p99": 7.48,
+          "mean": 6.58,
+          "samples": 255,
+          "norm_tok_mean_ms": 6.58
+        }
+      },
+      "code": {
+        "pt": 33,
+        "ct": 256,
+        "ttft_ms": 70.8,
+        "content_ttft_ms": 70.8,
+        "total_s": 1.51,
+        "tok_s": 177.1,
+        "pp_tok_s": 466.4,
+        "itl_ms": {
+          "p50": 5.58,
+          "p95": 5.9,
+          "p99": 6.06,
+          "mean": 5.65,
+          "samples": 255,
+          "norm_tok_mean_ms": 5.65
+        }
+      },
+      "1k_pp": {
+        "pt": 1020,
+        "ct": 26,
+        "ttft_ms": 454.7,
+        "content_ttft_ms": 454.7,
+        "total_s": 0.64,
+        "tok_s": 136.1,
+        "pp_tok_s": 2243.1,
+        "itl_ms": {
+          "p50": 6.95,
+          "p95": 10.98,
+          "p99": 11.84,
+          "mean": 7.35,
+          "samples": 24,
+          "norm_tok_mean_ms": 7.06
+        }
+      },
+      "2k_dec": {
+        "pt": 2031,
+        "ct": 224,
+        "ttft_ms": 752.5,
+        "content_ttft_ms": 752.5,
+        "total_s": 2.25,
+        "tok_s": 148.7,
+        "pp_tok_s": 2698.9,
+        "itl_ms": {
+          "p50": 6.58,
+          "p95": 7.77,
+          "p99": 7.95,
+          "mean": 6.72,
+          "samples": 222,
+          "norm_tok_mean_ms": 6.69
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "# Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a fundamental memory management concept that allows operating systems to provide each process with its own isolated address space, creating the illusion of having more memory available than physically installed. This capability is essential for modern computing systems, enabling efficient memory utilization and process isolation.\n\n## How Virtual Memory Works\n\nVirtual memory operates by mapping virtual addresses used by programs to physical addresses in RAM through a process called address translation. Each process operates within its own virtual address space, which is typically much larger than the available physical memory. The operating system's memory management unit (MMU) handles the translation between virtual and physical addresses transparently.\n\nWhen a program accesses a memory location, it uses a virtual address. The MMU translates this virtual address into a physical address using a page table structure. If the requested page is not currently in physical memory, a page fault occurs, prompting the OS to load the required page from disk storage.\n\n## Page Tables and Memory Management\n\nPage tables are data structures that store the mapping between virtual and physical page addresses. In modern systems, these tables are typically organized in a hierarchical structure to improve efficiency. A standard two-level page table consists of a page directory and page tables, where the page directory contains pointers to page",
+      "code": "```python\nfrom typing import Optional, TypeVar, Generic, Dict, Any\n\nK = TypeVar('K')\nV = TypeVar('V')\n\nclass ListNode(Generic[K, V]):\n    \"\"\"Doubly linked list node for LRU cache.\"\"\"\n    \n    def __init__(self, key: K, value: V) -> None:\n        self.key: K = key\n        self.value: V = value\n        self.prev: Optional['ListNode[K, V]'] = None\n        self.next: Optional['ListNode[K, V]'] = None\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    An LRU (Least Recently Used) cache implementation using a doubly linked list\n    and hash map for O(1) operations.\n    \n    Time Complexity: O(1) for get and put operations\n    Space Complexity: O(capacity)\n    \"\"\"\n    \n    def __init__(self, capacity: int) -> None:\n        \"\"\"\n        Initialize the LRU cache with given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold\n            \n        Raises:\n            ValueError: If capacity is not positive\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        \n",
+      "1k_pp": "A bridge is a structure that connects two separate things, like a physical link between two places or a logical connection between ideas.",
+      "2k_dec": "TCP congestion control is a mechanism used by the Transmission Control Protocol (TCP) to manage network traffic and prevent congestion collapse. It works by dynamically adjusting the amount of data sent over a network based on feedback from the receiving end and the network conditions. The primary algorithm used is the **Additive Increase Multiplicative Decrease (AIMD)** approach, where the sender gradually increases the transmission rate until congestion is detected, then sharply reduces it. When packets are acknowledged successfully, the congestion window (cwnd) increases slowly (additive increase), but when packet loss or timeouts occur, the cwnd is reduced significantly (multiplicative decrease). This process is governed by the **slow start** phase, where the cwnd doubles each round trip time until it reaches a threshold, followed by **congestion avoidance**, where the cwnd increases linearly. Additional mechanisms like **fast retransmit** and **fast recovery** help quickly respond to packet loss without waiting for timeouts. These techniques collectively ensure that TCP adapts to network capacity, avoids overwhelming routers and links, and maintains efficient and fair data transmission across the internet."
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 6.28,
+        "p95_ms": 7.77,
+        "p99_ms": 7.95,
+        "norm_tok_mean_ms": 6.31
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 45.0,
+        "decode_avg_w": 143.3,
+        "decode_peak_w": 221.0,
+        "prefill_avg_w": 120.1,
+        "tok_per_watt": 1.111,
+        "j_per_tok": 0.9,
+        "peak_vram_gib": 14.9,
+        "total_vram_gib": 15.92
+      }
+    }
+  }
+}

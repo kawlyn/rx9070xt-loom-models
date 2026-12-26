@@ -456,8 +456,9 @@ def main():
     finally:
         lemonade_unload(args.port)
 
-    # 2b. Concurrency on llama.cpp (ROCm or Vulkan) reloads through Lemonade with -np 4.
-    if "concurrency" in want and args.backend in ("llama", "vulkan"):
+    # 2b. Concurrency on llama.cpp (ROCm or Vulkan) reloads through Lemonade with -np 4
+    #     (only when rows > 1; tight rows=1 models like 13.4 GB REAP skip multi-slot reload).
+    if "concurrency" in want and args.backend in ("llama", "vulkan") and args.rows > 1:
         conc_ctx = max(12288, min(args.ctx, 16384))
         lemonade_load(args, np_slots=4, override_ctx=conc_ctx)
         try:

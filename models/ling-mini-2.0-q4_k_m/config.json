@@ -1,0 +1,8 @@
+{
+  "library": "hrx-loom",
+  "format": "loom-package",
+  "sdk": {
+    "hrx_loom": "0.3.0",
+    "source": "pypi"
+  }
+}

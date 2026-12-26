@@ -109,6 +109,26 @@ CORE8 = [
         "thinking": "omit", "reasoning_effort": None,
         "bench_dir": "mellum2.1-12b-a2.5b-instruct",
     },
+    {
+        "key": "qwen3-coder-reap-25b-a3b",
+        "label": "Qwen3-Coder-REAP-25B-A3B (`IQ4_XS`)",
+        "model_id": "cerebras/Qwen3-Coder-REAP-25B-A3B",
+        "loom_model": "Qwen3-Coder-REAP-25B-A3B-IQ4_XS-Loom",
+        "gguf_model": "REAP-Qwen3-Coder-25B-A3B-GGUF",
+        "ctx": 8192, "rows": 1, "pf": 512, "depth": None,
+        "thinking": "omit", "reasoning_effort": None,
+        "bench_dir": "qwen3-coder-reap-25b-a3b",
+    },
+    {
+        "key": "ling-mini-2.0",
+        "label": "Ling-mini-2.0 (`Q4_K_M`, 16B-A1.4B)",
+        "model_id": "inclusionAI/Ling-mini-2.0",
+        "loom_model": "Ling-mini-2.0-Q4_K_M-Loom",
+        "gguf_model": "Ling-mini-2.0-Q4_K_M-GGUF",
+        "ctx": 32768, "rows": 4, "pf": 512, "depth": None,
+        "thinking": "omit", "reasoning_effort": None,
+        "bench_dir": "ling-mini-2.0",
+    },
 ]
 
 # Map CLI backend names to the top-level JSON keys stored in results.json.

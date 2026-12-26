@@ -1,0 +1,9 @@
+{
+  "library": "hrx-loom",
+  "format": "loom-package",
+  "sdk": {
+    "hrx_loom": "0.3.0",
+    "source": "pypi"
+  },
+  "note": "Local RX 9070 XT Loom port for cerebras/Qwen3-Coder-REAP-25B-A3B (IQ4_XS, E=103)."
+}

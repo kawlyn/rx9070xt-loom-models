@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "scope": "assets",
+  "files": [
+    {
+      "origin": "@checkpoint/cerebras_Qwen3-Coder-REAP-25B-A3B-IQ4_XS.gguf",
+      "size": 13440072288,
+      "sha256": "835a551fb77ffcd3a0518e107b647a4514db0d8f45c32c29ae18ba10c439eec8"
+    },
+    {
+      "origin": "tokenizer.json",
+      "size": 5969576,
+      "sha256": "a15cda23be411de16c671b7e1c50a9c0ba1516a69f348d159e4c6ee6f3c02a26"
+    }
+  ],
+  "origins": {
+    "checkpoint": {
+      "requested": {
+        "kind": "hf",
+        "repository": "bartowski/cerebras_Qwen3-Coder-REAP-25B-A3B-GGUF",
+        "revision": "c279f99e1b6bd4b4afd300c07d4cb0614c67452b"
+      },
+      "resolved": {
+        "revision": "c279f99e1b6bd4b4afd300c07d4cb0614c67452b"
+      }
+    }
+  }
+}

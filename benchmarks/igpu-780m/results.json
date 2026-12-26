@@ -545,6 +545,95 @@
           }
         }
       }
+    },
+    {
+      "key": "ling-mini-2.0",
+      "label": "Ling-mini-2.0 (Q4_K_M, 16B-A1.4B)",
+      "gb": 9.91,
+      "loom": {
+        "status": "ok",
+        "load_s": 2.8,
+        "metrics": {
+          "essay": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 1214.7,
+            "tok_s": 41.8,
+            "pp_tok_s": 30.5
+          },
+          "code": {
+            "pt": 43,
+            "ct": 256,
+            "ttft_ms": 192.8,
+            "tok_s": 42.6,
+            "pp_tok_s": 223.0
+          },
+          "1k_pp": {
+            "pt": 1031,
+            "ct": 31,
+            "ttft_ms": 1023.3,
+            "tok_s": 41.0,
+            "pp_tok_s": 1007.6
+          }
+        }
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 6.78,
+        "metrics": {
+          "essay": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 122.7,
+            "content_ttft_ms": 122.7,
+            "total_s": 5.91,
+            "tok_s": 44.1,
+            "pp_tok_s": 301.5,
+            "itl_ms": {
+              "p50": 22.31,
+              "p95": 25.1,
+              "p99": 25.49,
+              "mean": 22.68,
+              "samples": 255,
+              "norm_tok_mean_ms": 22.68
+            }
+          },
+          "code": {
+            "pt": 43,
+            "ct": 256,
+            "ttft_ms": 134.9,
+            "content_ttft_ms": 134.9,
+            "total_s": 5.89,
+            "tok_s": 44.3,
+            "pp_tok_s": 318.7,
+            "itl_ms": {
+              "p50": 22.36,
+              "p95": 24.18,
+              "p99": 27.14,
+              "mean": 22.73,
+              "samples": 253,
+              "norm_tok_mean_ms": 22.55
+            }
+          },
+          "1k_pp": {
+            "pt": 1031,
+            "ct": 30,
+            "ttft_ms": 1036.0,
+            "content_ttft_ms": 1036.0,
+            "total_s": 1.74,
+            "tok_s": 41.4,
+            "pp_tok_s": 995.2,
+            "itl_ms": {
+              "p50": 23.96,
+              "p95": 26.39,
+              "p99": 26.63,
+              "mean": 24.09,
+              "samples": 28,
+              "norm_tok_mean_ms": 23.26
+            }
+          }
+        }
+      }
     }
   ]
 }

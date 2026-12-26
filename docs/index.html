@@ -411,7 +411,7 @@
     <div class="title-block">
       <h1><span class="badge-amd">RX 9070 XT · 16 GB</span> Lemonade Multi-Backend Benchmark Explorer</h1>
       <p class="subtitle">
-        Measured end-to-end through <strong>Lemonade Server 2026.51.5</strong> (<code>http://127.0.0.1:13305</code>) on off-the-shelf AMD gaming hardware — comparing <strong>Loom v0.3.0</strong>, <strong>llama.cpp ROCm</strong>, and <strong>llama.cpp Vulkan b12973</strong> (Mesa RADV), with 8 earlier experiments in the drawer below.
+        Measured end-to-end through <strong>Lemonade Server 2026.51.5</strong> (<code>http://127.0.0.1:13305</code>) on off-the-shelf AMD gaming hardware — comparing <strong>Loom v0.3.0</strong>, <strong>llama.cpp ROCm</strong>, and <strong>llama.cpp Vulkan b12973</strong> (Mesa RADV), with 7 earlier experiments in the drawer below.
         CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
       </p>
     </div>
@@ -425,13 +425,13 @@
   <section class="card slicers">
     <div class="presets-row">
       <span class="label">Presets</span>
-      <button class="btn active" data-preset="core" data-tip="Show only the 8 main models maintained for RX 9070 XT.">Core 8 Roster</button>
-      <button class="btn" data-preset="all" data-tip="Show all 8 Core models plus all 8 older archived experiments.">All 16 (incl. Archive)</button>
+      <button class="btn active" data-preset="core" data-tip="Show only the 8 main models maintained for RX 9070 XT.">Core 10 Roster</button>
+      <button class="btn" data-preset="all" data-tip="Show all 8 Core models plus all 8 older archived experiments.">All 17 (incl. Archive)</button>
       <button class="btn" data-preset="compact8g" data-tip="Filter to small models with verified 8 GB GPU presets (RX 9060).">Compact / 8 GB Ready</button>
       <button class="btn" data-preset="coding" data-tip="Focus on the best models for writing and editing code.">Coding Models</button>
       <button class="btn" data-preset="mellum" data-tip="Compare Mellum2.1 Instruct (fast) against archived Thinking side by side.">Mellum Instruct vs Thinking</button>
       <button class="btn" data-preset="highctx" data-tip="Show only models that fit 32,768+ tokens inside 16 GB VRAM.">High-Context ≥ 32K</button>
-      <button class="btn" id="resetBtn" style="margin-left:auto" data-tip="Clear all filters and sliders back to the default Core 8 view.">Reset to Core 8</button>
+      <button class="btn" id="resetBtn" style="margin-left:auto" data-tip="Clear all filters and sliders back to the default Core 10 view.">Reset to Core 10</button>
     </div>
 
     <div class="slicer-grid">
@@ -464,7 +464,7 @@
 
     <div class="slicer-group">
       <div class="slicer-title">
-        <span id="checksTitle">Active Roster Checkboxes (Core 8)</span>
+        <span id="checksTitle">Active Roster Checkboxes (Core 10)</span>
         <span style="font-weight:400;text-transform:none">
           <button class="copy-btn" id="selAllModels" type="button" data-tip="Check every model currently listed below.">All visible</button>
           <button class="copy-btn" id="selNoneModels" type="button" data-tip="Uncheck all models so you can pick just a few to compare.">None</button>
@@ -650,7 +650,7 @@
   <!-- Collapsible Archive Drawer: hides 8 older experiments until the user opens it -->
   <details class="card archive-drawer" id="archiveDrawer">
     <summary>
-      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (8 previous experiments)</span>
+      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (7 previous experiments)</span>
       <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">Untouched on Hugging Face · Click to expand</span>
     </summary>
     <div class="archive-body">
@@ -780,10 +780,28 @@
       pp8k: [10093.6, 6500.8], dec8k: [178.6, 154.3],
       hf: "Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom"
     },
-
-    // === ARCHIVED / EXTENDED HISTORY (8 previous experiments, untouched on HF) ===
     {
-      id: "mellum2.1-thinking", core: false, archiveReason: "Instruct kept in Core 8 (258 vs 207 tok/s)",
+      id: "qwen3-coder-reap", core: true, role: "25B coding MoE · 18/18 usability · 19 tok/s iGPU",
+      name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
+      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
+      load: [1.67, 10.74], ttft: [65.4, 86.3], essay: [156.0, 88.2], code: [155.7, 98.4],
+      pp1k: [5298.2, 4790.2], dec2k: [130.5, 95.2], pp2k: [5436.2, 4578.0],
+      pp8k: [null, null], dec8k: [null, null],
+      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
+    },
+    {
+      id: "ling-mini-2.0", core: true, role: "#1 speed, prefill, N=4 & 780M iGPU (1.4B active)",
+      name: "Ling-mini-2.0 (Q4_K_M · 16B-A1.4B)", quant: "Q4_K_M", arch: "MoE",
+      family: "Ant Group", tier: "Native RDNA4", coding: true, compact8g: true, weights: 9.91, ctx: 32768, rows: 4, pf: 512,
+      load: [1.77, 6.93], ttft: [19.4, 25.9], essay: [291.8, 175.8], code: [286.4, 226.2],
+      pp1k: [13543.9, 10130.2], dec2k: [249.6, 222.7], pp2k: [17292.7, 10309.7],
+      pp8k: [16417.3, 11298.6], dec8k: [223.5, 198.8],
+      hf: "Kawlyn/ling-mini-2.0-q4_k_m-loom"
+    },
+
+    // === ARCHIVED / EXTENDED HISTORY (7 previous experiments, untouched on HF) ===
+    {
+      id: "mellum2.1-thinking", core: false, archiveReason: "Instruct kept in Core 10 (258 vs 207 tok/s)",
       name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
       family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
       load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
@@ -828,15 +846,6 @@
       hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
     },
     {
-      id: "qwen3-coder-reap", core: false, archiveReason: "Tight 8K rows=1; eclipsed by Mellum2.1",
-      name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
-      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
-      load: [2.03, 10.53], ttft: [62.8, 73.3], essay: [155.4, 86.3], code: [153.6, 97.9],
-      pp1k: [5419.1, 4957.7], dec2k: [130.1, 93.4], pp2k: [5531.6, 4706.8],
-      pp8k: [null, null], dec8k: [null, null],
-      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
-    },
-    {
       id: "qwen3.8-27b", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
       name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
       family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
@@ -846,7 +855,7 @@
       hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
     },
     {
-      id: "gemma4-e2b-mtp", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 8",
+      id: "gemma4-e2b-mtp", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 10",
       name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
       family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
       load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
@@ -859,11 +868,11 @@
 
 
   // 3rd backend data: llama.cpp Vulkan b12973 on Mesa 26.3.2 RADV GFX1201 (via Lemonade Server 2026.51.5).
-  const VULKAN_DATA = {"gpt-oss-20b":{"load":7.63,"ttft":250.1,"essay":150.5,"code":169.7,"pp1k":2333.9,"dec2k":163.9,"pp2k":3783.2,"pp8k":5515.4,"dec8k":162.7,"itl":[6.27,7.12,7.42,6.19],"conc":{"1":[100.4,161.6,1.0],"2":[141.6,90.8,0.71],"4":[157.3,66.6,0.39]},"prefix":[1858.6,115.6,16.08,7840],"power":[0.975,1.026,165.9,341.0,13.52]},"gemma4-12b-mtp":{"load":8.78,"ttft":98.3,"essay":94.8,"code":141.9,"pp1k":994.5,"dec2k":84.0,"pp2k":1175.2,"pp8k":1992.8,"dec8k":98.2,"itl":[0.06,35.89,38.03,9.92],"conc":{"1":[44.9,82.4,1.0],"2":[80.9,58.4,0.9],"4":[82.4,32.8,0.46]},"prefix":[4502.6,687.0,6.55,8174],"power":[0.515,1.94,203.2,360.0,9.58]},"ministral-14b-q4":{"load":5.53,"ttft":59.0,"essay":51.9,"code":52.2,"pp1k":2458.7,"dec2k":52.4,"pp2k":2085.5,"pp8k":2176.1,"dec8k":48.2,"itl":[19.35,22.41,22.9,19.56],"conc":{"1":[41.6,53.6,1.0],"2":[75.8,48.8,0.91],"4":[113.4,40.7,0.68]},"prefix":[5221.4,70.5,74.06,8776],"power":[0.339,2.947,150.8,365.0,14.46]},"hermes-4-14b":{"load":6.08,"ttft":70.1,"essay":61.7,"code":62.2,"pp1k":2100.0,"dec2k":59.5,"pp2k":2072.3,"pp8k":2075.1,"dec8k":54.1,"itl":[16.83,18.78,18.91,16.87],"conc":{"1":[42.7,58.9,1.0],"2":[70.9,55.0,0.83],"4":[132.5,47.1,0.78]},"prefix":[4697.0,72.9,64.43,8053],"power":[0.214,4.672,277.4,358.0,14.42]},"qwen3.5-9b":{"load":5.23,"ttft":165.1,"essay":69.3,"code":70.5,"pp1k":2173.3,"dec2k":69.1,"pp2k":2713.2,"pp8k":2887.4,"dec8k":67.3,"itl":[14.3,15.81,16.64,14.47],"conc":{"1":[49.1,69.1,1.0],"2":[96.1,56.3,0.98],"4":[133.5,50.6,0.68]},"prefix":[3031.2,327.2,9.26,7669],"power":[0.256,3.906,269.7,371.0,10.44]},"gemma4-e4b-mtp":{"load":4.67,"ttft":49.7,"essay":124.2,"code":168.8,"pp1k":3250.9,"dec2k":100.8,"pp2k":4857.8,"pp8k":6389.3,"dec8k":132.3,"itl":[4.25,18.45,20.8,7.86],"conc":{"1":[84.5,107.4,1.0],"2":[111.6,72.8,0.66],"4":[154.7,46.7,0.46]},"prefix":[1342.9,90.9,14.77,8174],"power":[1.217,0.822,108.1,193.0,5.76]},"qwen3.5-4b":{"load":3.82,"ttft":106.3,"essay":96.3,"code":98.8,"pp1k":2777.2,"dec2k":96.6,"pp2k":4135.2,"pp8k":5419.1,"dec8k":94.0,"itl":[10.29,11.05,11.24,10.37],"conc":{"1":[68.6,93.4,1.0],"2":[109.0,76.3,0.79],"4":[174.0,62.9,0.63]},"prefix":[1614.0,205.3,7.86,7669],"power":[0.456,2.192,211.4,327.0,8.66]},"mellum2.1-instruct":{"load":4.87,"ttft":60.6,"essay":142.8,"code":178.5,"pp1k":2220.2,"dec2k":123.6,"pp2k":3091.8,"pp8k":4602.2,"dec8k":158.3,"itl":[0.06,19.14,20.54,6.75],"conc":{"1":[80.9,116.0,1.0],"2":[132.5,84.9,0.82],"4":[166.2,54.5,0.51]},"prefix":[1890.5,134.0,14.11,8256],"power":[1.382,0.723,109.1,214.0,9.51]}};
+  const VULKAN_DATA = {"gpt-oss-20b":{"load":7.63,"ttft":250.1,"essay":150.5,"code":169.7,"pp1k":2333.9,"dec2k":163.9,"pp2k":3783.2,"pp8k":5515.4,"dec8k":162.7,"itl":[6.27,7.12,7.42,6.19],"conc":{"1":[100.4,161.6,1.0],"2":[141.6,90.8,0.71],"4":[157.3,66.6,0.39]},"prefix":[1858.6,115.6,16.08,7840],"power":[0.975,1.026,165.9,341.0,13.52]},"gemma4-12b-mtp":{"load":8.78,"ttft":98.3,"essay":94.8,"code":141.9,"pp1k":994.5,"dec2k":84.0,"pp2k":1175.2,"pp8k":1992.8,"dec8k":98.2,"itl":[0.06,35.89,38.03,9.92],"conc":{"1":[44.9,82.4,1.0],"2":[80.9,58.4,0.9],"4":[82.4,32.8,0.46]},"prefix":[4502.6,687.0,6.55,8174],"power":[0.515,1.94,203.2,360.0,9.58]},"ministral-14b-q4":{"load":5.53,"ttft":59.0,"essay":51.9,"code":52.2,"pp1k":2458.7,"dec2k":52.4,"pp2k":2085.5,"pp8k":2176.1,"dec8k":48.2,"itl":[19.35,22.41,22.9,19.56],"conc":{"1":[41.6,53.6,1.0],"2":[75.8,48.8,0.91],"4":[113.4,40.7,0.68]},"prefix":[5221.4,70.5,74.06,8776],"power":[0.339,2.947,150.8,365.0,14.46]},"hermes-4-14b":{"load":6.08,"ttft":70.1,"essay":61.7,"code":62.2,"pp1k":2100.0,"dec2k":59.5,"pp2k":2072.3,"pp8k":2075.1,"dec8k":54.1,"itl":[16.83,18.78,18.91,16.87],"conc":{"1":[42.7,58.9,1.0],"2":[70.9,55.0,0.83],"4":[132.5,47.1,0.78]},"prefix":[4697.0,72.9,64.43,8053],"power":[0.214,4.672,277.4,358.0,14.42]},"qwen3.5-9b":{"load":5.23,"ttft":165.1,"essay":69.3,"code":70.5,"pp1k":2173.3,"dec2k":69.1,"pp2k":2713.2,"pp8k":2887.4,"dec8k":67.3,"itl":[14.3,15.81,16.64,14.47],"conc":{"1":[49.1,69.1,1.0],"2":[96.1,56.3,0.98],"4":[133.5,50.6,0.68]},"prefix":[3031.2,327.2,9.26,7669],"power":[0.256,3.906,269.7,371.0,10.44]},"gemma4-e4b-mtp":{"load":4.67,"ttft":49.7,"essay":124.2,"code":168.8,"pp1k":3250.9,"dec2k":100.8,"pp2k":4857.8,"pp8k":6389.3,"dec8k":132.3,"itl":[4.25,18.45,20.8,7.86],"conc":{"1":[84.5,107.4,1.0],"2":[111.6,72.8,0.66],"4":[154.7,46.7,0.46]},"prefix":[1342.9,90.9,14.77,8174],"power":[1.217,0.822,108.1,193.0,5.76]},"qwen3.5-4b":{"load":3.82,"ttft":106.3,"essay":96.3,"code":98.8,"pp1k":2777.2,"dec2k":96.6,"pp2k":4135.2,"pp8k":5419.1,"dec8k":94.0,"itl":[10.29,11.05,11.24,10.37],"conc":{"1":[68.6,93.4,1.0],"2":[109.0,76.3,0.79],"4":[174.0,62.9,0.63]},"prefix":[1614.0,205.3,7.86,7669],"power":[0.456,2.192,211.4,327.0,8.66]},"mellum2.1-instruct":{"load":4.87,"ttft":60.6,"essay":142.8,"code":178.5,"pp1k":2220.2,"dec2k":123.6,"pp2k":3091.8,"pp8k":4602.2,"dec8k":158.3,"itl":[0.06,19.14,20.54,6.75],"conc":{"1":[80.9,116.0,1.0],"2":[132.5,84.9,0.82],"4":[166.2,54.5,0.51]},"prefix":[1890.5,134.0,14.11,8256],"power":[1.382,0.723,109.1,214.0,9.51]},"qwen3-coder-reap":{"load":8.58,"ttft":60.0,"essay":151.9,"code":177.1,"pp1k":2243.1,"dec2k":148.7,"pp2k":2698.9,"pp8k":null,"dec8k":null,"itl":[6.28,7.77,7.95,6.31],"conc":{},"prefix":null,"power":[1.111,0.9,143.3,221.0,14.9]},"ling-mini-2.0":{"load":5.83,"ttft":31.6,"essay":251.1,"code":251.7,"pp1k":3046.6,"dec2k":236.4,"pp2k":6596.8,"pp8k":8225.4,"dec8k":234.2,"itl":[4.08,4.58,5.49,4.11],"conc":{"1":[164.3,223.1,1.0],"2":[274.0,176.1,0.83],"4":[329.7,119.1,0.5]},"prefix":[1415.9,51.3,27.6,8277],"power":[2.772,0.361,87.8,115.0,13.14]}};
   MODELS.forEach(m => { if (VULKAN_DATA[m.id]) m.vk = VULKAN_DATA[m.id]; });
 
   // Extra v2 metrics: ITL jitter, N=1/2/4 concurrency, 8K prefix cache, NIAH, power, usability.
-  const V2_DATA = {"gpt-oss-20b":{"itl":[5.9,7.13,8.52,5.92],"llItl":[7.85,9.99,10.48,7.88],"conc":{"1":[125.8,167.0,1.0],"2":[140.4,117.9,0.56],"4":[203.4,63.0,0.4]},"llConc":{"1":[86.3,128.9,1.0],"2":[150.7,95.1,0.87],"4":[210.9,66.2,0.61]},"prefix":[1255.7,1111.9,1.13,1024],"llPrefix":[1748.7,120.8,14.48,7840],"power":[0.644,1.552,263.1,332.0,14.66],"llPower":[0.595,1.681,213.8,348.0,13.89],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.82,24.61,24.93,7.89],"llItl":[0.06,41.97,43.11,11.85],"conc":{"1":[88.1,125.7,1.0],"2":[99.6,57.2,0.57],"4":[164.1,50.3,0.47]},"llConc":{"1":[49.2,87.6,1.0],"2":[76.5,53.0,0.78],"4":[97.0,40.2,0.49]},"prefix":[2350.8,2062.3,1.14,1024],"llPrefix":[5099.3,714.9,7.13,8174],"power":[0.49,2.042,268.3,363.0,15.13],"llPower":[0.438,2.284,201.1,322.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.2,18.34,30.07,16.25],"llItl":[18.76,20.83,21.82,18.84],"conc":{"1":[51.9,62.0,1.0],"2":[100.3,57.8,0.97],"4":[169.7,51.3,0.82]},"llConc":{"1":[41.6,53.1,1.0],"2":[70.4,44.1,0.85],"4":[110.9,35.0,0.67]},"prefix":[2417.0,2165.5,1.12,1024],"llPrefix":[5809.0,72.9,79.68,8776],"power":[0.215,4.66,288.1,340.0,12.71],"llPower":[0.19,5.263,280.1,332.0,14.59],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.13,32.24,48.11,17.21],"llItl":[18.98,21.01,24.32,19.06],"conc":{"1":[44.2,58.3,1.0],"2":[79.5,53.4,0.9],"4":[146.3,47.9,0.83]},"llConc":{"1":[39.6,52.6,1.0],"2":[76.9,43.3,0.97],"4":[113.6,39.4,0.72]},"prefix":[2579.3,2305.6,1.12,1024],"llPrefix":[5477.7,61.1,89.65,8053],"power":[0.201,4.979,290.4,354.0,13.74],"llPower":[0.185,5.411,284.5,358.0,14.58],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.76,40.57,52.83,13.9],"llItl":[15.12,18.48,19.13,15.43],"conc":{"1":[62.4,71.6,1.0],"2":[119.8,65.6,0.96],"4":[203.9,58.7,0.82]},"llConc":{"1":[44.8,63.9,1.0],"2":[76.8,46.6,0.86],"4":[119.7,41.1,0.67]},"prefix":[1425.5,1250.3,1.14,1024],"llPrefix":[3708.6,375.1,9.89,7669],"power":[0.242,4.131,297.1,340.0,10.56],"llPower":[0.255,3.918,253.7,343.0,10.84],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.98,15.51,15.91,5.3],"llItl":[4.89,27.44,28.51,9.26],"conc":{"1":[143.3,178.5,1.0],"2":[199.2,112.8,0.7],"4":[345.2,103.2,0.6]},"llConc":{"1":[58.4,88.3,1.0],"2":[151.4,90.6,1.3],"4":[202.0,60.4,0.86]},"prefix":[943.1,831.2,1.13,1024],"llPrefix":[1323.1,84.0,15.75,8174],"power":[0.943,1.06,208.5,361.0,7.7],"llPower":[0.638,1.569,175.8,267.0,6.11],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[98.5,"7/8"]},"qwen3.5-4b":{"itl":[9.23,27.32,35.67,9.23],"llItl":[12.04,14.19,14.31,12.14],"conc":{"1":[96.6,109.2,1.0],"2":[183.7,99.7,0.95],"4":[309.3,87.8,0.8]},"llConc":{"1":[64.8,81.4,1.0],"2":[113.4,64.2,0.88],"4":[184.4,55.6,0.71]},"prefix":[873.1,773.6,1.13,1024],"llPrefix":[1462.4,201.0,7.28,7669],"power":[0.454,2.201,238.1,362.0,7.98],"llPower":[0.379,2.636,216.9,376.0,9.0],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.88,14.53,26.44,5.01],"llItl":[0.06,20.4,21.08,6.47],"conc":{"1":[144.6,175.1,1.0],"2":[245.0,139.0,0.85],"4":[295.3,89.6,0.51]},"llConc":{"1":[87.0,130.9,1.0],"2":[164.5,100.2,0.95],"4":[174.3,63.6,0.5]},"prefix":[903.1,811.1,1.11,1024],"llPrefix":[1503.0,109.0,13.79,8256],"power":[0.714,1.4,285.3,310.0,10.98],"llPower":[0.764,1.309,206.7,324.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[86.2,"4/8"]}};
+  const V2_DATA = {"gpt-oss-20b":{"itl":[5.9,7.13,8.52,5.92],"llItl":[7.85,9.99,10.48,7.88],"conc":{"1":[125.8,167.0,1.0],"2":[140.4,117.9,0.56],"4":[203.4,63.0,0.4]},"llConc":{"1":[86.3,128.9,1.0],"2":[150.7,95.1,0.87],"4":[210.9,66.2,0.61]},"prefix":[1255.7,1111.9,1.13,1024],"llPrefix":[1748.7,120.8,14.48,7840],"power":[0.644,1.552,263.1,332.0,14.66],"llPower":[0.595,1.681,213.8,348.0,13.89],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.82,24.61,24.93,7.89],"llItl":[0.06,41.97,43.11,11.85],"conc":{"1":[88.1,125.7,1.0],"2":[99.6,57.2,0.57],"4":[164.1,50.3,0.47]},"llConc":{"1":[49.2,87.6,1.0],"2":[76.5,53.0,0.78],"4":[97.0,40.2,0.49]},"prefix":[2350.8,2062.3,1.14,1024],"llPrefix":[5099.3,714.9,7.13,8174],"power":[0.49,2.042,268.3,363.0,15.13],"llPower":[0.438,2.284,201.1,322.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.2,18.34,30.07,16.25],"llItl":[18.76,20.83,21.82,18.84],"conc":{"1":[51.9,62.0,1.0],"2":[100.3,57.8,0.97],"4":[169.7,51.3,0.82]},"llConc":{"1":[41.6,53.1,1.0],"2":[70.4,44.1,0.85],"4":[110.9,35.0,0.67]},"prefix":[2417.0,2165.5,1.12,1024],"llPrefix":[5809.0,72.9,79.68,8776],"power":[0.215,4.66,288.1,340.0,12.71],"llPower":[0.19,5.263,280.1,332.0,14.59],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.13,32.24,48.11,17.21],"llItl":[18.98,21.01,24.32,19.06],"conc":{"1":[44.2,58.3,1.0],"2":[79.5,53.4,0.9],"4":[146.3,47.9,0.83]},"llConc":{"1":[39.6,52.6,1.0],"2":[76.9,43.3,0.97],"4":[113.6,39.4,0.72]},"prefix":[2579.3,2305.6,1.12,1024],"llPrefix":[5477.7,61.1,89.65,8053],"power":[0.201,4.979,290.4,354.0,13.74],"llPower":[0.185,5.411,284.5,358.0,14.58],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.76,40.57,52.83,13.9],"llItl":[15.12,18.48,19.13,15.43],"conc":{"1":[62.4,71.6,1.0],"2":[119.8,65.6,0.96],"4":[203.9,58.7,0.82]},"llConc":{"1":[44.8,63.9,1.0],"2":[76.8,46.6,0.86],"4":[119.7,41.1,0.67]},"prefix":[1425.5,1250.3,1.14,1024],"llPrefix":[3708.6,375.1,9.89,7669],"power":[0.242,4.131,297.1,340.0,10.56],"llPower":[0.255,3.918,253.7,343.0,10.84],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.98,15.51,15.91,5.3],"llItl":[4.89,27.44,28.51,9.26],"conc":{"1":[143.3,178.5,1.0],"2":[199.2,112.8,0.7],"4":[345.2,103.2,0.6]},"llConc":{"1":[58.4,88.3,1.0],"2":[151.4,90.6,1.3],"4":[202.0,60.4,0.86]},"prefix":[943.1,831.2,1.13,1024],"llPrefix":[1323.1,84.0,15.75,8174],"power":[0.943,1.06,208.5,361.0,7.7],"llPower":[0.638,1.569,175.8,267.0,6.11],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[98.5,"7/8"]},"qwen3.5-4b":{"itl":[9.23,27.32,35.67,9.23],"llItl":[12.04,14.19,14.31,12.14],"conc":{"1":[96.6,109.2,1.0],"2":[183.7,99.7,0.95],"4":[309.3,87.8,0.8]},"llConc":{"1":[64.8,81.4,1.0],"2":[113.4,64.2,0.88],"4":[184.4,55.6,0.71]},"prefix":[873.1,773.6,1.13,1024],"llPrefix":[1462.4,201.0,7.28,7669],"power":[0.454,2.201,238.1,362.0,7.98],"llPower":[0.379,2.636,216.9,376.0,9.0],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.88,14.53,26.44,5.01],"llItl":[0.06,20.4,21.08,6.47],"conc":{"1":[144.6,175.1,1.0],"2":[245.0,139.0,0.85],"4":[295.3,89.6,0.51]},"llConc":{"1":[87.0,130.9,1.0],"2":[164.5,100.2,0.95],"4":[174.3,63.6,0.5]},"prefix":[903.1,811.1,1.11,1024],"llPrefix":[1503.0,109.0,13.79,8256],"power":[0.714,1.4,285.3,310.0,10.98],"llPower":[0.764,1.309,206.7,324.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[86.2,"4/8"]},"qwen3-coder-reap":{"itl":[6.8,18.87,19.56,6.82],"llItl":[10.26,17.07,17.37,10.65],"conc":{"1":[103.1,132.9,1.0]},"llConc":{},"prefix":null,"llPrefix":null,"power":[0.553,1.809,266.6,357.0,14.96],"llPower":[0.494,2.025,190.2,321.0,15.28],"niah":{"passed":3,"total":3,"lengths":[7168],"grid":[[7168,0.1,true],[7168,0.5,true],[7168,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[91.0,"6/8"]},"ling-mini-2.0":{"itl":[3.81,10.18,13.49,3.84],"llItl":[4.87,6.72,6.91,4.91],"conc":{"1":[219.6,261.2,1.0],"2":[379.4,233.3,0.86],"4":[543.0,179.8,0.62]},"llConc":{"1":[132.8,169.8,1.0],"2":[286.2,172.1,1.08],"4":[435.0,133.4,0.82]},"prefix":[682.4,637.6,1.07,512],"llPrefix":[1045.9,56.3,18.58,8277],"power":[1.169,0.856,224.9,350.0,12.25],"llPower":[1.176,0.851,175.1,287.0,13.54],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"6/8","ife":"10/10","leaks":0},"greedyMatch":[67.7,"4/8"]}};
   MODELS.forEach(m => { if (V2_DATA[m.id]) m.v2 = V2_DATA[m.id]; });
 
   const METRICS = {
@@ -882,7 +891,7 @@
   const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP", "MoE + MTP"];
   const QUANTS = ["Q4_K_M", "Q6_K", "Q8_0", "MXFP4_MOE", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
   const TIERS = ["Native RDNA4", "Q3_K Fallback"];
-  const FAMILIES = ["OpenAI", "Gemma", "Mistral", "Hermes", "Qwen", "JetBrains"];
+  const FAMILIES = ["Ant Group", "OpenAI", "Gemma", "Mistral", "Hermes", "Qwen", "JetBrains"];
 
   const COLORS_ARCH = {
     "Dense": "#38bdf8",
@@ -1085,8 +1094,8 @@
     el.innerHTML = "";
     const pool = visiblePool();
     $("checksTitle").textContent = state.includeArchived
-      ? `Active Model Checkboxes (All ${pool.length} · Core 8 + 8 Archived)`
-      : `Active Roster Checkboxes (Core 8)`;
+      ? `Active Model Checkboxes (All ${pool.length} · Core 10 + 8 Archived)`
+      : `Active Roster Checkboxes (Core 10)`;
     pool.forEach(m => {
       const lab = document.createElement("label");
       const matchesMeta = state.arches.has(m.arch) && state.quants.has(m.quant) && state.tiers.has(m.tier) &&
@@ -1166,7 +1175,7 @@
     const medLoad = median(loadSp);
 
     kpi.innerHTML = [
-      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 8 + 8 Archived" : "Core 8 Roster (8 archived)" },
+      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 10 + 8 Archived" : "Core 10 Roster (8 archived)" },
       { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: `Loom vs llama.cpp ${state.baseline === "vulkan" ? "Vulkan" : "ROCm"}` },
       { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
       { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },
@@ -1534,7 +1543,7 @@
     const cWrap = $("concChart"), cLeg = $("concLegend");
     cWrap.innerHTML = ""; cLeg.innerHTML = "";
     if (!v2Rows.length) {
-      cWrap.innerHTML = '<div class="empty">v2 concurrency data is available for Core 8 models.</div>';
+      cWrap.innerHTML = '<div class="empty">v2 concurrency data is available for Core 10 models.</div>';
     } else {
       const nKey = state.concN;
       const list = v2Rows.slice().sort((a, b) => (b.v2.conc[nKey]?.[0] || 0) - (a.v2.conc[nKey]?.[0] || 0));
@@ -1570,7 +1579,7 @@
     const srWrap = $("servingRightChart"), srLeg = $("servingRightLegend");
     srWrap.innerHTML = ""; srLeg.innerHTML = "";
     if (!v2Rows.length) {
-      srWrap.innerHTML = '<div class="empty">v2 serving data is available for Core 8 models.</div>';
+      srWrap.innerHTML = '<div class="empty">v2 serving data is available for Core 10 models.</div>';
     } else if (state.servingRight === "itl") {
       $("servingRightTitle").textContent = "ITL Jitter (Loom p50 / p95 / p99 ms)";
       const list = v2Rows.slice().sort((a, b) => (a.v2.itl[0] || 999) - (b.v2.itl[0] || 999));
@@ -1633,7 +1642,7 @@
     const eWrap = $("effChart"), eLeg = $("effLegend");
     eWrap.innerHTML = ""; eLeg.innerHTML = "";
     if (!v2Rows.length) {
-      eWrap.innerHTML = '<div class="empty">v2 efficiency data is available for Core 8 models.</div>';
+      eWrap.innerHTML = '<div class="empty">v2 efficiency data is available for Core 10 models.</div>';
     } else {
       const em = state.effMetric;
       const idx = em === "tpw" ? 0 : (em === "jpt" ? 1 : 4);
@@ -1677,7 +1686,7 @@
     const sb = $("scorecardBody");
     sb.innerHTML = "";
     if (!v2Rows.length) {
-      sb.innerHTML = '<tr><td colspan="4" class="empty">v2 scorecard is available for Core 8 models.</td></tr>';
+      sb.innerHTML = '<tr><td colspan="4" class="empty">v2 scorecard is available for Core 10 models.</td></tr>';
     } else {
       v2Rows.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(m => {
         const n = m.v2.niah, u = m.v2.usable, gm = m.v2.greedyMatch;

@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "model": {
+  "id": "inclusionAI/Ling-mini-2.0",
+  "name": "Ling Mini 2.0 (Loom port, GGUF)"
+ },
+ "programs": {
+  "source": {
+   "inputs": [
+    {
+     "path": "program/prepare.loom",
+     "data": [
+      "weights.loom",
+      "llm_config.json"
+     ]
+    },
+    "program/control.loom",
+    "program/storage.loom",
+    "program/service.loom"
+   ],
+   "libraries": [
+    "program/llm.loom"
+   ]
+  }
+ },
+ "services": {
+  "chat": {
+   "kind": "text",
+   "version": 1
+  }
+ },
+ "variants": {
+  "gguf": {
+   "services": {
+    "chat": {
+     "programs": [
+      "source"
+     ],
+     "config": {
+      "llm.card": true,
+      "llm.logits": false
+     },
+     "parameters": {
+      "model": {
+       "files": [
+        {
+         "path": "parameter/Ling-mini-2.0-Q4_K_M.gguf",
+         "format": "gguf"
+        }
+       ]
+      }
+     },
+     "tokenizers": {
+      "text": "tokenizer.json"
+     }
+    }
+   }
+  }
+ },
+ "presets": {
+  "chat-16gb": {
+   "service": "chat",
+   "variant": "gguf",
+   "programs": "source",
+   "execution": {
+    "rows": 4,
+    "context_capacity": 32768,
+    "prefill_capacity": 512,
+    "max_tokens": 4096
+   }
+  },
+  "chat-8gb": {
+   "service": "chat",
+   "variant": "gguf",
+   "programs": "source",
+   "execution": {
+    "rows": 1,
+    "context_capacity": 8192,
+    "prefill_capacity": 512,
+    "max_tokens": 2048
+   }
+  }
+ }
+}
