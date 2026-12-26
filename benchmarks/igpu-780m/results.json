@@ -482,6 +482,69 @@
           }
         }
       }
+    },
+    {
+      "key": "qwen3-coder-reap-25b-a3b",
+      "label": "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)",
+      "gb": 13.44,
+      "loom": {
+        "status": "ok",
+        "load_s": 2.81,
+        "mem_780m_gtt_gib": 0.06,
+        "mem_780m_vram_gib": 0.07,
+        "metrics": {
+          "essay": {
+            "pt": 0,
+            "ct": 256,
+            "ttft_ms": 647.9,
+            "tok_s": 18.9,
+            "pp_tok_s": 41.7
+          },
+          "code": {
+            "pt": 0,
+            "ct": 256,
+            "ttft_ms": 726.3,
+            "tok_s": 18.9,
+            "pp_tok_s": 45.4
+          },
+          "1k_pp": {
+            "pt": 1000,
+            "ct": 26,
+            "ttft_ms": 2057.8,
+            "tok_s": 17.6,
+            "pp_tok_s": 495.7
+          }
+        }
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 9.11,
+        "mem_780m_gtt_gib": 11.37,
+        "mem_780m_vram_gib": 1.92,
+        "metrics": {
+          "essay": {
+            "pt": 0,
+            "ct": 256,
+            "ttft_ms": 243.0,
+            "tok_s": 19.2,
+            "pp_tok_s": 111.1
+          },
+          "code": {
+            "pt": 0,
+            "ct": 256,
+            "ttft_ms": 309.0,
+            "tok_s": 19.2,
+            "pp_tok_s": 106.8
+          },
+          "1k_pp": {
+            "pt": 1000,
+            "ct": 26,
+            "ttft_ms": 2470.0,
+            "tok_s": 18.5,
+            "pp_tok_s": 413.0
+          }
+        }
+      }
     }
   ]
 }
