@@ -21,15 +21,47 @@
     --rx: #2e7de9; --i780: #7847bd; --z1: #8c6c3e;
     --shadow: 0 6px 18px rgba(0,0,0,0.08);
   }
+  [data-palette="tealdeer"] {
+    --accent: #00b8a9; --loom: #2ec4b6; --vulkan: #38bdf8; --rocm: #f97316;
+    --rx: #00b8a9; --i780: #38bdf8; --z1: #f59e0b;
+  }
+  [data-palette="christmas"] {
+    --accent: #ef4444; --loom: #22c55e; --vulkan: #38bdf8; --rocm: #ef4444;
+    --rx: #ef4444; --i780: #22c55e; --z1: #eab308;
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 20px 44px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
-  h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.02em; }
-  .subtitle { margin: 0; color: var(--muted); font-size: 13px; max-width: 860px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 12.5px; cursor: pointer; text-decoration: none; font-weight: 600; }
-  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 22px 20px 44px; }
+  header {
+    display: grid; grid-template-columns: 2fr 1fr; align-items: center; gap: 16px; margin-bottom: 14px;
+  }
+  @media (max-width: 860px) { header { grid-template-columns: 1fr; } }
+  h1 { margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 900; }
+  @media (max-width: 640px) { h1 { font-size: 32px; } }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+  @media (max-width: 860px) { .actions { justify-content: flex-start; } }
+  .btn, select.btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 8px 13px; border-radius: 8px; font-size: 12.5px; cursor: pointer;
+    text-decoration: none; font-weight: 600; font-family: inherit; height: 35px;
+    display: inline-flex; align-items: center;
+  }
+  .btn:hover, select.btn:hover { border-color: var(--accent); color: var(--accent); }
+  .intro-strip {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 18px;
+  }
+  @media (max-width: 860px) { .intro-strip { grid-template-columns: 1fr; } }
+  .intro-box, .surprise-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 16px; box-shadow: var(--shadow); font-size: 12.8px; color: var(--muted);
+  }
+  .intro-box strong { color: var(--text); }
+  .surprise-box { border-left: 4px solid var(--accent); background: var(--card-2); }
+  .surprise-tag {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .surprise-box p { margin: 0; color: var(--text); font-size: 12.5px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 18px; }
   .tab { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .tab.active { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow); }
@@ -82,18 +114,26 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>AMD Consumer GPU Benchmark Hub</h1>
-      <p class="subtitle">
-        All-in-one preview comparing <strong>RX 9070 XT (16 GB)</strong>, <strong>Radeon 780M iGPU</strong>, and
-        <strong>Lenovo Legion Go Z1E (12.5 GB Dynamic GTT)</strong> across <strong>Loom v0.3.0</strong>,
-        <strong>ROCm b12973</strong>, and <strong>Vulkan RADV b12973</strong>.
-      </p>
+      <h1>Lemonade Runtime Benchmarks</h1>
     </div>
     <div class="actions">
       <a class="btn" href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
       <button class="btn" id="themeBtn" type="button">Light Mode</button>
+      <select class="btn" id="paletteSel" aria-label="Color Theme">
+        <option value="tokyonight" selected>Tokyo Night</option>
+        <option value="tealdeer">Tealdeer</option>
+        <option value="christmas">Christmas</option>
+      </select>
     </div>
   </header>
+
+  <section class="intro-strip">
+    <div class="intro-box" id="introBlurb"></div>
+    <div class="surprise-box">
+      <div class="surprise-tag">Surprise Result</div>
+      <p id="surpriseText"></p>
+    </div>
+  </section>
 
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="overview" type="button">Overview (All Models × 3 GPUs)</button>
@@ -657,9 +697,35 @@ function renderGpuPanel(gk) {
   wireTips();
 }
 
+const TAB_COPY = {
+  overview: {
+    blurb: `<strong>Hardware:</strong> Consumer AMD GPUs — RX 9070 XT (16 GB dGPU), Radeon 780M iGPU (DDR5), and Lenovo Legion Go Z1 Extreme (LPDDR5X, 12.5 GB dynamic GTT). <strong>Runtimes:</strong> HRX Loom v0.3.0, llama.cpp ROCm b12973, and llama.cpp Vulkan RADV b12973 driven end-to-end via Lemonade Server. <strong>Tests:</strong> Cold load time, deterministic essay &amp; code decode (tok/s), 1K–8K prompt prefill, TTFT, KV cache quant (FP16/q8_0/q4_0), and live amdgpu watts.`,
+    surprise: `Vulkan RADV beat both ROCm and Loom on power efficiency (tok/s/W) across <strong>10/10</strong> models on RX 9070 XT — hitting <strong>2.77 tok/s/W at just 87.8 W</strong> on Ling-mini-2.0!`,
+  },
+  rx9070: {
+    blurb: `<strong>Hardware:</strong> AMD Radeon RX 9070 XT (<code>gfx1201</code>, 64 CUs, 15.92 GiB VRAM) on CachyOS Linux. <strong>Runtimes:</strong> Loom v0.3.0 (<code>@rdna4</code>), ROCm b12973 (TheRock 10.2), and Vulkan RADV b12973 via Lemonade Server 2026.51.5. <strong>Tests:</strong> Cold load, essay/code decode, 1K/2K/8K prefill, N=4 concurrency, warm 8K prefix cache, amdgpu watts/VRAM, Mini-NIAH, and 18-prompt usability.`,
+    surprise: `On <strong>Qwen3-Coder-REAP-25B</strong> (<code>IQ4_XS</code> MoE), Vulkan RADV hit <strong>177.1 tok/s (1.11/W)</strong> vs ROCm's <strong>98.4 tok/s (0.49/W)</strong> — Vulkan was <strong>1.80× faster</strong> and <strong>2.25× more efficient</strong>!`,
+  },
+  igpu780m: {
+    blurb: `<strong>Hardware:</strong> Integrated AMD Radeon 780M (<code>gfx1103</code>, 12 CUs, 2 GB UMA + 14.6 GB GTT, ~40 GB/s DDR5). <strong>Runtimes:</strong> Standalone Loom v0.3.0 (<code>@rdna3</code> on <code>renderD129</code>) vs Lemonade Vulkan1 (<code>b12973</code>). <strong>Tests:</strong> 8K context cold load, essay/code decode, 1K prefill, and TTFT across all 10 published models.`,
+    surprise: `A 20B MoE (<strong>gpt-oss-20b</strong> at <strong>16.1 tok/s</strong>) ran <strong>3.3× faster</strong> than 14B dense models (<strong>4.9 tok/s</strong>) on DDR5 — active parameters completely beat total weight size on bandwidth-bound APUs!`,
+  },
+  legion: {
+    blurb: `<strong>Hardware:</strong> Lenovo Legion Go (Ryzen Z1 Extreme, <code>gfx1103</code>, 16 GB LPDDR5X-7500) booted headless (<code>multi-user.target</code>) in <code>performance</code> mode with <code>amdgpu.gttsize=12288 ttm.pages_limit=3145728</code> (12.5 GB GPU pool). <strong>Runtimes:</strong> Loom v0.3.0 (<code>@rdna3</code>), ROCm <code>gfx1103</code>, and Vulkan RADV via Lemonade 2026.52.0. <strong>Tests:</strong> 8K ctx cold load, essay/code decode, 1K prefill, TTFT, live watts, and <code>FP16 / q8_0 / q4_0</code> KV cache quant.`,
+    surprise: `Turning on <strong>q4_0 KV cache quant</strong> didn't just save RAM — it <strong>boosted Vulkan 1K prefill by +40%</strong> on Gemma 4 E4B MTP (<strong>519 → 726 tok/s</strong>) and +12% on Ling-mini-2.0, while Mamba-2 Granite-4.2-8B dropped −10.5%!`,
+  },
+};
+
+function updateStrip(tab) {
+  const c = TAB_COPY[tab] || TAB_COPY.overview;
+  $("introBlurb").innerHTML = c.blurb;
+  $("surpriseText").innerHTML = c.surprise;
+}
+
 document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+  updateStrip(btn.dataset.tab);
   if (btn.dataset.tab === "overview") renderOverview(); else renderGpuPanel(btn.dataset.tab);
 }));
 $("ovMetric").addEventListener("change", renderOverview);
@@ -669,7 +735,11 @@ $("themeBtn").addEventListener("click", () => {
   document.documentElement.setAttribute("data-theme", next);
   $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
 });
+$("paletteSel").addEventListener("change", e => {
+  document.documentElement.setAttribute("data-palette", e.target.value);
+});
 
+updateStrip("overview");
 renderOverview();
 </script>
 </body>
