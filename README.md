@@ -66,6 +66,8 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 
 </details>
 
+---
+
 <details>
 <summary><strong>Serving, Integrity &amp; Efficiency Across Backends</strong></summary>
 
@@ -91,6 +93,8 @@ Format: **Loom / ROCm / Vulkan** (where applicable), measured end-to-end via Lem
 > - **Integrity:** **57/57 Mini-NIAH Passkey Retrieval** (`7K` to `64K-1K`) and **0/180 `<think>` leaks**.
 
 </details>
+
+---
 
 <details>
 <summary><strong>Quick Start: Pull Models into Lemonade Server</strong></summary>
@@ -123,6 +127,8 @@ lemonade pull Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom
 
 </details>
 
+---
+
 <details>
 <summary><strong>Integrated GPU (<code>Radeon 780M · gfx1103</code> · <code>8K</code> ctx)</strong></summary>
 
@@ -145,6 +151,8 @@ Because every Core Roster `.loom` bundle ships both `@rdna3` (`gfx11-generic`) a
 > **Handheld / APU Takeaway:** On an RDNA3 `gfx1103` APU pulling `~40–42 GB/s` effective bandwidth, **MoE + MTP** completely beats dense size (`gpt-oss-20b` at `16.1 tok/s` is **3.3× faster** than 14B dense), and **Loom `@rdna3`** won 7/7 over Vulkan (up to `+34%` decode and `+94%` prefill).
 
 </details>
+
+---
 
 <details>
 <summary><strong>Handheld Benchmark: Lenovo Legion Go (<code>Ryzen Z1 Extreme · gfx1103</code> · <code>12.5 GB</code> Dynamic GTT · Performance + KV Quant)</strong></summary>
@@ -184,6 +192,8 @@ Raw data: [`benchmarks/legion-go-z1e/results_12g_perf.json`](benchmarks/legion-g
 > **Legion Go Takeaways:** Unlocking `12.5 GB` dynamic GTT via `amdgpu.gttsize=12288 ttm.pages_limit=3145728` puts **`Ling-mini-2.0` (`16B-A1.4B`)** at **`97.7 tok/s` code on Vulkan** and **`1,610.6 tok/s` 1K prefill / `3.26 tok/s/W` on Loom `@rdna3`**, while **`q8_0`/`q4_0` KV cache quant** costs **~0–3% decode** and actually *speeds up* Vulkan 1K prefill by **`+40%`** on `Gemma 4 E4B MTP` and **`+12%`** on `Ling-mini-2.0` (keep Mamba-2 `Granite-4.2-8B` on `FP16`).
 
 </details>
+
+---
 
 <details>
 <summary><strong>Archived Hugging Face Experiments</strong></summary>

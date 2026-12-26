@@ -1,1939 +1,831 @@
 <!DOCTYPE html>
-<!--
-  =============================================================================
-  Teaching File: docs/index.html
-  Purpose: Self-contained interactive benchmark dashboard for Lemonade Server
-           running multiple backends on off-the-shelf RX 9070 XT gaming hardware.
-           Zero build tools or frameworks needed — just HTML, CSS, SVG, and JS.
-  How this page is organized:
-    1. <style>  : Theme colors (Christmas red/white & Tealdeer teal/blue),
-                  layout grids, snow caps on cards, and themed hover tooltips.
-    2. <body>   : Header, filter buttons (slicers), KPI cards, 3-tab charts,
-                  detailed sortable table, Archived drawer, and Theme picker.
-    3. <script> : Benchmark data (MODELS + V2_DATA), math helpers, SVG chart
-                  drawers, hover tooltip logic, and gentle falling snow canvas.
-  Plain-English Terms:
-    - SVG: Scalable Vector Graphics (sharp charts drawn with code).
-    - KPI: Key Performance Indicator (headline summary number).
-    - Tooltip: Small popup box that explains a button or chart bar on hover.
-    - localStorage: Small browser memory that saves your chosen theme.
-  =============================================================================
--->
 <html lang="en" data-theme="dark" data-palette="christmas">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Lemonade Server on RX 9070 XT (16 GB) — Multi-Backend Benchmark Explorer</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMD Consumer GPU Benchmark Hub — Lemonade &amp; Loom</title>
 <style>
-  /* Default dark theme color variables ('Tealdeer' — CachyOS teal and blue). */
   :root {
-    --bg: #091016;
-    --surface: #0f1a24;
-    --surface-2: #152431;
-    --border: #203647;
-    --text: #eaf4f7;
-    --muted: #8fb0bf;
-    --accent: #00b894;
-    --accent-2: #38bdf8;
-    --accent-ink: #042019;
-    --loom: #00c896;
-    --loom-soft: rgba(0, 200, 150, 0.16);
-    --llama: #547084;
-    --vulkan: #f59e0b; /* Warm amber for Vulkan bars in Tealdeer dark mode. */
-    --good: #22d3a6;
-    --good-soft: rgba(34, 211, 166, 0.14);
-    --bad: #f59e0b;
-    --bad-soft: rgba(245, 158, 11, 0.15);
-    --grid: rgba(143, 176, 191, 0.14);
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-    --radius: 12px;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    --bg: #1a1b26; --card: #24283b; --card-2: #1f2335; --border: #3b4261;
+    --text: #c0caf5; --muted: #787c99; --accent: #7aa2f7;
+    --loom: #9ece6a; --rocm: #f7768e; --vulkan: #7dcfff;
+    --q8: #e0af68; --q4: #bb9af7; --win: #9ece6a;
+    --rx: #7aa2f7; --i780: #bb9af7; --z1: #e0af68;
+    --shadow: 0 8px 24px rgba(0,0,0,0.28);
   }
-  /* Light mode overrides for the 'Tealdeer' palette. */
   [data-theme="light"] {
-    --bg: #f1f7f9;
-    --surface: #ffffff;
-    --surface-2: #e7f1f4;
-    --border: #cbdce3;
-    --text: #0b202b;
-    --muted: #456270;
-    --accent: #008f72;
-    --accent-2: #0284c7;
-    --accent-ink: #ffffff;
-    --loom: #00997a;
-    --loom-soft: rgba(0, 153, 122, 0.12);
-    --llama: #64748b;
-    --vulkan: #d97706; /* Deep amber for Vulkan bars in Tealdeer light mode. */
-    --good: #059669;
-    --good-soft: rgba(5, 150, 105, 0.12);
-    --bad: #d97706;
-    --bad-soft: rgba(217, 119, 6, 0.12);
-    --grid: rgba(11, 32, 43, 0.08);
-    --shadow: 0 8px 24px rgba(11, 32, 43, 0.08);
+    --bg: #e1e2e7; --card: #f0f1f5; --card-2: #e9e9ed; --border: #c4c8da;
+    --text: #343b58; --muted: #565a6e; --accent: #2e7de9;
+    --loom: #587539; --rocm: #c64343; --vulkan: #007197;
+    --q8: #8c6c3e; --q4: #7847bd; --win: #485e30;
+    --rx: #2e7de9; --i780: #7847bd; --z1: #8c6c3e;
+    --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  [data-palette="tealdeer"] {
+    --accent: #00b8a9; --loom: #2ec4b6; --vulkan: #38bdf8; --rocm: #f97316;
+    --rx: #00b8a9; --i780: #38bdf8; --z1: #f59e0b;
+  }
+  [data-palette="christmas"] {
+    --accent: #ef4444; --loom: #22c55e; --vulkan: #38bdf8; --rocm: #ef4444;
+    --rx: #ef4444; --i780: #22c55e; --z1: #eab308;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
-  a { color: #38bdf8; text-decoration: none; }
-  [data-theme="light"] a { color: #0284c7; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 20px 48px; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 22px 20px 44px; }
   header {
-    display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between;
-    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    display: grid; grid-template-columns: 2fr 1fr; align-items: center; gap: 16px; margin-bottom: 14px;
   }
-  .title-block h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .badge-amd {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
-    padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+  @media (max-width: 860px) { header { grid-template-columns: 1fr; } }
+  h1 { margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 900; }
+  @media (max-width: 640px) { h1 { font-size: 32px; } }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+  @media (max-width: 860px) { .actions { justify-content: flex-start; } }
+  .btn, select.btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 8px 13px; border-radius: 8px; font-size: 12.5px; cursor: pointer;
+    text-decoration: none; font-weight: 600; font-family: inherit; height: 35px;
+    display: inline-flex; align-items: center;
   }
-  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0; }
-  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .btn {
-    background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 500;
-    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  .btn:hover, select.btn:hover { border-color: var(--accent); color: var(--accent); }
+  .intro-strip {
+    display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: stretch;
+    min-height: 118px; margin-bottom: 16px;
   }
-  .btn:hover { background: var(--surface-2); border-color: var(--muted); }
-  .btn:active { transform: translateY(1px); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  .btn.active { background: var(--loom-soft); border-color: var(--loom); color: var(--text); font-weight: 600; }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 16px 18px; box-shadow: var(--shadow);
+  @media (max-width: 860px) { .intro-strip { grid-template-columns: 1fr; min-height: 0; } }
+  .intro-box {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    align-items: start; align-content: start;
+    padding: 4px 2px; color: var(--text); font-size: 13.5px;
   }
-  .slicers { margin-bottom: 18px; display: grid; gap: 14px; }
-  .presets-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .presets-row .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-right: 4px; }
-  .slicer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-  .slicer-group { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-  .slicer-title { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill {
-    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    padding: 4px 9px; border-radius: 999px; font-size: 0.78rem; cursor: pointer; user-select: none;
-    transition: all 0.12s;
+  @media (max-width: 720px) { .intro-box { grid-template-columns: 1fr; gap: 10px; } }
+  .intro-col-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); margin-bottom: 6px;
   }
-  .pill:hover { color: var(--text); border-color: var(--muted); }
-  .pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  .range-row { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
-  .range-row label { display: flex; justify-content: space-between; color: var(--muted); }
-  .range-row strong { color: var(--text); font-family: var(--mono); }
-  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-  .model-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 6px 10px; padding-top: 4px; }
-  .chk {
-    display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text);
-    cursor: pointer; padding: 3px 6px; border-radius: 6px; border: 1px solid transparent;
+  .intro-col ul { margin: 0; padding-left: 16px; color: var(--text); font-size: 13px; line-height: 1.65; }
+  .intro-col li { margin-bottom: 4px; }
+  .surprise-box {
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--card-2); border: 1px solid var(--border); border-right: 4px solid var(--accent);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
   }
-  .chk:hover { background: var(--surface); border-color: var(--border); }
-  .chk input { accent-color: var(--accent); cursor: pointer; margin: 0; }
-  .chk.dim { opacity: 0.45; }
-
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
-  .kpi {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 13px 16px; position: relative; overflow: hidden;
+  .surprise-tag {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); margin-bottom: 6px;
   }
-  .kpi::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
-  .kpi.alt::before { background: var(--accent-2); }
-  .kpi.good::before { background: var(--good); }
-  .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
-  .kpi-val { font-size: 1.5rem; font-weight: 700; font-family: var(--mono); margin: 4px 0 2px; letter-spacing: -0.02em; }
-  .kpi-sub { font-size: 0.78rem; color: var(--muted); }
-
-  .charts-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; margin-bottom: 18px; }
-  @media (max-width: 1080px) { .charts-grid { grid-template-columns: 1fr; } }
-  .card-head { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .card-head h2 { margin: 0; font-size: 1.02rem; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select {
-    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 5px 9px; font-size: 0.82rem; cursor: pointer;
+  .surprise-box p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.55; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 10px 0; margin-bottom: 18px;
   }
-  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-top: 8px; align-items: center; }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .svg-wrap { width: 100%; overflow-x: auto; }
-  svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
-
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-  th:first-child, td:first-child, th.left, td.left { text-align: left; }
-  th {
-    position: sticky; top: 0; background: var(--surface-2); color: var(--muted);
-    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; user-select: none;
-  }
-  th:hover { color: var(--text); }
-  th .sort-ind { margin-left: 3px; opacity: 0.6; }
-  tr:hover td { background: var(--surface-2); }
-  .model-name { font-weight: 600; color: var(--text); display: block; }
-  .model-role { font-size: 0.72rem; color: var(--accent-2); margin-top: 1px; }
-  .model-meta { font-size: 0.72rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 3px; }
-  .tag {
-    font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--muted); font-family: var(--mono);
-  }
-  .tag.fallback { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-  .tag.native { background: var(--good-soft); border-color: rgba(34, 211, 166, 0.35); color: var(--good); }
-  .pair { font-family: var(--mono); }
-  .pair .base { color: var(--muted); font-size: 0.76rem; }
-  .delta {
-    display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
-    padding: 1px 5px; border-radius: 4px; margin-left: 4px;
-  }
-  .delta.win { background: var(--good-soft); color: var(--good); }
-  .delta.lose { background: var(--bad-soft); color: var(--bad); }
-  .na { color: var(--muted); font-style: italic; font-size: 0.75rem; }
-  .copy-btn {
-    font-family: var(--mono); font-size: 0.7rem; padding: 3px 7px; border-radius: 6px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
-  }
-  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .copy-btn.copied { border-color: var(--good); color: var(--good); }
-
-  details.archive-drawer { margin-top: 18px; padding: 0; overflow: hidden; }
-  details.archive-drawer summary {
-    list-style: none; cursor: pointer; padding: 14px 18px; display: flex; flex-wrap: wrap;
-    justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; font-size: 0.96rem;
-    background: var(--surface-2); border-bottom: 1px solid transparent; user-select: none;
-  }
-  details.archive-drawer summary::-webkit-details-marker { display: none; }
-  details.archive-drawer[open] summary { border-bottom-color: var(--border); }
-  .summary-left { display: flex; align-items: center; gap: 8px; }
-  .summary-caret { display: inline-block; transition: transform 0.15s; color: var(--accent); font-size: 0.85rem; }
-  details.archive-drawer[open] .summary-caret { transform: rotate(90deg); }
-  .archive-body { padding: 14px 18px 18px; }
-  .archive-toolbar {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-    margin-bottom: 12px; font-size: 0.84rem; color: var(--muted);
-  }
-  .archive-toggle {
-    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text);
-    background: var(--surface-2); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px;
-    font-weight: 500;
-  }
-  .archive-toggle:hover { border-color: var(--accent); }
-  .archive-toggle input { accent-color: var(--accent); cursor: pointer; margin: 0; }
-  .archive-note { font-size: 0.78rem; color: var(--muted); text-align: left; white-space: normal; max-width: 300px; }
-
-  /* Shared floating tooltip box used by charts AND buttons (adapts to active theme). */
-  .tooltip {
-    position: fixed; pointer-events: none; z-index: 9999; background: var(--surface);
-    border: 1px solid var(--accent); border-left: 3px solid var(--accent);
-    border-radius: 10px; padding: 9px 12px;
-    box-shadow: var(--shadow); font-size: 0.78rem; max-width: 310px; opacity: 0;
-    transform: translateY(2px);
-    transition: opacity 0.12s ease, transform 0.12s ease; color: var(--text);
-  }
-  .tooltip.show { opacity: 1; transform: translateY(0); }
-  .tooltip .ui-tip-title { display: block; color: var(--accent); font-weight: 700; margin-bottom: 2px; font-size: 0.76rem; }
-  .tooltip strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
-  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 14px; font-family: var(--mono); }
-  .tooltip .tt-lbl { color: var(--muted); font-family: var(--sans); }
-  footer { margin-top: 22px; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-  .empty { text-align: center; padding: 34px 16px; color: var(--muted); font-size: 0.92rem; }
-
-  .view-tabs {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
-  }
-  .tab-btn {
-    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-    padding: 8px 15px; border-radius: 9px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
-    transition: all 0.14s;
-  }
-  .tab-btn:hover { color: var(--text); border-color: var(--muted); background: var(--surface-2); }
-  .tab-btn.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: var(--accent-ink); border-color: transparent;
-  }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: grid; }
-  .scorecard-table { font-size: 0.76rem; }
-  .scorecard-table td, .scorecard-table th { padding: 7px 6px; }
-  .niah-grid { display: inline-grid; grid-template-columns: repeat(3, 20px); gap: 3px; vertical-align: middle; }
-  .niah-cell {
-    width: 20px; height: 14px; border-radius: 3px; font-size: 8px; display: inline-flex;
-    align-items: center; justify-content: center; font-weight: 700; font-family: var(--mono);
-  }
-  .niah-cell.pass { background: var(--good-soft); color: var(--good); border: 1px solid rgba(34,211,166,0.45); }
-  .niah-cell.fail { background: var(--bad-soft); color: var(--bad); border: 1px solid rgba(245,158,11,0.5); }
-  .v2-col { display: none; }
-  table.show-v2 .v2-col { display: table-cell; }
-
-
-  /* 'Christmas' palette overrides (dark mode: red, rose, and snow white). */
-  /* Tokyo Night theme (Storm/Night dark + Day light) */
-  [data-palette="tokyonight"] {
-    --bg: #1a1b26;
-    --surface: #24283b;
-    --surface-2: #292e42;
-    --border: #3b4261;
-    --text: #c0caf5;
-    --muted: #8b95c4;
-    --accent: #7aa2f7;
-    --accent-2: #bb9af7;
-    --loom: #7aa2f7;
-    --loom-2: #bb9af7;
-    --llama: #565f89;
-    --vulkan: #e0af68;
-    --good: #9ece6a;
-    --warn: #e0af68;
-    --bad: #f7768e;
-    --chip-bg: #1f2335;
-    --shadow: 0 12px 30px rgba(10, 12, 24, 0.55);
-  }
-  [data-theme="light"][data-palette="tokyonight"] {
-    --bg: #e1e2e7;
-    --surface: #f2f3f7;
-    --surface-2: #d5d6db;
-    --border: #b4b5b9;
-    --text: #343b58;
-    --muted: #6172b0;
-    --accent: #2e7de9;
-    --accent-2: #9854f1;
-    --loom: #2e7de9;
-    --loom-2: #9854f1;
-    --llama: #6172b0;
-    --vulkan: #b15c00;
-    --good: #587539;
-    --warn: #8c6c3e;
-    --bad: #f52a65;
-    --chip-bg: #e9e9ed;
-    --shadow: 0 8px 22px rgba(46, 60, 100, 0.1);
-  }
-  [data-palette="tokyonight"] .badge-amd,
-  [data-palette="tokyonight"] .tab-btn.active,
-  [data-palette="tokyonight"] .btn.active,
-  [data-palette="tokyonight"] .pill.on {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #16161e;
-    border-color: transparent;
-  }
-  [data-theme="light"][data-palette="tokyonight"] .badge-amd,
-  [data-theme="light"][data-palette="tokyonight"] .tab-btn.active,
-  [data-theme="light"][data-palette="tokyonight"] .btn.active,
-  [data-theme="light"][data-palette="tokyonight"] .pill.on {
-    color: #ffffff;
-  }
-  [data-palette="tokyonight"] a { color: #7dcfff; }
-  [data-theme="light"][data-palette="tokyonight"] a { color: #2e7de9; }
-
-  [data-palette="christmas"] {
-    --bg: #0b0d12;
-    --surface: #131720;
-    --surface-2: #1a202d;
-    --border: #2a3345;
-    --text: #f8fafc;
-    --muted: #a6b4c8;
-    --accent: #e11d48;
-    --accent-2: #f8fafc;
-    --accent-ink: #ffffff;
-    --loom: #ef4444;
-    --loom-soft: rgba(239, 68, 68, 0.16);
-    --llama: #64748b;
-    --vulkan: #eab308; /* Festive gold for Vulkan bars in Christmas dark mode. */
-    --good: #fb7185;
-    --good-soft: rgba(244, 63, 94, 0.18);
-    --bad: #cbd5e1;
-    --bad-soft: rgba(203, 213, 225, 0.14);
-    --grid: rgba(226, 232, 240, 0.11);
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  }
-  /* 'Christmas' palette overrides (light mode: crimson and soft snow). */
-  [data-theme="light"][data-palette="christmas"] {
-    --bg: #f8f4f5;
-    --surface: #ffffff;
-    --surface-2: #f3e8ea;
-    --border: #e2cfd3;
-    --text: #1c1215;
-    --muted: #6b5359;
-    --accent: #be123c;
-    --accent-2: #9f1239;
-    --accent-ink: #ffffff;
-    --loom: #dc2626;
-    --loom-soft: rgba(220, 38, 38, 0.12);
-    --llama: #64748b;
-    --vulkan: #ca8a04; /* Rich gold for Vulkan bars in Christmas light mode. */
-    --good: #be123c;
-    --good-soft: rgba(190, 18, 60, 0.12);
-    --bad: #475569;
-    --bad-soft: rgba(71, 85, 105, 0.12);
-    --grid: rgba(28, 18, 21, 0.08);
-    --shadow: 0 8px 24px rgba(28, 18, 21, 0.08);
-  }
-  [data-palette="christmas"] .badge-amd,
-  [data-palette="christmas"] .tab-btn.active {
-    background: linear-gradient(135deg, #dc2626, #9f1239);
-    color: #ffffff;
-  }
-  [data-palette="christmas"] a { color: #fda4af; }
-  [data-theme="light"][data-palette="christmas"] a { color: #be123c; }
-  [data-palette="christmas"] .card { position: relative; }
-  [data-palette="christmas"] details.archive-drawer { overflow: visible; }
-  [data-palette="christmas"] details.archive-drawer > summary { border-radius: var(--radius); }
-  [data-palette="christmas"] details.archive-drawer[open] > summary { border-radius: var(--radius) var(--radius) 0 0; }
-  /* Organic lumpy SVG snow cap resting on the TOP edge of each main card. */
-  [data-palette="christmas"] .card::before {
-    content: "";
-    position: absolute;
-    top: -8px;
-    left: 10px;
-    right: 10px;
-    height: 16px;
-    pointer-events: none;
-    z-index: 3;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8fbff'/%3E%3Cstop offset='100%25' stop-color='%23c9d8e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,12 Q18,2 38,8 Q62,1 92,7 Q122,2 152,8 Q186,1 224,7 Q258,2 292,8 Q326,1 364,7 Q400,2 436,8 Q472,1 510,7 Q548,2 578,8 Q592,10 600,12 L600,15 Q560,18 518,14 Q474,17 424,14 Q370,18 318,14 Q268,17 216,14 Q166,18 112,14 Q58,17 0,15 Z' fill='url(%23g)'/%3E%3C/svg%3E");
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
-  }
-  [data-theme="light"][data-palette="christmas"] .card::before {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 18' preserveAspectRatio='none'%3E%3Cpath d='M0,12 Q18,2 38,8 Q62,1 92,7 Q122,2 152,8 Q186,1 224,7 Q258,2 292,8 Q326,1 364,7 Q400,2 436,8 Q472,1 510,7 Q548,2 578,8 Q592,10 600,12 L600,15 Q560,18 518,14 Q474,17 424,14 Q370,18 318,14 Q268,17 216,14 Q166,18 112,14 Q58,17 0,15 Z' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='1'/%3E%3C/svg%3E");
-    filter: drop-shadow(0 1px 2px rgba(28, 18, 21, 0.12));
-  }
-  /* Organic tapering SVG snowdrift hugging the LEFT edge of each main card. */
-  [data-palette="christmas"] .card::after {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: -5px;
-    width: 11px;
-    height: 58%;
-    max-height: 150px;
-    pointer-events: none;
-    z-index: 3;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23f8fbff'/%3E%3Cstop offset='100%25' stop-color='%23c9d8e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8,0 Q1,14 5,32 Q0,54 4,78 Q1,102 5,126 Q2,145 7,160 L10,160 Q12,135 9,108 Q12,78 9,48 Q12,22 10,0 Z' fill='url(%23s)'/%3E%3C/svg%3E");
-    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.3));
-  }
-  [data-theme="light"][data-palette="christmas"] .card::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 160' preserveAspectRatio='none'%3E%3Cpath d='M8,0 Q1,14 5,32 Q0,54 4,78 Q1,102 5,126 Q2,145 7,160 L10,160 Q12,135 9,108 Q12,78 9,48 Q12,22 10,0 Z' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='0.9'/%3E%3C/svg%3E");
-    filter: drop-shadow(1px 1px 2px rgba(28, 18, 21, 0.1));
-  }
-  [data-palette="christmas"] .card-head .btn.active,
-  [data-palette="christmas"] .pill.on,
-  [data-palette="christmas"] .btn.active {
-    color: #fff;
-  }
-  /* Full-screen transparent overlay canvas for gentle falling snow. */
-  #snowCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 40;
-    display: none;
-  }
-  [data-palette="christmas"] #snowCanvas { display: block; }
-  .footer-right {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-  }
-  .theme-picker {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 4px 8px;
-    border-radius: 8px;
-  }
-  .theme-picker select {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 3px 7px;
-    font-size: 0.78rem;
-    cursor: pointer;
-  }
-
+  .tab { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .tab.active { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; box-shadow: var(--shadow); }
+  .k-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .k-val { font-size: 22px; font-weight: 800; margin: 3px 0 2px; color: var(--accent); }
+  .k-sub { font-size: 11.5px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; font-size: 15.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+  select { background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 5px 8px; font-size: 12.5px; font-weight: 600; }
+  .filter-bar { display: flex; flex-direction: column; gap: 9px; padding: 11px 12px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); min-width: 72px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--card); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; user-select: none; }
+  .chip.on { color: var(--text); border-color: var(--accent); background: rgba(122,162,247,0.14); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .chip-mini { border: none; background: transparent; color: var(--accent); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th.left, td.left { text-align: left; }
+  th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--card-2); }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--accent); }
+  .win { color: var(--win); font-weight: 800; }
+  .roster-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .roster-grid { grid-template-columns: 1fr; } }
+  .roster-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .roster-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 9px; }
+  .roster-head h3 { margin: 0; font-size: 14px; }
+  .roster-meta { font-size: 11px; color: var(--accent); font-weight: 700; }
+  .roster-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .roster-cols { grid-template-columns: 1fr; } }
+  .roster-list { margin: 0; padding-left: 16px; font-size: 11.8px; color: var(--muted); }
+  .roster-list li { margin-bottom: 3px; }
+  .roster-list strong { color: var(--text); }
+  .tip { position: fixed; pointer-events: none; z-index: 99; display: none; background: var(--card-2); border: 1px solid var(--accent); color: var(--text); padding: 8px 10px; border-radius: 8px; font-size: 12px; box-shadow: var(--shadow); max-width: 280px; }
+  .hit { cursor: pointer; }
+  .hit:hover { opacity: 0.85; }
+  #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  footer { margin-top: 20px; font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 </style>
 </head>
 <body>
-<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="wrap">
-  <!-- Page Header: title, runtime baseline, GitHub link, and dark/light switch -->
   <header>
-    <div class="title-block">
-      <h1><span class="badge-amd">RX 9070 XT · 16 GB</span> Lemonade Multi-Backend Benchmark Explorer</h1>
-      <p class="subtitle">
-        Measured end-to-end through <strong>Lemonade Server 2026.51.5</strong> (<code>http://127.0.0.1:13305</code>) on off-the-shelf AMD gaming hardware — comparing <strong>Loom v0.3.0</strong>, <strong>llama.cpp ROCm</strong>, and <strong>llama.cpp Vulkan b12973</strong> (Mesa RADV), with 7 earlier experiments in the drawer below.
-        CachyOS Linux · TheRock 10.2.0 · <code>--memory_bytes=15000000000</code>
-      </p>
+    <div>
+      <h1>Lemonade Runtime Benchmarks</h1>
     </div>
-    <div class="header-actions">
-      <a class="btn" data-tip="Open the GitHub repository with Lemonade bundles, multi-backend benchmarks, and scripts." href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
-      <button class="btn" id="themeBtn" type="button" data-tip="Switch between dark background and light background.">Light Mode</button>
+    <div class="actions">
+      <a class="btn" href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">GitHub Repo</a>
+      <button class="btn" id="themeBtn" type="button">Light Mode</button>
+      <select class="btn" id="paletteSel" aria-label="Color Theme">
+        <option value="christmas" selected>Christmas</option>
+        <option value="tokyonight">Tokyo Night</option>
+        <option value="tealdeer">Tealdeer</option>
+      </select>
     </div>
   </header>
 
-  <!-- Filter Controls (Slicers): quick presets, pill filters, sliders, and model checkboxes -->
-  <section class="card slicers">
-    <div class="presets-row">
-      <span class="label">Presets</span>
-      <button class="btn active" data-preset="core" data-tip="Show only the 8 main models maintained for RX 9070 XT.">Core 10 Roster</button>
-      <button class="btn" data-preset="all" data-tip="Show all 8 Core models plus all 8 older archived experiments.">All 17 (incl. Archive)</button>
-      <button class="btn" data-preset="compact8g" data-tip="Filter to small models with verified 8 GB GPU presets (RX 9060).">Compact / 8 GB Ready</button>
-      <button class="btn" data-preset="coding" data-tip="Focus on the best models for writing and editing code.">Coding Models</button>
-      <button class="btn" data-preset="mellum" data-tip="Compare Mellum2.1 Instruct (fast) against archived Thinking side by side.">Mellum Instruct vs Thinking</button>
-      <button class="btn" data-preset="highctx" data-tip="Show only models that fit 32,768+ tokens inside 16 GB VRAM.">High-Context ≥ 32K</button>
-      <button class="btn" id="resetBtn" style="margin-left:auto" data-tip="Clear all filters and sliders back to the default Core 10 view.">Reset to Core 10</button>
-    </div>
-
-    <div class="slicer-grid">
-      <div class="slicer-group">
-        <div class="slicer-title"><span>Architecture</span></div>
-        <div class="pills" id="archPills"></div>
-      </div>
-      <div class="slicer-group">
-        <div class="slicer-title"><span>Quant</span></div>
-        <div class="pills" id="quantPills"></div>
-      </div>
-      <div class="slicer-group">
-        <div class="slicer-title"><span>Kernel Tier</span></div>
-        <div class="pills" id="tierPills"></div>
-      </div>
-      <div class="slicer-group">
-        <div class="slicer-title"><span>Family</span></div>
-        <div class="pills" id="familyPills"></div>
-      </div>
-      <div class="slicer-group">
-        <div class="slicer-title"><span>Constraints</span></div>
-        <div class="range-row">
-          <label>Min Context <strong id="minCtxLabel">8K</strong></label>
-          <input type="range" id="minCtx" min="8192" max="65536" step="2048" value="8192" />
-          <label>Max Weights <strong id="maxWLabel">14.0 GB</strong></label>
-          <input type="range" id="maxW" min="3.0" max="14.0" step="0.5" value="14.0" />
-        </div>
-      </div>
-    </div>
-
-    <div class="slicer-group">
-      <div class="slicer-title">
-        <span id="checksTitle">Active Roster Checkboxes (Core 10)</span>
-        <span style="font-weight:400;text-transform:none">
-          <button class="copy-btn" id="selAllModels" type="button" data-tip="Check every model currently listed below.">All visible</button>
-          <button class="copy-btn" id="selNoneModels" type="button" data-tip="Uncheck all models so you can pick just a few to compare.">None</button>
-        </span>
-      </div>
-      <div class="model-checks" id="modelChecks"></div>
+  <section class="intro-strip">
+    <div class="intro-box" id="introBlurb"></div>
+    <div class="surprise-box">
+      <div class="surprise-tag">Surprise Result</div>
+      <p id="surpriseText"></p>
     </div>
   </section>
 
-  <!-- Headline KPI Summary Cards (updated automatically by JavaScript) -->
-  <section class="kpis" id="kpiStrip"></section>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview" type="button">Overview (All Models × 3 GPUs)</button>
+    <button class="tab" data-tab="rx9070" type="button">RX 9070 XT</button>
+    <button class="tab" data-tab="igpu780m" type="button">Radeon 780M</button>
+    <button class="tab" data-tab="legion" type="button">Legion Go Z1E</button>
+  </nav>
 
-    <!-- 3-Tab View Switcher: keeps the main page clean by grouping v2 charts into tabs -->
-  <div class="view-tabs" role="tablist" aria-label="Benchmark views">
-    <button class="tab-btn active" data-tab="speed" type="button" data-tip="View decode speed, prefill speed, TTFT, load time, and tradeoff scatter.">Core Speed</button>
-    <button class="tab-btn" data-tab="serving" type="button" data-tip="View multi-user N=1/2/4 batch speed, ITL jitter, and 8K prefix cache.">Serving &amp; Batching</button>
-    <button class="tab-btn" data-tab="integrity" type="button" data-tip="View power efficiency (tok/s/W), peak VRAM, NIAH recall, and usability.">Integrity &amp; Efficiency</button>
-    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted)"><span>Compare vs</span><select id="baseSel" aria-label="Baseline backend for speedup and table deltas" data-tip="Choose whether speedup badges compare Loom against llama.cpp ROCm or Vulkan (RADV). Charts always show all 3 bars."><option value="rocm" selected>ROCm b12973</option><option value="vulkan">Vulkan b12973</option></select></span>
-  </div>
-
-  <section class="charts-grid tab-panel active" id="panel-speed">
+  <!-- TAB 1: OVERVIEW -->
+  <section class="panel active" id="panel-overview">
+    <div class="kpis" id="ovKpis"></div>
     <div class="card">
       <div class="card-head">
-        <h2>Metric Comparison</h2>
+        <h2>All Models Across All 3 Processors (Best Runtime per GPU)</h2>
         <div class="controls">
-          <select id="metricSel" aria-label="Metric">
-            <option value="essay">Essay Decode (tok/s)</option>
-            <option value="code">Code Decode (tok/s)</option>
-            <option value="pp1k">1k Prefill (tok/s)</option>
-            <option value="pp2k">2k Prefill (tok/s)</option>
-            <option value="pp8k">8k Prefill (tok/s)</option>
-            <option value="dec2k">2k Decode (tok/s)</option>
-            <option value="dec8k">8k Decode (tok/s)</option>
-            <option value="ttft">Short TTFT (ms, lower is better)</option>
-            <option value="load">Cold Load (s, lower is better)</option>
-            <option value="ctx">Max 16 GB Context (tokens)</option>
-          </select>
-          <select id="modeSel" aria-label="Chart mode">
-            <option value="side">Side-by-Side</option>
-            <option value="speedup">Speedup (× vs llama.cpp)</option>
-          </select>
-          <select id="barSortSel" aria-label="Sort bars">
-            <option value="loom">Sort: Loom</option>
-            <option value="speedup">Sort: Speedup</option>
-            <option value="weights">Sort: Weights</option>
-            <option value="ctx">Sort: Context</option>
-          </select>
+          <label>Metric
+            <select id="ovMetric">
+              <option value="code" selected>Code Decode (tok/s)</option>
+              <option value="essay">Essay Decode (tok/s)</option>
+              <option value="pp1k">1K Prefill (tok/s)</option>
+              <option value="ttft_code">Code TTFT (ms, lower better)</option>
+              <option value="load">Cold Load (s, lower better)</option>
+            </select>
+          </label>
+          <label>Scale
+            <select id="ovScale">
+              <option value="linear" selected>Linear</option>
+              <option value="log">Log10</option>
+            </select>
+          </label>
         </div>
       </div>
-      <div class="svg-wrap" id="barChart"></div>
-      <div class="legend" id="barLegend"></div>
+      <div class="filter-row" style="margin-bottom:10px">
+        <span class="filter-label">Processors</span>
+        <span class="dot" style="background:var(--rx)"></span><span style="font-size:12px;margin-right:10px">RX 9070 XT</span>
+        <span class="dot" style="background:var(--i780)"></span><span style="font-size:12px;margin-right:10px">Radeon 780M iGPU</span>
+        <span class="dot" style="background:var(--z1)"></span><span style="font-size:12px">Legion Go Z1E (12.5 GB GTT)</span>
+      </div>
+      <div id="ovChart"></div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <h2>Tradeoff Scatter</h2>
-        <div class="controls">
-          <select id="xSel" aria-label="X axis">
-            <option value="weights">X: Weights (GB)</option>
-            <option value="ctx">X: Max Context (K)</option>
-            <option value="load">X: Cold Load (s)</option>
-            <option value="ttft">X: Short TTFT (ms)</option>
-          </select>
-          <select id="ySel" aria-label="Y axis">
-            <option value="essay">Y: Essay Decode (tok/s)</option>
-            <option value="code">Y: Code Decode (tok/s)</option>
-            <option value="pp2k">Y: 2k Prefill (tok/s)</option>
-            <option value="essaySpeedup">Y: Essay Speedup (×)</option>
-          </select>
-          <select id="colorSel" aria-label="Color by">
-            <option value="arch">Color: Arch</option>
-            <option value="quant">Color: Quant</option>
-          </select>
-        </div>
+        <h2>Core Roster — Why Each Model Is Here</h2>
       </div>
-      <div class="svg-wrap" id="scatterChart"></div>
-      <div class="legend" id="scatterLegend"></div>
+      <div class="roster-grid" id="rosterGrid"></div>
     </div>
   </section>
 
-  <section class="charts-grid tab-panel" id="panel-serving">
-    <div class="card">
-      <div class="card-head">
-        <h2>Concurrency Scaling (Aggregate tok/s)</h2>
-        <div class="controls">
-          <select id="concNSel" aria-label="Concurrency N">
-            <option value="4" selected>N = 4 Simultaneous (2k_dec)</option>
-            <option value="2">N = 2 Simultaneous (2k_dec)</option>
-            <option value="1">N = 1 Baseline (2k_dec)</option>
-          </select>
-        </div>
-      </div>
-      <div class="svg-wrap" id="concChart"></div>
-      <div class="legend" id="concLegend"></div>
-    </div>
+  <!-- TAB 2/3/4: CONSISTENT GPU PANELS -->
+  <section class="panel" id="panel-rx9070"></section>
+  <section class="panel" id="panel-igpu780m"></section>
+  <section class="panel" id="panel-legion"></section>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 id="servingRightTitle">ITL Jitter (p50 / p95 / p99 ms)</h2>
-        <div class="controls">
-          <select id="servingRightSel" aria-label="Serving right chart">
-            <option value="itl" selected>ITL Jitter (p50 / p95 / p99)</option>
-            <option value="prefix">8K Prefix Cache (Cold vs Warm TTFT)</option>
-          </select>
-        </div>
-      </div>
-      <div class="svg-wrap" id="servingRightChart"></div>
-      <div class="legend" id="servingRightLegend"></div>
-    </div>
-  </section>
-
-  <section class="charts-grid tab-panel" id="panel-integrity">
-    <div class="card">
-      <div class="card-head">
-        <h2 id="effTitle">Power Efficiency (tok/s/W)</h2>
-        <div class="controls">
-          <select id="effSel" aria-label="Efficiency metric">
-            <option value="tpw" selected>tok/s/W (higher is better)</option>
-            <option value="jpt">J/tok (lower is better)</option>
-            <option value="vram">Peak VRAM (GiB)</option>
-          </select>
-        </div>
-      </div>
-      <div class="svg-wrap" id="effChart"></div>
-      <div class="legend" id="effLegend"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head">
-        <h2>Integrity &amp; Usability Scorecard</h2>
-        <div class="controls" style="font-size:0.76rem;color:var(--muted)">NIAH 2×3 (10/50/90% depths) · 18-prompt Smoke · Parity</div>
-      </div>
-      <div class="table-wrap">
-        <table class="scorecard-table">
-          <thead>
-            <tr>
-              <th class="left">Model</th>
-              <th>NIAH (8K / Max)</th>
-              <th>Usability (18)</th>
-              <th>PPL / Parity</th>
-            </tr>
-          </thead>
-          <tbody id="scorecardBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>Detailed Results Table (Lemonade Backends: Loom vs ROCm &amp; Vulkan)</h2>
-      <div class="controls" style="font-size:0.78rem;color:var(--muted)"><span>Default order: Essay Decode · Click headers to sort</span><button class="copy-btn" id="toggleV2Cols" type="button" data-tip="Show or hide extra v2 columns (N=4, ITL p95, tok/s/W, NIAH, Usability).">Show v2 columns</button></div>
-    </div>
-    <div class="table-wrap">
-      <table id="dataTable">
-        <thead>
-          <tr>
-            <th data-col="name" class="left">Model</th>
-            <th data-col="weights">Weights</th>
-            <th data-col="ctx">Context</th>
-            <th data-col="load">Load (s)</th>
-            <th data-col="ttft">TTFT (ms)</th>
-            <th data-col="essay">Essay dec</th>
-            <th data-col="code">Code dec</th>
-            <th data-col="pp1k">1k pp</th>
-            <th data-col="dec2k">2k dec</th>
-            <th data-col="pp2k">2k pp</th>
-            <th data-col="pp8k">8k pp</th>
-            <th data-col="dec8k">8k dec</th>
-            <th class="v2-col" data-col="n4">N=4 Agg</th>
-            <th class="v2-col" data-col="itlp95">ITL p95</th>
-            <th class="v2-col" data-col="tpw">tok/s/W</th>
-            <th class="v2-col">NIAH</th>
-            <th class="v2-col">Usable</th>
-            <th data-col="hf">Pull</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Collapsible Archive Drawer: hides 8 older experiments until the user opens it -->
-  <details class="card archive-drawer" id="archiveDrawer">
-    <summary>
-      <span class="summary-left"><span class="summary-caret">▶</span> Archived / Extended History (7 previous experiments)</span>
-      <span style="font-size:0.78rem;font-weight:400;color:var(--muted)">Untouched on Hugging Face · Click to expand</span>
-    </summary>
-    <div class="archive-body">
-      <div class="archive-toolbar">
-        <span>These earlier ports remain live on Hugging Face for reference, including <code>Q3_K</code> fallback comparisons and tight 8K–16K builds.</span>
-        <label class="archive-toggle">
-          <input type="checkbox" id="includeArchivedChk" />
-          <span>Include Archived in Charts &amp; Table</span>
-        </label>
-      </div>
-      <div class="table-wrap">
-        <table id="archiveTable">
-          <thead>
-            <tr>
-              <th class="left">Model</th>
-              <th class="left">Arch / Quant</th>
-              <th>Weights</th>
-              <th>Context</th>
-              <th>Essay dec</th>
-              <th>Code dec</th>
-              <th>1k pp</th>
-              <th class="left">Why Archived</th>
-              <th>Pull</th>
-            </tr>
-          </thead>
-          <tbody id="archiveTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </details>
-
-  <!-- Footer: benchmark footnotes, GitHub link, and the Theme selector dropdown -->
   <footer>
-    <span>Notes: <code>gpt-oss-20b</code> measured with <code>reasoning_effort=low</code>. Mellum2.1 compared vs non-MTP <code>llama.cpp</code> (<code>--thinking false</code> for Thinking). Gemma 4 E4B ships with verified <code>gemma4v</code> Vision (<code>mmproj-F16.gguf</code>, 0.74s on 16 GB / 0.73s on 8 GB); Gemma 4 12B vision is blocked upstream in <code>hrx-loom v0.3.0</code> (needs bidirectional sliding-window attention).</span>
-    <span class="footer-right">
-      <span>Data synced with <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noopener">kawlyn/rx9070xt-loom-models</a></span>
-      <label class="theme-picker">
-        <span>Theme</span>
-        <select id="paletteSel" aria-label="Color theme" data-tip="Switch page colors between Christmas (red/white + snow), Tealdeer (teal/blue), and Tokyo Night (indigo/violet).">
-          <option value="christmas" selected>Christmas</option>
-          <option value="tealdeer">Tealdeer</option>
-          <option value="tokyonight">Tokyo Night</option>
-        </select>
-      </label>
-    </span>
+    <span>Lemonade Runtime Benchmarks — RX 9070 XT (16 GB) · Radeon 780M iGPU · Lenovo Legion Go Z1E (12.5 GB Dynamic GTT).</span>
+    <span>Generated directly from <code>benchmarks/*/results*.json</code>.</span>
   </footer>
 </div>
-
-<div class="tooltip" id="tooltip"></div>
+<div class="tip" id="tip"></div>
+<canvas id="snowCanvas"></canvas>
 
 <script>
-(function () {
-  "use strict";
+const DATA = {"rx9070": {"label": "RX 9070 XT (16 GB)", "short": "RX 9070 XT", "arch": "gfx1201 \u00b7 64 CUs \u00b7 15.92 GiB VRAM", "subtitle": "Discrete RDNA4 GPU via Lemonade Server 2026.51.5 (Loom @rdna4, ROCm b12973, Vulkan RADV b12973).", "runtimes": ["loom", "rocm", "vulkan"], "kvQuants": ["fp16"], "rows": [{"id": "ling-mini-2.0", "name": "Ling-mini-2.0", "quant": "Q4_K_M", "arch": "bailingmoe2 256-exp MoE (1.4B act)", "blurb": "Overall speed, prefill, N=4 concurrency, efficiency (2.77 tok/s/W Vk), and handheld APU champion.", "weights": 9.91, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 1.77, "essay": 291.8, "code": 286.4, "pp1k": 13543.9, "pp2k": 17292.7, "pp8k": 16417.3, "ttft_code": 19.8, "ttft_essay": 21.8, "ttft_1k": 76.1, "w": null, "eff": null, "vram": 12.25, "n4": 543.0, "warm8k": 637.6}}, "rocm": {"fp16": {"load": 6.93, "essay": 175.8, "code": 226.2, "pp1k": 10130.2, "pp2k": 10309.7, "pp8k": 11298.6, "ttft_code": 28.7, "ttft_essay": 31.1, "ttft_1k": 101.8, "w": null, "eff": null, "vram": 13.54, "n4": 435.0, "warm8k": 56.3}}, "vulkan": {"fp16": {"load": 5.83, "essay": 251.1, "code": 251.7, "pp1k": 3046.6, "pp2k": 6596.8, "pp8k": 8225.4, "ttft_code": 44.6, "ttft_essay": 37.2, "ttft_1k": 338.4, "w": null, "eff": null, "vram": 13.14, "n4": 329.7, "warm8k": 51.3}}}}, {"id": "gpt-oss-20b", "name": "gpt-oss-20b", "quant": "Q4_K_M", "arch": "Harmony MoE (3.6B act)", "blurb": "Flagship 16 GB coder and tool agent with 18/18 usability, 6/6 NIAH, and 38K ctx.", "weights": 11.62, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.17, "essay": 172.0, "code": 181.9, "pp1k": 5149.7, "pp2k": 5376.3, "pp8k": 7479.8, "ttft_code": 56.4, "ttft_essay": 93.3, "ttft_1k": 207.4, "w": null, "eff": null, "vram": 14.66, "n4": 203.4, "warm8k": 1111.9}}, "rocm": {"fp16": {"load": 10.59, "essay": 122.3, "code": 132.9, "pp1k": 4353.9, "pp2k": 5030.2, "pp8k": 5743.2, "ttft_code": 98.0, "ttft_essay": 114.5, "ttft_1k": 247.8, "w": null, "eff": null, "vram": 13.89, "n4": 210.9, "warm8k": 120.8}}, "vulkan": {"fp16": {"load": 7.63, "essay": 150.5, "code": 169.7, "pp1k": 2333.9, "pp2k": 3783.2, "pp8k": 5515.4, "ttft_code": 120.6, "ttft_essay": 130.9, "ttft_1k": 462.3, "w": null, "eff": null, "vram": 13.52, "n4": 157.3, "warm8k": 115.6}}}}, {"id": "gemma-4-12b-it-mtp", "name": "Gemma 4 12B MTP", "quant": "Q4_K_M", "arch": "Dense + MTP (d=3)", "blurb": "Speculative dense daily driver (177 tok/s code, 18/18 usability, 6/6 NIAH).", "weights": 7.59, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 3.87, "essay": 115.6, "code": 177.0, "pp1k": 3728.9, "pp2k": 3793.6, "pp8k": 3515.9, "ttft_code": 34.7, "ttft_essay": 49.6, "ttft_1k": 274.9, "w": null, "eff": null, "vram": 15.13, "n4": 164.1, "warm8k": 2062.3}}, "rocm": {"fp16": {"load": 9.23, "essay": 79.7, "code": 121.7, "pp1k": 1103.4, "pp2k": 1061.8, "pp8k": 1700.5, "ttft_code": 144.0, "ttft_essay": 122.2, "ttft_1k": 929.0, "w": null, "eff": null, "vram": 9.98, "n4": 97.0, "warm8k": 714.9}}, "vulkan": {"fp16": {"load": 8.78, "essay": 94.8, "code": 141.9, "pp1k": 994.5, "pp2k": 1175.2, "pp8k": 1992.8, "ttft_code": 164.3, "ttft_essay": 102.7, "ttft_1k": 1030.7, "w": null, "eff": null, "vram": 9.58, "n4": 82.4, "warm8k": 687.0}}}}, {"id": "gemma-4-e4b-it-mtp", "name": "Gemma 4 E4B MTP", "quant": "Q4_K_M", "arch": "PLE + MTP + Vision", "blurb": "Ultra-fast multimodal vision router & 8 GB / handheld crossover star (273 tok/s code).", "weights": 6.07, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 3.82, "essay": 164.2, "code": 273.0, "pp1k": 8517.2, "pp2k": 9013.8, "pp8k": 8373.9, "ttft_code": 22.8, "ttft_essay": 28.3, "ttft_1k": 119.9, "w": null, "eff": null, "vram": 7.7, "n4": 345.2, "warm8k": 831.2}}, "rocm": {"fp16": {"load": 5.13, "essay": 98.3, "code": 152.4, "pp1k": 5504.5, "pp2k": 6094.2, "pp8k": 6620.9, "ttft_code": 45.7, "ttft_essay": 456.3, "ttft_1k": 185.5, "w": null, "eff": null, "vram": 6.11, "n4": 202.0, "warm8k": 84.0}}, "vulkan": {"fp16": {"load": 4.67, "essay": 124.2, "code": 168.8, "pp1k": 3250.9, "pp2k": 4857.8, "pp8k": 6389.3, "ttft_code": 53.6, "ttft_essay": 46.5, "ttft_1k": 314.1, "w": null, "eff": null, "vram": 5.76, "n4": 154.7, "warm8k": 90.9}}}}, {"id": "qwen3.5-4b-q8_0", "name": "Qwen3.5 4B", "quant": "Q8_0", "arch": "Gated DeltaNet (Q8_0)", "blurb": "Pure 8-bit precision & 8 GB 32K long-context champ (17/18 usability, 6/6 NIAH).", "weights": 4.48, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.67, "essay": 110.5, "code": 110.0, "pp1k": 9687.2, "pp2k": 9957.5, "pp8k": 9224.8, "ttft_code": 18.5, "ttft_essay": 16.7, "ttft_1k": 105.7, "w": null, "eff": null, "vram": 7.98, "n4": 309.3, "warm8k": 773.6}}, "rocm": {"fp16": {"load": 4.57, "essay": 80.9, "code": 84.1, "pp1k": 4171.4, "pp2k": 5373.6, "pp8k": 6272.7, "ttft_code": 89.1, "ttft_essay": 99.1, "ttft_1k": 245.5, "w": null, "eff": null, "vram": 9.0, "n4": 184.4, "warm8k": 201.0}}, "vulkan": {"fp16": {"load": 3.82, "essay": 96.3, "code": 98.8, "pp1k": 2777.2, "pp2k": 4135.2, "pp8k": 5419.1, "ttft_code": 171.4, "ttft_essay": 98.0, "ttft_1k": 368.7, "w": null, "eff": null, "vram": 8.66, "n4": 174.0, "warm8k": 205.3}}}}, {"id": "mellum2.1-12b-a2.5b-instruct", "name": "Mellum2.1 Instruct", "quant": "MXFP4_MOE", "arch": "64-exp MoE + MTP (d=3)", "blurb": "Dedicated fast no-think local coder (256 tok/s, 8/8 JSON/tool calling, 64K ctx).", "weights": 7.27, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.67, "essay": 200.6, "code": 256.4, "pp1k": 9163.3, "pp2k": 9559.3, "pp8k": 10093.6, "ttft_code": 25.2, "ttft_essay": 80.2, "ttft_1k": 111.4, "w": null, "eff": null, "vram": 10.98, "n4": 295.3, "warm8k": 811.1}}, "rocm": {"fp16": {"load": 7.28, "essay": 136.0, "code": 198.9, "pp1k": 4999.7, "pp2k": 5460.6, "pp8k": 6500.8, "ttft_code": 47.5, "ttft_essay": 54.2, "ttft_1k": 204.2, "w": null, "eff": null, "vram": 9.98, "n4": 174.3, "warm8k": 109.0}}, "vulkan": {"fp16": {"load": 4.87, "essay": 142.8, "code": 178.5, "pp1k": 2220.2, "pp2k": 3091.8, "pp8k": 4602.2, "ttft_code": 77.0, "ttft_essay": 64.3, "ttft_1k": 459.9, "w": null, "eff": null, "vram": 9.51, "n4": 166.2, "warm8k": 134.0}}}}, {"id": "granite-4.2-8b", "name": "IBM Granite-4.2-8B", "quant": "Q4_K_M", "arch": "Mamba-2 Hybrid (SSM)", "blurb": "Verified 8 GB Mamba-2 SSM contender (6/6 NIAH, 17/18 usability with --thinking false).", "weights": 4.98, "quants": ["fp16"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 4.07, "essay": 84.2, "code": 84.4, "pp1k": 3394.6, "pp2k": 3025.6, "pp8k": 3183.6, "ttft_code": 48.3, "ttft_essay": 37.4, "ttft_1k": 302.8, "w": null, "eff": null, "vram": 11.89, "n4": 170.0, "warm8k": 53.0}}, "vulkan": {"fp16": {"load": 3.82, "essay": 96.8, "code": 97.5, "pp1k": 3041.1, "pp2k": 3041.8, "pp8k": 2992.8, "ttft_code": 81.5, "ttft_essay": 52.2, "ttft_1k": 338.0, "w": null, "eff": null, "vram": 11.63, "n4": 171.6, "warm8k": 55.3}}}}, {"id": "minicpm5-15b-a2.5b", "name": "MiniCPM5-15B-A2.5B", "quant": "Q4_K_M", "arch": "160-exp MoE (2.5B act)", "blurb": "Mid-size MoE sleeper (2.02x Vulkan over ROCm; 6/6 NIAH, 17/18 usability).", "weights": 8.49, "quants": ["fp16"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 7.13, "essay": 105.9, "code": 108.0, "pp1k": 5396.7, "pp2k": 5411.6, "pp8k": 5686.2, "ttft_code": 40.3, "ttft_essay": 38.0, "ttft_1k": 189.6, "w": null, "eff": null, "vram": 11.47, "n4": 259.2, "warm8k": 50.0}}, "vulkan": {"fp16": {"load": 6.03, "essay": 190.1, "code": 218.1, "pp1k": 5227.0, "pp2k": 5455.3, "pp8k": 5876.5, "ttft_code": 46.0, "ttft_essay": 56.8, "ttft_1k": 195.7, "w": null, "eff": null, "vram": 11.09, "n4": 293.4, "warm8k": 52.8}}}}, {"id": "qwen3-14b", "name": "Qwen3-14B", "quant": "Q4_K_M", "arch": "Classic 14B Dense", "blurb": "Stock dense baseline floor (18/18 usability, 6/6 NIAH).", "weights": 9.0, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.22, "essay": 62.9, "code": 62.8, "pp1k": 3596.9, "pp2k": 3567.2, "pp8k": 3121.9, "ttft_code": 37.8, "ttft_essay": 47.9, "ttft_1k": 284.7, "w": null, "eff": null, "vram": 13.54, "n4": 143.8, "warm8k": 2296.6}}, "rocm": {"fp16": {"load": 8.08, "essay": 54.4, "code": 55.7, "pp1k": 2248.0, "pp2k": 2105.6, "pp8k": 2037.9, "ttft_code": 57.3, "ttft_essay": 58.2, "ttft_1k": 455.5, "w": null, "eff": null, "vram": 14.35, "n4": 112.6, "warm8k": 63.1}}, "vulkan": {"fp16": {"load": 6.28, "essay": 62.1, "code": 62.4, "pp1k": 1990.3, "pp2k": 1983.7, "pp8k": 2087.8, "ttft_code": 98.9, "ttft_essay": 70.4, "ttft_1k": 514.5, "w": null, "eff": null, "vram": 14.08, "n4": 107.6, "warm8k": 72.8}}}}, {"id": "qwen3-coder-reap-25b-a3b", "name": "Qwen3-Coder-REAP-25B", "quant": "IQ4_XS", "arch": "Pruned 25B MoE (3B act)", "blurb": "High-capacity 25B coder that fits 16 GB (18/18 usability, 1.8x Vulkan over ROCm).", "weights": 13.44, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 1.67, "essay": 156.0, "code": 155.7, "pp1k": 5298.2, "pp2k": 5436.2, "pp8k": null, "ttft_code": 41.0, "ttft_essay": 66.3, "ttft_1k": 192.5, "w": null, "eff": null, "vram": 14.96, "n4": null, "warm8k": null}}, "rocm": {"fp16": {"load": 10.74, "essay": 88.2, "code": 98.4, "pp1k": 4790.2, "pp2k": 4578.0, "pp8k": null, "ttft_code": 64.5, "ttft_essay": 53.8, "ttft_1k": 212.9, "w": null, "eff": null, "vram": 15.28, "n4": null, "warm8k": null}}, "vulkan": {"fp16": {"load": 8.58, "essay": 151.9, "code": 177.1, "pp1k": 2243.1, "pp2k": 2698.9, "pp8k": null, "ttft_code": 70.8, "ttft_essay": 62.7, "ttft_1k": 454.7, "w": null, "eff": null, "vram": 14.9, "n4": null, "warm8k": null}}}}]}, "igpu780m": {"label": "Radeon 780M iGPU", "short": "Radeon 780M", "arch": "gfx1103 \u00b7 12 CUs \u00b7 2 GB UMA + 14.6 GB GTT", "subtitle": "Integrated RDNA3 APU at 8K ctx (Loom @rdna3 on renderD129 + Lemonade Vulkan1).", "runtimes": ["loom", "vulkan"], "kvQuants": ["fp16"], "rows": [{"id": "qwen3.5-4b", "name": "Qwen3.5 4B", "quant": "Q8_0", "arch": "RDNA3 iGPU", "weights": 4.48, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 3.11, "essay": 8.5, "code": 8.5, "pp1k": 618.4, "ttft_code": 204.4, "ttft_essay": 166.5, "ttft_1k": 1655.8, "vram": 0.06}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 3.52, "essay": 8.1, "code": 8.0, "pp1k": 318.6, "ttft_code": 467.2, "ttft_essay": 376.7, "ttft_1k": 3214.2, "vram": 3.0}}}}, {"id": "gemma-4-e4b-it-mtp", "name": "Gemma 4 E4B MTP", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 5.08, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 5.29, "essay": 23.8, "code": 33.1, "pp1k": 712.3, "ttft_code": 131.8, "ttft_essay": 124.4, "ttft_1k": 1433.3, "vram": 0.64}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 5.32, "essay": 22.1, "code": 30.3, "pp1k": 608.6, "ttft_code": 181.3, "ttft_essay": 179.1, "ttft_1k": 1677.6, "vram": 1.36}}}}, {"id": "mellum2.1-instruct", "name": "Mellum2.1 Instruct", "quant": "MXFP4", "arch": "RDNA3 iGPU", "weights": 7.27, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 3.7, "essay": 25.7, "code": 28.9, "pp1k": 600.0, "ttft_code": 403.4, "ttft_essay": 374.1, "ttft_1k": 1701.6, "vram": 0.59}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 6.11, "essay": 17.4, "code": 21.5, "pp1k": 405.0, "ttft_code": 329.2, "ttft_essay": 396.1, "ttft_1k": 2520.7, "vram": 5.04}}}}, {"id": "gemma-4-12b-it-mtp", "name": "Gemma 4 12B MTP", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 7.59, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 4.65, "essay": 10.5, "code": 14.7, "pp1k": 264.5, "ttft_code": 296.2, "ttft_essay": 441.8, "ttft_1k": 3874.7, "vram": 0.7}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 7.9, "essay": 10.3, "code": 14.4, "pp1k": 148.1, "ttft_code": 912.2, "ttft_essay": 653.2, "ttft_1k": 6921.4, "vram": 5.95}}}}, {"id": "gpt-oss-20b", "name": "gpt-oss-20b", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 11.62, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.46, "essay": 16.1, "code": 16.1, "pp1k": 419.4, "ttft_code": 579.6, "ttft_essay": 850.6, "ttft_1k": 2546.4, "vram": 0.05}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 8.8, "essay": 15.8, "code": 15.7, "pp1k": 389.3, "ttft_code": 673.3, "ttft_essay": 805.9, "ttft_1k": 2771.4, "vram": 8.85}}}}, {"id": "qwen3-coder-reap-25b-a3b", "name": "Qwen3-Coder-REAP-25B-A3B", "quant": "IQ4_XS", "arch": "RDNA3 iGPU", "weights": 13.44, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.81, "essay": 18.9, "code": 18.9, "pp1k": 495.7, "ttft_code": 726.3, "ttft_essay": 647.9, "ttft_1k": 2057.8, "vram": 0.06}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 9.11, "essay": 19.2, "code": 19.2, "pp1k": 413.0, "ttft_code": 309.0, "ttft_essay": 243.0, "ttft_1k": 2470.0, "vram": 11.37}}}}, {"id": "ling-mini-2.0", "name": "Ling-mini-2.0", "quant": "Q4_K_M, 16B-A1.4B", "arch": "RDNA3 iGPU", "weights": 9.91, "quants": ["fp16"], "runs": {"loom": {"fp16": {"load": 2.8, "essay": 41.8, "code": 42.6, "pp1k": 1007.6, "ttft_code": 192.8, "ttft_essay": 1214.7, "ttft_1k": 1023.3, "vram": null}}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 6.78, "essay": 44.1, "code": 44.3, "pp1k": 995.2, "ttft_code": 134.9, "ttft_essay": 122.7, "ttft_1k": 1036.0, "vram": null}}}}, {"id": "granite-4.2-8b", "name": "IBM Granite-4.2-8B", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 4.98, "quants": ["fp16"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 4.47, "essay": 7.6, "code": 7.6, "pp1k": 235.6, "ttft_code": 358.2, "ttft_essay": 237.7, "ttft_1k": 4364.0, "vram": null}}}}, {"id": "minicpm5-15b-a2.5b", "name": "MiniCPM5-15B-A2.5B", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 8.49, "quants": ["fp16"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 6.04, "essay": 22.7, "code": 22.9, "pp1k": 499.4, "ttft_code": 217.5, "ttft_essay": 215.9, "ttft_1k": 2048.4, "vram": null}}}}, {"id": "qwen3-14b", "name": "Qwen3-14B", "quant": "Q4_K_M", "arch": "RDNA3 iGPU", "weights": 9.0, "quants": ["fp16"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": null}, "vulkan": {"fp16": {"load": 10.74, "essay": 4.5, "code": 4.5, "pp1k": 153.9, "ttft_code": 528.5, "ttft_essay": 342.1, "ttft_1k": 6653.0, "vram": null}}}}]}, "legion": {"label": "Legion Go Z1E", "short": "Legion Go Z1E", "arch": "gfx1103 \u00b7 12.5 GB Dynamic GTT \u00b7 Performance Mode", "subtitle": "Headless multi-user.target, amdgpu.gttsize=12288 ttm.pages_limit=3145728, Lemonade 2026.52.0 + standalone Loom v0.3.0 (@rdna3).", "runtimes": ["loom", "rocm", "vulkan"], "kvQuants": ["fp16", "q8_0", "q4_0"], "rows": [{"id": "qwen3.5-4b", "name": "Qwen3.5 4B", "quant": "Q8_0", "arch": "Core Roster", "weights": 4.48, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": {"load": 2.13, "essay": 21.9, "code": 21.9, "pp1k": 976.0, "ttft_code": 95.6, "ttft_essay": 686.0, "ttft_1k": 1006.1, "w": 32.31, "eff": 0.678, "vram": 4.65}}, "rocm": {"fp16": {"load": 3.14, "essay": 18.4, "code": 18.3, "pp1k": 594.3, "ttft_code": 239.3, "ttft_essay": 242.5, "ttft_1k": 1652.4, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 2.27, "essay": 18.3, "code": 18.2, "pp1k": 647.6, "ttft_code": 176.4, "ttft_essay": 234.7, "ttft_1k": 1516.3, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 2.11, "essay": 18.1, "code": 17.8, "pp1k": 553.4, "ttft_code": 182.3, "ttft_essay": 213.1, "ttft_1k": 1774.5, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 3.08, "essay": 20.8, "code": 20.7, "pp1k": 486.6, "ttft_code": 260.9, "ttft_essay": 468.4, "ttft_1k": 2018.1, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 3.49, "essay": 20.9, "code": 20.6, "pp1k": 501.7, "ttft_code": 232.1, "ttft_essay": 333.1, "ttft_1k": 1957.3, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 2.32, "essay": 20.9, "code": 20.6, "pp1k": 509.7, "ttft_code": 215.8, "ttft_essay": 313.2, "ttft_1k": 1926.4, "w": null, "eff": null, "vram": null}}}}, {"id": "granite-4.2-8b", "name": "IBM Granite-4.2-8B", "quant": "Q4_K_M", "arch": "Mamba-2 Hybrid (SSM)", "weights": 4.98, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 3.32, "essay": 16.9, "code": 16.7, "pp1k": 287.1, "ttft_code": 172.0, "ttft_essay": 311.8, "ttft_1k": 3431.4, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 3.2, "essay": 16.3, "code": 16.0, "pp1k": 270.0, "ttft_code": 218.6, "ttft_essay": 306.9, "ttft_1k": 3648.5, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 2.29, "essay": 16.3, "code": 16.0, "pp1k": 268.9, "ttft_code": 201.8, "ttft_essay": 303.1, "ttft_1k": 3663.5, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 3.23, "essay": 18.4, "code": 18.3, "pp1k": 274.4, "ttft_code": 340.2, "ttft_essay": 444.6, "ttft_1k": 3590.2, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 3.44, "essay": 17.9, "code": 17.6, "pp1k": 245.5, "ttft_code": 328.6, "ttft_essay": 353.9, "ttft_1k": 4011.8, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 3.12, "essay": 17.8, "code": 17.5, "pp1k": 245.3, "ttft_code": 309.3, "ttft_essay": 364.0, "ttft_1k": 4014.8, "w": null, "eff": null, "vram": null}}}}, {"id": "gemma-4-e4b-it-mtp", "name": "Gemma 4 E4B MTP", "quant": "Q4_K_M", "arch": "Core Roster", "weights": 5.08, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": {"load": 3.25, "essay": 43.6, "code": 61.1, "pp1k": 739.0, "ttft_code": 113.7, "ttft_essay": 1084.2, "ttft_1k": 1323.4, "w": 23.99, "eff": 2.547, "vram": 4.26}}, "rocm": {"fp16": {"load": 4.87, "essay": 35.3, "code": 44.5, "pp1k": 693.9, "ttft_code": 141.2, "ttft_essay": 373.8, "ttft_1k": 1409.5, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 5.46, "essay": 33.1, "code": 45.6, "pp1k": 731.7, "ttft_code": 131.2, "ttft_essay": 348.4, "ttft_1k": 1336.6, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 3.3, "essay": 33.2, "code": 42.3, "pp1k": 743.3, "ttft_code": 127.8, "ttft_essay": 350.3, "ttft_1k": 1315.7, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 6.33, "essay": 43.2, "code": 56.5, "pp1k": 519.1, "ttft_code": 162.7, "ttft_essay": 496.0, "ttft_1k": 1884.0, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 5.21, "essay": 44.8, "code": 54.8, "pp1k": 710.9, "ttft_code": 168.2, "ttft_essay": 241.3, "ttft_1k": 1375.7, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 4.02, "essay": 43.3, "code": 54.5, "pp1k": 726.2, "ttft_code": 154.6, "ttft_essay": 246.2, "ttft_1k": 1346.7, "w": null, "eff": null, "vram": null}}}}, {"id": "mellum2.1-instruct", "name": "Mellum2.1 Instruct", "quant": "MXFP4", "arch": "Core Roster", "weights": 7.27, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": {"load": 3.19, "essay": 33.7, "code": 35.8, "pp1k": 849.0, "ttft_code": 194.7, "ttft_essay": 2205.1, "ttft_1k": 1150.8, "w": 22.72, "eff": 1.576, "vram": 8.15}}, "rocm": {"fp16": {"load": 4.15, "essay": 32.9, "code": 37.9, "pp1k": 641.9, "ttft_code": 184.9, "ttft_essay": 462.9, "ttft_1k": 1522.0, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.27, "essay": 32.3, "code": 37.4, "pp1k": 665.7, "ttft_code": 189.1, "ttft_essay": 410.9, "ttft_1k": 1467.6, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 4.59, "essay": 31.5, "code": 36.2, "pp1k": 656.5, "ttft_code": 207.5, "ttft_essay": 424.5, "ttft_1k": 1488.2, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 4.11, "essay": 29.4, "code": 35.0, "pp1k": 553.2, "ttft_code": 280.7, "ttft_essay": 368.2, "ttft_1k": 1766.2, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.17, "essay": 30.0, "code": 34.2, "pp1k": 562.7, "ttft_code": 250.8, "ttft_essay": 331.6, "ttft_1k": 1736.2, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 4.06, "essay": 31.2, "code": 34.7, "pp1k": 571.8, "ttft_code": 274.7, "ttft_essay": 321.1, "ttft_1k": 1708.7, "w": null, "eff": null, "vram": null}}}}, {"id": "gemma-4-12b-it-mtp", "name": "Gemma 4 12B MTP", "quant": "Q4_K_M", "arch": "Core Roster", "weights": 7.59, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 5.18, "essay": 20.5, "code": 24.3, "pp1k": 187.7, "ttft_code": 424.0, "ttft_essay": 498.5, "ttft_1k": 5230.8, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 5.28, "essay": 20.2, "code": 23.1, "pp1k": 187.4, "ttft_code": 436.1, "ttft_essay": 587.0, "ttft_1k": 5239.9, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 5.87, "essay": 19.1, "code": 22.8, "pp1k": 188.2, "ttft_code": 429.7, "ttft_essay": 588.2, "ttft_1k": 5218.0, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 5.42, "essay": 18.3, "code": 21.1, "pp1k": 166.8, "ttft_code": 578.1, "ttft_essay": 567.7, "ttft_1k": 5886.0, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 5.45, "essay": 17.6, "code": 21.6, "pp1k": 165.4, "ttft_code": 574.1, "ttft_essay": 595.6, "ttft_1k": 5937.3, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 5.21, "essay": 18.2, "code": 22.4, "pp1k": 168.8, "ttft_code": 562.0, "ttft_essay": 585.7, "ttft_1k": 5816.6, "w": null, "eff": null, "vram": null}}}}, {"id": "qwen3-14b", "name": "Qwen3-14B", "quant": "Q4_K_M", "arch": "Classic 14B Dense", "weights": 9.0, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 4.32, "essay": 9.8, "code": 9.7, "pp1k": 167.4, "ttft_code": 378.8, "ttft_essay": 353.4, "ttft_1k": 5858.7, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.91, "essay": 9.8, "code": 9.7, "pp1k": 166.2, "ttft_code": 336.1, "ttft_essay": 363.9, "ttft_1k": 5901.5, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 3.83, "essay": 9.9, "code": 9.8, "pp1k": 165.9, "ttft_code": 329.5, "ttft_essay": 412.3, "ttft_1k": 5914.9, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 4.58, "essay": 10.9, "code": 10.8, "pp1k": 149.6, "ttft_code": 527.8, "ttft_essay": 447.7, "ttft_1k": 6556.4, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.76, "essay": 10.8, "code": 10.8, "pp1k": 150.8, "ttft_code": 515.3, "ttft_essay": 430.8, "ttft_1k": 6505.9, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 5.18, "essay": 10.8, "code": 10.8, "pp1k": 151.1, "ttft_code": 494.4, "ttft_essay": 435.7, "ttft_1k": 6493.6, "w": null, "eff": null, "vram": null}}}}, {"id": "minicpm5-15b-a2.5b", "name": "MiniCPM5-15B-A2.5B", "quant": "Q4_K_M", "arch": "160-exp MoE (2.5B act)", "weights": 8.49, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 3.88, "essay": 46.3, "code": 45.4, "pp1k": 593.0, "ttft_code": 160.5, "ttft_essay": 286.3, "ttft_1k": 1655.9, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.08, "essay": 45.1, "code": 44.2, "pp1k": 591.4, "ttft_code": 162.2, "ttft_essay": 299.1, "ttft_1k": 1660.5, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 3.75, "essay": 45.5, "code": 44.5, "pp1k": 586.1, "ttft_code": 163.5, "ttft_essay": 315.8, "ttft_1k": 1675.5, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 3.93, "essay": 52.4, "code": 52.3, "pp1k": 560.1, "ttft_code": 245.9, "ttft_essay": 312.8, "ttft_1k": 1753.4, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.07, "essay": 52.5, "code": 52.0, "pp1k": 561.1, "ttft_code": 240.6, "ttft_essay": 282.7, "ttft_1k": 1750.0, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 3.79, "essay": 52.8, "code": 52.1, "pp1k": 566.5, "ttft_code": 237.5, "ttft_essay": 266.3, "ttft_1k": 1733.5, "w": null, "eff": null, "vram": null}}}}, {"id": "ling-mini-2.0", "name": "Ling-mini-2.0", "quant": "Q4_K_M, 16B-A1.4B", "arch": "Core Roster", "weights": 9.91, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": {"load": 2.15, "essay": 79.5, "code": 78.5, "pp1k": 1610.6, "ttft_code": 114.4, "ttft_essay": 2825.8, "ttft_1k": 612.8, "w": 24.06, "eff": 3.263, "vram": 9.71}}, "rocm": {"fp16": {"load": 4.11, "essay": 94.4, "code": 93.6, "pp1k": 1422.3, "ttft_code": 94.6, "ttft_essay": 275.7, "ttft_1k": 694.0, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.46, "essay": 91.0, "code": 90.2, "pp1k": 1400.5, "ttft_code": 110.8, "ttft_essay": 303.8, "ttft_1k": 704.7, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 4.06, "essay": 92.4, "code": 91.6, "pp1k": 1484.7, "ttft_code": 87.4, "ttft_essay": 311.0, "ttft_1k": 664.8, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 4.39, "essay": 96.7, "code": 97.7, "pp1k": 1311.6, "ttft_code": 149.2, "ttft_essay": 237.4, "ttft_1k": 752.5, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 4.38, "essay": 95.6, "code": 95.4, "pp1k": 1398.3, "ttft_code": 144.4, "ttft_essay": 208.9, "ttft_1k": 705.9, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 4.43, "essay": 97.8, "code": 97.6, "pp1k": 1468.1, "ttft_code": 137.7, "ttft_essay": 202.2, "ttft_1k": 672.3, "w": null, "eff": null, "vram": null}}}}, {"id": "gpt-oss-20b", "name": "gpt-oss-20b", "quant": "Q4_K_M", "arch": "Core Roster", "weights": 11.62, "quants": ["fp16", "q8_0", "q4_0"], "runs": {"loom": {"fp16": null}, "rocm": {"fp16": {"load": 5.06, "essay": 34.1, "code": 33.5, "pp1k": 495.8, "ttft_code": 380.9, "ttft_essay": 753.5, "ttft_1k": 2089.4, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 6.73, "essay": 33.5, "code": 32.8, "pp1k": 484.3, "ttft_code": 401.5, "ttft_essay": 840.6, "ttft_1k": 2139.2, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 5.4, "essay": 33.2, "code": 32.6, "pp1k": 489.6, "ttft_code": 384.3, "ttft_essay": 784.8, "ttft_1k": 2116.0, "w": null, "eff": null, "vram": null}}, "vulkan": {"fp16": {"load": 5.17, "essay": 38.7, "code": 38.3, "pp1k": 520.9, "ttft_code": 452.3, "ttft_essay": 832.2, "ttft_1k": 1989.0, "w": null, "eff": null, "vram": null}, "q8_0": {"load": 5.24, "essay": 38.5, "code": 38.1, "pp1k": 536.6, "ttft_code": 437.1, "ttft_essay": 722.1, "ttft_1k": 1930.8, "w": null, "eff": null, "vram": null}, "q4_0": {"load": 5.04, "essay": 38.0, "code": 37.8, "pp1k": 518.4, "ttft_code": 446.3, "ttft_essay": 737.8, "ttft_1k": 1998.3, "w": null, "eff": null, "vram": null}}}}]}};
+const ROSTER = [{"name": "Ling-mini-2.0", "quant": "Q4_K_M", "weights": 9.91, "arch": "bailingmoe2 \u00b7 256-exp MoE (1.4B act)", "specs": ["9070 XT: 291.8 tok/s (Loom)", "Legion Go: 97.7 tok/s (Vulkan)", "Peak Eff: 3.26 tok/s/W (Z1E) \u00b7 2.77/W (9070 XT)"], "why": ["Overall speed, prefill (17.3K), and N=4 (543 tok/s) champion.", "Custom Wave32 8-group Loom router doubled parity.", "Runs on 16 GB desktop, 780M iGPU, and 12.5 GB Legion Go."]}, {"name": "gpt-oss-20b", "quant": "Q4_K_M", "weights": 11.62, "arch": "Harmony MoE (3.6B act)", "specs": ["9070 XT: 181.9 tok/s (Loom)", "Legion Go: 38.3 tok/s (Vulkan)", "38K ctx \u00b7 18/18 usable \u00b7 6/6 NIAH"], "why": ["Flagship 16 GB coder and tool-calling agent.", "Full 18/18 JSON/tool + IFEval reliability.", "Unlocks on 16 GB handheld via 12.5 GB dynamic GTT."]}, {"name": "Gemma 4 E4B MTP", "quant": "Q4_K_M", "weights": 6.07, "arch": "PLE Streaming + MTP (d=3) + Vision", "specs": ["9070 XT: 273.0 tok/s (Loom)", "Legion Go: 61.1 tok/s (Loom @rdna3)", "32K ctx \u00b7 18/18 usable \u00b7 gemma4v Vision"], "why": ["Ultra-fast multimodal vision router & 8 GB crossover.", "Loom @rdna3 sweeps all metrics on Legion Go (2.55/W).", "Vulkan q4_0 KV boosts Z1E 1K prefill by +40%."]}, {"name": "Mellum2.1 Instruct", "quant": "MXFP4_MOE", "weights": 7.27, "arch": "64-exp MoE + MTP (d=3)", "specs": ["9070 XT: 256.4 tok/s (Loom)", "Legion Go: 37.9 tok/s (ROCm)", "64K ctx \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"], "why": ["Dedicated fast no-think local coding specialist.", "Native MXFP4 + baked MTP keeps latency razor-low.", "Strong 1K prefill on Loom @rdna3 (849 tok/s on Z1E)."]}, {"name": "Gemma 4 12B MTP", "quant": "Q4_K_M", "weights": 7.59, "arch": "Dense + MTP (d=3)", "specs": ["9070 XT: 177.0 tok/s (Loom)", "Legion Go: 24.3 tok/s (ROCm)", "12K ctx \u00b7 18/18 usable \u00b7 6/6 NIAH"], "why": ["Speculative dense daily driver with 18/18 usability.", "MTP drafting lifts 12B dense to MoE-like speeds.", "Clean text-only baseline while gemma4v 12B matures."]}, {"name": "Qwen3.5 4B", "quant": "Q8_0", "weights": 4.48, "arch": "Gated DeltaNet Hybrid", "specs": ["9070 XT: 110.5 tok/s (Loom)", "Legion Go: 21.9 tok/s (Loom @rdna3)", "64K ctx \u00b7 17/18 usable \u00b7 6/6 NIAH"], "why": ["Pure 8-bit precision with zero 4-bit quant loss.", "32K verified on 8 GB GPUs & 2.13s load on Z1E.", "Showcases Loom's native Gated DeltaNet SSM kernels."]}, {"name": "IBM Granite-4.2-8B", "quant": "Q4_K_M", "weights": 4.98, "arch": "Mamba-2 Hybrid (SSM)", "specs": ["9070 XT: 97.5 tok/s (Vulkan)", "Legion Go: 18.3 tok/s (Vulkan)", "32K ctx \u00b7 17/18 usable \u00b7 6/6 NIAH"], "why": ["Compact 8 GB Mamba-2 SSM architecture slot.", "17/18 usable & 6/6 NIAH with --thinking false.", "Fast 3.2s load on Legion Go; prefers FP16 KV."]}, {"name": "MiniCPM5-15B-A2.5B", "quant": "Q4_K_M", "weights": 8.49, "arch": "160-exp MoE (2.5B act)", "specs": ["9070 XT: 218.1 tok/s (Vulkan)", "Legion Go: 52.3 tok/s (Vulkan)", "32K ctx \u00b7 17/18 usable \u00b7 6/6 NIAH"], "why": ["Mid-size MoE sleeper (2x faster on Vulkan vs ROCm).", "10/10 IFEval + 6/6 NIAH with --thinking false.", "Over 52 tok/s on Legion Go in under 4s cold load."]}, {"name": "Qwen3-14B", "quant": "Q4_K_M", "weights": 9.0, "arch": "Classic 14B Dense Transformer", "specs": ["9070 XT: 62.8 tok/s (Loom)", "Legion Go: 10.8 tok/s (Vulkan)", "18/18 usable \u00b7 6/6 NIAH"], "why": ["Clean, rock-solid 14B dense baseline floor.", "Highlights the 5\u20139\u00d7 MoE speedup on handheld APUs.", "2.4\u00d7 faster on Legion Go LPDDR5X than DDR5 780M."]}, {"name": "Qwen3-Coder-REAP-25B", "quant": "IQ4_XS", "weights": 13.44, "arch": "REAP-Pruned 25B MoE (3B act)", "specs": ["9070 XT: 177.1 tok/s (Vulkan)", "780M iGPU: 19.2 tok/s (Vulkan)", "8K ctx \u00b7 18/18 usable \u00b7 3/3 NIAH"], "why": ["High-capacity 25B coder squeezed onto 16 GB VRAM.", "Exposes 1.8\u00d7 ROCm IQ4_XS MoE gap vs Vulkan.", "Desktop / 780M flagship (exceeds 12.5 GB Z1E GTT)."]}];
 
-  // Main model dataset (8 Core models + 8 Archived models kept untouched on Hugging Face).
-  // Array pairs are [Loom value, llama.cpp baseline value].
-  const MODELS = [
-    // === CORE 8 ROSTER ===
-    {
-      id: "gpt-oss-20b", core: true, role: "Flagship coder & tool agent",
-      name: "gpt-oss-20b (Q4_K_M)", quant: "Q4_K_M", arch: "MoE",
-      family: "OpenAI", tier: "Native RDNA4", coding: true, weights: 11.62, ctx: 38912, rows: 4, pf: 1024,
-      load: [2.17, 10.59], ttft: [92.7, 114.5], essay: [172.0, 122.3], code: [181.9, 132.9],
-      pp1k: [5149.7, 4353.9], dec2k: [167.0, 130.7], pp2k: [5376.3, 5030.2],
-      pp8k: [7479.8, 5743.2], dec8k: [157.3, 122.7],
-      hf: "Kawlyn/gpt-oss-20b-q4_k_m-loom"
-    },
-    {
-      id: "gemma4-12b-mtp", core: true, role: "Daily driver (text-only on v0.3.0)",
-      name: "Gemma 4 12B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
-      family: "Gemma", tier: "Native RDNA4", coding: false, weights: 7.59, ctx: 12288, rows: 4, pf: 1024,
-      load: [3.87, 9.23], ttft: [47.6, 203.7], essay: [115.6, 79.7], code: [177.0, 121.7],
-      pp1k: [3728.9, 1103.4], dec2k: [108.5, 69.9], pp2k: [3793.6, 1061.8],
-      pp8k: [3515.9, 1700.5], dec8k: [124.4, 80.9],
-      hf: "Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom"
-    },
-    {
-      id: "ministral-14b-q4", core: true, role: "Predictable fast non-thinking instruct",
-      name: "Ministral 3 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
-      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 8.24, ctx: 32768, rows: 4, pf: 1024,
-      load: [2.67, 8.08], ttft: [43.3, 52.5], essay: [65.4, 55.2], code: [65.7, 55.8],
-      pp1k: [3886.0, 3766.2], dec2k: [60.8, 53.1], pp2k: [3888.9, 2277.6],
-      pp8k: [3462.6, 2293.4], dec8k: [55.4, 48.8],
-      hf: "Kawlyn/ministral-3-14b-q4_k_m-loom"
-    },
-    {
-      id: "hermes-4-14b", core: true, role: "Low-refusal personal agent & &lt;think&gt;",
-      name: "Hermes 4 14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
-      family: "Hermes", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
-      load: [2.22, 5.38], ttft: [61.1, 56.2], essay: [61.2, 54.3], code: [62.1, 55.1],
-      pp1k: [3303.4, 2255.3], dec2k: [57.7, 52.8], pp2k: [3590.8, 2109.4],
-      pp8k: [3132.7, 2021.3], dec8k: [52.3, 48.1],
-      hf: "Kawlyn/hermes-4-14b-q4_k_m-loom"
-    },
-    {
-      id: "qwen3.5-9b", core: true, role: "High-precision Q6_K · 64K docs",
-      name: "Qwen3.5 9B (Q6_K)", quant: "Q6_K", arch: "Hybrid GDN",
-      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 7.46, ctx: 65536, rows: 4, pf: 1024,
-      load: [2.67, 4.83], ttft: [60.3, 171.8], essay: [72.1, 64.2], code: [73.8, 66.0],
-      pp1k: [5847.0, 1860.0], dec2k: [72.5, 65.1], pp2k: [5984.8, 2249.8],
-      pp8k: [5608.4, 2572.8], dec8k: [69.3, 63.7],
-      hf: "Kawlyn/qwen3.5-9b-q6_k-loom"
-    },
-    {
-      id: "gemma4-e4b-mtp", core: true, role: "Edge vision router · +Vision · 8 GB ready",
-      name: "Gemma 4 E4B MTP + Vision (d=3)", quant: "Q4_K_M", arch: "MTP",
-      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 6.07, ctx: 32768, rows: 4, pf: 1024,
-      load: [3.82, 5.13], ttft: [28.1, 184.2], essay: [164.2, 98.3], code: [273.0, 152.4],
-      pp1k: [8517.2, 5504.5], dec2k: [169.3, 93.5], pp2k: [9013.8, 6094.2],
-      pp8k: [8373.9, 6620.9], dec8k: [180.3, 104.1],
-      hf: "Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom"
-    },
-    {
-      id: "qwen3.5-4b", core: true, role: "Pure Q8_0 precision · 8 GB 32K champ",
-      name: "Qwen3.5 4B (Q8_0)", quant: "Q8_0", arch: "Hybrid GDN",
-      family: "Qwen", tier: "Native RDNA4", coding: true, compact8g: true, weights: 4.48, ctx: 65536, rows: 4, pf: 1024,
-      load: [2.67, 4.57], ttft: [17.3, 91.9], essay: [110.5, 80.9], code: [110.0, 84.1],
-      pp1k: [9687.2, 4171.4], dec2k: [107.7, 82.9], pp2k: [9957.5, 5373.6],
-      pp8k: [9224.8, 6272.7], dec8k: [104.6, 81.2],
-      hf: "Kawlyn/qwen3.5-4b-q8_0-loom"
-    },
-    {
-      id: "mellum2.1-instruct", core: true, role: "Dedicated fast local coder (no-think, d=3)",
-      name: "Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
-      family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
-      load: [2.67, 7.28], ttft: [91.1, 207.8], essay: [200.6, 136.0], code: [256.4, 198.9],
-      pp1k: [9163.3, 4999.7], dec2k: [179.7, 142.4], pp2k: [9559.3, 5460.6],
-      pp8k: [10093.6, 6500.8], dec8k: [178.6, 154.3],
-      hf: "Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom"
-    },
-    {
-      id: "qwen3-coder-reap", core: true, role: "25B coding MoE · 18/18 usability · 19 tok/s iGPU",
-      name: "Qwen3-Coder-REAP-25B-A3B (IQ4_XS)", quant: "IQ4_XS", arch: "MoE",
-      family: "Qwen", tier: "Native RDNA4", coding: true, weights: 13.44, ctx: 8192, rows: 1, pf: 512,
-      load: [1.67, 10.74], ttft: [65.4, 86.3], essay: [156.0, 88.2], code: [155.7, 98.4],
-      pp1k: [5298.2, 4790.2], dec2k: [130.5, 95.2], pp2k: [5436.2, 4578.0],
-      pp8k: [null, null], dec8k: [null, null],
-      hf: "Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom"
-    },
-    {
-      id: "ling-mini-2.0", core: true, role: "#1 speed, prefill, N=4 & 780M iGPU (1.4B active)",
-      name: "Ling-mini-2.0 (Q4_K_M · 16B-A1.4B)", quant: "Q4_K_M", arch: "MoE",
-      family: "Ant Group", tier: "Native RDNA4", coding: true, compact8g: true, weights: 9.91, ctx: 32768, rows: 4, pf: 512,
-      load: [1.77, 6.93], ttft: [19.4, 25.9], essay: [291.8, 175.8], code: [286.4, 226.2],
-      pp1k: [13543.9, 10130.2], dec2k: [249.6, 222.7], pp2k: [17292.7, 10309.7],
-      pp8k: [16417.3, 11298.6], dec8k: [223.5, 198.8],
-      hf: "Kawlyn/ling-mini-2.0-q4_k_m-loom"
-    },
+const RT_META = {
+  loom:   { label: "Loom",   color: "var(--loom)" },
+  rocm:   { label: "ROCm",   color: "var(--rocm)" },
+  vulkan: { label: "Vulkan", color: "var(--vulkan)" },
+};
+const KV_META = {
+  fp16: { label: "FP16", color: "var(--accent)" },
+  q8_0: { label: "q8_0", color: "var(--q8)" },
+  q4_0: { label: "q4_0", color: "var(--q4)" },
+};
+const UNIT = { code: "tok/s", essay: "tok/s", pp1k: "tok/s", ttft_code: "ms", ttft_essay: "ms", ttft_1k: "ms", load: "s" };
+const LOWER = new Set(["load", "ttft_code", "ttft_essay", "ttft_1k"]);
+const fmt = (v, m) => v == null ? "—" : (m === "load" ? v.toFixed(2) : (m === "pp1k" ? Math.round(v).toLocaleString() : v.toFixed(1)));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
 
-    // === ARCHIVED / EXTENDED HISTORY (7 previous experiments, untouched on HF) ===
-    {
-      id: "mellum2.1-thinking", core: false, archiveReason: "Instruct kept in Core 10 (258 vs 207 tok/s)",
-      name: "Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", quant: "MXFP4_MOE", arch: "MoE + MTP",
-      family: "JetBrains", tier: "Native RDNA4", coding: true, weights: 7.27, ctx: 65536, rows: 4, pf: 1024,
-      load: [2.47, 3.70], ttft: [49.0, 47.6], essay: [185.3, 125.8], code: [207.1, 139.2],
-      pp1k: [8975.8, 5638.8], dec2k: [154.1, 134.6], pp2k: [10019.5, 5589.6],
-      pp8k: [10193.5, 7265.0], dec8k: [174.8, 129.5],
-      hf: "Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom"
-    },
-    {
-      id: "qwen3-14b", core: false, archiveReason: "Superseded by Hermes 4 14B & Qwen3.5 9B",
-      name: "Qwen3-14B (Q4_K_M)", quant: "Q4_K_M", arch: "Dense",
-      family: "Qwen", tier: "Native RDNA4", coding: false, weights: 9.00, ctx: 27648, rows: 4, pf: 1024,
-      load: [2.05, 5.83], ttft: [47.3, 109.0], essay: [62.3, 54.0], code: [62.3, 55.3],
-      pp1k: [3650.6, 2244.5], dec2k: [57.8, 52.6], pp2k: [3592.8, 2145.5],
-      pp8k: [3131.5, 2156.4], dec8k: [52.3, 47.0],
-      hf: "Kawlyn/qwen3-14b-q4_k_m-loom"
-    },
-    {
-      id: "ministral-14b-q6", core: false, archiveReason: "Half ctx (16K) & slower than Q4_K_M",
-      name: "Ministral 3 14B (Q6_K)", quant: "Q6_K", arch: "Dense",
-      family: "Mistral", tier: "Native RDNA4", coding: false, weights: 11.09, ctx: 16384, rows: 4, pf: 1024,
-      load: [2.52, 5.65], ttft: [36.9, 44.0], essay: [46.7, 43.7], code: [46.9, 44.2],
-      pp1k: [3659.6, 2443.5], dec2k: [44.3, 43.0], pp2k: [3659.0, 1857.3],
-      pp8k: [3266.9, 1656.2], dec8k: [41.0, 40.0],
-      hf: "Kawlyn/ministral-3-14b-q6_k-loom"
-    },
-    {
-      id: "devstral-24b-q3", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
-      name: "Devstral Small 2 24B (Q3_K_M)", quant: "Q3_K_M", arch: "Dense",
-      family: "Mistral", tier: "Q3_K Fallback", coding: true, weights: 11.47, ctx: 14336, rows: 4, pf: 1024,
-      load: [4.08, 30.94], ttft: [135.3, 56.8], essay: [32.5, 41.6], code: [32.8, 41.7],
-      pp1k: [938.6, 2258.2], dec2k: [31.4, 40.4], pp2k: [943.2, 1717.7],
-      pp8k: [880.8, 1587.7], dec8k: [29.5, 37.9],
-      hf: "Kawlyn/devstral-small-2-24b-q3_k_m-loom"
-    },
-    {
-      id: "devstral-24b-iq4", core: false, archiveReason: "Tight 10K rows=1 headroom on 16 GB",
-      name: "Devstral Small 2 24B (IQ4_XS)", quant: "IQ4_XS", arch: "Dense",
-      family: "Mistral", tier: "Native RDNA4", coding: true, weights: 12.78, ctx: 10240, rows: 1, pf: 512,
-      load: [2.03, 9.03], ttft: [130.8, 54.5], essay: [43.2, 39.7], code: [43.0, 39.6],
-      pp1k: [1080.3, 2821.7], dec2k: [40.9, 38.6], pp2k: [1077.9, 2131.9],
-      pp8k: [1114.3, 1941.0], dec8k: [null, null],
-      hf: "Kawlyn/devstral-small-2-24b-iq4_xs-loom"
-    },
-    {
-      id: "qwen3.8-27b", core: false, archiveReason: "Non-RDNA4 q3_k fallback matvec",
-      name: "Qwen3.8-27B (Q3_K_S)", quant: "Q3_K_S", arch: "Hybrid GDN",
-      family: "Qwen", tier: "Q3_K Fallback", coding: false, weights: 12.74, ctx: 12288, rows: 1, pf: 512,
-      load: [2.60, 7.43], ttft: [427.1, 483.5], essay: [24.8, 35.1], code: [24.7, 35.4],
-      pp1k: [656.6, 807.7], dec2k: [24.4, 35.1], pp2k: [653.4, 971.2],
-      pp8k: [689.8, 1155.8], dec8k: [23.9, 34.2],
-      hf: "Kawlyn/qwen3.8-27b-q3_k_s-loom"
-    },
-    {
-      id: "gemma4-e2b-mtp", core: false, archiveReason: "Novelty speed (357 tok/s); E4B kept in Core 10",
-      name: "Gemma 4 E2B MTP (d=3)", quant: "Q4_K_M", arch: "MTP",
-      family: "Gemma", tier: "Native RDNA4", coding: false, compact8g: true, weights: 3.21, ctx: 32768, rows: 4, pf: 1024,
-      load: [3.22, 3.42], ttft: [11.0, 191.1], essay: [247.0, 103.1], code: [357.4, 163.0],
-      pp1k: [13691.2, 10719.8], dec2k: [199.4, 96.8], pp2k: [15338.3, 12311.9],
-      pp8k: [14245.8, 13262.6], dec8k: [289.6, 127.6],
-      hf: "Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom"
+const tip = $("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 290) + "px";
+  tip.style.top = Math.min(ev.clientY + 14, window.innerHeight - 110) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function wireTips() {
+  document.querySelectorAll(".hit").forEach(el => {
+    el.addEventListener("mousemove", ev => showTip(ev, el.getAttribute("data-tip")));
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// Per-GPU state
+const gpuState = {};
+for (const [k, g] of Object.entries(DATA)) {
+  gpuState[k] = {
+    metric: "code",
+    scX: "weights",
+    scY: "code",
+    tableGroup: "all",
+    tblModel: "__all__",
+    tblRuntime: "__all__",
+    tblKv: "__all__",
+    sortKey: "code",
+    sortDir: -1,
+    runtimes: new Set(g.runtimes),
+    quants: new Set(g.kvQuants),
+    models: new Set(g.rows.map(r => r.id)),
+  };
+}
+const AXIS_OPTS = [
+  ["weights", "Weights (GB)"],
+  ["code", "Code Decode (tok/s)"],
+  ["essay", "Essay Decode (tok/s)"],
+  ["pp1k", "1K Prefill (tok/s)"],
+  ["ttft_code", "Code TTFT (ms)"],
+  ["load", "Cold Load (s)"],
+  ["eff", "Efficiency (tok/s/W)"],
+  ["vram", "Memory (GiB)"],
+];
+const axisUnit = k => k === "weights" ? "GB" : k === "eff" ? "tok/s/W" : k === "vram" ? "GiB" : (UNIT[k] || "");
+const axisFmt = (v, k) => v == null ? "—" : (k === "weights" || k === "load" || k === "eff" ? v.toFixed(2) : (k === "pp1k" ? Math.round(v).toLocaleString() : v.toFixed(1)));
+
+function bestEntryForModel(row, runtimes, kvQuants, metric) {
+  const lower = LOWER.has(metric);
+  let best = null;
+  for (const rt of runtimes) {
+    for (const q of kvQuants) {
+      const e = row.runs[rt]?.[q];
+      if (!e || e[metric] == null) continue;
+      if (!best || (lower ? e[metric] < best.v : e[metric] > best.v)) {
+        best = { v: e[metric], rt, q, eff: e.eff, w: e.w };
+      }
     }
+  }
+  return best;
+}
+
+function bestInGpuMetric(gk, metric) {
+  const g = DATA[gk];
+  const lower = LOWER.has(metric);
+  let best = null;
+  for (const r of g.rows) {
+    const b = bestEntryForModel(r, g.runtimes, g.kvQuants, metric);
+    if (b && (!best || (lower ? b.v < best.v : b.v > best.v))) {
+      best = { ...b, name: r.name };
+    }
+  }
+  return best;
+}
+
+function renderOverview() {
+  const m = $("ovMetric").value;
+  const scale = $("ovScale").value;
+  const lower = LOWER.has(m);
+
+  // Winner KPI strip
+  const gMeta = [
+    ["rx9070", "var(--rx)"],
+    ["igpu780m", "var(--i780)"],
+    ["legion", "var(--z1)"],
   ];
+  $("ovKpis").innerHTML = gMeta.map(([gk]) => {
+    const b = bestInGpuMetric(gk, m);
+    return `<div class="kpi">
+      <div class="k-label">Best · ${esc(DATA[gk].short)}</div>
+      <div class="k-val">${b ? fmt(b.v, m) + " " + UNIT[m] : "—"}</div>
+      <div class="k-sub">${b ? `${esc(b.name)} · ${RT_META[b.rt].label}${b.kv && b.kv !== "fp16" ? " ("+b.kv+")" : ""}` : "—"}</div>
+    </div>`;
+  }).join("") + `<div class="kpi">
+    <div class="k-label">Unique Models Tested</div>
+    <div class="k-val">${ROSTER.length}</div>
+    <div class="k-sub">Across RX 9070 XT, 780M &amp; Legion Go</div>
+  </div>`;
 
-
-
-  // 3rd backend data: llama.cpp Vulkan b12973 on Mesa 26.3.2 RADV GFX1201 (via Lemonade Server 2026.51.5).
-  const VULKAN_DATA = {"gpt-oss-20b":{"load":7.63,"ttft":250.1,"essay":150.5,"code":169.7,"pp1k":2333.9,"dec2k":163.9,"pp2k":3783.2,"pp8k":5515.4,"dec8k":162.7,"itl":[6.27,7.12,7.42,6.19],"conc":{"1":[100.4,161.6,1.0],"2":[141.6,90.8,0.71],"4":[157.3,66.6,0.39]},"prefix":[1858.6,115.6,16.08,7840],"power":[0.975,1.026,165.9,341.0,13.52]},"gemma4-12b-mtp":{"load":8.78,"ttft":98.3,"essay":94.8,"code":141.9,"pp1k":994.5,"dec2k":84.0,"pp2k":1175.2,"pp8k":1992.8,"dec8k":98.2,"itl":[0.06,35.89,38.03,9.92],"conc":{"1":[44.9,82.4,1.0],"2":[80.9,58.4,0.9],"4":[82.4,32.8,0.46]},"prefix":[4502.6,687.0,6.55,8174],"power":[0.515,1.94,203.2,360.0,9.58]},"ministral-14b-q4":{"load":5.53,"ttft":59.0,"essay":51.9,"code":52.2,"pp1k":2458.7,"dec2k":52.4,"pp2k":2085.5,"pp8k":2176.1,"dec8k":48.2,"itl":[19.35,22.41,22.9,19.56],"conc":{"1":[41.6,53.6,1.0],"2":[75.8,48.8,0.91],"4":[113.4,40.7,0.68]},"prefix":[5221.4,70.5,74.06,8776],"power":[0.339,2.947,150.8,365.0,14.46]},"hermes-4-14b":{"load":6.08,"ttft":70.1,"essay":61.7,"code":62.2,"pp1k":2100.0,"dec2k":59.5,"pp2k":2072.3,"pp8k":2075.1,"dec8k":54.1,"itl":[16.83,18.78,18.91,16.87],"conc":{"1":[42.7,58.9,1.0],"2":[70.9,55.0,0.83],"4":[132.5,47.1,0.78]},"prefix":[4697.0,72.9,64.43,8053],"power":[0.214,4.672,277.4,358.0,14.42]},"qwen3.5-9b":{"load":5.23,"ttft":165.1,"essay":69.3,"code":70.5,"pp1k":2173.3,"dec2k":69.1,"pp2k":2713.2,"pp8k":2887.4,"dec8k":67.3,"itl":[14.3,15.81,16.64,14.47],"conc":{"1":[49.1,69.1,1.0],"2":[96.1,56.3,0.98],"4":[133.5,50.6,0.68]},"prefix":[3031.2,327.2,9.26,7669],"power":[0.256,3.906,269.7,371.0,10.44]},"gemma4-e4b-mtp":{"load":4.67,"ttft":49.7,"essay":124.2,"code":168.8,"pp1k":3250.9,"dec2k":100.8,"pp2k":4857.8,"pp8k":6389.3,"dec8k":132.3,"itl":[4.25,18.45,20.8,7.86],"conc":{"1":[84.5,107.4,1.0],"2":[111.6,72.8,0.66],"4":[154.7,46.7,0.46]},"prefix":[1342.9,90.9,14.77,8174],"power":[1.217,0.822,108.1,193.0,5.76]},"qwen3.5-4b":{"load":3.82,"ttft":106.3,"essay":96.3,"code":98.8,"pp1k":2777.2,"dec2k":96.6,"pp2k":4135.2,"pp8k":5419.1,"dec8k":94.0,"itl":[10.29,11.05,11.24,10.37],"conc":{"1":[68.6,93.4,1.0],"2":[109.0,76.3,0.79],"4":[174.0,62.9,0.63]},"prefix":[1614.0,205.3,7.86,7669],"power":[0.456,2.192,211.4,327.0,8.66]},"mellum2.1-instruct":{"load":4.87,"ttft":60.6,"essay":142.8,"code":178.5,"pp1k":2220.2,"dec2k":123.6,"pp2k":3091.8,"pp8k":4602.2,"dec8k":158.3,"itl":[0.06,19.14,20.54,6.75],"conc":{"1":[80.9,116.0,1.0],"2":[132.5,84.9,0.82],"4":[166.2,54.5,0.51]},"prefix":[1890.5,134.0,14.11,8256],"power":[1.382,0.723,109.1,214.0,9.51]},"qwen3-coder-reap":{"load":8.58,"ttft":60.0,"essay":151.9,"code":177.1,"pp1k":2243.1,"dec2k":148.7,"pp2k":2698.9,"pp8k":null,"dec8k":null,"itl":[6.28,7.77,7.95,6.31],"conc":{},"prefix":null,"power":[1.111,0.9,143.3,221.0,14.9]},"ling-mini-2.0":{"load":5.83,"ttft":31.6,"essay":251.1,"code":251.7,"pp1k":3046.6,"dec2k":236.4,"pp2k":6596.8,"pp8k":8225.4,"dec8k":234.2,"itl":[4.08,4.58,5.49,4.11],"conc":{"1":[164.3,223.1,1.0],"2":[274.0,176.1,0.83],"4":[329.7,119.1,0.5]},"prefix":[1415.9,51.3,27.6,8277],"power":[2.772,0.361,87.8,115.0,13.14]}};
-  MODELS.forEach(m => { if (VULKAN_DATA[m.id]) m.vk = VULKAN_DATA[m.id]; });
-
-  // Extra v2 metrics: ITL jitter, N=1/2/4 concurrency, 8K prefix cache, NIAH, power, usability.
-  const V2_DATA = {"gpt-oss-20b":{"itl":[5.9,7.13,8.52,5.92],"llItl":[7.85,9.99,10.48,7.88],"conc":{"1":[125.8,167.0,1.0],"2":[140.4,117.9,0.56],"4":[203.4,63.0,0.4]},"llConc":{"1":[86.3,128.9,1.0],"2":[150.7,95.1,0.87],"4":[210.9,66.2,0.61]},"prefix":[1255.7,1111.9,1.13,1024],"llPrefix":[1748.7,120.8,14.48,7840],"power":[0.644,1.552,263.1,332.0,14.66],"llPower":[0.595,1.681,213.8,348.0,13.89],"niah":{"passed":6,"total":6,"lengths":[8192,37888],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[37888,0.1,true],[37888,0.5,true],[37888,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[53.0,"2/8"]},"gemma4-12b-mtp":{"itl":[20.82,24.61,24.93,7.89],"llItl":[0.06,41.97,43.11,11.85],"conc":{"1":[88.1,125.7,1.0],"2":[99.6,57.2,0.57],"4":[164.1,50.3,0.47]},"llConc":{"1":[49.2,87.6,1.0],"2":[76.5,53.0,0.78],"4":[97.0,40.2,0.49]},"prefix":[2350.8,2062.3,1.14,1024],"llPrefix":[5099.3,714.9,7.13,8174],"power":[0.49,2.042,268.3,363.0,15.13],"llPower":[0.438,2.284,201.1,322.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,11264],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[11264,0.1,true],[11264,0.5,true],[11264,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[79.3,"6/8"]},"ministral-14b-q4":{"itl":[16.2,18.34,30.07,16.25],"llItl":[18.76,20.83,21.82,18.84],"conc":{"1":[51.9,62.0,1.0],"2":[100.3,57.8,0.97],"4":[169.7,51.3,0.82]},"llConc":{"1":[41.6,53.1,1.0],"2":[70.4,44.1,0.85],"4":[110.9,35.0,0.67]},"prefix":[2417.0,2165.5,1.12,1024],"llPrefix":[5809.0,72.9,79.68,8776],"power":[0.215,4.66,288.1,340.0,12.71],"llPower":[0.19,5.263,280.1,332.0,14.59],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":12,"total":18,"jt":"4/8","ife":"8/10","leaks":0},"greedyMatch":[24.5,"0/8"]},"hermes-4-14b":{"itl":[17.13,32.24,48.11,17.21],"llItl":[18.98,21.01,24.32,19.06],"conc":{"1":[44.2,58.3,1.0],"2":[79.5,53.4,0.9],"4":[146.3,47.9,0.83]},"llConc":{"1":[39.6,52.6,1.0],"2":[76.9,43.3,0.97],"4":[113.6,39.4,0.72]},"prefix":[2579.3,2305.6,1.12,1024],"llPrefix":[5477.7,61.1,89.65,8053],"power":[0.201,4.979,290.4,354.0,13.74],"llPower":[0.185,5.411,284.5,358.0,14.58],"niah":{"passed":6,"total":6,"lengths":[8192,26624],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[26624,0.1,true],[26624,0.5,true],[26624,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"8/8","ife":"9/10","leaks":0},"greedyMatch":[89.2,"5/8"]},"qwen3.5-9b":{"itl":[13.76,40.57,52.83,13.9],"llItl":[15.12,18.48,19.13,15.43],"conc":{"1":[62.4,71.6,1.0],"2":[119.8,65.6,0.96],"4":[203.9,58.7,0.82]},"llConc":{"1":[44.8,63.9,1.0],"2":[76.8,46.6,0.86],"4":[119.7,41.1,0.67]},"prefix":[1425.5,1250.3,1.14,1024],"llPrefix":[3708.6,375.1,9.89,7669],"power":[0.242,4.131,297.1,340.0,10.56],"llPower":[0.255,3.918,253.7,343.0,10.84],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[100.0,"8/8"]},"gemma4-e4b-mtp":{"itl":[11.98,15.51,15.91,5.3],"llItl":[4.89,27.44,28.51,9.26],"conc":{"1":[143.3,178.5,1.0],"2":[199.2,112.8,0.7],"4":[345.2,103.2,0.6]},"llConc":{"1":[58.4,88.3,1.0],"2":[151.4,90.6,1.3],"4":[202.0,60.4,0.86]},"prefix":[943.1,831.2,1.13,1024],"llPrefix":[1323.1,84.0,15.75,8174],"power":[0.943,1.06,208.5,361.0,7.7],"llPower":[0.638,1.569,175.8,267.0,6.11],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[98.5,"7/8"]},"qwen3.5-4b":{"itl":[9.23,27.32,35.67,9.23],"llItl":[12.04,14.19,14.31,12.14],"conc":{"1":[96.6,109.2,1.0],"2":[183.7,99.7,0.95],"4":[309.3,87.8,0.8]},"llConc":{"1":[64.8,81.4,1.0],"2":[113.4,64.2,0.88],"4":[184.4,55.6,0.71]},"prefix":[873.1,773.6,1.13,1024],"llPrefix":[1462.4,201.0,7.28,7669],"power":[0.454,2.201,238.1,362.0,7.98],"llPower":[0.379,2.636,216.9,376.0,9.0],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":17,"total":18,"jt":"7/8","ife":"10/10","leaks":0},"greedyMatch":[94.6,"7/8"]},"mellum2.1-instruct":{"itl":[11.88,14.53,26.44,5.01],"llItl":[0.06,20.4,21.08,6.47],"conc":{"1":[144.6,175.1,1.0],"2":[245.0,139.0,0.85],"4":[295.3,89.6,0.51]},"llConc":{"1":[87.0,130.9,1.0],"2":[164.5,100.2,0.95],"4":[174.3,63.6,0.5]},"prefix":[903.1,811.1,1.11,1024],"llPrefix":[1503.0,109.0,13.79,8256],"power":[0.714,1.4,285.3,310.0,10.98],"llPower":[0.764,1.309,206.7,324.0,9.98],"niah":{"passed":6,"total":6,"lengths":[8192,64512],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[64512,0.1,true],[64512,0.5,true],[64512,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"8/8","ife":"8/10","leaks":0},"greedyMatch":[86.2,"4/8"]},"qwen3-coder-reap":{"itl":[6.8,18.87,19.56,6.82],"llItl":[10.26,17.07,17.37,10.65],"conc":{"1":[103.1,132.9,1.0]},"llConc":{},"prefix":null,"llPrefix":null,"power":[0.553,1.809,266.6,357.0,14.96],"llPower":[0.494,2.025,190.2,321.0,15.28],"niah":{"passed":3,"total":3,"lengths":[7168],"grid":[[7168,0.1,true],[7168,0.5,true],[7168,0.9,true]]},"usable":{"passed":18,"total":18,"jt":"8/8","ife":"10/10","leaks":0},"greedyMatch":[91.0,"6/8"]},"ling-mini-2.0":{"itl":[3.81,10.18,13.49,3.84],"llItl":[4.87,6.72,6.91,4.91],"conc":{"1":[219.6,261.2,1.0],"2":[379.4,233.3,0.86],"4":[543.0,179.8,0.62]},"llConc":{"1":[132.8,169.8,1.0],"2":[286.2,172.1,1.08],"4":[435.0,133.4,0.82]},"prefix":[682.4,637.6,1.07,512],"llPrefix":[1045.9,56.3,18.58,8277],"power":[1.169,0.856,224.9,350.0,12.25],"llPower":[1.176,0.851,175.1,287.0,13.54],"niah":{"passed":6,"total":6,"lengths":[8192,31744],"grid":[[8192,0.1,true],[8192,0.5,true],[8192,0.9,true],[31744,0.1,true],[31744,0.5,true],[31744,0.9,true]]},"usable":{"passed":16,"total":18,"jt":"6/8","ife":"10/10","leaks":0},"greedyMatch":[67.7,"4/8"]}};
-  MODELS.forEach(m => { if (V2_DATA[m.id]) m.v2 = V2_DATA[m.id]; });
-
-  const METRICS = {
-    essay: { label: "Essay Decode", unit: "tok/s", lowerBetter: false },
-    code:  { label: "Code Decode", unit: "tok/s", lowerBetter: false },
-    pp1k:  { label: "1k Prefill", unit: "tok/s", lowerBetter: false },
-    pp2k:  { label: "2k Prefill", unit: "tok/s", lowerBetter: false },
-    pp8k:  { label: "8k Prefill", unit: "tok/s", lowerBetter: false },
-    dec2k: { label: "2k Decode", unit: "tok/s", lowerBetter: false },
-    dec8k: { label: "8k Decode", unit: "tok/s", lowerBetter: false },
-    ttft:  { label: "Short TTFT", unit: "ms", lowerBetter: true },
-    load:  { label: "Cold Load", unit: "s", lowerBetter: true },
-    ctx:   { label: "Max Context", unit: "tok", lowerBetter: false, single: true }
-  };
-
-  const ARCHES = ["Dense", "MoE", "Hybrid GDN", "MTP", "MoE + MTP"];
-  const QUANTS = ["Q4_K_M", "Q6_K", "Q8_0", "MXFP4_MOE", "IQ4_XS", "Q3_K_M", "Q3_K_S"];
-  const TIERS = ["Native RDNA4", "Q3_K Fallback"];
-  const FAMILIES = ["Ant Group", "OpenAI", "Gemma", "Mistral", "Hermes", "Qwen", "JetBrains"];
-
-  const COLORS_ARCH = {
-    "Dense": "#38bdf8",
-    "MoE": "#00c896",
-    "Hybrid GDN": "#22d3ee",
-    "MTP": "#60a5fa",
-    "MoE + MTP": "#10b981"
-  };
-  const COLORS_QUANT = {
-    "Q4_K_M": "#38bdf8",
-    "Q6_K": "#00c896",
-    "Q8_0": "#22d3ee",
-    "MXFP4_MOE": "#10b981",
-    "IQ4_XS": "#06b6d4",
-    "Q3_K_M": "#f59e0b",
-    "Q3_K_S": "#818cf8"
-  };
-  const COLORS_ARCH_XMAS = {
-    "Dense": "#f8fafc",
-    "MoE": "#ef4444",
-    "Hybrid GDN": "#fb7185",
-    "MTP": "#cbd5e1",
-    "MoE + MTP": "#e11d48"
-  };
-  const COLORS_QUANT_XMAS = {
-    "Q4_K_M": "#f8fafc",
-    "Q6_K": "#ef4444",
-    "Q8_0": "#fb7185",
-    "MXFP4_MOE": "#e11d48",
-    "IQ4_XS": "#cbd5e1",
-    "Q3_K_M": "#94a3b8",
-    "Q3_K_S": "#fda4af"
-  };
-
-  const coreIds = () => MODELS.filter(m => m.core).map(m => m.id);
-
-  // Single 'state' object holding all active filters, selected tab, sort column, and toggles.
-  const state = {
-    includeArchived: false,
-    arches: new Set(ARCHES),
-    quants: new Set(QUANTS),
-    tiers: new Set(TIERS),
-    families: new Set(FAMILIES),
-    minCtx: 8192,
-    maxW: 14.0,
-    checked: new Set(coreIds()),
-    metric: "essay",
-    mode: "side",
-    barSort: "loom",
-    xAxis: "weights",
-    yAxis: "essay",
-    colorBy: "arch",
-    tableCol: "essay",
-    tableDir: -1,
-    activeTab: "speed",
-    concN: "4",
-    servingRight: "itl",
-    effMetric: "tpw",
-    showV2Cols: false,
-    baseline: "rocm" /* "rocm" or "vulkan" for speedup badges and table deltas. */
-  };
-
-  const $ = id => document.getElementById(id);
-  const tooltip = $("tooltip");
-
-  function visiblePool() {
-    return state.includeArchived ? MODELS : MODELS.filter(m => m.core);
-  }
-
-  // Compute how many times faster Loom is than llama.cpp (handles lower-is-better metrics).
-  // Return the selected comparison value (ROCm or Vulkan; falls back to ROCm for archived models).
-  function baseVal(m, key) {
-    if (state.baseline === "vulkan" && m.vk && m.vk[key] != null) return m.vk[key];
-    return m[key][1];
-  }
-  function baseLabel(m) {
-    return (state.baseline === "vulkan" && m.vk) ? "Vulkan" : "ROCm";
-  }
-  function speedup(m, key) {
-    if (key === "ctx") return null;
-    const lo = m[key][0];
-    const base = baseVal(m, key);
-    if (lo == null || base == null || lo === 0 || base === 0) return null;
-    return METRICS[key].lowerBetter ? base / lo : lo / base;
-  }
-
-  function fmtNum(v, decimals = 1) {
-    if (v == null) return "—";
-    if (v >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: decimals });
-    return v.toFixed(decimals);
-  }
-
-  // Return the middle value of a sorted list (less skewed by outliers than average).
-  function median(arr) {
-    if (!arr.length) return null;
-    const s = arr.slice().sort((a, b) => a - b);
-    const mid = Math.floor(s.length / 2);
-    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
-  }
-
-  // Return only the models that match every active slicer, slider, and checkbox.
-  function getFiltered() {
-    return visiblePool().filter(m =>
-      state.arches.has(m.arch) &&
-      state.quants.has(m.quant) &&
-      state.tiers.has(m.tier) &&
-      state.families.has(m.family) &&
-      m.ctx >= state.minCtx &&
-      m.weights <= state.maxW + 1e-9 &&
-      state.checked.has(m.id)
-    );
-  }
-
-  // Helper to create an SVG element (SVG uses a special XML namespace in the browser).
-  function svgEl(tag, attrs, text) {
-    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    if (attrs) {
-      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+  // Collect union of all models across all 3 GPUs
+  const map = new Map();
+  for (const [gk] of gMeta) {
+    for (const r of DATA[gk].rows) {
+      if (!map.has(r.name)) map.set(r.name, { name: r.name, weights: r.weights, quant: r.quant, gpus: {} });
+      map.get(r.name).gpus[gk] = bestEntryForModel(r, DATA[gk].runtimes, DATA[gk].kvQuants, m);
     }
-    if (text != null) el.textContent = text;
-    return el;
   }
+  const rows = [...map.values()].sort((a, b) => {
+    const va = a.gpus.rx9070?.v ?? a.gpus.legion?.v ?? a.gpus.igpu780m?.v ?? (lower ? 1e9 : -1);
+    const vb = b.gpus.rx9070?.v ?? b.gpus.legion?.v ?? b.gpus.igpu780m?.v ?? (lower ? 1e9 : -1);
+    return lower ? (va - vb) : (vb - va);
+  });
 
-  // Show the floating themed tooltip near the mouse pointer (or near a focused button).
-  function showTip(evt, html) {
-    tooltip.innerHTML = html;
-    tooltip.classList.add("show");
-    tooltip.style.opacity = "1";
-    const pad = 14;
-    const r = tooltip.getBoundingClientRect();
-    let x = evt.clientX + pad;
-    let y = evt.clientY + pad;
-    // Keep the tooltip inside the browser window edges.
-    if (x + r.width > window.innerWidth - 10) x = evt.clientX - r.width - pad;
-    if (y + r.height > window.innerHeight - 10) y = evt.clientY - r.height - pad;
-    tooltip.style.left = Math.max(8, x) + "px";
-    tooltip.style.top = Math.max(8, y) + "px";
-  }
-
-  // Hide the floating tooltip cleanly.
-  function hideTip() {
-    tooltip.classList.remove("show");
-    tooltip.style.opacity = "0";
-  }
-
-  // Attach themed hover and keyboard-focus tooltips to every element with data-tip="...".
-  // Using event delegation on document means even newly created buttons work automatically.
-  function wireUiTooltips() {
-    let activeEl = null;
-    function placeOverElement(el) {
-      const rect = el.getBoundingClientRect();
-      const fakeEvt = { clientX: rect.left + rect.width / 2, clientY: rect.bottom + 4 };
-      showTip(fakeEvt, el.getAttribute("data-tip"));
+  const allVals = rows.flatMap(r => gMeta.map(([gk]) => r.gpus[gk]?.v || 0));
+  const maxV = Math.max(...allVals, 1) * 1.12;
+  const minLog = m === "load" ? 0.5 : (m === "ttft_code" ? 10 : 2);
+  const W = 1320, left = 230, right = 95, top = 12, rowH = 46;
+  const H = top + rows.length * rowH + 14, inner = W - left - right;
+  const sx = v => {
+    if (scale === "log") {
+      const lv = Math.log10(Math.max(v, minLog));
+      return left + ((lv - Math.log10(minLog)) / (Math.log10(Math.max(maxV, minLog * 2)) - Math.log10(minLog))) * inner;
     }
-    document.addEventListener("pointerover", e => {
-      const el = e.target.closest && e.target.closest("[data-tip]");
-      if (!el) return;
-      activeEl = el;
-      showTip(e, el.getAttribute("data-tip"));
-    });
-    document.addEventListener("pointermove", e => {
-      if (!activeEl) return;
-      const el = e.target.closest && e.target.closest("[data-tip]");
-      if (el === activeEl) showTip(e, activeEl.getAttribute("data-tip"));
-    });
-    document.addEventListener("pointerout", e => {
-      if (!activeEl) return;
-      const related = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("[data-tip]");
-      if (related !== activeEl) { activeEl = null; hideTip(); }
-    });
-    document.addEventListener("focusin", e => {
-      const el = e.target.closest && e.target.closest("[data-tip]");
-      if (el) { activeEl = el; placeOverElement(el); }
-    });
-    document.addEventListener("focusout", e => {
-      if (activeEl) { activeEl = null; hideTip(); }
-    });
-  }
+    return left + (v / maxV) * inner;
+  };
 
-  function renderPills(containerId, items, setObj) {
-    const el = $(containerId);
-    el.innerHTML = "";
-    items.forEach(item => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "pill" + (setObj.has(item) ? " on" : "");
-      b.textContent = item;
-      b.addEventListener("click", () => {
-        if (setObj.has(item)) setObj.delete(item);
-        else setObj.add(item);
-        clearActivePreset();
-        render();
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  rows.forEach((r, idx) => {
+    const y = top + idx * rowH;
+    svg += `<line x1="${left}" y1="${y + rowH - 2}" x2="${W - right}" y2="${y + rowH - 2}" stroke="var(--border)" stroke-opacity="0.4"/>`;
+    svg += `<text x="${left - 10}" y="${y + 20}" text-anchor="end" fill="var(--text)" font-size="12" font-weight="700">${esc(r.name)}</text>`;
+    svg += `<text x="${left - 10}" y="${y + 34}" text-anchor="end" fill="var(--muted)" font-size="10">${r.weights.toFixed(2)} GB · ${esc(r.quant)}</text>`;
+    gMeta.forEach(([gk, color], gi) => {
+      const b = r.gpus[gk];
+      if (!b) return;
+      const by = y + 6 + gi * 12;
+      const w = Math.max(3, sx(b.v) - left);
+      svg += `<rect class="hit" data-tip="<b>${esc(r.name)}</b><br/>${esc(DATA[gk].short)} (${RT_META[b.rt].label}${b.q !== "fp16" ? " "+b.q : ""}): <b>${fmt(b.v, m)} ${UNIT[m]}</b>" x="${left}" y="${by}" width="${w.toFixed(1)}" height="9" rx="2.5" fill="${color}"/>`;
+      svg += `<text x="${(left + w + 5).toFixed(1)}" y="${by + 8}" fill="var(--muted)" font-size="9">${fmt(b.v, m)}</text>`;
+    });
+  });
+  svg += `</svg>`;
+  $("ovChart").innerHTML = svg;
+
+  $("rosterGrid").innerHTML = ROSTER.map(c => `
+    <div class="roster-card">
+      <div class="roster-head">
+        <h3>${esc(c.name)}</h3>
+        <span class="roster-meta">${esc(c.quant)} · ${c.weights.toFixed(2)} GB · ${esc(c.arch)}</span>
+      </div>
+      <div class="roster-cols">
+        <ul class="roster-list">
+          ${c.specs.map(s => `<li>${esc(s)}</li>`).join("")}
+        </ul>
+        <ul class="roster-list">
+          ${c.why.map(w => `<li>${esc(w)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  `).join("");
+  wireTips();
+}
+
+function renderGpuPanel(gk) {
+  const g = DATA[gk];
+  const st = gpuState[gk];
+  const m = st.metric;
+  const lower = LOWER.has(m);
+  const panel = $("panel-" + gk);
+
+  const activeSeries = [];
+  for (const rt of g.runtimes) {
+    if (!st.runtimes.has(rt)) continue;
+    for (const q of g.kvQuants) {
+      if (!st.quants.has(q)) continue;
+      if (rt === "loom" && q !== "fp16") continue;
+      activeSeries.push({
+        rt, q, key: `${rt}_${q}`,
+        label: q === "fp16" ? RT_META[rt].label : `${RT_META[rt].label} (${q})`,
+        color: q === "fp16" ? RT_META[rt].color : KV_META[q].color,
       });
-      el.appendChild(b);
-    });
-  }
-
-  function renderModelChecks() {
-    const el = $("modelChecks");
-    el.innerHTML = "";
-    const pool = visiblePool();
-    $("checksTitle").textContent = state.includeArchived
-      ? `Active Model Checkboxes (All ${pool.length} · Core 10 + 8 Archived)`
-      : `Active Roster Checkboxes (Core 10)`;
-    pool.forEach(m => {
-      const lab = document.createElement("label");
-      const matchesMeta = state.arches.has(m.arch) && state.quants.has(m.quant) && state.tiers.has(m.tier) &&
-        state.families.has(m.family) && m.ctx >= state.minCtx && m.weights <= state.maxW + 1e-9;
-      lab.className = "chk" + (matchesMeta ? "" : " dim");
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = state.checked.has(m.id);
-      cb.addEventListener("change", () => {
-        if (cb.checked) state.checked.add(m.id);
-        else state.checked.delete(m.id);
-        clearActivePreset();
-        render();
-      });
-      const txt = document.createElement("span");
-      txt.textContent = m.name.replace(" (MTP MXFP4)", "").replace("Mellum2.1-12B-A2.5B-", "Mellum2.1-");
-      lab.appendChild(cb);
-      lab.appendChild(txt);
-      el.appendChild(lab);
-    });
-  }
-
-  function clearActivePreset() {
-    document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
-  }
-
-  function applyPreset(name) {
-    state.arches = new Set(ARCHES);
-    state.quants = new Set(QUANTS);
-    state.tiers = new Set(TIERS);
-    state.families = new Set(FAMILIES);
-    state.minCtx = 8192;
-    state.maxW = 14.0;
-
-    if (name === "core") {
-      state.includeArchived = false;
-      state.checked = new Set(coreIds());
-    } else if (name === "all") {
-      state.includeArchived = true;
-      state.checked = new Set(MODELS.map(m => m.id));
-    } else if (name === "compact8g") {
-      state.includeArchived = false;
-      state.checked = new Set(MODELS.filter(m => m.core && m.compact8g).map(m => m.id));
-    } else if (name === "coding") {
-      state.includeArchived = false;
-      state.checked = new Set(MODELS.filter(m => m.core && m.coding).map(m => m.id));
-    } else if (name === "mellum") {
-      state.includeArchived = true;
-      state.checked = new Set(["mellum2.1-instruct", "mellum2.1-thinking"]);
-    } else if (name === "highctx") {
-      state.includeArchived = false;
-      state.minCtx = 32768;
-      state.checked = new Set(coreIds());
     }
-
-    $("includeArchivedChk").checked = state.includeArchived;
-    $("minCtx").value = String(state.minCtx);
-    $("maxW").value = String(state.maxW);
-    document.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("active", b.dataset.preset === name));
-    render();
   }
+  const activeRows = g.rows.filter(r => st.models.has(r.id));
 
-  function renderKPIs(rows) {
-    const kpi = $("kpiStrip");
-    const pool = visiblePool();
-    const essaySp = rows.map(m => speedup(m, "essay")).filter(Boolean);
-    const loadSp = rows.map(m => speedup(m, "load")).filter(Boolean);
-    const peakDec = rows.reduce((acc, m) => {
-      const v = Math.max(m.essay[0] || 0, m.code[0] || 0);
-      return v > acc.val ? { val: v, name: m.name } : acc;
-    }, { val: 0, name: "—" });
-    const peakPP = rows.reduce((acc, m) => {
-      const v = Math.max(m.pp1k[0] || 0, m.pp2k[0] || 0, m.pp8k[0] || 0);
-      return v > acc.val ? { val: v, name: m.name } : acc;
-    }, { val: 0, name: "—" });
-    const medEssay = median(essaySp);
-    const medLoad = median(loadSp);
-
-    kpi.innerHTML = [
-      { cls: "", lbl: "Filtered Models", val: `${rows.length} / ${pool.length}`, sub: state.includeArchived ? "Core 10 + 8 Archived" : "Core 10 Roster (8 archived)" },
-      { cls: "good", lbl: "Median Essay Speedup", val: medEssay ? medEssay.toFixed(2) + "×" : "—", sub: `Loom vs llama.cpp ${state.baseline === "vulkan" ? "Vulkan" : "ROCm"}` },
-      { cls: "alt", lbl: "Peak Decode Speed", val: peakDec.val ? peakDec.val.toFixed(1) + " tok/s" : "—", sub: peakDec.name },
-      { cls: "", lbl: "Peak Prefill Speed", val: peakPP.val ? Math.round(peakPP.val).toLocaleString("en-US") + " tok/s" : "—", sub: peakPP.name },
-      { cls: "good", lbl: "Median Load Speedup", val: medLoad ? medLoad.toFixed(2) + "×" : "—", sub: "Cold server-ready time" }
-    ].map(c => `<div class="kpi ${c.cls}"><div class="kpi-label">${c.lbl}</div><div class="kpi-val">${c.val}</div><div class="kpi-sub">${c.sub}</div></div>`).join("");
-  }
-
-  // Draw the horizontal comparison bar chart (side-by-side or speedup mode).
-  function renderBarChart(rows) {
-    const wrap = $("barChart");
-    const leg = $("barLegend");
-    wrap.innerHTML = "";
-    leg.innerHTML = "";
-
-    if (!rows.length) {
-      wrap.innerHTML = '<div class="empty">No models match the active slicers.</div>';
-      return;
+  // Breakout Winner Boxes (Code, Essay, 1K Prefill, Lowest TTFT, Fastest Load)
+  const kpiDefs = [
+    ["code", "Fastest Code Decode"],
+    ["essay", "Fastest Essay Decode"],
+    ["pp1k", "Peak 1K Prefill"],
+    ["ttft_code", "Lowest Code TTFT"],
+    ["load", "Fastest Cold Load"],
+  ];
+  const kpisHtml = kpiDefs.map(([km, label]) => {
+    const kl = LOWER.has(km);
+    let best = null;
+    for (const r of activeRows) for (const s of activeSeries) {
+      const v = r.runs[s.rt]?.[s.q]?.[km];
+      if (v != null && (!best || (kl ? v < best.v : v > best.v))) best = { v, name: r.name, sLabel: s.label };
     }
+    return `<div class="kpi">
+      <div class="k-label">${label}</div>
+      <div class="k-val">${best ? fmt(best.v, km) + " " + UNIT[km] : "—"}</div>
+      <div class="k-sub">${best ? `${esc(best.name)} · ${esc(best.sLabel)}` : "—"}</div>
+    </div>`;
+  }).join("");
 
-    const key = state.metric;
-    const meta = METRICS[key];
-    const mode = meta.single ? "side" : state.mode;
-    const isSpeedup = mode === "speedup";
-
-    const sorted = rows.slice().sort((a, b) => {
-      if (state.barSort === "weights") return a.weights - b.weights;
-      if (state.barSort === "ctx") return b.ctx - a.ctx;
-      if (state.barSort === "speedup" && !meta.single) {
-        const sa = speedup(a, key) ?? -1, sb = speedup(b, key) ?? -1;
-        return sb - sa;
-      }
-      const va = meta.single ? a.ctx : (a[key][0] ?? (meta.lowerBetter ? 1e9 : -1));
-      const vb = meta.single ? b.ctx : (b[key][0] ?? (meta.lowerBetter ? 1e9 : -1));
-      return meta.lowerBetter ? va - vb : vb - va;
-    });
-
-    const hasAnyVk = !isSpeedup && !meta.single && rows.some(m => m.vk && m.vk[key] != null);
-    const W = 740, left = 240, right = 92, top = 22, rowH = isSpeedup ? 34 : (hasAnyVk ? 48 : 40);
-    const H = top + sorted.length * rowH + 34;
-    const innerW = W - left - right;
-
-    let maxVal = 1;
-    if (isSpeedup) {
-      sorted.forEach(m => { const s = speedup(m, key); if (s && s > maxVal) maxVal = s; });
-      maxVal = Math.max(1.5, maxVal * 1.12);
-    } else if (meta.single) {
-      sorted.forEach(m => { if (m.ctx > maxVal) maxVal = m.ctx; });
-      maxVal *= 1.1;
-    } else {
-      sorted.forEach(m => {
-        const [lo, ll] = m[key];
-        const vk = (m.vk && m.vk[key] != null) ? m.vk[key] : null;
-        if (lo != null && lo > maxVal) maxVal = lo;
-        if (ll != null && ll > maxVal) maxVal = ll;
-        if (vk != null && vk > maxVal) maxVal = vk;
-      });
-      maxVal *= 1.12;
-    }
-
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${meta.label} comparison chart` });
-
-    const ticks = 5;
-    for (let i = 0; i <= ticks; i++) {
-      const val = (maxVal / ticks) * i;
-      const x = left + (val / maxVal) * innerW;
-      svg.appendChild(svgEl("line", { x1: x, y1: top - 4, x2: x, y2: H - 28, stroke: "var(--grid)", "stroke-width": 1 }));
-      const lbl = isSpeedup ? val.toFixed(1) + "×" : (meta.single ? Math.round(val / 1024) + "K" : fmtNum(val, val >= 100 ? 0 : 1));
-      svg.appendChild(svgEl("text", { x, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5 }, lbl));
-    }
-
-    if (isSpeedup) {
-      const x1 = left + (1 / maxVal) * innerW;
-      svg.appendChild(svgEl("line", { x1, y1: top - 6, x2: x1, y2: H - 26, stroke: "var(--accent-2)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
-      svg.appendChild(svgEl("text", { x: x1, y: top - 9, "text-anchor": "middle", fill: "var(--accent-2)", "font-size": 10, "font-weight": 700 }, "1.0× parity"));
-    }
-
-    sorted.forEach((m, idx) => {
+  // Main Grouped Bar Chart
+  const barSorted = [...activeRows].sort((a, b) => {
+    const score = r => {
+      const vs = activeSeries.map(s => r.runs[s.rt]?.[s.q]?.[m]).filter(v => v != null);
+      if (!vs.length) return lower ? 1e9 : -1;
+      return lower ? Math.min(...vs) : Math.max(...vs);
+    };
+    return lower ? (score(a) - score(b)) : (score(b) - score(a));
+  });
+  const maxV = Math.max(...barSorted.flatMap(r => activeSeries.map(s => r.runs[s.rt]?.[s.q]?.[m] || 0)), 1) * 1.14;
+  const barH = activeSeries.length > 4 ? 7.5 : 10.5, gap = 2.5;
+  const rowH = Math.max(42, activeSeries.length * (barH + gap) + 16);
+  const W = 760, left = 195, right = 60, top = 12;
+  const H = top + Math.max(barSorted.length, 1) * rowH + 12, inner = W - left - right;
+  const sx = v => left + (v / maxV) * inner;
+  let barSvg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+  if (!barSorted.length || !activeSeries.length) {
+    barSvg += `<text x="${W/2}" y="34" text-anchor="middle" fill="var(--muted)" font-size="13">Select at least one model, runtime, and quant.</text>`;
+  } else {
+    barSorted.forEach((r, idx) => {
       const y = top + idx * rowH;
-      const labelBase = m.name;
-      const shortName = labelBase.length > 34 ? labelBase.slice(0, 33) + "…" : labelBase;
-      svg.appendChild(svgEl("text", { x: left - 10, y: y + (isSpeedup ? 19 : 21), "text-anchor": "end", fill: m.core ? "var(--text)" : "var(--muted)", "font-size": 11.2, "font-weight": m.core ? 500 : 400 }, shortName));
-
-      if (meta.single) {
-        const bw = (m.ctx / maxVal) * innerW;
-        const bar = svgEl("rect", { x: left, y: y + 9, width: Math.max(2, bw), height: 18, rx: 4, fill: "var(--loom)" });
-        svg.appendChild(bar);
-        svg.appendChild(svgEl("text", { x: left + bw + 6, y: y + 22, fill: "var(--text)", "font-size": 11, "font-family": "var(--mono)" }, `${(m.ctx / 1024).toFixed(0)}K (${m.rows}r/pf${m.pf})`));
-        bar.addEventListener("mousemove", e => showTip(e, `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Context</span><span>${m.ctx.toLocaleString()} tok</span></div><div class="tt-row"><span class="tt-lbl">Preset</span><span>rows=${m.rows}, pf=${m.pf}</span></div><div class="tt-row"><span class="tt-lbl">Weights</span><span>${m.weights.toFixed(2)} GB</span></div>`));
-        bar.addEventListener("mouseleave", hideTip);
-        return;
-      }
-
-      const [lo, ll] = m[key];
-      if (lo == null || ll == null) {
-        const badge = svgEl("rect", { x: left + 2, y: y + 10, width: 108, height: 18, rx: 4, fill: "var(--surface-2)", stroke: "var(--border)" });
-        svg.appendChild(badge);
-        svg.appendChild(svgEl("text", { x: left + 56, y: y + 22, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, "N/A (ctx < 12K)"));
-        return;
-      }
-
-      const sp = speedup(m, key);
-      if (isSpeedup) {
-        const bw = Math.max(2, (sp / maxVal) * innerW);
-        const col = sp >= 1 ? "var(--good)" : "var(--bad)";
-        const bar = svgEl("rect", { x: left, y: y + 7, width: bw, height: 18, rx: 4, fill: col, opacity: 0.9 });
-        svg.appendChild(bar);
-        svg.appendChild(svgEl("text", { x: left + bw + 6, y: y + 20, fill: col, "font-size": 11, "font-weight": 700, "font-family": "var(--mono)" }, sp.toFixed(2) + "×"));
-        bar.addEventListener("mousemove", e => showTip(e, `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">llama.cpp</span><span>${fmtNum(ll)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">Speedup</span><span>${sp.toFixed(2)}×</span></div>`));
-        bar.addEventListener("mouseleave", hideTip);
-      } else {
-        const vk = (m.vk && m.vk[key] != null) ? m.vk[key] : null;
-        const bh = hasAnyVk ? 10 : 12;
-        const bwLo = Math.max(2, (lo / maxVal) * innerW);
-        const bwLl = Math.max(2, (ll / maxVal) * innerW);
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: bwLo, height: bh, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + (hasAnyVk ? 17 : 20), width: bwLl, height: bh, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        svg.appendChild(r1);
-        svg.appendChild(r2);
-        svg.appendChild(svgEl("text", { x: left + bwLo + 5, y: y + (hasAnyVk ? 14 : 15), fill: "var(--text)", "font-size": 10.2, "font-family": "var(--mono)", "font-weight": 600 }, fmtNum(lo)));
-        svg.appendChild(svgEl("text", { x: left + bwLl + 5, y: y + (hasAnyVk ? 26 : 30), fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, fmtNum(ll)));
-        const tipVk = vk != null ? `<div class="tt-row"><span class="tt-lbl">Vulkan (RADV)</span><span>${fmtNum(vk)} ${meta.unit}</span></div>` : "";
-        const tipHtml = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom</span><span>${fmtNum(lo)} ${meta.unit}</span></div><div class="tt-row"><span class="tt-lbl">ROCm</span><span>${fmtNum(ll)} ${meta.unit}</span></div>${tipVk}<div class="tt-row"><span class="tt-lbl">vs ${baseLabel(m)}</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div><div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>`;
-        r1.addEventListener("mousemove", e => showTip(e, tipHtml));
-        r2.addEventListener("mousemove", e => showTip(e, tipHtml));
-        r1.addEventListener("mouseleave", hideTip);
-        r2.addEventListener("mouseleave", hideTip);
-        if (vk != null) {
-          const bwVk = Math.max(2, (vk / maxVal) * innerW);
-          const r3 = svgEl("rect", { x: left, y: y + 29, width: bwVk, height: bh, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
-          svg.appendChild(r3);
-          svg.appendChild(svgEl("text", { x: left + bwVk + 5, y: y + 38, fill: "var(--vulkan)", "font-size": 9.8, "font-family": "var(--mono)" }, fmtNum(vk)));
-          r3.addEventListener("mousemove", e => showTip(e, tipHtml));
-          r3.addEventListener("mouseleave", hideTip);
-        }
-      }
-    });
-
-    wrap.appendChild(svg);
-
-    if (meta.single) {
-      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Verified 16 GB Context</span>`;
-    } else if (isSpeedup) {
-      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--good)"></span>Loom faster (≥ 1.0×)</span><span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>llama.cpp faster (&lt; 1.0×)</span>`;
-    } else {
-      leg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>hrx-loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm b12973</span>${hasAnyVk ? `<span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan b12973 (RADV)</span>` : ""}`;
-    }
-  }
-
-  // Draw the X-vs-Y tradeoff scatter plot colored by architecture or quant.
-  function renderScatter(rows) {
-    const wrap = $("scatterChart");
-    const leg = $("scatterLegend");
-    wrap.innerHTML = "";
-    leg.innerHTML = "";
-
-    if (!rows.length) {
-      wrap.innerHTML = '<div class="empty">No models match the active slicers.</div>';
-      return;
-    }
-
-    const xKey = state.xAxis, yKey = state.yAxis;
-    const xMeta = {
-      weights: { label: "Weights (GB)", get: m => m.weights, fmt: v => v.toFixed(1) },
-      ctx:     { label: "Max Context (K tokens)", get: m => m.ctx / 1024, fmt: v => Math.round(v) + "K" },
-      load:    { label: "Cold Load (s)", get: m => m.load[0], fmt: v => v.toFixed(1) + "s" },
-      ttft:    { label: "Short TTFT (ms)", get: m => m.ttft[0], fmt: v => Math.round(v) + "ms" }
-    }[xKey];
-    const yMeta = {
-      essay:        { label: "Essay Decode (tok/s)", get: m => m.essay[0], fmt: v => Math.round(v) },
-      code:         { label: "Code Decode (tok/s)", get: m => m.code[0], fmt: v => Math.round(v) },
-      pp2k:         { label: "2k Prefill (tok/s)", get: m => m.pp2k[0], fmt: v => Math.round(v) },
-      essaySpeedup: { label: "Essay Speedup (×)", get: m => speedup(m, "essay"), fmt: v => v.toFixed(1) + "×" }
-    }[yKey];
-
-    const W = 540, H = 370, left = 58, right = 24, top = 22, bottom = 46;
-    const iw = W - left - right, ih = H - top - bottom;
-
-    const xs = rows.map(xMeta.get), ys = rows.map(yMeta.get);
-    let xMin = Math.min(...xs), xMax = Math.max(...xs);
-    let yMin = Math.min(...ys), yMax = Math.max(...ys);
-    const xPad = (xMax - xMin || 1) * 0.14;
-    const yPad = (yMax - yMin || 1) * 0.14;
-    xMin = Math.max(0, xMin - xPad); xMax += xPad;
-    yMin = Math.max(0, yMin - yPad); yMax += yPad;
-
-    const sx = v => left + ((v - xMin) / (xMax - xMin)) * iw;
-    const sy = v => top + ih - ((v - yMin) / (yMax - yMin)) * ih;
-
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${yMeta.label} vs ${xMeta.label} scatter plot` });
-
-    for (let i = 0; i <= 4; i++) {
-      const xv = xMin + ((xMax - xMin) / 4) * i;
-      const yv = yMin + ((yMax - yMin) / 4) * i;
-      const x = sx(xv), y = sy(yv);
-      svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: top + ih, stroke: "var(--grid)", "stroke-width": 1 }));
-      svg.appendChild(svgEl("line", { x1: left, y1: y, x2: left + iw, y2: y, stroke: "var(--grid)", "stroke-width": 1 }));
-      svg.appendChild(svgEl("text", { x, y: top + ih + 16, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5 }, xMeta.fmt(xv)));
-      svg.appendChild(svgEl("text", { x: left - 8, y: y + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 10.5 }, yMeta.fmt(yv)));
-    }
-    svg.appendChild(svgEl("text", { x: left + iw / 2, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": 600 }, xMeta.label));
-    svg.appendChild(svgEl("text", { x: 14, y: top + ih / 2, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-weight": 600, transform: `rotate(-90 14 ${top + ih / 2})` }, yMeta.label));
-
-    if (yKey === "essaySpeedup" && yMin < 1 && yMax > 1) {
-      const y1 = sy(1);
-      svg.appendChild(svgEl("line", { x1: left, y1, x2: left + iw, y2: y1, stroke: "var(--accent-2)", "stroke-width": 1.4, "stroke-dasharray": "4,3" }));
-    }
-
-    const isXmas = document.documentElement.dataset.palette === "christmas";
-    const palette = state.colorBy === "arch"
-      ? (isXmas ? COLORS_ARCH_XMAS : COLORS_ARCH)
-      : (isXmas ? COLORS_QUANT_XMAS : COLORS_QUANT);
-    const seenKeys = new Set();
-
-    rows.forEach(m => {
-      const xv = xMeta.get(m), yv = yMeta.get(m);
-      const cx = sx(xv), cy = sy(yv);
-      const ck = state.colorBy === "arch" ? m.arch : m.quant;
-      const col = palette[ck] || "#94a3b8";
-      seenKeys.add(ck);
-
-      const dot = svgEl("circle", { cx, cy, r: m.core ? 7.5 : 6, fill: col, stroke: "var(--surface)", "stroke-width": 2, opacity: m.core ? 0.94 : 0.72, style: "cursor:pointer" });
-      svg.appendChild(dot);
-
-      const shortLbl = m.name
-        .replace("Small 2 ", "")
-        .replace("Mellum2.1-12B-A2.5B-Instruct (MTP MXFP4)", "Mellum-Inst")
-        .replace("Mellum2.1-12B-A2.5B-Thinking (MTP MXFP4)", "Mellum-Think")
-        .replace("Qwen3-Coder-REAP-25B-A3B", "Q3-REAP-25B")
-        .replace(" (Q4_K_M)", " Q4").replace(" (Q6_K)", " Q6").replace(" (Q8_0)", " Q8")
-        .replace(" (IQ4_XS)", " IQ4").replace(" (Q3_K_M)", " Q3M").replace(" (Q3_K_S)", " Q3S");
-      const anchor = cx > left + iw * 0.72 ? "end" : "start";
-      const dx = anchor === "end" ? -10 : 10;
-      svg.appendChild(svgEl("text", { x: cx + dx, y: cy + 3, "text-anchor": anchor, fill: "var(--text)", "font-size": 9.5, opacity: 0.9 }, shortLbl));
-
-      const sp = speedup(m, "essay");
-      dot.addEventListener("mousemove", e => showTip(e,
-        `<strong>${m.name}</strong>` +
-        `<div class="tt-row"><span class="tt-lbl">Arch / Quant</span><span>${m.arch} · ${m.quant}</span></div>` +
-        `<div class="tt-row"><span class="tt-lbl">Weights / Ctx</span><span>${m.weights.toFixed(2)} GB · ${(m.ctx/1024).toFixed(0)}K</span></div>` +
-        `<div class="tt-row"><span class="tt-lbl">Essay / Code</span><span>${m.essay[0]} / ${m.code[0]} tok/s</span></div>` +
-        `<div class="tt-row"><span class="tt-lbl">2k Prefill</span><span>${fmtNum(m.pp2k[0])} tok/s</span></div>` +
-        `<div class="tt-row"><span class="tt-lbl">Essay Speedup</span><span>${sp ? sp.toFixed(2) + "×" : "—"}</span></div>`
-      ));
-      dot.addEventListener("mouseleave", hideTip);
-    });
-
-    wrap.appendChild(svg);
-    leg.innerHTML = Array.from(seenKeys).map(k => `<span class="legend-item"><span class="swatch" style="background:${palette[k]}"></span>${k}</span>`).join("");
-  }
-
-  function wireCopyButtons(container) {
-    container.querySelectorAll(".copy-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        navigator.clipboard?.writeText(btn.dataset.cmd).then(() => {
-          btn.textContent = "Copied!";
-          btn.classList.add("copied");
-          setTimeout(() => { btn.textContent = "Copy pull"; btn.classList.remove("copied"); }, 1400);
-        }).catch(() => { prompt("Copy command:", btn.dataset.cmd); });
+      barSvg += `<line x1="${left}" y1="${y + rowH - 2}" x2="${W - right}" y2="${y + rowH - 2}" stroke="var(--border)" stroke-opacity="0.4"/>`;
+      barSvg += `<text x="${left - 8}" y="${y + rowH/2 - 1}" text-anchor="end" fill="var(--text)" font-size="11.5" font-weight="700">${esc(r.name)}</text>`;
+      barSvg += `<text x="${left - 8}" y="${y + rowH/2 + 12}" text-anchor="end" fill="var(--muted)" font-size="9.5">${r.weights.toFixed(2)} GB</text>`;
+      activeSeries.forEach((s, si) => {
+        const e = r.runs[s.rt]?.[s.q];
+        const v = e ? e[m] : null;
+        if (v == null) return;
+        const by = y + 6 + si * (barH + gap);
+        const w = Math.max(3, sx(v) - left);
+        const effStr = e.eff && m === "code" ? `<br/>Efficiency: ${e.eff.toFixed(2)} tok/s/W (${e.w} W)` : "";
+        barSvg += `<rect class="hit" data-tip="<b>${esc(r.name)}</b><br/>${esc(s.label)}: <b>${fmt(v, m)} ${UNIT[m]}</b>${effStr}" x="${left}" y="${by}" width="${w.toFixed(1)}" height="${barH}" rx="2" fill="${s.color}"/>`;
+        barSvg += `<text x="${(left + w + 4).toFixed(1)}" y="${by + barH - 1}" fill="var(--muted)" font-size="9">${fmt(v, m)}</text>`;
       });
     });
   }
+  barSvg += `</svg>`;
 
-  // Build the sortable detailed results table (with optional hidden v2 columns).
-  function renderTable(rows) {
-    const tbody = $("tableBody");
-    tbody.innerHTML = "";
-    if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="13" class="empty">No models match the active slicers.</td></tr>';
-      return;
+  // Scatter Plot: selectable X and Y axes (original full-featured style with point labels + grid)
+  const scX = st.scX, scY = st.scY;
+  const SW = 600, SH = 380, sl = 64, sr = 26, stp = 24, sb = 46;
+  const pts = [];
+  for (const r of activeRows) for (const s of activeSeries) {
+    const e = r.runs[s.rt]?.[s.q];
+    if (!e) continue;
+    const xv = scX === "weights" ? r.weights : e[scX];
+    const yv = scY === "weights" ? r.weights : e[scY];
+    if (xv != null && yv != null) {
+      pts.push({ x: xv, y: yv, name: r.name, label: s.label, color: s.color });
     }
-
-    const col = state.tableCol;
-    const dir = state.tableDir;
-    const sorted = rows.slice().sort((a, b) => {
-      let va, vb;
-      if (col === "name") return dir * a.name.localeCompare(b.name);
-      if (col === "weights" || col === "ctx") { va = a[col]; vb = b[col]; }
-      else if (col === "n4") { va = a.v2?.conc?.["4"]?.[0] ?? -1; vb = b.v2?.conc?.["4"]?.[0] ?? -1; }
-      else if (col === "itlp95") { va = a.v2?.itl?.[1] ?? 1e9; vb = b.v2?.itl?.[1] ?? 1e9; }
-      else if (col === "tpw") { va = a.v2?.power?.[0] ?? -1; vb = b.v2?.power?.[0] ?? -1; }
-      else { va = a[col] ? (a[col][0] ?? -1) : -1; vb = b[col] ? (b[col][0] ?? -1) : -1; }
-      return dir * (va - vb);
-    });
-
-    document.querySelectorAll("#dataTable th").forEach(th => {
-      const old = th.querySelector(".sort-ind");
-      if (old) old.remove();
-      if (th.dataset.col === col) {
-        const s = document.createElement("span");
-        s.className = "sort-ind";
-        s.textContent = dir > 0 ? "▲" : "▼";
-        th.appendChild(s);
+  }
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const minX = xs.length ? Math.max(0, Math.min(...xs) * 0.88) : 0;
+  const maxX = xs.length ? Math.max(...xs) * 1.12 : 10;
+  const minY = ys.length ? Math.max(0, Math.min(...ys) * 0.88) : 0;
+  const maxY = ys.length ? Math.max(...ys) * 1.14 : 10;
+  const px = x => sl + ((x - minX) / Math.max(maxX - minX, 1e-6)) * (SW - sl - sr);
+  const py = y => SH - sb - ((y - minY) / Math.max(maxY - minY, 1e-6)) * (SH - stp - sb);
+  let scSvg = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" style="display:block">`;
+  for (let i = 0; i <= 4; i++) {
+    const yv = minY + ((maxY - minY) * i) / 4;
+    const yy = py(yv);
+    scSvg += `<line x1="${sl}" y1="${yy.toFixed(1)}" x2="${SW - sr}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-opacity="0.45"/>`;
+    scSvg += `<text x="${sl - 7}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10">${axisFmt(yv, scY)}</text>`;
+    const xv = minX + ((maxX - minX) * i) / 4;
+    const xx = px(xv);
+    scSvg += `<line x1="${xx.toFixed(1)}" y1="${stp}" x2="${xx.toFixed(1)}" y2="${SH - sb}" stroke="var(--border)" stroke-opacity="0.3"/>`;
+    scSvg += `<text x="${xx.toFixed(1)}" y="${SH - sb + 15}" text-anchor="middle" fill="var(--muted)" font-size="10">${axisFmt(xv, scX)}</text>`;
+  }
+  const xLabel = (AXIS_OPTS.find(o => o[0] === scX) || [scX, scX])[1];
+  const yLabel = (AXIS_OPTS.find(o => o[0] === scY) || [scY, scY])[1];
+  scSvg += `<text x="${(sl + SW - sr) / 2}" y="${SH - 8}" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${esc(xLabel)}</text>`;
+  scSvg += `<text x="15" y="${(stp + SH - sb) / 2}" transform="rotate(-90 15 ${(stp + SH - sb) / 2})" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${esc(yLabel)}</text>`;
+  if (!pts.length) {
+    scSvg += `<text x="${SW / 2}" y="${SH / 2}" text-anchor="middle" fill="var(--muted)" font-size="12">No data for this axis pair on ${esc(g.short)}.</text>`;
+  } else {
+    pts.forEach(p => {
+      const cx = px(p.x), cy = py(p.y);
+      scSvg += `<circle class="hit" data-tip="<b>${esc(p.name)}</b><br/>${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${p.color}" fill-opacity="0.9" stroke="var(--bg)" stroke-width="1.3"/>`;
+      if (pts.length <= 18) {
+        scSvg += `<text x="${(cx + 8).toFixed(1)}" y="${(cy + 3).toFixed(1)}" fill="var(--muted)" font-size="9">${esc(p.name.split(" ")[0])}</text>`;
       }
     });
-
-    function pairCell(m, key, decimals = 1) {
-      const lo = m[key][0];
-      const bv = baseVal(m, key);
-      if (lo == null) return '<span class="na">—</span>';
-      const sp = speedup(m, key);
-      const win = sp != null && sp >= 1;
-      const pct = sp != null ? (METRICS[key].lowerBetter ? ((bv / lo).toFixed(1) + "×") : ((sp >= 1 ? "+" : "") + ((sp - 1) * 100).toFixed(0) + "%")) : "";
-      return `<div class="pair"><strong>${fmtNum(lo, decimals)}</strong> <span class="base">vs ${fmtNum(bv, decimals)}</span>${sp != null ? `<span class="delta ${win ? "win" : "lose"}">${pct}</span>` : ""}</div>`;
-    }
-
-    sorted.forEach(m => {
-      const tr = document.createElement("tr");
-      const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
-      const roleLine = m.role ? `<div class="model-role">${m.role}</div>` : `<div class="model-meta" style="color:var(--bad)">Archived: ${m.archiveReason}</div>`;
-      tr.innerHTML =
-        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a>` +
-        `${roleLine}` +
-        `<div class="model-meta"><span class="tag">${m.arch}</span><span class="tag">${m.quant}</span><span class="tag ${tierCls}">${m.tier}</span></div></td>` +
-        `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
-        `<td class="pair">${(m.ctx / 1024).toFixed(0)}K <span class="base">(${m.rows}r/${m.pf})</span></td>` +
-        `<td>${pairCell(m, "load", 2)}</td>` +
-        `<td>${pairCell(m, "ttft", 1)}</td>` +
-        `<td>${pairCell(m, "essay", 1)}</td>` +
-        `<td>${pairCell(m, "code", 1)}</td>` +
-        `<td>${pairCell(m, "pp1k", 0)}</td>` +
-        `<td>${pairCell(m, "dec2k", 1)}</td>` +
-        `<td>${pairCell(m, "pp2k", 0)}</td>` +
-        `<td>${pairCell(m, "pp8k", 0)}</td>` +
-        `<td>${pairCell(m, "dec8k", 1)}</td>` +
-        `<td class="v2-col pair">${m.v2?.conc?.["4"] ? `<strong>${m.v2.conc["4"][0].toFixed(1)}</strong> <span class="base">vs ${m.v2.llConc["4"][0].toFixed(1)}</span>` : `<span class="na">—</span>`}</td>` +
-        `<td class="v2-col pair">${m.v2?.itl?.[1] != null ? `${m.v2.itl[1].toFixed(1)} <span class="base">ms</span>` : `<span class="na">—</span>`}</td>` +
-        `<td class="v2-col pair">${m.v2?.power?.[0] != null ? `<strong>${m.v2.power[0].toFixed(3)}</strong> <span class="base">vs ${m.v2.llPower[0].toFixed(3)}</span>` : `<span class="na">—</span>`}</td>` +
-        `<td class="v2-col pair">${m.v2?.niah ? `<strong>${m.v2.niah.passed}/${m.v2.niah.total}</strong>` : `<span class="na">—</span>`}</td>` +
-        `<td class="v2-col pair">${m.v2?.usable ? `<strong>${m.v2.usable.passed}/${m.v2.usable.total}</strong>` : `<span class="na">—</span>`}</td>` +
-        `<td><button class="copy-btn" type="button" data-tip="Copy the lemonade pull command for this Hugging Face model." data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
-      tbody.appendChild(tr);
-    });
-
-    wireCopyButtons(tbody);
   }
+  scSvg += `</svg>`;
 
-  // Populate the collapsible table for the 8 archived Hugging Face experiments.
-  function renderArchiveDrawer() {
-    const tbody = $("archiveTableBody");
-    tbody.innerHTML = "";
-    MODELS.filter(m => !m.core).forEach(m => {
-      const tr = document.createElement("tr");
-      const tierCls = m.tier === "Native RDNA4" ? "native" : "fallback";
-      tr.innerHTML =
-        `<td class="left"><a class="model-name" href="https://huggingface.co/${m.hf}" target="_blank" rel="noopener">${m.name}</a></td>` +
-        `<td class="left"><span class="tag">${m.arch}</span> <span class="tag">${m.quant}</span> <span class="tag ${tierCls}">${m.tier}</span></td>` +
-        `<td class="pair">${m.weights.toFixed(2)} GB</td>` +
-        `<td class="pair">${(m.ctx / 1024).toFixed(0)}K <span class="base">(${m.rows}r/${m.pf})</span></td>` +
-        `<td class="pair"><strong>${fmtNum(m.essay[0], 1)}</strong> <span class="base">vs ${fmtNum(m.essay[1], 1)}</span></td>` +
-        `<td class="pair"><strong>${fmtNum(m.code[0], 1)}</strong> <span class="base">vs ${fmtNum(m.code[1], 1)}</span></td>` +
-        `<td class="pair"><strong>${fmtNum(m.pp1k[0], 0)}</strong> <span class="base">vs ${fmtNum(m.pp1k[1], 0)}</span></td>` +
-        `<td class="archive-note">${m.archiveReason}</td>` +
-        `<td><button class="copy-btn" type="button" data-tip="Copy the lemonade pull command for this Hugging Face model." data-cmd="lemonade pull ${m.hf}">Copy pull</button></td>`;
-      tbody.appendChild(tr);
-    });
-    wireCopyButtons(tbody);
-  }
-
-
-  // Draw all v2 tab visuals: concurrency, ITL/prefix cache, power/VRAM, and NIAH scorecard.
-  function renderV2Charts(rows) {
-    const v2Rows = rows.filter(m => m.v2);
-
-    // Concurrency chart
-    const cWrap = $("concChart"), cLeg = $("concLegend");
-    cWrap.innerHTML = ""; cLeg.innerHTML = "";
-    if (!v2Rows.length) {
-      cWrap.innerHTML = '<div class="empty">v2 concurrency data is available for Core 10 models.</div>';
-    } else {
-      const nKey = state.concN;
-      const list = v2Rows.slice().sort((a, b) => (b.v2.conc[nKey]?.[0] || 0) - (a.v2.conc[nKey]?.[0] || 0));
-      const maxV = Math.max(...list.flatMap(m => [m.v2.conc[nKey]?.[0] || 0, m.v2.llConc[nKey]?.[0] || 0, m.vk?.conc[nKey]?.[0] || 0]), 1) * 1.16;
-      const W = 700, left = 220, right = 120, top = 18, rowH = 50, H = top + list.length * rowH + 30, iw = W - left - right;
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      for (let i = 0; i <= 4; i++) {
-        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
-        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
-        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val)));
+  // Detailed Sortable Table with dedicated Model, Runtime & KV Quant filters
+  const tg = st.tableGroup;
+  const colsByGroup = {
+    all:     [["load","Load (s)"],["code","Code (t/s)"],["essay","Essay (t/s)"],["pp1k","1K pp"],["ttft_code","TTFT (ms)"],["eff","t/s/W"]],
+    speed:   [["code","Code (t/s)"],["essay","Essay (t/s)"],["pp1k","1K pp"],["pp2k","2K pp"],["pp8k","8K pp"]],
+    latency: [["load","Load (s)"],["ttft_code","Code TTFT (ms)"],["ttft_essay","Essay TTFT (ms)"],["ttft_1k","1K TTFT (ms)"],["warm8k","Warm 8K (ms)"]],
+    eff:     [["w","Watts"],["eff","tok/s/W"],["vram","Mem (GiB)"],["n4","N=4 Agg"]],
+  };
+  const cols = colsByGroup[tg] || colsByGroup.all;
+  const flatRows = [];
+  for (const r of g.rows) {
+    if (st.tblModel !== "__all__" && r.id !== st.tblModel) continue;
+    for (const rt of g.runtimes) {
+      if (st.tblRuntime !== "__all__" && rt !== st.tblRuntime) continue;
+      for (const q of g.kvQuants) {
+        if (rt === "loom" && q !== "fp16") continue;
+        if (st.tblKv !== "__all__" && q !== st.tblKv) continue;
+        const e = r.runs[rt]?.[q];
+        if (!e) continue;
+        const sLabel = q === "fp16" ? RT_META[rt].label : `${RT_META[rt].label} (${q})`;
+        const color = q === "fp16" ? RT_META[rt].color : KV_META[q].color;
+        flatRows.push({ name: r.name, quant: r.quant, weights: r.weights, sLabel, color, e });
       }
-      list.forEach((m, idx) => {
-        const y = top + idx * rowH;
-        const [la, lu, le] = m.v2.conc[nKey] || [0, 0, 0];
-        const [ba, bu, be] = m.v2.llConc[nKey] || [0, 0, 0];
-        const [va, vu, ve] = m.vk?.conc[nKey] || [0, 0, 0];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 25, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2, "font-weight": 500 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (la / maxV) * iw), height: 10, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 18, width: Math.max(2, (ba / maxV) * iw), height: 10, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        const r3 = svgEl("rect", { x: left, y: y + 31, width: Math.max(2, (va / maxV) * iw), height: 10, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
-        svg.appendChild(r1); svg.appendChild(r2); svg.appendChild(r3);
-        svg.appendChild(svgEl("text", { x: left + (la / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${la.toFixed(0)} (eff ${le.toFixed(2)})`));
-        svg.appendChild(svgEl("text", { x: left + (ba / maxV) * iw + 5, y: y + 27, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--mono)" }, `${ba.toFixed(0)} (eff ${be.toFixed(2)})`));
-        svg.appendChild(svgEl("text", { x: left + (va / maxV) * iw + 5, y: y + 40, fill: "var(--vulkan)", "font-size": 9.5, "font-family": "var(--mono)" }, `${va.toFixed(0)} (eff ${ve.toFixed(2)})`));
-        const tip = `<strong>${m.name} (N=${nKey})</strong><div class="tt-row"><span class="tt-lbl">Loom agg / user</span><span>${la.toFixed(1)} / ${lu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">ROCm agg / user</span><span>${ba.toFixed(1)} / ${bu.toFixed(1)} tok/s</span></div><div class="tt-row"><span class="tt-lbl">Vulkan agg / user</span><span>${va.toFixed(1)} / ${vu.toFixed(1)} tok/s</span></div>`;
-        [r1, r2, r3].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
-      });
-      cWrap.appendChild(svg);
-      cLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom v0.3.0 (rows=4)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm (-np 4)</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan (-np 4)</span>`;
-    }
-
-    // Serving right chart: ITL jitter OR 8K Prefix Cache
-    const srWrap = $("servingRightChart"), srLeg = $("servingRightLegend");
-    srWrap.innerHTML = ""; srLeg.innerHTML = "";
-    if (!v2Rows.length) {
-      srWrap.innerHTML = '<div class="empty">v2 serving data is available for Core 10 models.</div>';
-    } else if (state.servingRight === "itl") {
-      $("servingRightTitle").textContent = "ITL Jitter (Loom p50 / p95 / p99 ms)";
-      const list = v2Rows.slice().sort((a, b) => (a.v2.itl[0] || 999) - (b.v2.itl[0] || 999));
-      const maxV = Math.max(...list.map(m => m.v2.itl[2] || 0), 10) * 1.16;
-      const W = 560, left = 190, right = 72, top = 18, rowH = 38, H = top + list.length * rowH + 30, iw = W - left - right;
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      for (let i = 0; i <= 4; i++) {
-        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
-        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
-        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val) + "ms"));
-      }
-      list.forEach((m, idx) => {
-        const y = top + idx * rowH;
-        const [p50, p95, p99, norm] = m.v2.itl;
-        const xp50 = left + (p50 / maxV) * iw, xp95 = left + (p95 / maxV) * iw, xp99 = left + (p99 / maxV) * iw;
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 21, "text-anchor": "end", fill: "var(--text)", "font-size": 10.8 }, `${m.name.split(" (")[0]}`));
-        const rng = svgEl("line", { x1: xp50, y1: y + 17, x2: xp99, y2: y + 17, stroke: "var(--accent-2)", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.6 });
-        const d50 = svgEl("circle", { cx: xp50, cy: y + 17, r: 5, fill: "var(--loom)" });
-        const d95 = svgEl("circle", { cx: xp95, cy: y + 17, r: 4.5, fill: "var(--accent-2)" });
-        const d99 = svgEl("circle", { cx: xp99, cy: y + 17, r: 4.5, fill: "var(--bad)" });
-        svg.appendChild(rng); svg.appendChild(d50); svg.appendChild(d95); svg.appendChild(d99);
-        svg.appendChild(svgEl("text", { x: xp99 + 7, y: y + 21, fill: "var(--muted)", "font-size": 9.8, "font-family": "var(--mono)" }, `${p50.toFixed(1)}/${p99.toFixed(1)}`));
-        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom p50 / p95 / p99</span><span>${p50} / ${p95} / ${p99} ms</span></div><div class="tt-row"><span class="tt-lbl">Normalized tok mean</span><span>${norm} ms</span></div><div class="tt-row"><span class="tt-lbl">llama p50 / p95</span><span>${m.v2.llItl[0]} / ${m.v2.llItl[1]} ms</span></div>`;
-        [rng, d50, d95, d99].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
-      });
-      srWrap.appendChild(svg);
-      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>p50</span><span class="legend-item"><span class="swatch" style="background:var(--accent-2)"></span>p95</span><span class="legend-item"><span class="swatch" style="background:var(--bad)"></span>p99 (MTP bursts show chunk steps)</span>`;
-    } else {
-      $("servingRightTitle").textContent = "8K Prefix Cache: Warm TTFT (ms, lower is better)";
-      const list = v2Rows.slice().sort((a, b) => (a.v2.prefix[1] || 9999) - (b.v2.prefix[1] || 9999));
-      const maxV = Math.max(...list.flatMap(m => [m.v2.prefix[1] || 0, m.v2.llPrefix[1] || 0, m.vk?.prefix[1] || 0]), 100) * 1.18;
-      const W = 560, left = 190, right = 92, top = 18, rowH = 46, H = top + list.length * rowH + 30, iw = W - left - right;
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      for (let i = 0; i <= 4; i++) {
-        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
-        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
-        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, Math.round(val) + "ms"));
-      }
-      list.forEach((m, idx) => {
-        const y = top + idx * rowH;
-        const [lc, lw, ls, lcat] = m.v2.prefix;
-        const [bc, bw, bs, bcat] = m.v2.llPrefix;
-        const [vc, vw, vs, vcat] = m.vk?.prefix || [0, 0, 0, 0];
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 24, "text-anchor": "end", fill: "var(--text)", "font-size": 10.6 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lw / maxV) * iw), height: 9, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 17, width: Math.max(2, (bw / maxV) * iw), height: 9, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        const r3 = svgEl("rect", { x: left, y: y + 29, width: Math.max(2, (vw / maxV) * iw), height: 9, rx: 3, fill: "var(--vulkan)", opacity: 0.92 });
-        svg.appendChild(r1); svg.appendChild(r2); svg.appendChild(r3);
-        svg.appendChild(svgEl("text", { x: left + (lw / maxV) * iw + 5, y: y + 13, fill: "var(--text)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(lw)}ms (${ls}×)`));
-        svg.appendChild(svgEl("text", { x: left + (bw / maxV) * iw + 5, y: y + 25, fill: "var(--muted)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(bw)}ms (${bs}×)`));
-        svg.appendChild(svgEl("text", { x: left + (vw / maxV) * iw + 5, y: y + 37, fill: "var(--vulkan)", "font-size": 9.3, "font-family": "var(--mono)" }, `${Math.round(vw)}ms (${vs}×)`));
-        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Cold → Warm</span><span>${lc} → ${lw} ms (${lcat}t)</span></div><div class="tt-row"><span class="tt-lbl">ROCm Cold → Warm</span><span>${bc} → ${bw} ms (${bcat}t)</span></div><div class="tt-row"><span class="tt-lbl">Vulkan Cold → Warm</span><span>${vc} → ${vw} ms (${vcat}t)</span></div>`;
-        [r1, r2, r3].forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
-      });
-      srWrap.appendChild(svg);
-      srLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom (1,024t cap)</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm (full 8K)</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan (full 8K)</span>`;
-    }
-
-    // Efficiency chart
-    const eWrap = $("effChart"), eLeg = $("effLegend");
-    eWrap.innerHTML = ""; eLeg.innerHTML = "";
-    if (!v2Rows.length) {
-      eWrap.innerHTML = '<div class="empty">v2 efficiency data is available for Core 10 models.</div>';
-    } else {
-      const em = state.effMetric;
-      const idx = em === "tpw" ? 0 : (em === "jpt" ? 1 : 4);
-      const lowerBetter = em === "jpt" || em === "vram";
-      const unit = em === "tpw" ? "tok/s/W" : (em === "jpt" ? "J/tok" : "GiB");
-      $("effTitle").textContent = em === "tpw" ? "Power Efficiency (tok/s/W, higher is better)" : (em === "jpt" ? "Energy per Token (J/tok, lower is better)" : "Peak VRAM Footprint (GiB / 15.92 GiB)");
-      const list = v2Rows.slice().sort((a, b) => lowerBetter ? (a.v2.power[idx] - b.v2.power[idx]) : (b.v2.power[idx] - a.v2.power[idx]));
-      const maxV = em === "vram" ? 16.5 : Math.max(...list.flatMap(m => [m.v2.power[idx] || 0, m.v2.llPower[idx] || 0, m.vk?.power[idx] || 0]), 0.1) * 1.16;
-      const W = 680, left = 220, right = 100, top = 18, rowH = 48, H = top + list.length * rowH + 30, iw = W - left - right;
-      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
-      for (let i = 0; i <= 4; i++) {
-        const val = (maxV / 4) * i, x = left + (val / maxV) * iw;
-        svg.appendChild(svgEl("line", { x1: x, y1: top, x2: x, y2: H - 24, stroke: "var(--grid)" }));
-        svg.appendChild(svgEl("text", { x, y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, em === "tpw" ? val.toFixed(2) : val.toFixed(1)));
-      }
-      if (em === "vram") {
-        const xv = left + (15.92 / maxV) * iw;
-        svg.appendChild(svgEl("line", { x1: xv, y1: top, x2: xv, y2: H - 24, stroke: "var(--bad)", "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
-        svg.appendChild(svgEl("text", { x: xv, y: top - 4, "text-anchor": "middle", fill: "var(--bad)", "font-size": 9.5, "font-weight": 700 }, "15.9 GiB"));
-      }
-      list.forEach((m, i) => {
-        const y = top + i * rowH;
-        const lv = m.v2.power[idx], bv = m.v2.llPower[idx], vv = m.vk?.power[idx] ?? null;
-        svg.appendChild(svgEl("text", { x: left - 10, y: y + 25, "text-anchor": "end", fill: "var(--text)", "font-size": 11.2 }, `${m.name.split(" (")[0]}`));
-        const r1 = svgEl("rect", { x: left, y: y + 5, width: Math.max(2, (lv / maxV) * iw), height: 10, rx: 3, fill: "var(--loom)" });
-        const r2 = svgEl("rect", { x: left, y: y + 18, width: Math.max(2, (bv / maxV) * iw), height: 10, rx: 3, fill: "var(--llama)", opacity: 0.85 });
-        const r3 = vv != null ? svgEl("rect", { x: left, y: y + 31, width: Math.max(2, (vv / maxV) * iw), height: 10, rx: 3, fill: "var(--vulkan)", opacity: 0.92 }) : null;
-        svg.appendChild(r1); svg.appendChild(r2); if (r3) svg.appendChild(r3);
-        svg.appendChild(svgEl("text", { x: left + (lv / maxV) * iw + 5, y: y + 14, fill: "var(--text)", "font-size": 9.8, "font-family": "var(--mono)", "font-weight": 600 }, `${lv.toFixed(em === "tpw" ? 3 : 2)} ${unit}`));
-        svg.appendChild(svgEl("text", { x: left + (bv / maxV) * iw + 5, y: y + 27, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--mono)" }, bv.toFixed(em === "tpw" ? 3 : 2)));
-        if (vv != null) svg.appendChild(svgEl("text", { x: left + (vv / maxV) * iw + 5, y: y + 40, fill: "var(--vulkan)", "font-size": 9.5, "font-family": "var(--mono)", "font-weight": 600 }, vv.toFixed(em === "tpw" ? 3 : 2)));
-        const tipVk = m.vk ? `<div class="tt-row"><span class="tt-lbl">Vulkan Avg / VRAM</span><span>${m.vk.power[2]}W · ${m.vk.power[4]} GiB</span></div>` : "";
-        const tip = `<strong>${m.name}</strong><div class="tt-row"><span class="tt-lbl">Loom Avg / VRAM</span><span>${m.v2.power[2]}W · ${m.v2.power[4]} GiB</span></div><div class="tt-row"><span class="tt-lbl">ROCm Avg / VRAM</span><span>${m.v2.llPower[2]}W · ${m.v2.llPower[4]} GiB</span></div>${tipVk}`;
-        [r1, r2, r3].filter(Boolean).forEach(el => { el.addEventListener("mousemove", e => showTip(e, tip)); el.addEventListener("mouseleave", hideTip); });
-      });
-      eWrap.appendChild(svg);
-      eLeg.innerHTML = `<span class="legend-item"><span class="swatch" style="background:var(--loom)"></span>Loom v0.3.0</span><span class="legend-item"><span class="swatch" style="background:var(--llama)"></span>ROCm b12973</span><span class="legend-item"><span class="swatch" style="background:var(--vulkan)"></span>Vulkan b12973 (RADV)</span>`;
-    }
-
-    // Integrity & Usability scorecard
-    const sb = $("scorecardBody");
-    sb.innerHTML = "";
-    if (!v2Rows.length) {
-      sb.innerHTML = '<tr><td colspan="4" class="empty">v2 scorecard is available for Core 10 models.</td></tr>';
-    } else {
-      v2Rows.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(m => {
-        const n = m.v2.niah, u = m.v2.usable, gm = m.v2.greedyMatch;
-        const cells = n.grid.map(([cl, dp, ok]) => `<span class="niah-cell ${ok ? "pass" : "fail"}" title="${Math.round(cl/1024)}K @ ${Math.round(dp*100)}%: ${ok ? "PASS" : "FAIL"}">${ok ? "✓" : "×"}</span>`).join("");
-        const tr = document.createElement("tr");
-        const uCls = u.passed >= 17 ? "win" : (u.passed >= 15 ? "" : "lose");
-        tr.innerHTML =
-          `<td class="left"><strong>${m.name.split(" (")[0].replace("Mellum2.1-12B-A2.5B-Instruct", "Mellum2.1 Instruct")}</strong></td>` +
-          `<td><div class="niah-grid">${cells}</div> <span class="base" style="font-family:var(--mono);font-size:0.73rem">${n.passed}/${n.total} · ${Math.round(n.lengths[1]/1024)}K</span></td>` +
-          `<td><span class="delta ${uCls}">${u.passed}/${u.total}</span> <span class="base" style="font-size:0.72rem">JT ${u.jt} · IF ${u.ife} · ${u.leaks} leak</span></td>` +
-          `<td class="pair"><span class="tag">PPL n/a</span> <span class="base">${gm[0] != null ? `${gm[0]}% (${gm[1]})` : "—"}</span></td>`;
-        sb.appendChild(tr);
-      });
     }
   }
+  const sk = st.sortKey, sd = st.sortDir;
+  flatRows.sort((a, b) => {
+    if (sk === "name") return sd * a.name.localeCompare(b.name);
+    if (sk === "weights") return sd * (a.weights - b.weights);
+    const va = a.e[sk], vb = b.e[sk];
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    return sd * (va - vb);
+  });
+  const arrow = k => sk === k ? (sd > 0 ? " ▲" : " ▼") : "";
 
-  // Re-draw every slicer, KPI card, chart, and table whenever state changes.
-  function render() {
-    $("minCtxLabel").textContent = Math.round(state.minCtx / 1024) + "K";
-    $("maxWLabel").textContent = state.maxW.toFixed(1) + " GB";
-    renderPills("archPills", ARCHES, state.arches);
-    renderPills("quantPills", QUANTS, state.quants);
-    renderPills("tierPills", TIERS, state.tiers);
-    renderPills("familyPills", FAMILIES, state.families);
-    renderModelChecks();
+  const kvRowHtml = g.kvQuants.length > 1 ? `
+    <div class="filter-row">
+      <span class="filter-label">KV Quant</span>
+      ${g.kvQuants.map(q => `<button class="chip ${st.quants.has(q) ? "on" : ""}" data-gk="${gk}" data-kv="${q}" type="button"><span class="dot" style="background:${KV_META[q].color}"></span>${KV_META[q].label}</button>`).join("")}
+    </div>` : "";
 
-    const rows = getFiltered();
-    renderKPIs(rows);
-    renderBarChart(rows);
-    renderScatter(rows);
-    renderV2Charts(rows);
-    renderTable(rows);
+  panel.innerHTML = `
+    <div class="kpis">${kpisHtml}</div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>${esc(g.label)}</h2>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(g.subtitle)}</div>
+        </div>
+        <div class="controls">
+          <label>Chart Metric
+            <select data-metric-gk="${gk}">
+              <option value="code" ${m==="code"?"selected":""}>Code Decode (tok/s)</option>
+              <option value="essay" ${m==="essay"?"selected":""}>Essay Decode (tok/s)</option>
+              <option value="pp1k" ${m==="pp1k"?"selected":""}>1K Prefill (tok/s)</option>
+              <option value="ttft_code" ${m==="ttft_code"?"selected":""}>Code TTFT (ms)</option>
+              <option value="load" ${m==="load"?"selected":""}>Cold Load (s)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-row">
+          <span class="filter-label">Runtimes</span>
+          ${g.runtimes.map(rt => `<button class="chip ${st.runtimes.has(rt) ? "on" : ""}" data-gk="${gk}" data-rt="${rt}" type="button"><span class="dot" style="background:${RT_META[rt].color}"></span>${RT_META[rt].label}</button>`).join("")}
+        </div>
+        ${kvRowHtml}
+        <div class="filter-row">
+          <span class="filter-label">Models</span>
+          ${g.rows.map(r => `<button class="chip ${st.models.has(r.id) ? "on" : ""}" data-gk="${gk}" data-mid="${r.id}" type="button">${esc(r.name)}</button>`).join("")}
+          <button class="chip-mini" data-gk="${gk}" data-mall="1" type="button">All</button>
+          <button class="chip-mini" data-gk="${gk}" data-mall="0" type="button">None</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>${barSvg}</div>
+        <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:700;color:var(--text)">Scatter Explorer</span>
+            <div class="controls">
+              <label>X
+                <select data-scx-gk="${gk}">
+                  ${AXIS_OPTS.map(([ak, al]) => `<option value="${ak}" ${scX===ak?"selected":""}>${al}</option>`).join("")}
+                </select>
+              </label>
+              <label>Y
+                <select data-scy-gk="${gk}">
+                  ${AXIS_OPTS.map(([ak, al]) => `<option value="${ak}" ${scY===ak?"selected":""}>${al}</option>`).join("")}
+                </select>
+              </label>
+            </div>
+          </div>
+          ${scSvg}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Detailed Results Table — Click Any Header to Sort</h2>
+        <div class="controls">
+          <label>Model
+            <select data-tm-gk="${gk}">
+              <option value="__all__" ${st.tblModel==="__all__"?"selected":""}>All Models (${g.rows.length})</option>
+              ${g.rows.map(r => `<option value="${r.id}" ${st.tblModel===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}
+            </select>
+          </label>
+          <label>Runtime
+            <select data-tr-gk="${gk}">
+              <option value="__all__" ${st.tblRuntime==="__all__"?"selected":""}>All Runtimes</option>
+              ${g.runtimes.map(rt => `<option value="${rt}" ${st.tblRuntime===rt?"selected":""}>${RT_META[rt].label}</option>`).join("")}
+            </select>
+          </label>
+          ${g.kvQuants.length > 1 ? `<label>KV Quant
+            <select data-tkv-gk="${gk}">
+              <option value="__all__" ${st.tblKv==="__all__"?"selected":""}>All KV</option>
+              ${g.kvQuants.map(q => `<option value="${q}" ${st.tblKv===q?"selected":""}>${KV_META[q].label}</option>`).join("")}
+            </select>
+          </label>` : ""}
+          <label>Columns
+            <select data-tg-gk="${gk}">
+              <option value="all" ${tg==="all"?"selected":""}>All Key Metrics</option>
+              <option value="speed" ${tg==="speed"?"selected":""}>Speed &amp; Prefill</option>
+              <option value="latency" ${tg==="latency"?"selected":""}>Load &amp; TTFT</option>
+              <option value="eff" ${tg==="eff"?"selected":""}>Efficiency &amp; Memory</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th class="left sortable" data-sort="name">Model${arrow("name")}</th>
+              <th class="left">Runtime</th>
+              <th class="sortable" data-sort="weights">Weights${arrow("weights")}</th>
+              ${cols.map(([ck, cl]) => `<th class="sortable" data-sort="${ck}">${cl}${arrow(ck)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${flatRows.map(fr => `<tr>
+              <td class="left"><strong>${esc(fr.name)}</strong> <span style="color:var(--muted);font-size:10.5px">${esc(fr.quant)}</span></td>
+              <td class="left"><span class="dot" style="background:${fr.color}"></span> ${esc(fr.sLabel)}</td>
+              <td>${fr.weights.toFixed(2)} GB</td>
+              ${cols.map(([ck]) => {
+                const v = fr.e[ck];
+                if (v == null) return `<td><span style="color:var(--muted)">—</span></td>`;
+                if (ck === "load" || ck === "eff") return `<td>${v.toFixed(2)}</td>`;
+                if (ck === "w" || ck === "vram") return `<td>${v.toFixed(1)}</td>`;
+                if (ck === "pp1k" || ck === "pp2k" || ck === "pp8k") return `<td>${Math.round(v).toLocaleString()}</td>`;
+                return `<td>${v.toFixed(1)}</td>`;
+              }).join("")}
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  panel.querySelector(`[data-metric-gk="${gk}"]`).addEventListener("change", e => { st.metric = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-scx-gk="${gk}"]`).addEventListener("change", e => { st.scX = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-scy-gk="${gk}"]`).addEventListener("change", e => { st.scY = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-tm-gk="${gk}"]`).addEventListener("change", e => { st.tblModel = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-tr-gk="${gk}"]`).addEventListener("change", e => { st.tblRuntime = e.target.value; renderGpuPanel(gk); });
+  const tkvEl = panel.querySelector(`[data-tkv-gk="${gk}"]`);
+  if (tkvEl) tkvEl.addEventListener("change", e => { st.tblKv = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-tg-gk="${gk}"]`).addEventListener("change", e => { st.tableGroup = e.target.value; renderGpuPanel(gk); });
+  panel.querySelectorAll("[data-rt]").forEach(b => b.addEventListener("click", () => {
+    st.runtimes.has(b.dataset.rt) ? st.runtimes.delete(b.dataset.rt) : st.runtimes.add(b.dataset.rt); renderGpuPanel(gk);
+  }));
+  panel.querySelectorAll("[data-kv]").forEach(b => b.addEventListener("click", () => {
+    st.quants.has(b.dataset.kv) ? st.quants.delete(b.dataset.kv) : st.quants.add(b.dataset.kv); renderGpuPanel(gk);
+  }));
+  panel.querySelectorAll("[data-mid]").forEach(b => b.addEventListener("click", () => {
+    st.models.has(b.dataset.mid) ? st.models.delete(b.dataset.mid) : st.models.add(b.dataset.mid); renderGpuPanel(gk);
+  }));
+  panel.querySelectorAll("[data-mall]").forEach(b => b.addEventListener("click", () => {
+    st.models = b.dataset.mall === "1" ? new Set(g.rows.map(r => r.id)) : new Set(); renderGpuPanel(gk);
+  }));
+  panel.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.sort;
+    if (st.sortKey === k) st.sortDir *= -1;
+    else { st.sortKey = k; st.sortDir = (k === "name" || LOWER.has(k)) ? 1 : -1; }
+    renderGpuPanel(gk);
+  }));
+  wireTips();
+}
+
+const TAB_COPY = {
+  overview: {
+    cols: [
+      { title: "Hardware", items: ["RX 9070 XT (16 GB dGPU)", "Radeon 780M iGPU (DDR5)", "Legion Go Z1E (12.5 GB GTT)"] },
+      { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4/@rdna3)", "llama.cpp ROCm b12973", "llama.cpp Vulkan RADV b12973"] },
+      { title: "Tests", items: ["Cold load & essay/code tok/s", "1K–8K prefill & TTFT", "KV quant (FP16/q8/q4) & watts"] },
+    ],
+    surprise: `Vulkan RADV beat both ROCm and Loom on power efficiency (tok/s/W) across <strong>10/10</strong> models on RX 9070 XT — hitting <strong>2.77 tok/s/W at just 87.8 W</strong> on Ling-mini-2.0!`,
+  },
+  rx9070: {
+    cols: [
+      { title: "Hardware", items: ["RX 9070 XT (gfx1201, 64 CUs)", "15.92 GiB GDDR6 VRAM", "CachyOS Linux · Lemonade 2026.51.5"] },
+      { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4)", "ROCm b12973 (TheRock 10.2)", "Vulkan RADV b12973"] },
+      { title: "Tests", items: ["Cold load, essay & code decode", "1K/2K/8K prefill & N=4 batching", "Warm 8K cache, watts, NIAH & 18-pt"] },
+    ],
+    surprise: `On <strong>Qwen3-Coder-REAP-25B</strong> (<code>IQ4_XS</code> MoE), Vulkan RADV hit <strong>177.1 tok/s (1.11/W)</strong> vs ROCm's <strong>98.4 tok/s (0.49/W)</strong> — Vulkan was <strong>1.80× faster</strong> and <strong>2.25× more efficient</strong>!`,
+  },
+  igpu780m: {
+    cols: [
+      { title: "Hardware", items: ["Radeon 780M iGPU (gfx1103)", "12 CUs · ~40 GB/s DDR5", "2 GB UMA + 14.6 GB GTT"] },
+      { title: "Runtimes", items: ["Standalone Loom v0.3.0 (@rdna3)", "Lemonade Vulkan1 (b12973)", "renderD129 dedicated iGPU path"] },
+      { title: "Tests", items: ["8K context cold load", "Essay & code decode (tok/s)", "1K prompt prefill & TTFT"] },
+    ],
+    surprise: `A 20B MoE (<strong>gpt-oss-20b</strong> at <strong>16.1 tok/s</strong>) ran <strong>3.3× faster</strong> than 14B dense models (<strong>4.9 tok/s</strong>) on DDR5 — active parameters completely beat total weight size on bandwidth-bound APUs!`,
+  },
+  legion: {
+    cols: [
+      { title: "Hardware", items: ["Legion Go Z1 Extreme (gfx1103)", "16 GB LPDDR5X · 12.5 GB GTT", "Headless multi-user + Performance"] },
+      { title: "Runtimes", items: ["Standalone Loom v0.3.0 (@rdna3)", "ROCm gfx1103 (TheRock 10.2)", "Vulkan RADV · Lemonade 2026.52.0"] },
+      { title: "Tests", items: ["8K ctx load, decode & 1K prefill", "Live amdgpu watts & tok/s/W", "FP16 vs q8_0 vs q4_0 KV quant"] },
+    ],
+    surprise: `Turning on <strong>q4_0 KV cache quant</strong> didn't just save RAM — it <strong>boosted Vulkan 1K prefill by +40%</strong> on Gemma 4 E4B MTP (<strong>519 → 726 tok/s</strong>) and +12% on Ling-mini-2.0, while Mamba-2 Granite-4.2-8B dropped −10.5%!`,
+  },
+};
+
+function updateStrip(tab) {
+  const c = TAB_COPY[tab] || TAB_COPY.overview;
+  $("introBlurb").innerHTML = c.cols.map(col => `
+    <div class="intro-col">
+      <div class="intro-col-title">${esc(col.title)}</div>
+      <ul>${col.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+  $("surpriseText").innerHTML = c.surprise;
+}
+
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + btn.dataset.tab));
+  updateStrip(btn.dataset.tab);
+  if (btn.dataset.tab === "overview") renderOverview(); else renderGpuPanel(btn.dataset.tab);
+}));
+$("ovMetric").addEventListener("change", renderOverview);
+$("ovScale").addEventListener("change", renderOverview);
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+});
+$("paletteSel").addEventListener("change", e => {
+  document.documentElement.setAttribute("data-palette", e.target.value);
+  syncSnow();
+});
+
+// Gentle falling snow (Christmas palette only, no accumulation)
+const snowCanvas = $("snowCanvas");
+const sctx = snowCanvas.getContext("2d");
+let flakes = [], snowRaf = null;
+function resizeSnow() {
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
+}
+function initFlakes() {
+  const n = Math.min(85, Math.floor(window.innerWidth / 16));
+  flakes = Array.from({ length: n }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: 1.2 + Math.random() * 2.6,
+    vy: 0.55 + Math.random() * 1.15,
+    vx: (Math.random() - 0.5) * 0.45,
+    a: 0.35 + Math.random() * 0.5,
+  }));
+}
+function tickSnow() {
+  sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  const light = document.documentElement.getAttribute("data-theme") === "light";
+  const rgb = light ? "180,200,230" : "255,255,255";
+  for (const f of flakes) {
+    f.y += f.vy;
+    f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+    if (f.y > snowCanvas.height + 6) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+    if (f.x < -6) f.x = snowCanvas.width + 6;
+    if (f.x > snowCanvas.width + 6) f.x = -6;
+    sctx.fillStyle = `rgba(${rgb},${f.a})`;
+    sctx.beginPath();
+    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    sctx.fill();
   }
+  snowRaf = requestAnimationFrame(tickSnow);
+}
+function syncSnow() {
+  const on = document.documentElement.getAttribute("data-palette") === "christmas";
+  snowCanvas.style.display = on ? "block" : "none";
+  if (on && !snowRaf) { resizeSnow(); if (!flakes.length) initFlakes(); tickSnow(); }
+  if (!on && snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height); }
+}
+window.addEventListener("resize", () => { resizeSnow(); if (flakes.length) initFlakes(); });
+syncSnow();
 
-  document.querySelectorAll("[data-preset]").forEach(btn => {
-    btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
-  });
-  $("resetBtn").addEventListener("click", () => applyPreset("core"));
-  $("selAllModels").addEventListener("click", () => {
-    state.checked = new Set(visiblePool().map(m => m.id));
-    clearActivePreset();
-    render();
-  });
-  $("selNoneModels").addEventListener("click", () => {
-    state.checked.clear();
-    clearActivePreset();
-    render();
-  });
-  $("includeArchivedChk").addEventListener("change", e => {
-    state.includeArchived = e.target.checked;
-    if (state.includeArchived) {
-      MODELS.filter(m => !m.core).forEach(m => state.checked.add(m.id));
-    } else {
-      MODELS.filter(m => !m.core).forEach(m => state.checked.delete(m.id));
-    }
-    clearActivePreset();
-    render();
-  });
-  $("minCtx").addEventListener("input", e => { state.minCtx = Number(e.target.value); clearActivePreset(); render(); });
-  $("maxW").addEventListener("input", e => { state.maxW = Number(e.target.value); clearActivePreset(); render(); });
-  $("metricSel").addEventListener("change", e => { state.metric = e.target.value; render(); });
-  $("modeSel").addEventListener("change", e => { state.mode = e.target.value; render(); });
-  $("barSortSel").addEventListener("change", e => { state.barSort = e.target.value; render(); });
-  $("xSel").addEventListener("change", e => { state.xAxis = e.target.value; render(); });
-  $("ySel").addEventListener("change", e => { state.yAxis = e.target.value; render(); });
-  $("colorSel").addEventListener("change", e => { state.colorBy = e.target.value; render(); });
-
-  document.querySelectorAll("#dataTable th[data-col]").forEach(th => {
-    if (th.dataset.col === "hf") return;
-    th.addEventListener("click", () => {
-      if (state.tableCol === th.dataset.col) state.tableDir *= -1;
-      else {
-        state.tableCol = th.dataset.col;
-        state.tableDir = (th.dataset.col === "name" || th.dataset.col === "load" || th.dataset.col === "ttft" || th.dataset.col === "weights") ? 1 : -1;
-      }
-      renderTable(getFiltered());
-    });
-  });
-
-  $("themeBtn").addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    $("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
-    $("themeBtn").setAttribute("data-tip", next === "dark" ? "Switch to light background." : "Switch to dark background.");
-  });
-
-
-  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.activeTab = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${state.activeTab}`));
-      renderV2Charts(getFiltered());
-    });
-  });
-  $("concNSel").addEventListener("change", e => { state.concN = e.target.value; renderV2Charts(getFiltered()); });
-  $("servingRightSel").addEventListener("change", e => { state.servingRight = e.target.value; renderV2Charts(getFiltered()); });
-  $("effSel").addEventListener("change", e => { state.effMetric = e.target.value; renderV2Charts(getFiltered()); });
-  $("baseSel").addEventListener("change", e => { state.baseline = e.target.value; render(); });
-  $("toggleV2Cols").addEventListener("click", () => {
-    state.showV2Cols = !state.showV2Cols;
-    $("dataTable").classList.toggle("show-v2", state.showV2Cols);
-    $("toggleV2Cols").textContent = state.showV2Cols ? "Hide v2 columns" : "Show v2 columns";
-  });
-
-  wireUiTooltips();
-  renderArchiveDrawer();
-
-  // === Theme Palette (Christmas / Tealdeer) & Gentle Falling Snow ===
-  // Respects the user's OS 'reduced motion' accessibility setting automatically.
-  const snowCanvas = $("snowCanvas");
-  const snowCtx = snowCanvas.getContext("2d");
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let snowRaf = null;
-  let flakes = [];
-
-  function resizeSnow() {
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
-  }
-
-  function initFlakes() {
-    resizeSnow();
-    const count = Math.min(75, Math.max(40, Math.round(window.innerWidth / 22)));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * snowCanvas.width,
-      y: Math.random() * snowCanvas.height,
-      r: 1.1 + Math.random() * 2.4,
-      vy: 0.35 + Math.random() * 0.75,
-      vx: (Math.random() - 0.5) * 0.25,
-      phase: Math.random() * Math.PI * 2,
-      alpha: 0.28 + Math.random() * 0.5,
-    }));
-  }
-
-  function tickSnow() {
-    if (document.documentElement.dataset.palette !== "christmas") {
-      snowRaf = null;
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      return;
-    }
-    const isLight = document.documentElement.dataset.theme === "light";
-    const color = isLight ? "148, 163, 184" : "248, 250, 252";
-    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    for (const f of flakes) {
-      f.phase += 0.012;
-      f.y += f.vy;
-      f.x += f.vx + Math.sin(f.phase) * 0.32;
-      if (f.y > snowCanvas.height + 6) {
-        f.y = -6;
-        f.x = Math.random() * snowCanvas.width;
-      }
-      if (f.x > snowCanvas.width + 6) f.x = -6;
-      if (f.x < -6) f.x = snowCanvas.width + 6;
-      snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = `rgba(${color}, ${f.alpha})`;
-      snowCtx.fill();
-    }
-    snowRaf = requestAnimationFrame(tickSnow);
-  }
-
-  function syncSnow() {
-    if (document.documentElement.dataset.palette === "christmas" && !reducedMotion) {
-      if (!flakes.length) initFlakes();
-      if (!snowRaf) tickSnow();
-    } else {
-      if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-    }
-  }
-
-  function applyPalette(name) {
-    const valid = ["christmas", "tealdeer", "tokyonight"].includes(name) ? name : "christmas";
-    document.documentElement.dataset.palette = valid;
-    const sel = $("paletteSel");
-    if (sel) sel.value = valid;
-    try { localStorage.setItem("rx9070xt_palette", valid); } catch (_) {}
-    syncSnow();
-    render();
-  }
-
-  window.addEventListener("resize", () => { if (document.documentElement.dataset.palette === "christmas") resizeSnow(); });
-  $("paletteSel").addEventListener("change", e => applyPalette(e.target.value));
-  let savedPalette = "christmas";
-  try { savedPalette = localStorage.getItem("rx9070xt_palette") || "christmas"; } catch (_) {}
-  applyPalette(savedPalette);
-
-})();
+updateStrip("overview");
+renderOverview();
 </script>
 </body>
 </html>
