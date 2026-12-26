@@ -190,6 +190,12 @@
             "itl_p95_ms": 65.25
           }
         }
+      },
+      "loom": {
+        "status": "error",
+        "preset": "chat",
+        "load_s": 8.18,
+        "error": "<urlopen error [Errno 111] Connection refused>\n{\"event\":\"ready\",\"address\":\"0.0.0.0:13306\",\"models\":1}\n"
       }
     },
     {

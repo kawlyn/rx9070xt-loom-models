@@ -795,5 +795,66 @@
         ]
       }
     }
+  },
+  "loom": {
+    "harness": "bench_v2",
+    "backend": "loom",
+    "lemonade_model": "ibm-granite/granite-4.2-8b",
+    "model": "granite-4.2-8b-Q4_K_M",
+    "ctx": 16384,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 2.02,
+    "metrics": {
+      "short": {
+        "ttft_ms": 50.7,
+        "gen_s": 0.689,
+        "tokens": 56,
+        "tok_s": 79.8,
+        "itl_p50_ms": 12.49,
+        "itl_p95_ms": 13.29
+      },
+      "essay": {
+        "ttft_ms": 27.4,
+        "gen_s": 3.152,
+        "tokens": 288,
+        "tok_s": 91.1,
+        "itl_p50_ms": 10.51,
+        "itl_p95_ms": 11.07
+      },
+      "code": {
+        "ttft_ms": 34.1,
+        "gen_s": 3.633,
+        "tokens": 277,
+        "tok_s": 76.0,
+        "itl_p50_ms": 10.45,
+        "itl_p95_ms": 31.27
+      },
+      "1k_pp": {
+        "ttft_ms": 178.3,
+        "pp_tok_s": 5743.1,
+        "tok_s": 82.4
+      },
+      "2k_dec": {
+        "ttft_ms": 362.5,
+        "tok_s": 86.4,
+        "tokens": 200
+      },
+      "8k_pp": {
+        "ttft_ms": 1517.6,
+        "pp_tok_s": 5398.0
+      },
+      "8k_dec": {
+        "ttft_ms": 1517.6,
+        "tok_s": 74.6,
+        "tokens": 200
+      }
+    },
+    "outputs": {
+      "short": "The sky appears blue because molecules in Earth's atmosphere scatter sunlight, and shorter blue wavelengths are scattered much more efficiently than longer red wavelengths. Since blue light is scattered in all directions by the atmosphere, our eyes perceive it from every direction above the horizon, making the sky look blue.",
+      "essay": "Virtual memory (VM) is a fundamental abstraction in modern operating systems (OSes) that allows each process to operate as if it has its own contiguous, private address space\u2014typically much larger than physical RAM\u2014while the OS maps these virtual addresses to physical memory pages behind the scenes. This enables memory protection, efficient use of limited RAM, support for large programs, and simplified process isolation. Below is a clear, structured, step-by-step explanation covering page tables, TLBs, page faults, and copy-on-write (COW) fork, using plain language and logical flow.\n\n1. **Core Idea (simplest first)**  \n   Every process sees its own \"virtual\" address space (e.g., 2\u20134 GB per process on 64-bit systems). The OS maintains a mapping from each virtual page (e.g., 4 KB chunk of the process's address space) to a physical page in RAM. The CPU never deals with physical addresses directly; it uses virtual addresses, and the OS (via hardware support) translates them to physical addresses when needed.\n\n2. **Page Tables (the mapping structure)**  \n   * How it works: The OS stores the virtual-to-physical page mapping in a data structure called a page table. For efficiency, page tables are hierarchical (e.g., two-level or multi-level on modern CPUs). Each entry in a page table describes one virtual page:  \n    ",
+      "code": "\n```python\nfrom collections import OrderedDict\nfrom typing import Any, Optional\n\n\nclass LRUCache:\n    \"\"\"\n    Simple LRU (Least Recently Used) cache using OrderedDict.\n\n    OrderedDict maintains insertion order and allows O(1) removal of the first\n    (least recently used) item. On every `get` or `put`, the accessed key is\n    moved to the end (most recently used).\n\n    Attributes:\n        capacity (int): Maximum number of items the cache can hold.\n        cache (OrderedDict[Any, Any]): Internal storage mapping keys to values.\n    \"\"\"\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the cache.\n\n        Args:\n            capacity (int): Maximum number of items allowed. Must be > 0.\n\n        Raises:\n            ValueError: If capacity is not positive.\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be greater than zero\")\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: Any) -> Optional[Any]:\n        \"\"\"\n        Retrieve the value for *key* if present, otherwise return None.\n        Moves the key to the end (most recently used) on a hit.\n\n        Args:\n            key (Any): The key to look up.\n\n        Returns:\n            Optional[Any]: The cached value, or None if the key is not present.\n        \"\"\"\n        if key not in self.cache:\n            return None\n        # Move to end (most recently used). popitem(last=False) removes"
+    },
+    "niah": "3/3"
   }
 }
