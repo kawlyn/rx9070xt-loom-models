@@ -1,0 +1,799 @@
+{
+  "model": "ibm-granite/granite-4.2-8b",
+  "ctx": 32768,
+  "rows": 4,
+  "prefill": 1024,
+  "harness": "lemonade-server 2026.51.5",
+  "llamacpp": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "llama",
+    "lemonade_model": "Granite-4.2-8B-Q4_K_M-GGUF",
+    "model": "ibm-granite/granite-4.2-8b",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": null,
+    "load_s": 4.07,
+    "metrics": {
+      "short": {
+        "pt": 27,
+        "ct": 51,
+        "ttft_ms": 45.3,
+        "content_ttft_ms": 735.7,
+        "total_s": 0.75,
+        "tok_s": 71.1,
+        "pp_tok_s": 596.1,
+        "itl_ms": {
+          "p50": 14.54,
+          "p95": 16.17,
+          "p99": 34.85,
+          "mean": 15.01,
+          "samples": 46,
+          "norm_tok_mean_ms": 13.81
+        }
+      },
+      "essay": {
+        "pt": 34,
+        "ct": 256,
+        "ttft_ms": 37.4,
+        "content_ttft_ms": 1393.4,
+        "total_s": 3.07,
+        "tok_s": 84.2,
+        "pp_tok_s": 907.9,
+        "itl_ms": {
+          "p50": 11.84,
+          "p95": 12.13,
+          "p99": 13.44,
+          "mean": 12.02,
+          "samples": 252,
+          "norm_tok_mean_ms": 11.87
+        }
+      },
+      "code": {
+        "pt": 40,
+        "ct": 256,
+        "ttft_ms": 48.3,
+        "content_ttft_ms": 0.0,
+        "total_s": 3.07,
+        "tok_s": 84.4,
+        "pp_tok_s": 828.1,
+        "itl_ms": {
+          "p50": 11.83,
+          "p95": 12.16,
+          "p99": 23.74,
+          "mean": 12.24,
+          "samples": 247,
+          "norm_tok_mean_ms": 11.85
+        }
+      },
+      "1k_pp": {
+        "pt": 1028,
+        "ct": 64,
+        "ttft_ms": 302.8,
+        "content_ttft_ms": 0.0,
+        "total_s": 1.07,
+        "tok_s": 81.9,
+        "pp_tok_s": 3394.6,
+        "itl_ms": {
+          "p50": 12.16,
+          "p95": 12.48,
+          "p99": 18.08,
+          "mean": 12.41,
+          "samples": 62,
+          "norm_tok_mean_ms": 12.21
+        }
+      },
+      "2k_dec": {
+        "pt": 2040,
+        "ct": 256,
+        "ttft_ms": 674.2,
+        "content_ttft_ms": 3829.3,
+        "total_s": 3.88,
+        "tok_s": 79.6,
+        "pp_tok_s": 3025.6,
+        "itl_ms": {
+          "p50": 12.53,
+          "p95": 12.89,
+          "p99": 25.09,
+          "mean": 12.92,
+          "samples": 248,
+          "norm_tok_mean_ms": 12.57
+        }
+      },
+      "8k_pp": {
+        "pt": 8028,
+        "ct": 64,
+        "ttft_ms": 2521.7,
+        "content_ttft_ms": 0.0,
+        "total_s": 3.42,
+        "tok_s": 70.1,
+        "pp_tok_s": 3183.6,
+        "itl_ms": {
+          "p50": 14.2,
+          "p95": 14.54,
+          "p99": 20.9,
+          "mean": 14.49,
+          "samples": 62,
+          "norm_tok_mean_ms": 14.26
+        }
+      },
+      "8k_dec": {
+        "pt": 8042,
+        "ct": 256,
+        "ttft_ms": 3150.4,
+        "content_ttft_ms": 0.0,
+        "total_s": 6.8,
+        "tok_s": 69.9,
+        "pp_tok_s": 2552.7,
+        "itl_ms": {
+          "p50": 14.25,
+          "p95": 14.7,
+          "p99": 22.2,
+          "mean": 14.48,
+          "samples": 252,
+          "norm_tok_mean_ms": 14.31
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "short_reasoning": "Okay, the user is asking for the capital of France and wants a one-word answer. I need to keep it simple. The capital of France is Paris. That's one word. No extra words. Just \"Paris\".",
+      "essay": "**Virtual Memory and Page Tables in Modern Operating Systems**\n\nModern operating systems (OSes) use *virtual memory* to decouple a process\u2019s logical address space from physical RAM. Each process sees a consistent, simplified address range (e.g., 0\u20134GB), regardless of other processes or physical memory layout. This provides isolation, simplifies programming, enables efficient memory use (e.g., loading code/data on demand), and supports protection (preventing processes from accessing each other\u2019s or the kernel\u2019s memory). Physical RAM remains the actual storage medium; the OS maps virtual addresses used by processes to physical frame numbers in RAM.\n\nThe core mechanism for this",
+      "essay_reasoning": "Okay, the user wants a clear, concise essay on virtual memory and page tables in modern OSes. Need to avoid jargon overload, stay precise. Should define terms simply but accurately. Structure: intro to problem (physical vs logical), virtual memory solution, page tables role, modern details (translation lookaside buffer, hierarchical tables), keep under maybe 300 words? Must be concise. Avoid fluff. Check accuracy: page tables map virtual to physical, OS maintains them, hardware uses TLB. Mention",
+      "code": "",
+      "code_reasoning": "Okay, the user wants a clean Python implementation of an LRU cache using a doubly linked list and a hash map, with docstrings and type hints. Let me start by recalling what an LRU cache is: Least Recently Used, so when the cache reaches capacity, the least recently used item is evicted.\n\nThey specified using a doubly linked list and a hash map. So the standard approach is to have a dictionary (hash map) that maps keys to nodes in the linked list, and the linked list maintains the order of usage.",
+      "1k_pp": "",
+      "1k_pp_reasoning": "Okay, the user has given me a long repeated phrase that includes words like \"apple river mountain forest planet engine silver bridge garden window market harbor shadow lantern desert copper\" repeated many times. Then they ask: \"Reply with one sentence describing what the word bridge means.\"\n\nI need to ignore the repetitive text and just",
+      "2k_dec": "TCP congestion control is a",
+      "2k_dec_reasoning": "Okay, the user has given me a long repetitive list of words and then asked me to ignore them and write a paragraph about TCP congestion control. I need to focus only on the instruction to explain TCP congestion control.\n\nFirst, I should recall what TCP congestion control is. It's a mechanism in the TCP protocol to avoid overwhelming the network and causing packet loss. The main goal is to detect congestion and adjust the sending rate accordingly.\n\nKey points to cover: TCP uses a congestion contr",
+      "8k_pp": "",
+      "8k_pp_reasoning": "Okay, the user has given me a long repeated string of phrases like \"apple river mountain forest planet engine silver bridge garden window market harbor shadow lantern desert copper...\" and then asked me to reply with one sentence describing what \"harbor\" means.\n\nFirst, I need to ignore all the repetition\u2014it's just",
+      "8k_dec": "",
+      "8k_dec_reasoning": "Okay, the user has given me a long repetitive list of words and then asked me to ignore them and explain TLS 1.3 handshakes. I need to focus only on explaining TLS 1.3 handshakes clearly.\n\nFirst, I should recall that TLS 1.3 has a single-round-trip handshake compared to TLS 1.2's two-round-trip. The main goal is to establish encryption quickly.\n\nKey points: In TLS 1.3, the client sends a ClientHello with supported versions, cipher suites, and a random nonce. The server responds with a ServerHell"
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 12.61,
+        "p95_ms": 14.7,
+        "p99_ms": 25.09,
+        "norm_tok_mean_ms": 12.65
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 34.0,
+        "decode_avg_w": 282.8,
+        "decode_peak_w": 350.0,
+        "prefill_avg_w": 285.9,
+        "tok_per_watt": 0.281,
+        "j_per_tok": 3.556,
+        "peak_vram_gib": 11.89,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8266,
+        "cold_ttft_ms": 3743.8,
+        "warm_ttft_ms": 53.0,
+        "speedup_x": 70.64,
+        "cached_tokens_reported": 8241,
+        "cache_hit": true
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "lengths": [
+          8192,
+          31744
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 8192,
+            "depth": 0.1,
+            "pt": 8224,
+            "pass": true,
+            "total_ms": 2704.8,
+            "expected": "390460",
+            "reply": "390460"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.5,
+            "pt": 8087,
+            "pass": true,
+            "total_ms": 4543.7,
+            "expected": "910988",
+            "reply": "910988"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.9,
+            "pt": 8109,
+            "pass": true,
+            "total_ms": 3822.7,
+            "expected": "179969",
+            "reply": "179969"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.1,
+            "pt": 30196,
+            "pass": true,
+            "total_ms": 13453.7,
+            "expected": "448509",
+            "reply": "448509"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.5,
+            "pt": 30187,
+            "pass": true,
+            "total_ms": 17885.1,
+            "expected": "625872",
+            "reply": "625872"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.9,
+            "pt": 30179,
+            "pass": true,
+            "total_ms": 17447.3,
+            "expected": "827501",
+            "reply": "827501"
+          }
+        ]
+      },
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"disk_full\",\n  \"confidence\": 0.95\n}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"unit\\\":\\\"celsius\\\",\\\"city\\\":\\\"Winnipeg\\\"}\", \"name\": \"get_weather\"}, \"id\": \"pufKMPGZVjfeQ"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"max_results\\\":5,\\\"directory\\\":\\\"/etc\\\",\\\"pattern\\\":\\\"*.conf\\\"}\", \"name\": \"search_files\"}"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"title\\\":\\\"GPU hang on wake\\\"}\", \"name\": \"create_ticket\"}, \"id\": \"p"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "words=12"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces wait times for code compilation and testing, allowing devel"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE WAKES THE MIND AND WARMS THE SOUL."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "soft rain taps the windowpane"
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups protect data from loss due to errors, corruption, or disasters,"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, JavaScript, Java, C++, Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 57.6,
+          "per_user_tok_s": 79.5,
+          "ttft_p50_ms": 770.7,
+          "ttft_p95_ms": 770.7,
+          "wall_s": 2.78,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 105.5,
+          "per_user_tok_s": 58.7,
+          "ttft_p50_ms": 287.1,
+          "ttft_p95_ms": 527.22,
+          "wall_s": 3.03,
+          "total_ct": 320,
+          "scaling_eff": 0.92
+        },
+        "4": {
+          "agg_tok_s": 170.0,
+          "per_user_tok_s": 53.6,
+          "ttft_p50_ms": 798.6,
+          "ttft_p95_ms": 798.94,
+          "wall_s": 3.77,
+          "total_ct": 640,
+          "scaling_eff": 0.74
+        }
+      }
+    }
+  },
+  "llamacpp_vulkan": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "vulkan",
+    "lemonade_model": "Granite-4.2-8B-Q4_K_M-GGUF",
+    "model": "ibm-granite/granite-4.2-8b",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": null,
+    "load_s": 3.82,
+    "metrics": {
+      "short": {
+        "pt": 27,
+        "ct": 51,
+        "ttft_ms": 53.7,
+        "content_ttft_ms": 601.8,
+        "total_s": 0.61,
+        "tok_s": 89.4,
+        "pp_tok_s": 503.0,
+        "itl_ms": {
+          "p50": 11.12,
+          "p95": 11.6,
+          "p99": 30.26,
+          "mean": 11.92,
+          "samples": 46,
+          "norm_tok_mean_ms": 10.96
+        }
+      },
+      "essay": {
+        "pt": 34,
+        "ct": 256,
+        "ttft_ms": 52.2,
+        "content_ttft_ms": 1985.7,
+        "total_s": 2.69,
+        "tok_s": 96.8,
+        "pp_tok_s": 651.8,
+        "itl_ms": {
+          "p50": 10.24,
+          "p95": 10.86,
+          "p99": 12.3,
+          "mean": 10.45,
+          "samples": 252,
+          "norm_tok_mean_ms": 10.33
+        }
+      },
+      "code": {
+        "pt": 40,
+        "ct": 256,
+        "ttft_ms": 81.5,
+        "content_ttft_ms": 0.0,
+        "total_s": 2.7,
+        "tok_s": 97.5,
+        "pp_tok_s": 490.7,
+        "itl_ms": {
+          "p50": 10.23,
+          "p95": 10.51,
+          "p99": 20.43,
+          "mean": 10.46,
+          "samples": 250,
+          "norm_tok_mean_ms": 10.26
+        }
+      },
+      "1k_pp": {
+        "pt": 1028,
+        "ct": 64,
+        "ttft_ms": 338.0,
+        "content_ttft_ms": 0.0,
+        "total_s": 1.02,
+        "tok_s": 92.0,
+        "pp_tok_s": 3041.1,
+        "itl_ms": {
+          "p50": 10.85,
+          "p95": 11.23,
+          "p99": 16.96,
+          "mean": 11.04,
+          "samples": 62,
+          "norm_tok_mean_ms": 10.86
+        }
+      },
+      "2k_dec": {
+        "pt": 2040,
+        "ct": 256,
+        "ttft_ms": 670.7,
+        "content_ttft_ms": 0.0,
+        "total_s": 3.46,
+        "tok_s": 91.4,
+        "pp_tok_s": 3041.8,
+        "itl_ms": {
+          "p50": 10.85,
+          "p95": 11.25,
+          "p99": 19.73,
+          "mean": 11.07,
+          "samples": 252,
+          "norm_tok_mean_ms": 10.94
+        }
+      },
+      "8k_pp": {
+        "pt": 8028,
+        "ct": 64,
+        "ttft_ms": 2682.4,
+        "content_ttft_ms": 0.0,
+        "total_s": 3.48,
+        "tok_s": 79.0,
+        "pp_tok_s": 2992.8,
+        "itl_ms": {
+          "p50": 12.56,
+          "p95": 12.91,
+          "p99": 19.7,
+          "mean": 12.85,
+          "samples": 62,
+          "norm_tok_mean_ms": 12.65
+        }
+      },
+      "8k_dec": {
+        "pt": 8042,
+        "ct": 256,
+        "ttft_ms": 3068.4,
+        "content_ttft_ms": 0.0,
+        "total_s": 6.31,
+        "tok_s": 78.7,
+        "pp_tok_s": 2620.9,
+        "itl_ms": {
+          "p50": 12.63,
+          "p95": 13.01,
+          "p99": 20.56,
+          "mean": 12.85,
+          "samples": 252,
+          "norm_tok_mean_ms": 12.7
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "short_reasoning": "Okay, the user is asking for the capital of France and wants a one-word answer. I need to keep it simple. The capital of France is Paris. That's one word. No extra words. Just \"Paris\".",
+      "essay": "**Virtual Memory and Page Tables in Modern Operating Systems**\n\nModern operating systems (OSes) use virtual memory to decouple a process\u2019s logical address space (the *virtual address*) from physical memory addresses. Each process operates as if it has its own contiguous, simplified address space (typically large, e.g., 48 bits",
+      "essay_reasoning": "Okay, the user wants a clear, concise essay on virtual memory and page tables in modern OSes. Need to avoid jargon overload, stay precise. Should define terms simply, explain interaction, maybe mention TLB. Keep it structured: intro, VM concept, page tables structure, lookup process, TLB role, maybe brief note on protection. No fluff. Aim for 2-3 paragraphs max? But \"essay\" implies coherence. Must be concise\u2014so avoid deep internals like multi-level schemes unless necessary. Focus on how it works",
+      "code": "",
+      "code_reasoning": "Okay, the user wants a clean Python implementation of an LRU cache using a doubly linked list and a hash map, with docstrings and type hints. Let me start by recalling what an LRU cache is: Least Recently Used, so when it's full, the least recently used item is evicted.\n\nThey specified using a doubly linked list and a hash map. So the standard approach is to have a dictionary (hash map) that maps keys to nodes in the linked list, and the linked list maintains the order of usage. The most recentl",
+      "1k_pp": "",
+      "1k_pp_reasoning": "Okay, the user has given me a long repeated phrase that includes words like \"apple river mountain forest planet engine silver bridge garden window market harbor shadow lantern desert copper\" and it's repeated many times. Then they ask: \"Reply with one sentence describing what the word bridge means.\"\n\nI need to ignore the repetitive",
+      "2k_dec": "",
+      "2k_dec_reasoning": "Okay, the user has given me a long repetitive list of words and then asked me to ignore them and write a paragraph about TCP congestion control. I need to focus only on the instruction to explain TCP congestion control.\n\nFirst, I should recall what TCP congestion control is. It's a mechanism in the TCP protocol to avoid overwhelming the network and causing packet loss. The main goal is to detect congestion and adjust the sending rate accordingly.\n\nKey points to cover: TCP uses a congestion windo",
+      "8k_pp": "",
+      "8k_pp_reasoning": "Okay, the user has given me a long repeated string of words like \"apple river mountain forest planet engine silver bridge garden window market harbor shadow lantern desert copper...\" and then asked me to reply with one sentence describing what \"harbor\" means.\n\nFirst, I need to ignore all the repetition\u2014it's just",
+      "8k_dec": "",
+      "8k_dec_reasoning": "Okay, the user has given me a long repetitive list of words and then asked me to ignore them and explain TLS 1.3 handshakes. I need to focus only on explaining TLS 1.3 handshakes clearly.\n\nFirst, I should recall that TLS 1.3 is the latest version of the TLS protocol used for secure web connections. It's simpler and faster than previous versions. The handshake in TLS 1.3 is significantly reduced compared to TLS 1.2.\n\nIn TLS 1.3, the handshake is usually completed in a single round trip (1-RTT) fo"
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 10.99,
+        "p95_ms": 13.01,
+        "p99_ms": 20.56,
+        "norm_tok_mean_ms": 11.06
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 44.0,
+        "decode_avg_w": 260.9,
+        "decode_peak_w": 338.0,
+        "prefill_avg_w": 257.1,
+        "tok_per_watt": 0.349,
+        "j_per_tok": 2.864,
+        "peak_vram_gib": 11.63,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8266,
+        "cold_ttft_ms": 3789.2,
+        "warm_ttft_ms": 55.3,
+        "speedup_x": 68.52,
+        "cached_tokens_reported": 8241,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 63.9,
+          "per_user_tok_s": 91.0,
+          "ttft_p50_ms": 755.1,
+          "ttft_p95_ms": 755.1,
+          "wall_s": 2.5,
+          "total_ct": 160,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 128.5,
+          "per_user_tok_s": 73.4,
+          "ttft_p50_ms": 286.4,
+          "ttft_p95_ms": 526.61,
+          "wall_s": 2.49,
+          "total_ct": 320,
+          "scaling_eff": 1.01
+        },
+        "4": {
+          "agg_tok_s": 171.6,
+          "per_user_tok_s": 69.1,
+          "ttft_p50_ms": 1427.8,
+          "ttft_p95_ms": 1428.99,
+          "wall_s": 3.73,
+          "total_ct": 640,
+          "scaling_eff": 0.67
+        }
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "lengths": [
+          8192,
+          31744
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 8192,
+            "depth": 0.1,
+            "pt": 8224,
+            "pass": true,
+            "total_ms": 2704.8,
+            "expected": "390460",
+            "reply": "390460"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.5,
+            "pt": 8087,
+            "pass": true,
+            "total_ms": 4543.7,
+            "expected": "910988",
+            "reply": "910988"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.9,
+            "pt": 8109,
+            "pass": true,
+            "total_ms": 3822.7,
+            "expected": "179969",
+            "reply": "179969"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.1,
+            "pt": 30196,
+            "pass": true,
+            "total_ms": 13453.7,
+            "expected": "448509",
+            "reply": "448509"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.5,
+            "pt": 30187,
+            "pass": true,
+            "total_ms": 17885.1,
+            "expected": "625872",
+            "reply": "625872"
+          },
+          {
+            "ctx": 31744,
+            "depth": 0.9,
+            "pt": 30179,
+            "pass": true,
+            "total_ms": 17447.3,
+            "expected": "827501",
+            "reply": "827501"
+          }
+        ]
+      },
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"disk_full\",\n  \"confidence\": 0.95\n}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"unit\\\":\\\"celsius\\\",\\\"city\\\":\\\"Winnipeg\\\"}\", \"name\": \"get_weather\"}, \"id\": \"pufKMPGZVjfeQ"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"max_results\\\":5,\\\"directory\\\":\\\"/etc\\\",\\\"pattern\\\":\\\"*.conf\\\"}\", \"name\": \"search_files\"}"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"title\\\":\\\"GPU hang on wake\\\"}\", \"name\": \"create_ticket\"}, \"id\": \"p"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "words=12"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces wait times for code compilation and testing, allowing devel"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE WAKES THE MIND AND WARMS THE SOUL."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "soft rain taps the windowpane"
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups protect data from loss due to errors, corruption, or disasters,"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, JavaScript, Java, C++, Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      }
+    }
+  }
+}

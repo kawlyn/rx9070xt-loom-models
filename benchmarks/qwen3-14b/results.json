@@ -1,0 +1,830 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "ctx": 27648,
+  "rows": 4,
+  "prefill": 1024,
+  "harness": "lemonade-server 2026.51.5",
+  "llamacpp": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "llama",
+    "lemonade_model": "Core10-Qwen3-14B-GGUF",
+    "model": "Qwen/Qwen3-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": null,
+    "load_s": 8.08,
+    "metrics": {
+      "short": {
+        "pt": 24,
+        "ct": 2,
+        "ttft_ms": 144.0,
+        "content_ttft_ms": 144.0,
+        "total_s": 0.17,
+        "tok_s": 40.6,
+        "pp_tok_s": 166.7,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 31,
+        "ct": 256,
+        "ttft_ms": 58.2,
+        "content_ttft_ms": 58.2,
+        "total_s": 4.75,
+        "tok_s": 54.4,
+        "pp_tok_s": 533.1,
+        "itl_ms": {
+          "p50": 17.96,
+          "p95": 22.76,
+          "p99": 23.02,
+          "mean": 18.39,
+          "samples": 255,
+          "norm_tok_mean_ms": 18.39
+        }
+      },
+      "code": {
+        "pt": 37,
+        "ct": 256,
+        "ttft_ms": 57.3,
+        "content_ttft_ms": 57.3,
+        "total_s": 4.64,
+        "tok_s": 55.7,
+        "pp_tok_s": 646.1,
+        "itl_ms": {
+          "p50": 17.94,
+          "p95": 18.22,
+          "p99": 18.79,
+          "mean": 17.97,
+          "samples": 255,
+          "norm_tok_mean_ms": 17.97
+        }
+      },
+      "1k_pp": {
+        "pt": 1024,
+        "ct": 28,
+        "ttft_ms": 455.5,
+        "content_ttft_ms": 455.5,
+        "total_s": 0.96,
+        "tok_s": 53.8,
+        "pp_tok_s": 2248.0,
+        "itl_ms": {
+          "p50": 18.49,
+          "p95": 19.34,
+          "p99": 20.19,
+          "mean": 18.59,
+          "samples": 26,
+          "norm_tok_mean_ms": 17.9
+        }
+      },
+      "2k_dec": {
+        "pt": 2035,
+        "ct": 205,
+        "ttft_ms": 966.5,
+        "content_ttft_ms": 966.5,
+        "total_s": 4.8,
+        "tok_s": 53.1,
+        "pp_tok_s": 2105.6,
+        "itl_ms": {
+          "p50": 18.77,
+          "p95": 19.04,
+          "p99": 20.52,
+          "mean": 18.81,
+          "samples": 203,
+          "norm_tok_mean_ms": 18.72
+        }
+      },
+      "8k_pp": {
+        "pt": 8024,
+        "ct": 35,
+        "ttft_ms": 3937.3,
+        "content_ttft_ms": 3937.3,
+        "total_s": 4.64,
+        "tok_s": 48.2,
+        "pp_tok_s": 2037.9,
+        "itl_ms": {
+          "p50": 20.65,
+          "p95": 21.17,
+          "p99": 22.02,
+          "mean": 20.72,
+          "samples": 33,
+          "norm_tok_mean_ms": 20.11
+        }
+      },
+      "8k_dec": {
+        "pt": 8037,
+        "ct": 256,
+        "ttft_ms": 4480.4,
+        "content_ttft_ms": 4480.4,
+        "total_s": 9.76,
+        "tok_s": 48.3,
+        "pp_tok_s": 1793.8,
+        "itl_ms": {
+          "p50": 20.68,
+          "p95": 21.01,
+          "p99": 22.72,
+          "mean": 20.87,
+          "samples": 253,
+          "norm_tok_mean_ms": 20.71
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a crucial component of modern operating systems, enabling efficient memory management and allowing programs to operate as if they have access to a much larger memory space than is physically available. At the heart of virtual memory is the use of **page tables**, which facilitate the translation between virtual addresses used by programs and physical addresses used by the hardware.\n\nIn a virtual memory system, the physical memory (RAM) is divided into fixed-size blocks called **frames**, while the virtual memory space of a process is divided into similarly sized blocks called **pages**. Each page in a process's virtual address space is mapped to a frame in physical memory, or to a location on disk if it is not currently in use (a process known as **swapping** or **paging**).\n\nThe **page table** is a data structure maintained by the operating system that maps each virtual page number to a corresponding physical frame number. Each entry in the page table contains information such as the frame number, access permissions (read, write, execute), and flags indicating whether the page is currently in memory or on disk.\n\nWhen a program accesses a memory address, the CPU's **memory management unit (MMU)** translates the virtual address into a physical address using the page table. This translation involves dividing the virtual",
+      "code": "Here's a clean and well-documented Python implementation of an **LRU (Least Recently Used) Cache** using a **doubly linked list** and a **hash map (dictionary)**. This implementation includes **type hints** and **docstrings** for clarity and maintainability.\n\n```python\nfrom typing import Any, Optional, Dict\n\nclass Node:\n    \"\"\"A node in the doubly linked list used in the LRU cache.\"\"\"\n    def __init__(self, key: Any, value: Any) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\nclass LRUCache:\n    \"\"\"An LRU (Least Recently Used) cache implementation using a doubly linked list and a hash map.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n        cache: Dictionary mapping keys to nodes in the linked list.\n        head: Dummy head node of the linked list.\n        tail: Dummy tail node of the linked list.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Initialize the LRU cache with a given capacity.\"\"\"\n        if capacity <= 0:\n            raise ValueError",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a river, valley, or road, to provide passage over it.",
+      "2k_dec": "TCP congestion control is a critical mechanism used to manage data flow in a network and prevent congestion, which occurs when too much data is sent too quickly for the network to handle. It operates by dynamically adjusting the rate at which data is sent based on network conditions. The process begins with the sender increasing the amount of data it sends, known as the congestion window (cwnd), until it detects signs of congestion, such as packet loss or delayed acknowledgments. When congestion is detected, the sender reduces the cwnd to alleviate the network strain. TCP uses several algorithms to manage this, including Slow Start, which rapidly increases the cwnd at the beginning of a connection, and Congestion Avoidance, which more gradually increases the cwnd after the initial phase. Additionally, TCP employs mechanisms like Fast Retransmit and Fast Recovery to quickly respond to packet loss without waiting for a timeout. These techniques ensure efficient utilization of network resources while minimizing the risk of overwhelming the network, leading to a more stable and reliable data transfer experience.",
+      "8k_pp": "A harbor is a sheltered area of water where a ship or boat can dock, often found near the coast and used for loading, unloading, and repairing vessels.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, designed to improve performance, security, and privacy over previous versions like TLS 1.2. Here's a high-level explanation of how a **TLS 1.3 handshake** works:\n\n---\n\n### \ud83d\udd10 **TLS 1.3 Handshake Overview**\n\nTLS 1.3 introduces a **simplified handshake** that reduces the number of round trips between the client and server, making it faster and more secure.\n\nThere are **two main types of handshakes** in TLS 1.3:\n\n---\n\n### 1. **1-RTT (Round-Trip Time) Handshake (Most Common)**\n\nThis is the **standard handshake** used when the client and server have **no prior session information**.\n\n#### \ud83d\udd01 **Steps in the 1-RTT Handshake:**\n\n1. **ClientHello**  \n   - The client sends a `ClientHello` message containing:\n     - Supported TLS versions\n     - Supported cipher suites\n     - Supported extensions (e.g., key share, early data, etc.)\n     - Random number (used for key derivation)\n\n2. **ServerHello**  \n   - The server responds with a `ServerHello` message containing"
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 18.84,
+        "p95_ms": 22.76,
+        "p99_ms": 23.02,
+        "norm_tok_mean_ms": 18.95
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 45.0,
+        "decode_avg_w": 283.0,
+        "decode_peak_w": 358.0,
+        "prefill_avg_w": 285.8,
+        "tok_per_watt": 0.187,
+        "j_per_tok": 5.352,
+        "peak_vram_gib": 14.35,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8066,
+        "cold_ttft_ms": 4924.8,
+        "warm_ttft_ms": 63.1,
+        "speedup_x": 78.05,
+        "cached_tokens_reported": 8039,
+        "cache_hit": true
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "llama-server did not return echo token_logprobs",
+        "continuations": [
+          "The main advantage of paged KV caches in GPU inference is efficient memory utilization and reduced latency.",
+          "they use copy-on-write, which avoids duplicating data until it is actually modified.",
+          "The primary difference between TCP and UDP is that TCP is connection-oriented and reliable, while UDP is connectionless and faster but less reliable.",
+          "parallelizing token generation.",
+          "A doubly linked list enables O(1) LRU eviction because it allows efficient removal and insertion of nodes at both ends.",
+          "eliminating redundant message exchanges.",
+          "it exposes program structure and data dependencies clearly.",
+          "reducing memory fragmentation."
+        ]
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 36.3,
+          "per_user_tok_s": 53.1,
+          "ttft_p50_ms": 1079.2,
+          "ttft_p95_ms": 1079.2,
+          "wall_s": 3.39,
+          "total_ct": 123,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 72.1,
+          "per_user_tok_s": 48.7,
+          "ttft_p50_ms": 820.4,
+          "ttft_p95_ms": 820.76,
+          "wall_s": 3.7,
+          "total_ct": 267,
+          "scaling_eff": 0.99
+        },
+        "4": {
+          "agg_tok_s": 112.6,
+          "per_user_tok_s": 38.9,
+          "ttft_p50_ms": 1104.7,
+          "ttft_p95_ms": 1104.95,
+          "wall_s": 4.83,
+          "total_ct": 544,
+          "scaling_eff": 0.78
+        }
+      }
+    }
+  },
+  "llamacpp_vulkan": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "vulkan",
+    "lemonade_model": "Core10-Qwen3-14B-GGUF",
+    "model": "Qwen/Qwen3-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": null,
+    "load_s": 6.28,
+    "metrics": {
+      "short": {
+        "pt": 24,
+        "ct": 2,
+        "ttft_ms": 72.4,
+        "content_ttft_ms": 72.4,
+        "total_s": 0.09,
+        "tok_s": 49.4,
+        "pp_tok_s": 331.4,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 31,
+        "ct": 256,
+        "ttft_ms": 70.4,
+        "content_ttft_ms": 70.4,
+        "total_s": 4.18,
+        "tok_s": 62.1,
+        "pp_tok_s": 440.4,
+        "itl_ms": {
+          "p50": 15.96,
+          "p95": 17.15,
+          "p99": 17.62,
+          "mean": 16.1,
+          "samples": 255,
+          "norm_tok_mean_ms": 16.1
+        }
+      },
+      "code": {
+        "pt": 37,
+        "ct": 256,
+        "ttft_ms": 98.9,
+        "content_ttft_ms": 98.9,
+        "total_s": 4.18,
+        "tok_s": 62.4,
+        "pp_tok_s": 373.9,
+        "itl_ms": {
+          "p50": 15.94,
+          "p95": 16.39,
+          "p99": 16.67,
+          "mean": 16.02,
+          "samples": 255,
+          "norm_tok_mean_ms": 16.02
+        }
+      },
+      "1k_pp": {
+        "pt": 1024,
+        "ct": 28,
+        "ttft_ms": 514.5,
+        "content_ttft_ms": 514.5,
+        "total_s": 0.96,
+        "tok_s": 61.0,
+        "pp_tok_s": 1990.3,
+        "itl_ms": {
+          "p50": 16.23,
+          "p95": 16.57,
+          "p99": 19.07,
+          "mean": 16.37,
+          "samples": 26,
+          "norm_tok_mean_ms": 15.77
+        }
+      },
+      "2k_dec": {
+        "pt": 2035,
+        "ct": 205,
+        "ttft_ms": 1025.9,
+        "content_ttft_ms": 1025.9,
+        "total_s": 4.41,
+        "tok_s": 60.3,
+        "pp_tok_s": 1983.7,
+        "itl_ms": {
+          "p50": 16.52,
+          "p95": 16.92,
+          "p99": 17.43,
+          "mean": 16.58,
+          "samples": 203,
+          "norm_tok_mean_ms": 16.5
+        }
+      },
+      "8k_pp": {
+        "pt": 8024,
+        "ct": 35,
+        "ttft_ms": 3843.3,
+        "content_ttft_ms": 3843.3,
+        "total_s": 4.47,
+        "tok_s": 54.2,
+        "pp_tok_s": 2087.8,
+        "itl_ms": {
+          "p50": 18.27,
+          "p95": 18.61,
+          "p99": 20.76,
+          "mean": 18.41,
+          "samples": 33,
+          "norm_tok_mean_ms": 17.87
+        }
+      },
+      "8k_dec": {
+        "pt": 8037,
+        "ct": 256,
+        "ttft_ms": 4604.7,
+        "content_ttft_ms": 4604.7,
+        "total_s": 9.29,
+        "tok_s": 54.4,
+        "pp_tok_s": 1745.4,
+        "itl_ms": {
+          "p50": 18.32,
+          "p95": 18.75,
+          "p99": 21.43,
+          "mean": 18.52,
+          "samples": 253,
+          "norm_tok_mean_ms": 18.38
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a crucial component of modern operating systems, enabling efficient memory management and allowing programs to operate as if they have access to a much larger memory space than is physically available. At the heart of virtual memory is the page table, which maps virtual addresses used by a program to physical addresses in memory. Together, these mechanisms allow for efficient use of memory, support for multitasking, and protection between processes.\n\nIn a virtual memory system, the physical memory (RAM) is divided into fixed-size blocks called *frames*, while the virtual memory space of a process is divided into similarly sized blocks called *pages*. When a program is executed, the operating system loads only the necessary pages into physical memory, and the rest remain on disk in a special area called the *swap space* or *page file*. This allows the system to run larger programs and handle more processes than would be possible with physical memory alone.\n\nThe *page table* is a data structure maintained by the operating system that maps each virtual page to a corresponding physical frame. Each entry in the page table contains information such as the frame number, access permissions (read, write, execute), and status flags (e.g., whether the page is currently in memory or on disk). When a program accesses a memory address,",
+      "code": "Here's a clean and well-documented Python implementation of an **LRU (Least Recently Used) Cache** using a **doubly linked list** and a **hash map (dictionary)**. This implementation includes **type hints** and **docstrings** for clarity and maintainability.\n\n```python\nfrom typing import Any, Optional, Dict\n\nclass Node:\n    \"\"\"A node in the doubly linked list used in the LRU cache.\"\"\"\n    def __init__(self, key: Any, value: Any) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\nclass LRUCache:\n    \"\"\"An LRU (Least Recently Used) cache implementation using a doubly linked list and a hash map.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n        cache: Dictionary mapping keys to nodes in the linked list.\n        head: Dummy head node of the linked list.\n        tail: Dummy tail node of the linked list.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Initialize the LRU cache with a given capacity.\"\"\"\n        if capacity <= 0:\n            raise ValueError",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a river, valley, or road, to provide passage over it.",
+      "2k_dec": "TCP congestion control is a critical mechanism used to manage data flow in a network and prevent congestion, which occurs when too much data is sent too quickly for the network to handle. It operates by dynamically adjusting the rate at which data is sent based on network conditions. The process begins with the sender increasing the amount of data it sends, known as the congestion window (cwnd), until it detects signs of congestion, such as packet loss or delayed acknowledgments. When congestion is detected, the sender reduces the cwnd to alleviate the network strain. TCP uses several algorithms to manage this, including Slow Start, which rapidly increases the cwnd at the beginning of a connection, and Congestion Avoidance, which more gradually increases the cwnd after the initial phase. Additionally, TCP employs mechanisms like Fast Retransmit and Fast Recovery to quickly respond to packet loss without waiting for a timeout. These techniques ensure efficient utilization of network resources while minimizing the risk of overwhelming the network, leading to a more stable and reliable data transfer experience.",
+      "8k_pp": "A harbor is a sheltered area of water where a ship or boat can dock, often found near the coast and used for loading, unloading, and repairing vessels.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, designed to improve security, performance, and privacy over previous versions like TLS 1.2. Here's a high-level explanation of how a **TLS 1.3 handshake** works:\n\n---\n\n### \ud83d\udd10 **TLS 1.3 Handshake Overview**\n\nTLS 1.3 introduces a **simplified handshake** that reduces the number of round trips between the client and server, making it faster and more secure.\n\nThere are **two main types of handshakes** in TLS 1.3:\n\n---\n\n### 1. **1-RTT (Round-Trip Time) Handshake (Most Common)**\n\nThis is the **standard handshake** used when the client and server have **no prior session information**.\n\n#### \ud83d\udd01 **Steps in the 1-RTT Handshake:**\n\n1. **ClientHello**  \n   - The client sends a `ClientHello` message that includes:\n     - Supported TLS versions\n     - Supported cipher suites\n     - Supported extensions (e.g., `key_share`, `early_data`, `supported_versions`)\n     - A **key_share** extension (used for key exchange)\n\n2. **ServerHello**  \n   - The server"
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 16.68,
+        "p95_ms": 18.75,
+        "p99_ms": 21.43,
+        "norm_tok_mean_ms": 16.75
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 44.0,
+        "decode_avg_w": 272.5,
+        "decode_peak_w": 355.0,
+        "prefill_avg_w": 266.0,
+        "tok_per_watt": 0.219,
+        "j_per_tok": 4.557,
+        "peak_vram_gib": 14.08,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8066,
+        "cold_ttft_ms": 4992.9,
+        "warm_ttft_ms": 72.8,
+        "speedup_x": 68.58,
+        "cached_tokens_reported": 8039,
+        "cache_hit": true
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 41.5,
+          "per_user_tok_s": 59.4,
+          "ttft_p50_ms": 1045.8,
+          "ttft_p95_ms": 1045.8,
+          "wall_s": 3.42,
+          "total_ct": 142,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 77.6,
+          "per_user_tok_s": 47.6,
+          "ttft_p50_ms": 461.1,
+          "ttft_p95_ms": 833.88,
+          "wall_s": 3.44,
+          "total_ct": 267,
+          "scaling_eff": 0.93
+        },
+        "4": {
+          "agg_tok_s": 107.6,
+          "per_user_tok_s": 44.4,
+          "ttft_p50_ms": 1760.15,
+          "ttft_p95_ms": 1762.32,
+          "wall_s": 5.34,
+          "total_ct": 574,
+          "scaling_eff": 0.65
+        }
+      }
+    }
+  },
+  "loom": {
+    "harness": "lemonade-server 2026.51.5",
+    "backend": "loom",
+    "lemonade_model": "Qwen3-14B-Q4_K_M-Loom",
+    "model": "Qwen/Qwen3-14B",
+    "ctx": 27648,
+    "rows": 4,
+    "prefill": 1024,
+    "depth": null,
+    "load_s": 2.22,
+    "metrics": {
+      "short": {
+        "pt": 24,
+        "ct": 2,
+        "ttft_ms": 49.3,
+        "content_ttft_ms": 49.3,
+        "total_s": 0.06,
+        "tok_s": 64.1,
+        "pp_tok_s": 486.7,
+        "itl_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "samples": 0,
+          "norm_tok_mean_ms": null
+        }
+      },
+      "essay": {
+        "pt": 31,
+        "ct": 256,
+        "ttft_ms": 47.9,
+        "content_ttft_ms": 47.9,
+        "total_s": 4.1,
+        "tok_s": 62.9,
+        "pp_tok_s": 646.9,
+        "itl_ms": {
+          "p50": 15.89,
+          "p95": 16.21,
+          "p99": 17.74,
+          "mean": 15.97,
+          "samples": 254,
+          "norm_tok_mean_ms": 15.91
+        }
+      },
+      "code": {
+        "pt": 37,
+        "ct": 256,
+        "ttft_ms": 37.8,
+        "content_ttft_ms": 37.8,
+        "total_s": 4.1,
+        "tok_s": 62.8,
+        "pp_tok_s": 979.4,
+        "itl_ms": {
+          "p50": 15.93,
+          "p95": 31.81,
+          "p99": 42.86,
+          "mean": 17.58,
+          "samples": 231,
+          "norm_tok_mean_ms": 15.92
+        }
+      },
+      "1k_pp": {
+        "pt": 1024,
+        "ct": 28,
+        "ttft_ms": 284.7,
+        "content_ttft_ms": 284.7,
+        "total_s": 0.73,
+        "tok_s": 61.2,
+        "pp_tok_s": 3596.9,
+        "itl_ms": {
+          "p50": 16.3,
+          "p95": 16.62,
+          "p99": 16.66,
+          "mean": 16.33,
+          "samples": 26,
+          "norm_tok_mean_ms": 15.73
+        }
+      },
+      "2k_dec": {
+        "pt": 2035,
+        "ct": 206,
+        "ttft_ms": 570.5,
+        "content_ttft_ms": 570.5,
+        "total_s": 4.08,
+        "tok_s": 58.4,
+        "pp_tok_s": 3567.2,
+        "itl_ms": {
+          "p50": 17.14,
+          "p95": 17.38,
+          "p99": 17.58,
+          "mean": 17.12,
+          "samples": 204,
+          "norm_tok_mean_ms": 17.04
+        }
+      },
+      "8k_pp": {
+        "pt": 8024,
+        "ct": 35,
+        "ttft_ms": 2570.2,
+        "content_ttft_ms": 2570.2,
+        "total_s": 3.22,
+        "tok_s": 52.7,
+        "pp_tok_s": 3121.9,
+        "itl_ms": {
+          "p50": 18.99,
+          "p95": 19.13,
+          "p99": 19.27,
+          "mean": 18.98,
+          "samples": 33,
+          "norm_tok_mean_ms": 18.42
+        }
+      },
+      "8k_dec": {
+        "pt": 8037,
+        "ct": 256,
+        "ttft_ms": 2297.4,
+        "content_ttft_ms": 2297.4,
+        "total_s": 7.14,
+        "tok_s": 52.7,
+        "pp_tok_s": 3498.3,
+        "itl_ms": {
+          "p50": 18.95,
+          "p95": 37.77,
+          "p99": 56.97,
+          "mean": 20.67,
+          "samples": 234,
+          "norm_tok_mean_ms": 18.97
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Virtual memory is a crucial component of modern operating systems, enabling efficient memory management and allowing programs to operate as if they have access to a much larger memory space than is physically available. At the heart of virtual memory is the page table, which maps virtual addresses used by a program to physical addresses in memory.\n\nIn a virtual memory system, the CPU and operating system divide memory into fixed-size blocks called *pages*. Each page is typically 4KB in size, though this can vary depending on the architecture. The physical memory is also divided into similarly sized blocks called *frames*. The page table is a data structure that keeps track of which pages are currently in memory and which frames they are stored in. Each entry in the page table corresponds to a virtual page and contains information such as the frame number, access permissions, and status (e.g., whether the page is in memory or on disk).\n\nWhen a program accesses a memory address, the CPU generates a *virtual address*. This address is split into two parts: the *page number* and the *page offset*. The page number is used to index into the page table, and the page offset is used to locate the specific byte within the page. If the page is currently in physical memory, the page table entry provides the",
+      "code": "Here's a clean and well-documented Python implementation of an **LRU (Least Recently Used) Cache** using a **doubly linked list** and a **hash map (dictionary)**. This implementation includes **type hints** and **docstrings** for clarity and maintainability.\n\n```python\nfrom typing import Any, Optional, Dict\n\nclass Node:\n    \"\"\"A node in the doubly linked list used in the LRU cache.\"\"\"\n    def __init__(self, key: Any, value: Any) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional['Node'] = None\n        self.next: Optional['Node'] = None\n\nclass LRUCache:\n    \"\"\"An LRU (Least Recently Used) cache implementation using a doubly linked list and a hash map.\n\n    Attributes:\n        capacity: Maximum number of items the cache can hold.\n        cache: Dictionary mapping keys to nodes in the linked list.\n        head: Dummy head node of the linked list.\n        tail: Dummy tail node of the linked list.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Initialize the LRU cache with a given capacity.\"\"\"\n        if capacity <= 0:\n            raise ValueError",
+      "1k_pp": "A bridge is a structure that spans a physical obstacle, such as a river, valley, or road, to provide passage over it.",
+      "2k_dec": "TCP congestion control is a critical mechanism used to manage data flow in a network and prevent congestion, which occurs when too much data is sent too quickly for the network to handle. It operates by dynamically adjusting the rate at which data is sent based on network conditions. The process begins with the sender increasing the amount of data it sends, known as the congestion window (cwnd), until it detects signs of congestion, such as packet loss or delayed acknowledgments. When congestion is detected, the sender reduces the cwnd to alleviate the network strain. TCP uses several algorithms to manage this process, including Slow Start, which rapidly increases the cwnd at the beginning of a connection, and Congestion Avoidance, which more gradually increases the cwnd after the initial phase. Additionally, TCP employs mechanisms like Fast Retransmit and Fast Recovery to quickly respond to packet loss without waiting for a timeout. These techniques ensure efficient utilization of network resources while minimizing the risk of overwhelming the network, leading to a more stable and reliable data transfer experience.",
+      "8k_pp": "A harbor is a sheltered area of water where a ship or boat can dock, often found near the coast and used for loading, unloading, and repairing vessels.",
+      "8k_dec": "TLS 1.3 is the latest version of the Transport Layer Security protocol, designed to improve security, performance, and privacy over previous versions like TLS 1.2. Here's a high-level explanation of how a **TLS 1.3 handshake** works:\n\n---\n\n### \ud83d\udd10 **TLS 1.3 Handshake Overview**\n\nTLS 1.3 introduces a **simplified handshake** that reduces the number of round trips between the client and server, making it faster and more secure.\n\nThere are **two main types of handshakes** in TLS 1.3:\n\n---\n\n### 1. **1-RTT (Round-Trip Time) Handshake (Most Common)**\n\nThis is the **standard handshake** used when the client and server have **no prior session information**.\n\n#### \ud83d\udd01 **Steps in the 1-RTT Handshake:**\n\n1. **ClientHello**  \n   - The client sends a `ClientHello` message containing:\n     - Supported TLS versions\n     - Supported cipher suites\n     - Supported extensions (e.g., key share, early data, etc.)\n     - Random number (used for key derivation)\n\n2. **ServerHello**  \n   - The server responds with a `ServerHello` message:\n"
+    },
+    "v2": {
+      "schema_version": 2,
+      "harness": "lemonade-server 2026.51.5",
+      "itl_summary": {
+        "p50_ms": 16.98,
+        "p95_ms": 37.77,
+        "p99_ms": 56.97,
+        "norm_tok_mean_ms": 16.96
+      },
+      "power": {
+        "card": "card1",
+        "idle_w": 32.0,
+        "decode_avg_w": 300.4,
+        "decode_peak_w": 327.0,
+        "prefill_avg_w": 297.1,
+        "tok_per_watt": 0.197,
+        "j_per_tok": 5.074,
+        "peak_vram_gib": 13.54,
+        "total_vram_gib": 15.92
+      },
+      "prefix_cache": {
+        "prefix_tokens": 8066,
+        "cold_ttft_ms": 2581.0,
+        "warm_ttft_ms": 2296.6,
+        "speedup_x": 1.12,
+        "cached_tokens_reported": 1024,
+        "cache_hit": false
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "lengths": [
+          8192,
+          26624
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 8192,
+            "depth": 0.1,
+            "pt": 8400,
+            "pass": true,
+            "total_ms": 2826.9,
+            "expected": "364331",
+            "reply": "364331"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.5,
+            "pt": 8373,
+            "pass": true,
+            "total_ms": 2837.2,
+            "expected": "810472",
+            "reply": "810472"
+          },
+          {
+            "ctx": 8192,
+            "depth": 0.9,
+            "pt": 8363,
+            "pass": true,
+            "total_ms": 2839.2,
+            "expected": "734691",
+            "reply": "734691"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.1,
+            "pt": 26217,
+            "pass": true,
+            "total_ms": 12039.5,
+            "expected": "570471",
+            "reply": "570471"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.5,
+            "pt": 26216,
+            "pass": true,
+            "total_ms": 12004.6,
+            "expected": "964753",
+            "reply": "964753"
+          },
+          {
+            "ctx": 26624,
+            "depth": 0.9,
+            "pt": 26218,
+            "pass": true,
+            "total_ms": 12024.8,
+            "expected": "736122",
+            "reply": "736122"
+          }
+        ]
+      },
+      "ppl": {
+        "status": "n/a",
+        "chunks": 24,
+        "tokens_scored": 0,
+        "ppl": null,
+        "delta_ppl": null,
+        "reason": "loom-serve omits HTTP logprobs (device-side sampling; logits readback requires libloom_text_embed)",
+        "continuations": [
+          "The main advantage of paged KV caches in GPU inference is efficient memory utilization and reduced latency.",
+          "they use copy-on-write, which avoids duplicating data until it is actually modified.",
+          "The primary difference between TCP and UDP is that TCP is connection-oriented and reliable, while UDP is connectionless and faster but less reliable.",
+          "parallelizing token generation.",
+          "A doubly linked list enables O(1) LRU eviction because it allows efficient removal and insertion of nodes at both ends.",
+          "eliminating redundant message exchanges.",
+          "it exposes program structure and data dependencies clearly.",
+          "reducing memory fragmentation."
+        ]
+      },
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"unit\\\": \\\"celsius\\\"}\", \"name\": \"get_weather\"}, \"id\": \"call_29_0\""
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"max_results\\\": 5, \\\"pattern\\\": \\\"*.conf\\\"}\", \"name\": \"search_fi"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"function\": {\"arguments\": \"{\\\"title\\\": \\\"GPU hang on wake\\\", \\\"priority\\\": \\\"high\\\"}\", \"name\": \"create_ticket\"}, \"id\":"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=24"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage helps developers by reducing wait times during compilation, testing"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A WARM AND BOLD BEVERAGE THAT STIRS THE SOUL AND IGNITES THE MIND."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "raindrops fall gently on the ground."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups matter because they protect against data loss, ensure business "
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python,Java,C++,JavaScript,HTML"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "concurrency": {
+        "1": {
+          "agg_tok_s": 47.9,
+          "per_user_tok_s": 58.9,
+          "ttft_p50_ms": 562.5,
+          "ttft_p95_ms": 562.5,
+          "wall_s": 2.96,
+          "total_ct": 142,
+          "scaling_eff": 1.0
+        },
+        "2": {
+          "agg_tok_s": 88.3,
+          "per_user_tok_s": 54.0,
+          "ttft_p50_ms": 429.1,
+          "ttft_p95_ms": 528.37,
+          "wall_s": 3.02,
+          "total_ct": 267,
+          "scaling_eff": 0.92
+        },
+        "4": {
+          "agg_tok_s": 143.8,
+          "per_user_tok_s": 47.4,
+          "ttft_p50_ms": 737.85,
+          "ttft_p95_ms": 967.91,
+          "wall_s": 3.64,
+          "total_ct": 523,
+          "scaling_eff": 0.75
+        }
+      }
+    }
+  }
+}

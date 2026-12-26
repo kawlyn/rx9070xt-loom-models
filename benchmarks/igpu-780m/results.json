@@ -634,6 +634,294 @@
           }
         }
       }
+    },
+    {
+      "key": "granite-4.2-8b",
+      "label": "IBM Granite-4.2-8B (Q4_K_M)",
+      "gb": 4.98,
+      "vulkan": {
+        "status": "ok",
+        "load_s": 4.47,
+        "metrics": {
+          "short": {
+            "pt": 27,
+            "ct": 51,
+            "ttft_ms": 217.2,
+            "content_ttft_ms": 6667.4,
+            "total_s": 6.8,
+            "tok_s": 7.6,
+            "pp_tok_s": 124.3,
+            "itl_ms": {
+              "p50": 129.95,
+              "p95": 146.16,
+              "p99": 351.27,
+              "mean": 140.22,
+              "samples": 46,
+              "norm_tok_mean_ms": 129.0
+            }
+          },
+          "essay": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 237.7,
+            "content_ttft_ms": 29108.7,
+            "total_s": 33.83,
+            "tok_s": 7.6,
+            "pp_tok_s": 143.0,
+            "itl_ms": {
+              "p50": 130.06,
+              "p95": 144.61,
+              "p99": 148.53,
+              "mean": 133.31,
+              "samples": 252,
+              "norm_tok_mean_ms": 131.74
+            }
+          },
+          "code": {
+            "pt": 40,
+            "ct": 256,
+            "ttft_ms": 358.2,
+            "content_ttft_ms": 0.0,
+            "total_s": 34.05,
+            "tok_s": 7.6,
+            "pp_tok_s": 111.7,
+            "itl_ms": {
+              "p50": 130.14,
+              "p95": 148.17,
+              "p99": 270.17,
+              "mean": 136.4,
+              "samples": 247,
+              "norm_tok_mean_ms": 132.12
+            }
+          },
+          "1k_pp": {
+            "pt": 1028,
+            "ct": 64,
+            "ttft_ms": 4364.0,
+            "content_ttft_ms": 0.0,
+            "total_s": 12.9,
+            "tok_s": 7.4,
+            "pp_tok_s": 235.6,
+            "itl_ms": {
+              "p50": 133.94,
+              "p95": 152.34,
+              "p99": 201.42,
+              "mean": 137.66,
+              "samples": 62,
+              "norm_tok_mean_ms": 135.48
+            }
+          },
+          "2k_dec": {
+            "pt": 2040,
+            "ct": 256,
+            "ttft_ms": 8850.8,
+            "content_ttft_ms": 0.0,
+            "total_s": 44.45,
+            "tok_s": 7.2,
+            "pp_tok_s": 230.5,
+            "itl_ms": {
+              "p50": 138.2,
+              "p95": 153.17,
+              "p99": 215.42,
+              "mean": 141.27,
+              "samples": 252,
+              "norm_tok_mean_ms": 139.61
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "minicpm5-15b-a2.5b",
+      "label": "MiniCPM5-15B-A2.5B (Q4_K_M)",
+      "gb": 8.49,
+      "vulkan": {
+        "status": "ok",
+        "load_s": 6.04,
+        "metrics": {
+          "short": {
+            "pt": 23,
+            "ct": 26,
+            "ttft_ms": 186.5,
+            "content_ttft_ms": 1234.5,
+            "total_s": 1.28,
+            "tok_s": 22.9,
+            "pp_tok_s": 123.3,
+            "itl_ms": {
+              "p50": 43.0,
+              "p95": 49.79,
+              "p99": 112.4,
+              "mean": 47.63,
+              "samples": 22,
+              "norm_tok_mean_ms": 41.92
+            }
+          },
+          "essay": {
+            "pt": 30,
+            "ct": 256,
+            "ttft_ms": 215.9,
+            "content_ttft_ms": 0.0,
+            "total_s": 11.44,
+            "tok_s": 22.7,
+            "pp_tok_s": 139.0,
+            "itl_ms": {
+              "p50": 43.04,
+              "p95": 48.39,
+              "p99": 59.69,
+              "mean": 44.01,
+              "samples": 255,
+              "norm_tok_mean_ms": 44.01
+            }
+          },
+          "code": {
+            "pt": 36,
+            "ct": 256,
+            "ttft_ms": 217.5,
+            "content_ttft_ms": 0.0,
+            "total_s": 11.33,
+            "tok_s": 22.9,
+            "pp_tok_s": 165.6,
+            "itl_ms": {
+              "p50": 42.94,
+              "p95": 48.53,
+              "p99": 50.67,
+              "mean": 43.59,
+              "samples": 255,
+              "norm_tok_mean_ms": 43.59
+            }
+          },
+          "1k_pp": {
+            "pt": 1023,
+            "ct": 64,
+            "ttft_ms": 2048.4,
+            "content_ttft_ms": 0.0,
+            "total_s": 4.85,
+            "tok_s": 22.5,
+            "pp_tok_s": 499.4,
+            "itl_ms": {
+              "p50": 43.73,
+              "p95": 48.01,
+              "p99": 51.71,
+              "mean": 44.48,
+              "samples": 63,
+              "norm_tok_mean_ms": 44.48
+            }
+          },
+          "2k_dec": {
+            "pt": 2035,
+            "ct": 256,
+            "ttft_ms": 4031.2,
+            "content_ttft_ms": 12741.5,
+            "total_s": 15.47,
+            "tok_s": 22.3,
+            "pp_tok_s": 504.8,
+            "itl_ms": {
+              "p50": 44.5,
+              "p95": 47.8,
+              "p99": 50.0,
+              "mean": 45.23,
+              "samples": 253,
+              "norm_tok_mean_ms": 44.87
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "qwen3-14b",
+      "label": "Qwen3-14B (Q4_K_M)",
+      "gb": 9.0,
+      "vulkan": {
+        "status": "ok",
+        "load_s": 10.74,
+        "metrics": {
+          "short": {
+            "pt": 24,
+            "ct": 2,
+            "ttft_ms": 340.4,
+            "content_ttft_ms": 340.4,
+            "total_s": 0.56,
+            "tok_s": 4.5,
+            "pp_tok_s": 70.5,
+            "itl_ms": {
+              "p50": null,
+              "p95": null,
+              "p99": null,
+              "mean": null,
+              "samples": 0,
+              "norm_tok_mean_ms": null
+            }
+          },
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 342.1,
+            "content_ttft_ms": 342.1,
+            "total_s": 56.57,
+            "tok_s": 4.5,
+            "pp_tok_s": 90.6,
+            "itl_ms": {
+              "p50": 218.3,
+              "p95": 234.93,
+              "p99": 248.83,
+              "mean": 220.51,
+              "samples": 255,
+              "norm_tok_mean_ms": 220.51
+            }
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 528.5,
+            "content_ttft_ms": 528.5,
+            "total_s": 57.23,
+            "tok_s": 4.5,
+            "pp_tok_s": 70.0,
+            "itl_ms": {
+              "p50": 218.47,
+              "p95": 244.04,
+              "p99": 253.04,
+              "mean": 222.34,
+              "samples": 255,
+              "norm_tok_mean_ms": 222.34
+            }
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 28,
+            "ttft_ms": 6653.0,
+            "content_ttft_ms": 6653.0,
+            "total_s": 12.72,
+            "tok_s": 4.4,
+            "pp_tok_s": 153.9,
+            "itl_ms": {
+              "p50": 221.63,
+              "p95": 245.61,
+              "p99": 248.23,
+              "mean": 224.75,
+              "samples": 26,
+              "norm_tok_mean_ms": 216.43
+            }
+          },
+          "2k_dec": {
+            "pt": 2035,
+            "ct": 205,
+            "ttft_ms": 13394.6,
+            "content_ttft_ms": 13394.6,
+            "total_s": 59.87,
+            "tok_s": 4.4,
+            "pp_tok_s": 151.9,
+            "itl_ms": {
+              "p50": 225.69,
+              "p95": 235.03,
+              "p99": 258.99,
+              "mean": 227.81,
+              "samples": 203,
+              "norm_tok_mean_ms": 226.7
+            }
+          }
+        }
+      }
     }
   ]
 }
