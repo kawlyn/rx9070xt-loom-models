@@ -344,6 +344,7 @@
   <div class="view-tabs" role="tablist">
     <button class="tab-btn active" data-tab="igpu" type="button" data-tip="Focus only on the integrated Radeon 780M (gfx1103): Loom @rdna3 vs Lemonade Vulkan1.">Radeon 780M iGPU Only</button>
     <button class="tab-btn" data-tab="all" type="button" data-tip="Compare all 5 GPU + Runtime combinations side by side (RX 9070 XT vs Radeon 780M iGPU).">All GPUs &amp; Runtimes (5-Way)</button>
+    <button class="tab-btn" data-tab="legion" type="button" data-tip="Lenovo Legion Go (Z1 Extreme, 12.5 GB dynamic GTT, Performance mode): Loom @rdna3, Vulkan, ROCm + q8_0/q4_0 KV quant.">Legion Go Z1E (12.5 GB GTT)</button>
   </div>
 
   <!-- ==================== TAB 1: RADEON 780M iGPU ONLY ==================== -->
@@ -449,6 +450,60 @@
             </tr>
           </thead>
           <tbody id="allBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: LEGION GO Z1E (12.5 GB GTT) ==================== -->
+  <div class="panel" id="panel-legion">
+    <section class="kpis" id="legionKpis"></section>
+
+    <section class="card" style="margin-bottom:16px">
+      <div class="card-head">
+        <h2>Legion Go Z1 Extreme (`gfx1103` · `12.5 GB` Dynamic GTT · Performance Mode)</h2>
+        <div class="controls">
+          <label>Metric
+            <select id="legionMetric">
+              <option value="code" selected>Code Decode (tok/s)</option>
+              <option value="essay">Essay Decode (tok/s)</option>
+              <option value="pp1k">1K Prefill (tok/s)</option>
+              <option value="load">Cold Load (s)</option>
+            </select>
+          </label>
+          <label>KV Quant
+            <select id="legionKv">
+              <option value="fp16" selected>FP16 (default)</option>
+              <option value="q8">q8_0 (-ctk/-ctv q8_0)</option>
+              <option value="q4">q4_0 (-ctk/-ctv q4_0)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="legionBarWrap"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Detailed Matrix — Refreshed Core 10 (9/10 Fit `12.5 GB` GTT) + KV Cache Quants</h2>
+        <div class="controls"><span>Headless <code>multi-user.target</code> · <code>amdgpu.gttsize=12288 ttm.pages_limit=3145728</code> · <code>Lemonade 2026.52.0</code></span></div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Model</th>
+              <th>Weights</th>
+              <th>Loom `@rdna3`</th>
+              <th>Vulkan (`FP16`)</th>
+              <th>Vulkan (`q8_0`)</th>
+              <th>Vulkan (`q4_0`)</th>
+              <th>ROCm (`FP16`)</th>
+              <th>ROCm (`q8_0`)</th>
+              <th>ROCm (`q4_0`)</th>
+            </tr>
+          </thead>
+          <tbody id="legionBody"></tbody>
         </table>
       </div>
     </section>
@@ -766,9 +821,82 @@
       state.tab = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + state.tab));
-      if (state.tab === "igpu") renderIgpu(); else renderAll();
+      if (state.tab === "igpu") renderIgpu();
+      else if (state.tab === "legion") renderLegion();
+      else renderAll();
     });
   });
+
+  // ==================== TAB 3: LEGION GO Z1E (12.5 GB GTT) ====================
+  const LEGION = [{"name": "Qwen3.5 4B (Q8_0)", "weights": 4.48, "loom": {"load": 2.13, "essay": 21.9, "code": 21.9, "pp1k": 976.0, "w": 32.31, "eff": 0.678}, "vk": {"load": 3.08, "essay": 20.8, "code": 20.7, "pp1k": 486.6, "w": null, "eff": null}, "rocm": {"load": 3.14, "essay": 18.4, "code": 18.3, "pp1k": 594.3, "w": null, "eff": null}, "vk_q8": {"load": 3.49, "essay": 20.9, "code": 20.6, "pp1k": 501.7, "w": null, "eff": null}, "vk_q4": {"load": 2.32, "essay": 20.9, "code": 20.6, "pp1k": 509.7, "w": null, "eff": null}, "rocm_q8": {"load": 2.27, "essay": 18.3, "code": 18.2, "pp1k": 647.6, "w": null, "eff": null}, "rocm_q4": {"load": 2.11, "essay": 18.1, "code": 17.8, "pp1k": 553.4, "w": null, "eff": null}}, {"name": "IBM Granite-4.2-8B (Q4_K_M)", "weights": 4.98, "loom": null, "vk": {"load": 3.23, "essay": 18.4, "code": 18.3, "pp1k": 274.4, "w": null, "eff": null}, "rocm": {"load": 3.32, "essay": 16.9, "code": 16.7, "pp1k": 287.1, "w": null, "eff": null}, "vk_q8": {"load": 3.44, "essay": 17.9, "code": 17.6, "pp1k": 245.5, "w": null, "eff": null}, "vk_q4": {"load": 3.12, "essay": 17.8, "code": 17.5, "pp1k": 245.3, "w": null, "eff": null}, "rocm_q8": {"load": 3.2, "essay": 16.3, "code": 16.0, "pp1k": 270.0, "w": null, "eff": null}, "rocm_q4": {"load": 2.29, "essay": 16.3, "code": 16.0, "pp1k": 268.9, "w": null, "eff": null}}, {"name": "Gemma 4 E4B MTP (Q4_K_M)", "weights": 5.08, "loom": {"load": 3.25, "essay": 43.6, "code": 61.1, "pp1k": 739.0, "w": 23.99, "eff": 2.547}, "vk": {"load": 6.33, "essay": 43.2, "code": 56.5, "pp1k": 519.1, "w": null, "eff": null}, "rocm": {"load": 4.87, "essay": 35.3, "code": 44.5, "pp1k": 693.9, "w": null, "eff": null}, "vk_q8": {"load": 5.21, "essay": 44.8, "code": 54.8, "pp1k": 710.9, "w": null, "eff": null}, "vk_q4": {"load": 4.02, "essay": 43.3, "code": 54.5, "pp1k": 726.2, "w": null, "eff": null}, "rocm_q8": {"load": 5.46, "essay": 33.1, "code": 45.6, "pp1k": 731.7, "w": null, "eff": null}, "rocm_q4": {"load": 3.3, "essay": 33.2, "code": 42.3, "pp1k": 743.3, "w": null, "eff": null}}, {"name": "Mellum2.1 Instruct (MXFP4)", "weights": 7.27, "loom": {"load": 3.19, "essay": 33.7, "code": 35.8, "pp1k": 849.0, "w": 22.72, "eff": 1.576}, "vk": {"load": 4.11, "essay": 29.4, "code": 35.0, "pp1k": 553.2, "w": null, "eff": null}, "rocm": {"load": 4.15, "essay": 32.9, "code": 37.9, "pp1k": 641.9, "w": null, "eff": null}, "vk_q8": {"load": 4.17, "essay": 30.0, "code": 34.2, "pp1k": 562.7, "w": null, "eff": null}, "vk_q4": {"load": 4.06, "essay": 31.2, "code": 34.7, "pp1k": 571.8, "w": null, "eff": null}, "rocm_q8": {"load": 4.27, "essay": 32.3, "code": 37.4, "pp1k": 665.7, "w": null, "eff": null}, "rocm_q4": {"load": 4.59, "essay": 31.5, "code": 36.2, "pp1k": 656.5, "w": null, "eff": null}}, {"name": "Gemma 4 12B MTP (Q4_K_M)", "weights": 7.59, "loom": null, "vk": {"load": 5.42, "essay": 18.3, "code": 21.1, "pp1k": 166.8, "w": null, "eff": null}, "rocm": {"load": 5.18, "essay": 20.5, "code": 24.3, "pp1k": 187.7, "w": null, "eff": null}, "vk_q8": {"load": 5.45, "essay": 17.6, "code": 21.6, "pp1k": 165.4, "w": null, "eff": null}, "vk_q4": {"load": 5.21, "essay": 18.2, "code": 22.4, "pp1k": 168.8, "w": null, "eff": null}, "rocm_q8": {"load": 5.28, "essay": 20.2, "code": 23.1, "pp1k": 187.4, "w": null, "eff": null}, "rocm_q4": {"load": 5.87, "essay": 19.1, "code": 22.8, "pp1k": 188.2, "w": null, "eff": null}}, {"name": "Qwen3-14B (Q4_K_M)", "weights": 9.0, "loom": null, "vk": {"load": 4.58, "essay": 10.9, "code": 10.8, "pp1k": 149.6, "w": null, "eff": null}, "rocm": {"load": 4.32, "essay": 9.8, "code": 9.7, "pp1k": 167.4, "w": null, "eff": null}, "vk_q8": {"load": 4.76, "essay": 10.8, "code": 10.8, "pp1k": 150.8, "w": null, "eff": null}, "vk_q4": {"load": 5.18, "essay": 10.8, "code": 10.8, "pp1k": 151.1, "w": null, "eff": null}, "rocm_q8": {"load": 4.91, "essay": 9.8, "code": 9.7, "pp1k": 166.2, "w": null, "eff": null}, "rocm_q4": {"load": 3.83, "essay": 9.9, "code": 9.8, "pp1k": 165.9, "w": null, "eff": null}}, {"name": "MiniCPM5-15B-A2.5B (Q4_K_M)", "weights": 8.49, "loom": null, "vk": {"load": 3.93, "essay": 52.4, "code": 52.3, "pp1k": 560.1, "w": null, "eff": null}, "rocm": {"load": 3.88, "essay": 46.3, "code": 45.4, "pp1k": 593.0, "w": null, "eff": null}, "vk_q8": {"load": 4.07, "essay": 52.5, "code": 52.0, "pp1k": 561.1, "w": null, "eff": null}, "vk_q4": {"load": 3.79, "essay": 52.8, "code": 52.1, "pp1k": 566.5, "w": null, "eff": null}, "rocm_q8": {"load": 4.08, "essay": 45.1, "code": 44.2, "pp1k": 591.4, "w": null, "eff": null}, "rocm_q4": {"load": 3.75, "essay": 45.5, "code": 44.5, "pp1k": 586.1, "w": null, "eff": null}}, {"name": "Ling-mini-2.0 (Q4_K_M, 16B-A1.4B)", "weights": 9.91, "loom": {"load": 2.15, "essay": 79.5, "code": 78.5, "pp1k": 1610.6, "w": 24.06, "eff": 3.263}, "vk": {"load": 4.39, "essay": 96.7, "code": 97.7, "pp1k": 1311.6, "w": null, "eff": null}, "rocm": {"load": 4.11, "essay": 94.4, "code": 93.6, "pp1k": 1422.3, "w": null, "eff": null}, "vk_q8": {"load": 4.38, "essay": 95.6, "code": 95.4, "pp1k": 1398.3, "w": null, "eff": null}, "vk_q4": {"load": 4.43, "essay": 97.8, "code": 97.6, "pp1k": 1468.1, "w": null, "eff": null}, "rocm_q8": {"load": 4.46, "essay": 91.0, "code": 90.2, "pp1k": 1400.5, "w": null, "eff": null}, "rocm_q4": {"load": 4.06, "essay": 92.4, "code": 91.6, "pp1k": 1484.7, "w": null, "eff": null}}, {"name": "gpt-oss-20b (Q4_K_M)", "weights": 11.62, "loom": null, "vk": {"load": 5.17, "essay": 38.7, "code": 38.3, "pp1k": 520.9, "w": null, "eff": null}, "rocm": {"load": 5.06, "essay": 34.1, "code": 33.5, "pp1k": 495.8, "w": null, "eff": null}, "vk_q8": {"load": 5.24, "essay": 38.5, "code": 38.1, "pp1k": 536.6, "w": null, "eff": null}, "vk_q4": {"load": 5.04, "essay": 38.0, "code": 37.8, "pp1k": 518.4, "w": null, "eff": null}, "rocm_q8": {"load": 6.73, "essay": 33.5, "code": 32.8, "pp1k": 484.3, "w": null, "eff": null}, "rocm_q4": {"load": 5.4, "essay": 33.2, "code": 32.6, "pp1k": 489.6, "w": null, "eff": null}}];
+
+  function renderLegion() {
+    const m = $("legionMetric").value;
+    const kv = $("legionKv").value;
+    const lower = m === "load";
+    const vkKey = kv === "fp16" ? "vk" : `vk_${kv}`;
+    const rcKey = kv === "fp16" ? "rocm" : `rocm_${kv}`;
+    const kvLabel = kv === "fp16" ? "FP16" : kv === "q8" ? "q8_0" : "q4_0";
+
+    $("legionKpis").innerHTML = `
+      <div class="kpi"><div class="k-label">Fastest Z1E Code Decode</div><div class="k-val">97.7 tok/s</div><div class="k-sub">Ling-mini-2.0 · Vulkan</div></div>
+      <div class="kpi"><div class="k-label">Peak 1K Prefill</div><div class="k-val">1,611 tok/s</div><div class="k-sub">Ling-mini-2.0 · Loom @rdna3</div></div>
+      <div class="kpi"><div class="k-label">Peak Efficiency</div><div class="k-val">3.26 tok/s/W</div><div class="k-sub">Ling-mini-2.0 @ 24.1 W</div></div>
+      <div class="kpi"><div class="k-label">Biggest KV Quant Win</div><div class="k-val">+40% pp</div><div class="k-sub">Gemma 4 E4B · Vulkan q4_0</div></div>
+    `;
+
+    const sorted = [...LEGION].sort((a, b) => {
+      const va = Math.max(a.loom ? a.loom[m] : 0, a[vkKey] ? a[vkKey][m] : 0, a[rcKey] ? a[rcKey][m] : 0);
+      const vb = Math.max(b.loom ? b.loom[m] : 0, b[vkKey] ? b[vkKey][m] : 0, b[rcKey] ? b[rcKey][m] : 0);
+      return lower ? (va - vb) : (vb - va);
+    });
+    const maxV = Math.max(...sorted.flatMap(r => [r.loom?.[m] || 0, r[vkKey]?.[m] || 0, r[rcKey]?.[m] || 0]), 1) * 1.15;
+    const W = 1280, left = 245, right = 80, top = 14, rowH = 52;
+    const H = top + sorted.length * rowH + 14, inner = W - left - right;
+    const sx = v => left + (v / maxV) * inner;
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+    sorted.forEach((r, idx) => {
+      const y = top + idx * rowH;
+      svg += `<line x1="${left}" y1="${y + rowH - 2}" x2="${W - right}" y2="${y + rowH - 2}" stroke="var(--border)" stroke-opacity="0.45"/>`;
+      svg += `<text x="${left - 10}" y="${y + 22}" text-anchor="end" fill="var(--text)" font-size="12" font-weight="700">${esc(r.name.replace(/ \(.*\)$/, ""))}</text>`;
+      svg += `<text x="${left - 10}" y="${y + 36}" text-anchor="end" fill="var(--muted)" font-size="10">${r.weights.toFixed(2)} GB</text>`;
+      const bars = [
+        { label: "Loom @rdna3", v: r.loom?.[m], css: "var(--igpu-loom)", y: y + 7 },
+        { label: `Vulkan (${kvLabel})`, v: r[vkKey]?.[m], css: "var(--igpu-vk)", y: y + 20 },
+        { label: `ROCm (${kvLabel})`, v: r[rcKey]?.[m], css: "var(--dgpu-rocm)", y: y + 33 },
+      ];
+      bars.forEach(b => {
+        if (b.v != null) {
+          const w = Math.max(3, sx(b.v) - left);
+          svg += `<rect class="bar-hit" data-tip-html="<b>${esc(r.name)}</b><br/>${esc(b.label)}: <b>${fmt(b.v, m)} ${unitOf(m)}</b>" x="${left}" y="${b.y}" width="${w.toFixed(1)}" height="10" rx="2.5" fill="${b.css}"/>`;
+          svg += `<text x="${(left + w + 5).toFixed(1)}" y="${b.y + 8.5}" fill="var(--muted)" font-size="9.5">${fmt(b.v, m)}</text>`;
+        }
+      });
+    });
+    svg += `</svg>`;
+    $("legionBarWrap").innerHTML = svg;
+
+    $("legionBody").innerHTML = sorted.map(r => {
+      const cols = [r.loom, r.vk, r.vk_q8, r.vk_q4, r.rocm, r.rocm_q8, r.rocm_q4];
+      const vals = cols.map(c => c ? c[m] : null);
+      const valid = vals.filter(v => v != null);
+      const best = lower ? Math.min(...valid) : Math.max(...valid);
+      const td = (c, v) => {
+        if (v == null) return `<span style="color:var(--muted)">—</span>`;
+        const extra = (c && c.w && m === "code") ? ` <span style="color:var(--muted);font-size:10px">(${c.eff.toFixed(2)}/W)</span>` : "";
+        return `<span class="${v === best ? "win" : ""}">${fmt(v, m)}</span>${extra}`;
+      };
+      return `<tr>
+        <td class="left"><strong>${esc(r.name)}</strong></td>
+        <td>${r.weights.toFixed(2)} GB</td>
+        ${cols.map((c, i) => `<td>${td(c, vals[i])}</td>`).join("")}
+      </tr>`;
+    }).join("");
+    wireTips();
+  }
+  $("legionMetric").addEventListener("change", renderLegion);
+  $("legionKv").addEventListener("change", renderLegion);
   $("igpuMetric").addEventListener("change", e => { state.igpuMetric = e.target.value; renderIgpu(); });
   $("allMetric").addEventListener("change", e => { state.allMetric = e.target.value; renderAll(); });
   $("allScale").addEventListener("change", e => { state.allScale = e.target.value; renderAll(); });
