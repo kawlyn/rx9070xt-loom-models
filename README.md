@@ -110,6 +110,26 @@ lemonade pull Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom
 
 ---
 
+## Bonus: Integrated GPU (`Radeon 780M · gfx1103` · `8K` ctx)
+
+Because every Core 8 `.loom` bundle ships both `@rdna3` (`gfx11-generic`) and `@rdna4` (`gfx12-generic`) kernels, we swept the exact same models on the host's integrated **AMD Radeon 780M (`gfx1103`, 12 CUs, 2 GB UMA + 14.6 GB GTT)** at `8K` context — comparing **Loom `v0.3.0` (`@rdna3`)** against **Lemonade `llama.cpp` Vulkan (`Vulkan1`)**. Zero OOMs across all 8 models (raw data in [`benchmarks/igpu-780m/results.json`](benchmarks/igpu-780m/results.json)):
+
+| Model | Weights | Load (s) Loom / Vulkan | Essay Dec (tok/s) | Code Dec (tok/s) | 1K Prefill (tok/s) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Gemma 4 E4B MTP** (`Q4_K_M`) | 5.08 GB | **5.29** / 5.32 | **23.8** / 22.1 | **33.1** / 30.3 | **712.3** / 608.6 |
+| **Mellum2.1 Instruct** (`MXFP4` MoE) | 7.27 GB | **3.70** / 6.11 | **25.7** / 17.4 | **28.9** / 21.5 | **600.0** / 405.0 |
+| **gpt-oss-20b** (`Q4_K_M` MoE) | 11.62 GB | **2.46** / 8.80 | **16.1** / 15.8 | **16.1** / 15.7 | **419.4** / 389.3 |
+| **Gemma 4 12B MTP** (`Q4_K_M`) | 7.59 GB | **4.65** / 7.90 | **10.5** / 10.3 | **14.7** / 14.4 | **264.5** / 148.1 |
+| **Qwen3.5 4B** (`Q8_0`) | 4.48 GB | **3.11** / 3.52 | **8.5** / 8.1 | **8.5** / 8.0 | **618.4** / 318.6 |
+| **Qwen3.5 9B** (`Q6_K`) | 7.46 GB | **3.38** / 6.41 | 5.6 / 5.6 | 5.6 / 5.6 | **349.5** / 253.2 |
+| **Ministral 3 14B** (`Q4_K_M`) | 8.24 GB | **2.87** / 8.24 | **5.0** / 4.8 | **4.9** / 4.8 | **270.7** / 246.6 |
+| **Hermes 4 14B** (`Q4_K_M`) | 9.00 GB | *JIT err*\* / **7.24** | — / **4.5** | — / **4.5** | — / **155.1** |
+
+\* `Hermes 4 14B` hit a `gfx1103` Loom JIT error (`AMDGPU/052` on `g_mv_q4_k_k17408_*`, not an OOM); Vulkan ran it cleanly. `ROCm1` on `gfx1103` hit missing `gfx1103` `rocBLAS` Tensile kernels in the cached `gfx1201` TheRock wheel, and Lemonade's `BackendWatchdog` automatically failed over to Vulkan.
+> **Handheld / APU Takeaway:** On an RDNA3 `gfx1103` APU pulling `~40–42 GB/s` effective bandwidth, **MoE + MTP** completely beats dense size (`gpt-oss-20b` at `16.1 tok/s` is **3.3× faster** than 14B dense), and **Loom `@rdna3`** won 7/7 over Vulkan (up to `+34%` decode and `+94%` prefill). Higher-bandwidth `gfx1103` handhelds (like **Ryzen Z1 Extreme / Legion Go** on LPDDR5X-7500) should push `Mellum2.1` and `Gemma 4 E4B` even further — especially once KV cache quantization lands.
+
+---
+
 ## Archived Hugging Face Experiments
 
 These 8 earlier ports were pruned from this repository's active Core 8 roster to keep maintenance focused as Loom evolves. **All 8 remain published and untouched on Hugging Face**, and their full benchmark numbers stay one click away inside the dashboard's **Archived / Extended History** drawer.
