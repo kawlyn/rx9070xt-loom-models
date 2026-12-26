@@ -825,6 +825,28 @@
             }
           }
         }
+      },
+      "loom": {
+        "status": "ok",
+        "load_s": 2.02,
+        "metrics": {
+          "short": {
+            "ttft_ms": 315.0,
+            "tok_s": 20.3
+          },
+          "essay": {
+            "ttft_ms": 449.4,
+            "tok_s": 20.1
+          },
+          "code": {
+            "ttft_ms": 340.2,
+            "tok_s": 17.6
+          },
+          "1k_pp": {
+            "ttft_ms": 1535.4,
+            "pp_tok_s": 666.9
+          }
+        }
       }
     },
     {

@@ -795,5 +795,66 @@
         ]
       }
     }
+  },
+  "loom": {
+    "harness": "bench_v2",
+    "backend": "loom",
+    "lemonade_model": "openbmb/MiniCPM5-15B-A2.5B",
+    "model": "MiniCPM5-15B-A2.5B-Q4_K_M",
+    "ctx": 32768,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 2.02,
+    "metrics": {
+      "short": {
+        "ttft_ms": 44.0,
+        "gen_s": 0.401,
+        "tokens": 76,
+        "tok_s": 187.0,
+        "itl_p50_ms": 5.24,
+        "itl_p95_ms": 5.4
+      },
+      "essay": {
+        "ttft_ms": 26.4,
+        "gen_s": 1.604,
+        "tokens": 290,
+        "tok_s": 180.1,
+        "itl_p50_ms": 5.32,
+        "itl_p95_ms": 5.92
+      },
+      "code": {
+        "ttft_ms": 25.5,
+        "gen_s": 1.854,
+        "tokens": 298,
+        "tok_s": 160.2,
+        "itl_p50_ms": 5.32,
+        "itl_p95_ms": 10.87
+      },
+      "1k_pp": {
+        "ttft_ms": 99.5,
+        "pp_tok_s": 10291.5,
+        "tok_s": 152.0
+      },
+      "2k_dec": {
+        "ttft_ms": 202.5,
+        "tok_s": 161.8,
+        "tokens": 196
+      },
+      "8k_pp": {
+        "ttft_ms": 845.0,
+        "pp_tok_s": 9694.7
+      },
+      "8k_dec": {
+        "ttft_ms": 845.0,
+        "tok_s": 113.5,
+        "tokens": 142
+      }
+    },
+    "outputs": {
+      "short": "Sunlight is composed of all colors of the spectrum, and when it enters Earth's atmosphere, it collides with gas molecules that scatter shorter blue wavelengths much more strongly than longer red ones. This phenomenon, known as Rayleigh scattering, causes the blue light to be redirected in all directions, making the sky appear blue to our eyes from any angle where we look away from the sun.",
+      "essay": "# How Virtual Memory Works in Modern Operating Systems\n\nVirtual memory is the abstraction that lets every process believe it has its own contiguous, private address space, while the hardware and OS cooperate to run many processes simultaneously on limited physical RAM. It rests on four pillars: **page tables**, **TLBs**, **page faults**, and **copy-on-write forking**. Together they make the illusion of abundant memory both fast and cheap.\n\n## The Address Space and Paging\n\nModern CPUs use **paging**: physical memory is divided into fixed-size frames (typically 4 KiB), and each process's virtual address space is divided into equally sized **pages**. A virtual address is split into a **page number** and an **offset**. The page number indexes a **page table**, which maps it to a physical frame number; the offset is appended unchanged to the frame number to form the physical address.\n\nThe page table is per-process, so the OS can give each process its own mapping without interference. It is usually stored in hardware-managed page table registers (e.g., x86's CR3), and it is typically multi-level (e.g., 4-level or 5-level on x86-64) to keep tables small for large address spaces.\n\n## Page Tables\n\nA page table entry (PTE) is not just a frame number. It carries:\n\n- **Present bit** \u2013 is the page currently resident in RAM?\n- **Physical frame number** \u2013 where",
+      "code": "Here's a clean LRU cache implementation using `OrderedDict`:\n\n```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    \"\"\"Least Recently Used (LRU) cache with fixed capacity.\n\n    Uses an OrderedDict to track access order: the most recently used\n    item is at the end, and the least recently used at the beginning.\n    \"\"\"\n\n    def __init__(self, capacity: int) -> None:\n        \"\"\"Initialize the cache with a given capacity.\n\n        Args:\n            capacity: Maximum number of items the cache can hold.\n                Must be a positive integer.\n\n        Raises:\n            ValueError: If capacity is not a positive integer.\n        \"\"\"\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n        self._capacity = capacity\n        self._store: \"OrderedDict[object, object]\" = OrderedDict()\n\n    @property\n    def capacity(self) -> int:\n        \"\"\"Return the maximum capacity of the cache.\"\"\"\n        return self._capacity\n\n    @property\n    def size(self) -> int:\n        \"\"\"Return the current number of cached items.\"\"\"\n        return len(self._store)\n\n    def get(self, key: object) -> object | None:\n        \"\"\"Return the value for ``key`` or ``None`` if missing.\n\n        Accessing a key marks it as most recently used.\n        \"\"\"\n        if key not in self._store:\n            return None\n        # Move to end to mark as recently used.\n        self._store.move_to_end(key)\n        return self._store[key]\n\n    def put(self, key"
+    },
+    "niah": "3/3"
   }
 }
