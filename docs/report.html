@@ -48,20 +48,29 @@
   }
   .btn:hover, select.btn:hover { border-color: var(--accent); color: var(--accent); }
   .intro-strip {
-    display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 18px;
+    display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: stretch; margin-bottom: 18px;
   }
   @media (max-width: 860px) { .intro-strip { grid-template-columns: 1fr; } }
-  .intro-box, .surprise-box {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 16px; box-shadow: var(--shadow); font-size: 12.8px; color: var(--muted);
+  .intro-box {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    padding: 4px 2px; color: var(--text); font-size: 13.5px;
   }
-  .intro-box strong { color: var(--text); }
-  .surprise-box { border-left: 4px solid var(--accent); background: var(--card-2); }
+  @media (max-width: 720px) { .intro-box { grid-template-columns: 1fr; gap: 10px; } }
+  .intro-col-title {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); margin-bottom: 5px;
+  }
+  .intro-col ul { margin: 0; padding-left: 16px; color: var(--text); font-size: 13px; line-height: 1.5; }
+  .intro-col li { margin-bottom: 3px; }
+  .surprise-box {
+    background: var(--card-2); border: 1px solid var(--border); border-right: 4px solid var(--accent);
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
   .surprise-tag {
-    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
-    color: var(--accent); margin-bottom: 4px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent); margin-bottom: 5px;
   }
-  .surprise-box p { margin: 0; color: var(--text); font-size: 12.5px; }
+  .surprise-box p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.5; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 18px; }
   .tab { border: 1px solid var(--border); background: var(--card-2); color: var(--muted); padding: 8px 15px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .tab.active { background: var(--card); color: var(--accent); border-color: var(--accent); box-shadow: var(--shadow); }
@@ -699,26 +708,47 @@ function renderGpuPanel(gk) {
 
 const TAB_COPY = {
   overview: {
-    blurb: `<strong>Hardware:</strong> Consumer AMD GPUs — RX 9070 XT (16 GB dGPU), Radeon 780M iGPU (DDR5), and Lenovo Legion Go Z1 Extreme (LPDDR5X, 12.5 GB dynamic GTT). <strong>Runtimes:</strong> HRX Loom v0.3.0, llama.cpp ROCm b12973, and llama.cpp Vulkan RADV b12973 driven end-to-end via Lemonade Server. <strong>Tests:</strong> Cold load time, deterministic essay &amp; code decode (tok/s), 1K–8K prompt prefill, TTFT, KV cache quant (FP16/q8_0/q4_0), and live amdgpu watts.`,
+    cols: [
+      { title: "Hardware", items: ["RX 9070 XT (16 GB dGPU)", "Radeon 780M iGPU (DDR5)", "Legion Go Z1E (12.5 GB GTT)"] },
+      { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4/@rdna3)", "llama.cpp ROCm b12973", "llama.cpp Vulkan RADV b12973"] },
+      { title: "Tests", items: ["Cold load & essay/code tok/s", "1K–8K prefill & TTFT", "KV quant (FP16/q8/q4) & watts"] },
+    ],
     surprise: `Vulkan RADV beat both ROCm and Loom on power efficiency (tok/s/W) across <strong>10/10</strong> models on RX 9070 XT — hitting <strong>2.77 tok/s/W at just 87.8 W</strong> on Ling-mini-2.0!`,
   },
   rx9070: {
-    blurb: `<strong>Hardware:</strong> AMD Radeon RX 9070 XT (<code>gfx1201</code>, 64 CUs, 15.92 GiB VRAM) on CachyOS Linux. <strong>Runtimes:</strong> Loom v0.3.0 (<code>@rdna4</code>), ROCm b12973 (TheRock 10.2), and Vulkan RADV b12973 via Lemonade Server 2026.51.5. <strong>Tests:</strong> Cold load, essay/code decode, 1K/2K/8K prefill, N=4 concurrency, warm 8K prefix cache, amdgpu watts/VRAM, Mini-NIAH, and 18-prompt usability.`,
+    cols: [
+      { title: "Hardware", items: ["RX 9070 XT (gfx1201, 64 CUs)", "15.92 GiB GDDR6 VRAM", "CachyOS Linux · Lemonade 2026.51.5"] },
+      { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4)", "ROCm b12973 (TheRock 10.2)", "Vulkan RADV b12973"] },
+      { title: "Tests", items: ["Cold load, essay & code decode", "1K/2K/8K prefill & N=4 batching", "Warm 8K cache, watts, NIAH & 18-pt"] },
+    ],
     surprise: `On <strong>Qwen3-Coder-REAP-25B</strong> (<code>IQ4_XS</code> MoE), Vulkan RADV hit <strong>177.1 tok/s (1.11/W)</strong> vs ROCm's <strong>98.4 tok/s (0.49/W)</strong> — Vulkan was <strong>1.80× faster</strong> and <strong>2.25× more efficient</strong>!`,
   },
   igpu780m: {
-    blurb: `<strong>Hardware:</strong> Integrated AMD Radeon 780M (<code>gfx1103</code>, 12 CUs, 2 GB UMA + 14.6 GB GTT, ~40 GB/s DDR5). <strong>Runtimes:</strong> Standalone Loom v0.3.0 (<code>@rdna3</code> on <code>renderD129</code>) vs Lemonade Vulkan1 (<code>b12973</code>). <strong>Tests:</strong> 8K context cold load, essay/code decode, 1K prefill, and TTFT across all 10 published models.`,
+    cols: [
+      { title: "Hardware", items: ["Radeon 780M iGPU (gfx1103)", "12 CUs · ~40 GB/s DDR5", "2 GB UMA + 14.6 GB GTT"] },
+      { title: "Runtimes", items: ["Standalone Loom v0.3.0 (@rdna3)", "Lemonade Vulkan1 (b12973)", "renderD129 dedicated iGPU path"] },
+      { title: "Tests", items: ["8K context cold load", "Essay & code decode (tok/s)", "1K prompt prefill & TTFT"] },
+    ],
     surprise: `A 20B MoE (<strong>gpt-oss-20b</strong> at <strong>16.1 tok/s</strong>) ran <strong>3.3× faster</strong> than 14B dense models (<strong>4.9 tok/s</strong>) on DDR5 — active parameters completely beat total weight size on bandwidth-bound APUs!`,
   },
   legion: {
-    blurb: `<strong>Hardware:</strong> Lenovo Legion Go (Ryzen Z1 Extreme, <code>gfx1103</code>, 16 GB LPDDR5X-7500) booted headless (<code>multi-user.target</code>) in <code>performance</code> mode with <code>amdgpu.gttsize=12288 ttm.pages_limit=3145728</code> (12.5 GB GPU pool). <strong>Runtimes:</strong> Loom v0.3.0 (<code>@rdna3</code>), ROCm <code>gfx1103</code>, and Vulkan RADV via Lemonade 2026.52.0. <strong>Tests:</strong> 8K ctx cold load, essay/code decode, 1K prefill, TTFT, live watts, and <code>FP16 / q8_0 / q4_0</code> KV cache quant.`,
+    cols: [
+      { title: "Hardware", items: ["Legion Go Z1 Extreme (gfx1103)", "16 GB LPDDR5X · 12.5 GB GTT", "Headless multi-user + Performance"] },
+      { title: "Runtimes", items: ["Standalone Loom v0.3.0 (@rdna3)", "ROCm gfx1103 (TheRock 10.2)", "Vulkan RADV · Lemonade 2026.52.0"] },
+      { title: "Tests", items: ["8K ctx load, decode & 1K prefill", "Live amdgpu watts & tok/s/W", "FP16 vs q8_0 vs q4_0 KV quant"] },
+    ],
     surprise: `Turning on <strong>q4_0 KV cache quant</strong> didn't just save RAM — it <strong>boosted Vulkan 1K prefill by +40%</strong> on Gemma 4 E4B MTP (<strong>519 → 726 tok/s</strong>) and +12% on Ling-mini-2.0, while Mamba-2 Granite-4.2-8B dropped −10.5%!`,
   },
 };
 
 function updateStrip(tab) {
   const c = TAB_COPY[tab] || TAB_COPY.overview;
-  $("introBlurb").innerHTML = c.blurb;
+  $("introBlurb").innerHTML = c.cols.map(col => `
+    <div class="intro-col">
+      <div class="intro-col-title">${esc(col.title)}</div>
+      <ul>${col.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>
+  `).join("");
   $("surpriseText").innerHTML = c.surprise;
 }
 
