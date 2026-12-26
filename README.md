@@ -2,7 +2,9 @@
 
 Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 9070 XT**, `gfx1201`, 16 GB VRAM — plus verified `chat-8gb` presets on `Gemma 4 E4B-it`, `Qwen3.5 4B`, and `Ling-mini-2.0` for 8 GB cards & RDNA3 APUs) to run a curated **Core Roster** across three backends: **Loom (`hrx-loom v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`llama.cpp` Vulkan (`b12973`, Mesa RADV)**.
 
-**[Interactive Multi-Backend Dashboard (Core Roster + v2 Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+**[Interactive Multi-Backend Dashboard (RX 9070 XT · Radeon 780M · Legion Go Z1E)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+
+> **Built In-House:** Every `.loom` bundle in this repository (and all 18 `Kawlyn/*-loom` repos on Hugging Face) was **compiled, tuned, and verified from scratch** on consumer AMD hardware — shipping dual **`@rdna4` (`gfx1201`) + `@rdna3` (`gfx1103`)** kernels, custom `chat-16gb` / `chat-8gb` memory presets, wired `gemma4v` vision encoders, and our custom **Wave32 8-group top-4 MoE router** for `bailingmoe2` (`Ling-mini-2.0` / `Ring-mini-2.0`). See [`docs/conversion-guide.md`](docs/conversion-guide.md) for the full build workflow.
 
 [![Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
 
