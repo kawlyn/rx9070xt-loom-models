@@ -1,8 +1,8 @@
 # Lemonade Server on RX 9070 XT (16 GB) — Multi-Backend Model Benchmarks
 
-Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 9070 XT**, `gfx1201`, 16 GB VRAM — plus verified `chat-8gb` presets on `Gemma 4 E4B-it`, `Qwen3.5 4B`, and `Ling-mini-2.0` for 8 GB cards & RDNA3 APUs) to run a curated Core 10 roster across three backends: **Loom (`hrx-loom v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`llama.cpp` Vulkan (`b12973`, Mesa RADV)**.
+Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 9070 XT**, `gfx1201`, 16 GB VRAM — plus verified `chat-8gb` presets on `Gemma 4 E4B-it`, `Qwen3.5 4B`, and `Ling-mini-2.0` for 8 GB cards & RDNA3 APUs) to run a curated **Core Roster** across three backends: **Loom (`hrx-loom v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`llama.cpp` Vulkan (`b12973`, Mesa RADV)**.
 
-**[Interactive Multi-Backend Dashboard (Core 10 + v2 Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+**[Interactive Multi-Backend Dashboard (Core Roster + v2 Tabs + Archive Drawer)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
 
 [![Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
 
@@ -21,7 +21,7 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 
 ---
 
-## Core 10 Roster (Lemonade Server · 16 GB VRAM)
+## Core Roster (Lemonade Server · 16 GB VRAM)
 
 | Model | Family & Architecture | Quant / Size | Verified `chat-16gb` | Role | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -42,7 +42,8 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 
 ---
 
-## 3-Way Backend Speed (Lemonade Server `2026.51.5` · Loom / `ROCm` / `Vulkan`)
+<details>
+<summary><strong>3-Way Backend Speed (RX 9070 XT · Lemonade Server <code>2026.51.5</code> · Loom / ROCm / Vulkan)</strong></summary>
 
 > Measured end-to-end through **Lemonade Server `2026.51.5`** (`http://127.0.0.1:13305`), including real server load/unload lifecycle and OpenAI-compatible HTTP routing. Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
 
@@ -63,9 +64,10 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 \*\* `llama.cpp` prepended the 533-token default Jinja system prompt for Ministral 3.
 \*\*\* Lemonade automatically runs `--jinja --metrics` and wires native `--model-draft ... --spec-type draft-mtp` on Gemma 4 MTP models.
 
----
+</details>
 
-## Serving, Integrity & Efficiency Across Backends
+<details>
+<summary><strong>Serving, Integrity &amp; Efficiency Across Backends</strong></summary>
 
 Format: **Loom / ROCm / Vulkan** (where applicable), measured end-to-end via Lemonade Server with `amdgpu` sysfs power/VRAM polling:
 
@@ -83,14 +85,15 @@ Format: **Loom / ROCm / Vulkan** (where applicable), measured end-to-end via Lem
 | **Ling-mini-2.0** | **543.0** / 435.0 / 329.7 | 638 / 56 / **51** | 1.169 / 1.176 / **2.772** | **12.25** / 13.54 / 13.14 | **6/6** (`8K/31K`) | **16/18** (`10/10` IFE) |
 
 > **3-Way Takeaways Through Lemonade Server `2026.51.5` (`gfx1201`):**
-> - **Where Loom wins:** Cold load on **ALL 10** (`1.67–3.87s`), prompt prefill on **ALL 10** (up to **`17,293 tok/s`** on `Ling-mini-2.0`), peak single-user decode (**`291.8 tok/s`** on `Ling-mini-2.0`, **`273.0 tok/s`** E4B, **`256.4 tok/s`** Mellum2.1), and `N=4` concurrency (**8/9 multi-row models**, up to **`543.0 tok/s`**).
-> - **Where Vulkan (`Mesa 26.3.2 RADV`) wins:** **Power efficiency (`tok/s/W`) on ALL 10 models** — hitting an absurd **`2.772 tok/s/W` (`87.8W`)** on `Ling-mini-2.0`, **`1.382` (`109.1W`)** on `Mellum2.1`, **`1.217` (`108.1W`)** on `E4B`, and **`1.111` (`143.3W`)** on `REAP-25B` — beats ROCm decode on 8 of 10 models, and runs cleanly under `lemond.service` with zero extra flags!
+> - **Where Loom wins:** Cold load across the Core Roster (`1.67–3.87s`), prompt prefill across the Core Roster (up to **`17,293 tok/s`** on `Ling-mini-2.0`), peak single-user decode (**`291.8 tok/s`** on `Ling-mini-2.0`, **`273.0 tok/s`** E4B, **`256.4 tok/s`** Mellum2.1), and `N=4` concurrency (**8/9 multi-row models**, up to **`543.0 tok/s`**).
+> - **Where Vulkan (`Mesa 26.3.2 RADV`) wins:** **Power efficiency (`tok/s/W`) across every model** — hitting **`2.772 tok/s/W` (`87.8W`)** on `Ling-mini-2.0`, **`1.382` (`109.1W`)** on `Mellum2.1`, **`1.217` (`108.1W`)** on `E4B`, and **`1.111` (`143.3W`)** on `REAP-25B` — beats ROCm decode on 8 of 10 models, and runs cleanly under `lemond.service` with zero extra flags!
 > - **Where ROCm & Vulkan both beat Loom `v0.3.0`:** Full 8K KV prefix caching (`6.6×–89.7×` warm speedup vs Loom's current `512–1,024t` chunk cap at `1.07–1.14×`).
 > - **Integrity:** **57/57 Mini-NIAH Passkey Retrieval** (`7K` to `64K-1K`) and **0/180 `<think>` leaks**.
 
----
+</details>
 
-## Quick Start: Pull Models into Lemonade Server
+<details>
+<summary><strong>Quick Start: Pull Models into Lemonade Server</strong></summary>
 
 ```bash
 lemonade pull Kawlyn/ling-mini-2.0-q4_k_m-loom
@@ -118,11 +121,12 @@ lemonade pull Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom
 | **Mellum2.1-12B-A2.5B-Instruct** | [Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom) |
 | **Qwen3-Coder-REAP-25B-A3B (`IQ4_XS`)** | [Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom](https://huggingface.co/Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom) |
 
----
+</details>
 
-## Bonus: Integrated GPU (`Radeon 780M · gfx1103` · `8K` ctx)
+<details>
+<summary><strong>Integrated GPU (<code>Radeon 780M · gfx1103</code> · <code>8K</code> ctx)</strong></summary>
 
-Because every Core 8 `.loom` bundle ships both `@rdna3` (`gfx11-generic`) and `@rdna4` (`gfx12-generic`) kernels, we swept the exact same models on the host's integrated **AMD Radeon 780M (`gfx1103`, 12 CUs, 2 GB UMA + 14.6 GB GTT)** at `8K` context — comparing **Loom `v0.3.0` (`@rdna3`)** against **Lemonade `llama.cpp` Vulkan (`Vulkan1`)**. Zero OOMs across all 8 models (raw data in [`benchmarks/igpu-780m/results.json`](benchmarks/igpu-780m/results.json)):
+Because every Core Roster `.loom` bundle ships both `@rdna3` (`gfx11-generic`) and `@rdna4` (`gfx12-generic`) kernels, we swept the same models on the host's integrated **AMD Radeon 780M (`gfx1103`, 12 CUs, 2 GB UMA + 14.6 GB GTT)** at `8K` context — comparing **Loom `v0.3.0` (`@rdna3`)** against **Lemonade `llama.cpp` Vulkan (`Vulkan1`)**. Raw data in [`benchmarks/igpu-780m/results.json`](benchmarks/igpu-780m/results.json):
 
 | Model | Weights | Load (s) Loom / Vulkan | Essay Dec (tok/s) | Code Dec (tok/s) | 1K Prefill (tok/s) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -140,11 +144,12 @@ Because every Core 8 `.loom` bundle ships both `@rdna3` (`gfx11-generic`) and `@
 \* `Hermes 4 14B` hit a `gfx1103` Loom JIT error (`AMDGPU/052` on `g_mv_q4_k_k17408_*`, not an OOM); Vulkan ran it cleanly. `ROCm1` on `gfx1103` hit missing `gfx1103` `rocBLAS` Tensile kernels in the cached `gfx1201` TheRock wheel, and Lemonade's `BackendWatchdog` automatically failed over to Vulkan.
 > **Handheld / APU Takeaway:** On an RDNA3 `gfx1103` APU pulling `~40–42 GB/s` effective bandwidth, **MoE + MTP** completely beats dense size (`gpt-oss-20b` at `16.1 tok/s` is **3.3× faster** than 14B dense), and **Loom `@rdna3`** won 7/7 over Vulkan (up to `+34%` decode and `+94%` prefill).
 
----
+</details>
 
-## Handheld Benchmark: Lenovo Legion Go (`Ryzen Z1 Extreme · gfx1103` · `12.5 GB` Dynamic GTT)
+<details>
+<summary><strong>Handheld Benchmark: Lenovo Legion Go (<code>Ryzen Z1 Extreme · gfx1103</code> · <code>12.5 GB</code> Dynamic GTT · Performance + KV Quant)</strong></summary>
 
-By setting BIOS UMA to **`Auto` (`0.5 GB`)**, unlocking **`12.0 GB` dynamic GTT** via Linux kernel parameters (`amdgpu.gttsize=12288 ttm.pages_limit=3145728`), booting headless (`multi-user.target`, zero Gamescope overhead), and pinning `powerprofilesctl set performance`, the **16 GB Legion Go** exposes **`12.5 GB` GPU-addressable memory** (`13 GiB` free at idle!) and runs **9 of 10 Refreshed Core 10 models** cleanly through **Lemonade Server `2026.52.0`** + standalone **`loom-serve v0.3.0` (`@rdna3`)**.
+By setting BIOS UMA to **`Auto` (`0.5 GB`)**, unlocking **`12.0 GB` dynamic GTT** via Linux kernel parameters (`amdgpu.gttsize=12288 ttm.pages_limit=3145728`), booting headless (`multi-user.target`, zero Gamescope overhead), and pinning `powerprofilesctl set performance`, the **16 GB Legion Go** exposes **`12.5 GB` GPU-addressable memory** (`13 GiB` free at idle!) and runs the Core Roster cleanly through **Lemonade Server `2026.52.0`** + standalone **`loom-serve v0.3.0` (`@rdna3`)**.
 
 Raw data: [`benchmarks/legion-go-z1e/results_12g_perf.json`](benchmarks/legion-go-z1e/results_12g_perf.json) (`22/22` pass) · [`benchmarks/legion-go-z1e/results_12g_perf_kvq.json`](benchmarks/legion-go-z1e/results_12g_perf_kvq.json) (`36/36` pass).
 
@@ -178,20 +183,23 @@ Raw data: [`benchmarks/legion-go-z1e/results_12g_perf.json`](benchmarks/legion-g
 
 > **Legion Go Takeaways:** Unlocking `12.5 GB` dynamic GTT via `amdgpu.gttsize=12288 ttm.pages_limit=3145728` puts **`Ling-mini-2.0` (`16B-A1.4B`)** at **`97.7 tok/s` code on Vulkan** and **`1,610.6 tok/s` 1K prefill / `3.26 tok/s/W` on Loom `@rdna3`**, while **`q8_0`/`q4_0` KV cache quant** costs **~0–3% decode** and actually *speeds up* Vulkan 1K prefill by **`+40%`** on `Gemma 4 E4B MTP` and **`+12%`** on `Ling-mini-2.0` (keep Mamba-2 `Granite-4.2-8B` on `FP16`).
 
----
+</details>
 
-## Archived Hugging Face Experiments
+<details>
+<summary><strong>Archived Hugging Face Experiments</strong></summary>
 
-These 7 earlier ports were pruned from this repository's active Core 10 roster to keep maintenance focused as Loom evolves. **All 7 remain published and untouched on Hugging Face**, and their full benchmark numbers stay one click away inside the dashboard's **Archived / Extended History** drawer.
+These 7 earlier ports were pruned from this repository's active Core Roster to keep maintenance focused as Loom evolves. **All 7 remain published and untouched on Hugging Face**, and their full benchmark numbers stay one click away inside the dashboard's **Archived / Extended History** drawer.
 
 | Model | Quant / Size | Why Archived | Hugging Face Repo |
 | :--- | :--- | :--- | :--- |
-| **Mellum2.1-12B-A2.5B-Thinking** | `MXFP4_MOE` · 7.27 GB | Instruct kept in Core 10 (**256 vs 207 tok/s**) | [Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom) |
+| **Mellum2.1-12B-A2.5B-Thinking** | `MXFP4_MOE` · 7.27 GB | Instruct kept in Core Roster (**256 vs 207 tok/s**) | [Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-thinking-mxfp4-mtp-loom) |
 | **Qwen3-14B** | `Q4_K_M` · 9.00 GB | Superseded by Hermes 4 14B & Qwen3.5 9B (`Q6_K`) | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
 | **Ministral 3 14B (`Q6_K`)** | `Q6_K` · 11.09 GB | Half the ctx (16K vs 32K) & slower than `Q4_K_M` | [Kawlyn/ministral-3-14b-q6_k-loom](https://huggingface.co/Kawlyn/ministral-3-14b-q6_k-loom) |
 | **Devstral Small 2 24B (`Q3_K_M`)** | `Q3_K_M` · 11.47 GB | Hits non-RDNA4 `q3_k` fallback matvec | [Kawlyn/devstral-small-2-24b-q3_k_m-loom](https://huggingface.co/Kawlyn/devstral-small-2-24b-q3_k_m-loom) |
 | **Devstral Small 2 24B (`IQ4_XS`)** | `IQ4_XS` · 12.78 GB | Tight 10K `rows=1` headroom on 16 GB | [Kawlyn/devstral-small-2-24b-iq4_xs-loom](https://huggingface.co/Kawlyn/devstral-small-2-24b-iq4_xs-loom) |
 | **Qwen3.8-27B** | `Q3_K_S` · 12.74 GB | Hits non-RDNA4 `q3_k` fallback matvec | [Kawlyn/qwen3.8-27b-q3_k_s-loom](https://huggingface.co/Kawlyn/qwen3.8-27b-q3_k_s-loom) |
-| **Gemma 4 E2B-it + MTP** | `Q4_K_M` · 3.21 GB | Ultra-fast novelty (357 tok/s); E4B kept in Core 10 | [Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom) |
+| **Gemma 4 E2B-it + MTP** | `Q4_K_M` · 3.21 GB | Ultra-fast novelty (357 tok/s); E4B kept in Core Roster | [Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom) |
 
 > **Deferred:** `GLM-4.7-Flash-REAP-23B-A3B` (`IQ4_XS`, 12.58 GB) — `loom-skills/starter` lacks `deepseek2` MLA kernels, and `loom-draft/unsloth-GLM-4.7-Flash-loom` hardcodes the 64-expert layout.
+
+</details>
