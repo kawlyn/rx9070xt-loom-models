@@ -189,7 +189,12 @@ const gpuState = {};
 for (const [k, g] of Object.entries(DATA)) {
   gpuState[k] = {
     metric: "code",
+    scX: "weights",
+    scY: "code",
     tableGroup: "all",
+    tblModel: "__all__",
+    tblRuntime: "__all__",
+    tblKv: "__all__",
     sortKey: "code",
     sortDir: -1,
     runtimes: new Set(g.runtimes),
@@ -197,6 +202,18 @@ for (const [k, g] of Object.entries(DATA)) {
     models: new Set(g.rows.map(r => r.id)),
   };
 }
+const AXIS_OPTS = [
+  ["weights", "Weights (GB)"],
+  ["code", "Code Decode (tok/s)"],
+  ["essay", "Essay Decode (tok/s)"],
+  ["pp1k", "1K Prefill (tok/s)"],
+  ["ttft_code", "Code TTFT (ms)"],
+  ["load", "Cold Load (s)"],
+  ["eff", "Efficiency (tok/s/W)"],
+  ["vram", "Memory (GiB)"],
+];
+const axisUnit = k => k === "weights" ? "GB" : k === "eff" ? "tok/s/W" : k === "vram" ? "GiB" : (UNIT[k] || "");
+const axisFmt = (v, k) => v == null ? "—" : (k === "weights" || k === "load" || k === "eff" ? v.toFixed(2) : (k === "pp1k" ? Math.round(v).toLocaleString() : v.toFixed(1)));
 
 function bestEntryForModel(row, runtimes, kvQuants, metric) {
   const lower = LOWER.has(metric);
@@ -387,33 +404,55 @@ function renderGpuPanel(gk) {
   }
   barSvg += `</svg>`;
 
-  // Scatter Plot: Weights (GB) vs Selected Metric
-  const SW = 500, SH = 320, sl = 56, sr = 20, stp = 20, sb = 42;
+  // Scatter Plot: selectable X and Y axes (original full-featured style with point labels + grid)
+  const scX = st.scX, scY = st.scY;
+  const SW = 600, SH = 380, sl = 64, sr = 26, stp = 24, sb = 46;
   const pts = [];
   for (const r of activeRows) for (const s of activeSeries) {
     const e = r.runs[s.rt]?.[s.q];
-    if (e && e[m] != null) pts.push({ x: r.weights, y: e[m], name: r.name, label: s.label, color: s.color });
+    if (!e) continue;
+    const xv = scX === "weights" ? r.weights : e[scX];
+    const yv = scY === "weights" ? r.weights : e[scY];
+    if (xv != null && yv != null) {
+      pts.push({ x: xv, y: yv, name: r.name, label: s.label, color: s.color });
+    }
   }
-  const minX = Math.max(0, Math.min(...pts.map(p => p.x), 4) - 1);
-  const maxX = Math.max(...pts.map(p => p.x), 12) + 1;
-  const maxY = Math.max(...pts.map(p => p.y), 1) * 1.15;
-  const px = x => sl + ((x - minX) / Math.max(maxX - minX, 1)) * (SW - sl - sr);
-  const py = y => SH - sb - (y / maxY) * (SH - stp - sb);
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const minX = xs.length ? Math.max(0, Math.min(...xs) * 0.88) : 0;
+  const maxX = xs.length ? Math.max(...xs) * 1.12 : 10;
+  const minY = ys.length ? Math.max(0, Math.min(...ys) * 0.88) : 0;
+  const maxY = ys.length ? Math.max(...ys) * 1.14 : 10;
+  const px = x => sl + ((x - minX) / Math.max(maxX - minX, 1e-6)) * (SW - sl - sr);
+  const py = y => SH - sb - ((y - minY) / Math.max(maxY - minY, 1e-6)) * (SH - stp - sb);
   let scSvg = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" style="display:block">`;
   for (let i = 0; i <= 4; i++) {
-    const yv = (maxY * i) / 4;
+    const yv = minY + ((maxY - minY) * i) / 4;
     const yy = py(yv);
     scSvg += `<line x1="${sl}" y1="${yy.toFixed(1)}" x2="${SW - sr}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-opacity="0.45"/>`;
-    scSvg += `<text x="${sl - 6}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10">${fmt(yv, m)}</text>`;
+    scSvg += `<text x="${sl - 7}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10">${axisFmt(yv, scY)}</text>`;
+    const xv = minX + ((maxX - minX) * i) / 4;
+    const xx = px(xv);
+    scSvg += `<line x1="${xx.toFixed(1)}" y1="${stp}" x2="${xx.toFixed(1)}" y2="${SH - sb}" stroke="var(--border)" stroke-opacity="0.3"/>`;
+    scSvg += `<text x="${xx.toFixed(1)}" y="${SH - sb + 15}" text-anchor="middle" fill="var(--muted)" font-size="10">${axisFmt(xv, scX)}</text>`;
   }
-  scSvg += `<text x="${SW/2}" y="${SH - 8}" text-anchor="middle" fill="var(--muted)" font-size="11">Model Weights (GB)</text>`;
-  scSvg += `<text x="14" y="${SH/2}" transform="rotate(-90 14 ${SH/2})" text-anchor="middle" fill="var(--muted)" font-size="11">${UNIT[m]}</text>`;
-  pts.forEach(p => {
-    scSvg += `<circle class="hit" data-tip="<b>${esc(p.name)}</b><br/>${esc(p.label)}: <b>${fmt(p.y, m)} ${UNIT[m]}</b><br/>Weights: ${p.x.toFixed(2)} GB" cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="6" fill="${p.color}" fill-opacity="0.88" stroke="var(--bg)" stroke-width="1.2"/>`;
-  });
+  const xLabel = (AXIS_OPTS.find(o => o[0] === scX) || [scX, scX])[1];
+  const yLabel = (AXIS_OPTS.find(o => o[0] === scY) || [scY, scY])[1];
+  scSvg += `<text x="${(sl + SW - sr) / 2}" y="${SH - 8}" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${esc(xLabel)}</text>`;
+  scSvg += `<text x="15" y="${(stp + SH - sb) / 2}" transform="rotate(-90 15 ${(stp + SH - sb) / 2})" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${esc(yLabel)}</text>`;
+  if (!pts.length) {
+    scSvg += `<text x="${SW / 2}" y="${SH / 2}" text-anchor="middle" fill="var(--muted)" font-size="12">No data for this axis pair on ${esc(g.short)}.</text>`;
+  } else {
+    pts.forEach(p => {
+      const cx = px(p.x), cy = py(p.y);
+      scSvg += `<circle class="hit" data-tip="<b>${esc(p.name)}</b><br/>${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${p.color}" fill-opacity="0.9" stroke="var(--bg)" stroke-width="1.3"/>`;
+      if (pts.length <= 18) {
+        scSvg += `<text x="${(cx + 8).toFixed(1)}" y="${(cy + 3).toFixed(1)}" fill="var(--muted)" font-size="9">${esc(p.name.split(" ")[0])}</text>`;
+      }
+    });
+  }
   scSvg += `</svg>`;
 
-  // Detailed Sortable Table (flattened: one row per Model x Active Series)
+  // Detailed Sortable Table with dedicated Model, Runtime & KV Quant filters
   const tg = st.tableGroup;
   const colsByGroup = {
     all:     [["load","Load (s)"],["code","Code (t/s)"],["essay","Essay (t/s)"],["pp1k","1K pp"],["ttft_code","TTFT (ms)"],["eff","t/s/W"]],
@@ -423,10 +462,20 @@ function renderGpuPanel(gk) {
   };
   const cols = colsByGroup[tg] || colsByGroup.all;
   const flatRows = [];
-  for (const r of activeRows) for (const s of activeSeries) {
-    const e = r.runs[s.rt]?.[s.q];
-    if (!e) continue;
-    flatRows.push({ name: r.name, quant: r.quant, weights: r.weights, sLabel: s.label, color: s.color, e });
+  for (const r of g.rows) {
+    if (st.tblModel !== "__all__" && r.id !== st.tblModel) continue;
+    for (const rt of g.runtimes) {
+      if (st.tblRuntime !== "__all__" && rt !== st.tblRuntime) continue;
+      for (const q of g.kvQuants) {
+        if (rt === "loom" && q !== "fp16") continue;
+        if (st.tblKv !== "__all__" && q !== st.tblKv) continue;
+        const e = r.runs[rt]?.[q];
+        if (!e) continue;
+        const sLabel = q === "fp16" ? RT_META[rt].label : `${RT_META[rt].label} (${q})`;
+        const color = q === "fp16" ? RT_META[rt].color : KV_META[q].color;
+        flatRows.push({ name: r.name, quant: r.quant, weights: r.weights, sLabel, color, e });
+      }
+    }
   }
   const sk = st.sortKey, sd = st.sortDir;
   flatRows.sort((a, b) => {
@@ -481,8 +530,22 @@ function renderGpuPanel(gk) {
       </div>
       <div class="grid-2">
         <div>${barSvg}</div>
-        <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:10px">
-          <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px">Weights (GB) vs ${esc(m)} (${UNIT[m]})</div>
+        <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:700;color:var(--text)">Scatter Explorer</span>
+            <div class="controls">
+              <label>X
+                <select data-scx-gk="${gk}">
+                  ${AXIS_OPTS.map(([ak, al]) => `<option value="${ak}" ${scX===ak?"selected":""}>${al}</option>`).join("")}
+                </select>
+              </label>
+              <label>Y
+                <select data-scy-gk="${gk}">
+                  ${AXIS_OPTS.map(([ak, al]) => `<option value="${ak}" ${scY===ak?"selected":""}>${al}</option>`).join("")}
+                </select>
+              </label>
+            </div>
+          </div>
           ${scSvg}
         </div>
       </div>
@@ -492,6 +555,24 @@ function renderGpuPanel(gk) {
       <div class="card-head">
         <h2>Detailed Results Table — Click Any Header to Sort</h2>
         <div class="controls">
+          <label>Model
+            <select data-tm-gk="${gk}">
+              <option value="__all__" ${st.tblModel==="__all__"?"selected":""}>All Models (${g.rows.length})</option>
+              ${g.rows.map(r => `<option value="${r.id}" ${st.tblModel===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}
+            </select>
+          </label>
+          <label>Runtime
+            <select data-tr-gk="${gk}">
+              <option value="__all__" ${st.tblRuntime==="__all__"?"selected":""}>All Runtimes</option>
+              ${g.runtimes.map(rt => `<option value="${rt}" ${st.tblRuntime===rt?"selected":""}>${RT_META[rt].label}</option>`).join("")}
+            </select>
+          </label>
+          ${g.kvQuants.length > 1 ? `<label>KV Quant
+            <select data-tkv-gk="${gk}">
+              <option value="__all__" ${st.tblKv==="__all__"?"selected":""}>All KV</option>
+              ${g.kvQuants.map(q => `<option value="${q}" ${st.tblKv===q?"selected":""}>${KV_META[q].label}</option>`).join("")}
+            </select>
+          </label>` : ""}
           <label>Columns
             <select data-tg-gk="${gk}">
               <option value="all" ${tg==="all"?"selected":""}>All Key Metrics</option>
@@ -533,6 +614,12 @@ function renderGpuPanel(gk) {
   `;
 
   panel.querySelector(`[data-metric-gk="${gk}"]`).addEventListener("change", e => { st.metric = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-scx-gk="${gk}"]`).addEventListener("change", e => { st.scX = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-scy-gk="${gk}"]`).addEventListener("change", e => { st.scY = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-tm-gk="${gk}"]`).addEventListener("change", e => { st.tblModel = e.target.value; renderGpuPanel(gk); });
+  panel.querySelector(`[data-tr-gk="${gk}"]`).addEventListener("change", e => { st.tblRuntime = e.target.value; renderGpuPanel(gk); });
+  const tkvEl = panel.querySelector(`[data-tkv-gk="${gk}"]`);
+  if (tkvEl) tkvEl.addEventListener("change", e => { st.tblKv = e.target.value; renderGpuPanel(gk); });
   panel.querySelector(`[data-tg-gk="${gk}"]`).addEventListener("change", e => { st.tableGroup = e.target.value; renderGpuPanel(gk); });
   panel.querySelectorAll("[data-rt]").forEach(b => b.addEventListener("click", () => {
     st.runtimes.has(b.dataset.rt) ? st.runtimes.delete(b.dataset.rt) : st.runtimes.add(b.dataset.rt); renderGpuPanel(gk);
