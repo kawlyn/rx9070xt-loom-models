@@ -61,6 +61,58 @@
     --chip-bg: #e7f3f5;
     --shadow: 0 6px 20px rgba(10, 35, 50, 0.08);
   }
+  /* Tokyo Night theme (Storm/Night dark + Day light) */
+  [data-palette="tokyonight"] {
+    --bg: #1a1b26;
+    --surface: #24283b;
+    --surface-2: #292e42;
+    --border: #3b4261;
+    --text: #c0caf5;
+    --muted: #8b95c4;
+    --accent: #7aa2f7;
+    --accent-2: #bb9af7;
+    --rocm: #565f89;
+    --vulkan: #e0af68;
+    --igpu-loom: #7dcfff;
+    --igpu-vk: #bb9af7;
+    --good: #9ece6a;
+    --warn: #e0af68;
+    --bad: #f7768e;
+    --chip-bg: #1f2335;
+    --shadow: 0 12px 30px rgba(10, 12, 24, 0.55);
+  }
+  [data-palette="tokyonight"][data-theme="light"] {
+    --bg: #e1e2e7;
+    --surface: #f2f3f7;
+    --surface-2: #d5d6db;
+    --border: #b4b5b9;
+    --text: #343b58;
+    --muted: #6172b0;
+    --accent: #2e7de9;
+    --accent-2: #9854f1;
+    --rocm: #6172b0;
+    --vulkan: #b15c00;
+    --igpu-loom: #007197;
+    --igpu-vk: #7847bd;
+    --good: #587539;
+    --warn: #8c6c3e;
+    --bad: #f52a65;
+    --chip-bg: #e9e9ed;
+    --shadow: 0 8px 22px rgba(46, 60, 100, 0.1);
+  }
+  [data-palette="tokyonight"] .badge-amd,
+  [data-palette="tokyonight"] .tab-btn.active,
+  [data-palette="tokyonight"] .btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #16161e;
+    border-color: transparent;
+  }
+  [data-palette="tokyonight"][data-theme="light"] .badge-amd,
+  [data-palette="tokyonight"][data-theme="light"] .tab-btn.active,
+  [data-palette="tokyonight"][data-theme="light"] .btn.active {
+    color: #ffffff;
+  }
+
   /* Christmas theme (default): crisp snow white + festive red + gold */
   [data-palette="christmas"] {
     --bg: #0f1116;
@@ -407,9 +459,10 @@
     <span class="footer-right">
       <label class="theme-picker">
         <span>Theme</span>
-        <select id="paletteSel" aria-label="Color theme" data-tip="Switch colors between Christmas (red/white + snow) and Tealdeer (CachyOS teal/blue).">
+        <select id="paletteSel" aria-label="Color theme" data-tip="Switch colors between Christmas (red/white + snow), Tealdeer (CachyOS teal/blue), and Tokyo Night (indigo/violet).">
           <option value="christmas" selected>Christmas</option>
           <option value="tealdeer">Tealdeer</option>
+          <option value="tokyonight">Tokyo Night</option>
         </select>
       </label>
     </span>
@@ -776,15 +829,20 @@
     }
   }
   window.addEventListener("resize", () => { if (root.getAttribute("data-palette") === "christmas") initSnow(); });
-  $("paletteSel").addEventListener("change", e => {
-    const p = e.target.value;
-    if (p === "christmas") root.setAttribute("data-palette", "christmas");
-    else root.removeAttribute("data-palette");
+  function applyPalette(p) {
+    const valid = ["christmas", "tealdeer", "tokyonight"].includes(p) ? p : "christmas";
+    if (valid === "tealdeer") root.removeAttribute("data-palette");
+    else root.setAttribute("data-palette", valid);
+    $("paletteSel").value = valid;
+    try { localStorage.setItem("rx9070xt_palette", valid); } catch (_) {}
     syncSnow();
-  });
+  }
+  $("paletteSel").addEventListener("change", e => applyPalette(e.target.value));
+  let savedPalette = "christmas";
+  try { savedPalette = localStorage.getItem("rx9070xt_palette") || "christmas"; } catch (_) {}
+  applyPalette(savedPalette);
 
   renderIgpu();
-  syncSnow();
 })();
 </script>
 </body>
