@@ -1816,82 +1816,82 @@
       }
     },
     {
-      "key": "mellum2.1-thinking",
-      "label": "Mellum2.1 Thinking",
+      "key": "mellum2.1-instruct",
+      "label": "Mellum2.1 Instruct",
       "quant": "MXFP4_MOE",
       "gb": 7.27,
       "loom": {
         "status": "error",
-        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13410\",\"models\":1}",
-        "preset": "chat-16gb"
+        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13430\",\"models\":1}",
+        "preset": "chat-8gb"
       },
       "vulkan": {
         "status": "ok",
-        "load_s": 2.4,
+        "load_s": 1.2,
         "metrics": {
           "essay": {
-            "pt": 34,
+            "pt": 28,
             "ct": 256,
-            "ttft_ms": 64.5,
-            "tok_s": 142.0,
-            "pp_tok_s": 527.1,
-            "itl_p50_ms": 6.88,
-            "itl_p95_ms": 7.72
+            "ttft_ms": 63.1,
+            "tok_s": 142.9,
+            "pp_tok_s": 443.6,
+            "itl_p50_ms": 6.89,
+            "itl_p95_ms": 7.51
           },
           "code": {
-            "pt": 40,
+            "pt": 34,
             "ct": 256,
-            "ttft_ms": 80.8,
-            "tok_s": 145.6,
-            "pp_tok_s": 495.3,
-            "itl_p50_ms": 6.85,
-            "itl_p95_ms": 6.91
+            "ttft_ms": 53.7,
+            "tok_s": 145.3,
+            "pp_tok_s": 633.7,
+            "itl_p50_ms": 6.86,
+            "itl_p95_ms": 6.94
           },
           "1k_pp": {
-            "pt": 1027,
+            "pt": 1021,
             "ct": 19,
-            "ttft_ms": 289.4,
-            "tok_s": 139.0,
-            "pp_tok_s": 3548.4,
-            "itl_p50_ms": 7.08,
-            "itl_p95_ms": 7.52
+            "ttft_ms": 278.4,
+            "tok_s": 136.8,
+            "pp_tok_s": 3667.0,
+            "itl_p50_ms": 7.1,
+            "itl_p95_ms": 9.03
           }
         },
         "telemetry": {
-          "avg_watts": 112.33,
-          "max_vram_gib": 7.63,
-          "max_gtt_gib": 0.26,
-          "code_tok_s_per_w": 1.296
+          "avg_watts": 108.0,
+          "max_vram_gib": 6.87,
+          "max_gtt_gib": 0.95,
+          "code_tok_s_per_w": 1.345
         },
         "v2": {
           "usability": {
-            "passed": 17,
+            "passed": 16,
             "total": 18,
             "json_tool_passed": 8,
             "json_tool_total": 8,
-            "ifeval_passed": 9,
+            "ifeval_passed": 8,
             "ifeval_total": 10,
             "json_tool": "8/8",
-            "ifeval": "9/10",
+            "ifeval": "8/10",
             "think_leaks": 0,
             "cases": [
               {
                 "id": "json_object",
                 "category": "json_tool",
                 "pass": true,
-                "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}"
+                "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\n    \"prod\",\n    \"edge\"\n  ]\n}"
               },
               {
                 "id": "json_enum",
                 "category": "json_tool",
                 "pass": true,
-                "detail": "{\"severity\":\"high\",\"category\":\"Database primary disk 98% full, writes failing.\",\"confidence\":0.99}"
+                "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Database\",\n  \"confidence\": 0.95\n}"
               },
               {
                 "id": "json_array",
                 "category": "json_tool",
                 "pass": true,
-                "detail": "[\n  {\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},\n  {\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},\n  {\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12"
+                "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
               },
               {
                 "id": "tool_weather",
@@ -1921,7 +1921,7 @@
                 "id": "json_log_parse",
                 "category": "json_tool",
                 "pass": true,
-                "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+                "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
               },
               {
                 "id": "if_3_sentences",
@@ -1932,8 +1932,8 @@
               {
                 "id": "if_word_range_15_25",
                 "category": "ifeval",
-                "pass": true,
-                "detail": "words=17"
+                "pass": false,
+                "detail": "words=6"
               },
               {
                 "id": "if_4_bullets",
@@ -1945,25 +1945,25 @@
                 "id": "if_forbidden_words",
                 "category": "ifeval",
                 "pass": true,
-                "detail": "Fast storage reduces file load times, allowing developers to compile code and ac"
+                "detail": "Fast storage reduces load times for code and assets, enabling quicker iteration "
               },
               {
                 "id": "if_all_uppercase",
                 "category": "ifeval",
                 "pass": true,
-                "detail": "COFFEE IS A BEAN DRINK THAT BOOSTS MIND AND BODY."
+                "detail": "I LOVE COFFEE."
               },
               {
                 "id": "if_all_lowercase",
                 "category": "ifeval",
                 "pass": true,
-                "detail": "rain falls softly."
+                "detail": "rain falls softly"
               },
               {
                 "id": "if_start_end_wrap",
                 "category": "ifeval",
-                "pass": false,
-                "detail": "SUMMARY: Backups are essential because they protect data from loss due to hardwa"
+                "pass": true,
+                "detail": "SUMMARY: Backups protect data from loss and ensure recovery in case of failure. "
               },
               {
                 "id": "if_csv_3_rows",
@@ -1975,13 +1975,13 @@
                 "id": "if_5_items_one_line",
                 "category": "ifeval",
                 "pass": true,
-                "detail": "Python, Java, C++, JavaScript, Ruby"
+                "detail": "Python, JavaScript, Java, C++, Ruby"
               },
               {
                 "id": "if_keyword_twice",
                 "category": "ifeval",
-                "pass": true,
-                "detail": "RDNA4_count=2"
+                "pass": false,
+                "detail": "RDNA4_count=3"
               }
             ]
           },
@@ -2000,29 +2000,29 @@
               {
                 "ctx": 7168,
                 "depth": 0.1,
-                "pt": 7500,
+                "pt": 7491,
                 "pass": true,
-                "total_ms": 1995.3,
-                "expected": "757069",
-                "reply": "757069"
+                "total_ms": 1971.1,
+                "expected": "953723",
+                "reply": "953723"
               },
               {
                 "ctx": 7168,
                 "depth": 0.5,
-                "pt": 7527,
+                "pt": 7494,
                 "pass": true,
-                "total_ms": 2065.6,
-                "expected": "480960",
-                "reply": "480960"
+                "total_ms": 2023.7,
+                "expected": "968060",
+                "reply": "968060"
               },
               {
                 "ctx": 7168,
                 "depth": 0.9,
-                "pt": 7507,
+                "pt": 7495,
                 "pass": true,
-                "total_ms": 2023.8,
-                "expected": "668056",
-                "reply": "668056"
+                "total_ms": 2043.5,
+                "expected": "306960",
+                "reply": "306960"
               }
             ]
           }
@@ -2030,41 +2030,41 @@
       },
       "rocm": {
         "status": "ok",
-        "load_s": 2.71,
+        "load_s": 0.8,
         "metrics": {
           "essay": {
-            "pt": 34,
+            "pt": 28,
             "ct": 256,
-            "ttft_ms": 42.8,
-            "tok_s": 119.3,
-            "pp_tok_s": 794.8,
-            "itl_p50_ms": 8.38,
-            "itl_p95_ms": 8.44
+            "ttft_ms": 92.2,
+            "tok_s": 118.6,
+            "pp_tok_s": 303.7,
+            "itl_p50_ms": 8.42,
+            "itl_p95_ms": 8.49
           },
           "code": {
-            "pt": 40,
+            "pt": 34,
             "ct": 256,
-            "ttft_ms": 47.5,
-            "tok_s": 119.8,
-            "pp_tok_s": 842.3,
-            "itl_p50_ms": 8.34,
-            "itl_p95_ms": 8.42
+            "ttft_ms": 44.1,
+            "tok_s": 119.6,
+            "pp_tok_s": 771.7,
+            "itl_p50_ms": 8.35,
+            "itl_p95_ms": 8.43
           },
           "1k_pp": {
-            "pt": 1027,
-            "ct": 15,
-            "ttft_ms": 242.6,
-            "tok_s": 115.3,
-            "pp_tok_s": 4232.8,
-            "itl_p50_ms": 8.58,
-            "itl_p95_ms": 9.15
+            "pt": 1021,
+            "ct": 19,
+            "ttft_ms": 226.6,
+            "tok_s": 114.4,
+            "pp_tok_s": 4506.3,
+            "itl_p50_ms": 8.59,
+            "itl_p95_ms": 9.58
           }
         },
         "telemetry": {
-          "avg_watts": 106.0,
-          "max_vram_gib": 7.65,
-          "max_gtt_gib": 0.35,
-          "code_tok_s_per_w": 1.13
+          "avg_watts": 115.17,
+          "max_vram_gib": 7.16,
+          "max_gtt_gib": 0.9,
+          "code_tok_s_per_w": 1.038
         }
       }
     },
