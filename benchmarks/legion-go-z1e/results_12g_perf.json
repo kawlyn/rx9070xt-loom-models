@@ -501,6 +501,46 @@
             "itl_p95_ms": 145.17
           }
         }
+      },
+      "loom": {
+        "status": "ok",
+        "preset": "chat-12gb",
+        "load_s": 2.56,
+        "metrics": {
+          "essay": {
+            "pt": 46,
+            "ct": 256,
+            "ttft_ms": 243.1,
+            "tok_s": 24.8,
+            "pp_tok_s": 189.2,
+            "itl_p50_ms": 107.28,
+            "itl_p95_ms": 109.24
+          },
+          "code": {
+            "pt": 46,
+            "ct": 256,
+            "ttft_ms": 226.6,
+            "tok_s": 30.2,
+            "pp_tok_s": 203.0,
+            "itl_p50_ms": 105.98,
+            "itl_p95_ms": 107.77
+          },
+          "1k_pp": {
+            "pt": 982,
+            "ct": 32,
+            "ttft_ms": 2710.0,
+            "tok_s": 27.9,
+            "pp_tok_s": 362.4,
+            "itl_p50_ms": 114.56,
+            "itl_p95_ms": 114.62
+          }
+        },
+        "telemetry": {
+          "avg_watts": 32.93,
+          "max_vram_gib": 0.09,
+          "max_gtt_gib": 8.9,
+          "code_tok_s_per_w": 0.917
+        }
       }
     },
     {
