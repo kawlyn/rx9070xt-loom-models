@@ -174,30 +174,278 @@
       ]
     },
     "usability": {
-      "passed": 4,
-      "total": 4,
+      "passed": 17,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 9,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "9/10",
+      "think_leaks": 0,
       "cases": [
         {
-          "case": "math_word",
+          "id": "json_object",
+          "category": "json_tool",
           "pass": true,
-          "reply": "Sure, let's solve this problem step by step.\n\n1. First, we need to determine how far the first train travels before the second train starts. The first train leaves at 9:15 AM and the second train leaves at 9:45 AM, so the first train travels for 30 minutes or 0.5 hours. At a speed of 60 mph, the fir"
+          "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
         },
         {
-          "case": "json_extract",
+          "id": "json_enum",
+          "category": "json_tool",
           "pass": true,
-          "reply": "{\n  \"name\": \"Elena Rostova\",\n  \"age\": 42,\n  \"city\": \"Zurich\"\n}"
+          "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Storage\",\n  \"confidence\": 0.95\n}"
         },
         {
-          "case": "logic_order",
+          "id": "json_array",
+          "category": "json_tool",
           "pass": true,
-          "reply": "Based on the information provided, the order from shortest to tallest would be: Charlie, Bob, Alice, Dana."
+          "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
         },
         {
-          "case": "code_bug",
+          "id": "tool_weather",
+          "category": "json_tool",
           "pass": true,
-          "reply": "The bug in the function is that it starts the loop from index 1 instead of 0, which causes it to skip the first element of the list. Here's the fixed code:\n\n```python\ndef avg(nums):\n    total = 0\n    for i in range(len(nums)):\n        total += nums[i]\n    return total / len(nums)\n```"
+          "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\n  \\\"city\\\": \\\"Winnipeg\\\",\\n"
+        },
+        {
+          "id": "tool_search_files",
+          "category": "json_tool",
+          "pass": true,
+          "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\n  \\\"directory\\\": \\\"/etc\\\","
+        },
+        {
+          "id": "tool_create_ticket",
+          "category": "json_tool",
+          "pass": true,
+          "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\n  \\\"title\\\": \\\"GPU hang o"
+        },
+        {
+          "id": "tool_abstain",
+          "category": "json_tool",
+          "pass": true,
+          "detail": "tcs=0 content='102'"
+        },
+        {
+          "id": "json_log_parse",
+          "category": "json_tool",
+          "pass": true,
+          "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+        },
+        {
+          "id": "if_3_sentences",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "sentences=3"
+        },
+        {
+          "id": "if_word_range_15_25",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "words=17"
+        },
+        {
+          "id": "if_4_bullets",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "bullets=4"
+        },
+        {
+          "id": "if_forbidden_words",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "Fast storage significantly enhances developers' productivity by reducing wait ti"
+        },
+        {
+          "id": "if_all_uppercase",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "COFFEE IS A POPULAR BEVERAGE MADE FROM ROASTED COFFEE BEANS."
+        },
+        {
+          "id": "if_all_lowercase",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "rain falls from the sky, nourishing the earth."
+        },
+        {
+          "id": "if_start_end_wrap",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "SUMMARY: Backups are crucial for protecting data against loss or corruption, ens"
+        },
+        {
+          "id": "if_csv_3_rows",
+          "category": "ifeval",
+          "pass": false,
+          "detail": "rows=3 hdr='John Doe,Engineer,10'"
+        },
+        {
+          "id": "if_5_items_one_line",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "Python, Java, C++, JavaScript, Ruby"
+        },
+        {
+          "id": "if_keyword_twice",
+          "category": "ifeval",
+          "pass": true,
+          "detail": "RDNA4_count=2"
         }
       ]
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Storage\",\n  \"confidence\": 0.95\n}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\n  \\\"city\\\": \\\"Winnipeg\\\",\\n"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\n  \\\"directory\\\": \\\"/etc\\\","
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\n  \\\"title\\\": \\\"GPU hang o"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=17"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage significantly enhances developers' productivity by reducing wait ti"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A POPULAR BEVERAGE MADE FROM ROASTED COFFEE BEANS."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rain falls from the sky, nourishing the earth."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial for protecting data against loss or corruption, ens"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "rows=3 hdr='John Doe,Engineer,10'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, Ruby"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "cases": [
+          {
+            "case": "niah_1k",
+            "pt": 1064,
+            "needle": "ZEPPELIN-904",
+            "pass": true,
+            "reply": "The secret passphrase mentioned in the text is ZEPPELIN-904.",
+            "ttft_ms": 107.3
+          },
+          {
+            "case": "niah_4k",
+            "pt": 4063,
+            "needle": "QUARTZ-318",
+            "pass": true,
+            "reply": "The secret passphrase mentioned in the text is QUARTZ-318.",
+            "ttft_ms": 360.1
+          },
+          {
+            "case": "niah_8k",
+            "pt": 8063,
+            "needle": "COBALT-557",
+            "pass": true,
+            "reply": "The secret passphrase mentioned in the text is COBALT-557.",
+            "ttft_ms": 620.7
+          }
+        ]
+      }
     }
   },
   "llamacpp": {

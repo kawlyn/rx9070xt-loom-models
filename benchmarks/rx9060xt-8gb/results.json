@@ -46,7 +46,171 @@
           "max_gtt_gib": 0.27,
           "code_tok_s_per_w": 3.154
         },
-        "preset": "chat-8gb"
+        "preset": "chat-8gb",
+        "v2": {
+          "usability": {
+            "passed": 17,
+            "total": 18,
+            "json_tool_passed": 8,
+            "json_tool_total": 8,
+            "ifeval_passed": 9,
+            "ifeval_total": 10,
+            "json_tool": "8/8",
+            "ifeval": "9/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"severity\": \"high\", \"category\": \"disk_space\", \"confidence\": 0.95}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max"
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"tit"
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "words=15"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Rapid access to data significantly speeds up compilation times and application l"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS A WARM AND INVIGORATING BEVERAGE."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "the rain pattered softly against the windowpane."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "SUMMARY: Backups are crucial for data recovery and business continuity in the ev"
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rows=4 hdr='name,role,port'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python,Java,C++,JavaScript,Go"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "RDNA4_count=4"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 7435,
+                "pass": true,
+                "total_ms": 957.3,
+                "expected": "532647",
+                "reply": "532647"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 7452,
+                "pass": true,
+                "total_ms": 961.8,
+                "expected": "166354",
+                "reply": "166354"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 7435,
+                "pass": true,
+                "total_ms": 957.5,
+                "expected": "461251",
+                "reply": "461251"
+              }
+            ]
+          }
+        }
       },
       "vulkan": {
         "status": "ok",
@@ -170,7 +334,171 @@
           "max_gtt_gib": 0.27,
           "code_tok_s_per_w": 1.704
         },
-        "preset": "chat-8gb"
+        "preset": "chat-8gb",
+        "v2": {
+          "usability": {
+            "passed": 17,
+            "total": 18,
+            "json_tool_passed": 8,
+            "json_tool_total": 8,
+            "ifeval_passed": 9,
+            "ifeval_total": 10,
+            "json_tool": "8/8",
+            "ifeval": "9/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Storage\",\n  \"confidence\": 0.95\n}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\n  \\\"city\\\": \\\"Winnipeg\\\",\\n"
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\n  \\\"directory\\\": \\\"/etc\\\","
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\n  \\\"title\\\": \\\"GPU hang o"
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "words=17"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Fast storage significantly enhances developers' productivity by reducing wait ti"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS A POPULAR BEVERAGE MADE FROM ROASTED COFFEE BEANS."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rain falls from the sky, nourishing the earth."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "SUMMARY: Backups are crucial for protecting data against loss or corruption, ens"
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "rows=3 hdr='John Doe,Engineer,10'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python, Java, C++, JavaScript, Ruby"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "RDNA4_count=2"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 6697,
+                "pass": true,
+                "total_ms": 1246.2,
+                "expected": "708180",
+                "reply": "708180"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 6722,
+                "pass": true,
+                "total_ms": 1255.8,
+                "expected": "466215",
+                "reply": "466215"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 6709,
+                "pass": true,
+                "total_ms": 1253.8,
+                "expected": "748168",
+                "reply": "748168"
+              }
+            ]
+          }
+        }
       },
       "vulkan": {
         "status": "ok",
@@ -418,7 +746,171 @@
           "max_gtt_gib": 0.27,
           "code_tok_s_per_w": 0.469
         },
-        "preset": "chat-8gb"
+        "preset": "chat-8gb",
+        "v2": {
+          "usability": {
+            "passed": 10,
+            "total": 18,
+            "json_tool_passed": 2,
+            "json_tool_total": 8,
+            "ifeval_passed": 8,
+            "ifeval_total": 10,
+            "json_tool": "2/8",
+            "ifeval": "8/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "```json\n{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}\n```"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\n  \"severity\": \"medium\",\n  \"category\": \"database\",\n  \"confidence\": 0.95\n}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "```json\n[\n    {\n        \"id\": 1,\n        \"city\": \"Ottawa\",\n        \"temp_c\": -5\n    },\n    {\n        \"id\": 2,\n        \"c"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "[]"
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "[]"
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "[]"
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "words=10"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Fast storage accelerates development by reducing the time required for data retr"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS A GOURMET DRINK THAT STIMULATES THE MIND AND WARMS THE SOUL."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rain falls silently from the sky."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "SUMMARY: Backups matter because they provide a critical safety net, ensuring dat"
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "rows=6 hdr='```csv'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python,Java,C++,JavaScript,Go"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "RDNA4_count=2"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 7330,
+                "pass": true,
+                "total_ms": 2446.6,
+                "expected": "834176",
+                "reply": "834176"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 7361,
+                "pass": true,
+                "total_ms": 2448.0,
+                "expected": "527546",
+                "reply": "527546"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 7348,
+                "pass": true,
+                "total_ms": 2447.5,
+                "expected": "391992",
+                "reply": "391992"
+              }
+            ]
+          }
+        }
       },
       "vulkan": {
         "status": "ok",
@@ -542,7 +1034,171 @@
           "max_gtt_gib": 0.27,
           "code_tok_s_per_w": 0.441
         },
-        "preset": "chat-8gb"
+        "preset": "chat-8gb",
+        "v2": {
+          "usability": {
+            "passed": 17,
+            "total": 18,
+            "json_tool_passed": 8,
+            "json_tool_total": 8,
+            "ifeval_passed": 9,
+            "ifeval_total": 10,
+            "json_tool": "8/8",
+            "ifeval": "9/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"severity\":\"high\",\"category\":\"storage\",\"confidence\":0.95}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "words=26"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Fast storage allows developers to work with large datasets and complex applicati"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS THE ESSENCE OF MORNING ENERGY AND CREATIVITY."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "the rain fell softly, dampening the earth with a quiet rhythm."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "SUMMARY: Backups matter because they ensure data can be recovered in case of los"
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rows=4 hdr='name,role,port'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python,Java,C++,JavaScript,Ruby"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "RDNA4_count=2"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 7313,
+                "pass": true,
+                "total_ms": 2712.6,
+                "expected": "386132",
+                "reply": "386132"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 7344,
+                "pass": true,
+                "total_ms": 2702.9,
+                "expected": "567917",
+                "reply": "567917"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 7331,
+                "pass": true,
+                "total_ms": 2711.3,
+                "expected": "360339",
+                "reply": "360339"
+              }
+            ]
+          }
+        }
       },
       "vulkan": {
         "status": "ok",
@@ -666,7 +1322,171 @@
           "max_gtt_gib": 0.27,
           "code_tok_s_per_w": 2.254
         },
-        "preset": "chat-8gb"
+        "preset": "chat-8gb",
+        "v2": {
+          "usability": {
+            "passed": 15,
+            "total": 18,
+            "json_tool_passed": 7,
+            "json_tool_total": 8,
+            "ifeval_passed": 8,
+            "ifeval_total": 10,
+            "json_tool": "7/8",
+            "ifeval": "8/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"severity\":\"high\",\"category\":\"database\",\"confidence\":0.95}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": false,
+                "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "words=21"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Fast storage enables developers to quickly access large codebases, libraries, an"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS THE WORLD\u2019S MOST LOVED AND ENERGIZING BEVERAGE."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rain falls softly on the quiet street."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "SUMMARY: Backups are essential because they protect critical data from loss due "
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rows=4 hdr='name,role,port'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python, JavaScript, Java, C++, Rust"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "RDNA4_count=3"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 7306,
+                "pass": true,
+                "total_ms": 920.9,
+                "expected": "681436",
+                "reply": "681436"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 7338,
+                "pass": true,
+                "total_ms": 923.3,
+                "expected": "460266",
+                "reply": "460266"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 7333,
+                "pass": true,
+                "total_ms": 923.1,
+                "expected": "629886",
+                "reply": "629886"
+              }
+            ]
+          }
+        }
       },
       "vulkan": {
         "status": "ok",
@@ -1042,6 +1862,170 @@
           "max_vram_gib": 7.63,
           "max_gtt_gib": 0.26,
           "code_tok_s_per_w": 1.296
+        },
+        "v2": {
+          "usability": {
+            "passed": 17,
+            "total": 18,
+            "json_tool_passed": 8,
+            "json_tool_total": 8,
+            "ifeval_passed": 9,
+            "ifeval_total": 10,
+            "json_tool": "8/8",
+            "ifeval": "9/10",
+            "think_leaks": 0,
+            "cases": [
+              {
+                "id": "json_object",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}"
+              },
+              {
+                "id": "json_enum",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"severity\":\"high\",\"category\":\"Database primary disk 98% full, writes failing.\",\"confidence\":0.99}"
+              },
+              {
+                "id": "json_array",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[\n  {\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},\n  {\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},\n  {\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12"
+              },
+              {
+                "id": "tool_weather",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"unit\\\": \\\"celsius\\\"}\""
+              },
+              {
+                "id": "tool_search_files",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"pattern\\\": \\\"*.conf"
+              },
+              {
+                "id": "tool_create_ticket",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wake\\\", \\\"priority\\\""
+              },
+              {
+                "id": "tool_abstain",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "tcs=0 content='102'"
+              },
+              {
+                "id": "json_log_parse",
+                "category": "json_tool",
+                "pass": true,
+                "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+              },
+              {
+                "id": "if_3_sentences",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "sentences=3"
+              },
+              {
+                "id": "if_word_range_15_25",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "words=17"
+              },
+              {
+                "id": "if_4_bullets",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "bullets=4"
+              },
+              {
+                "id": "if_forbidden_words",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Fast storage reduces file load times, allowing developers to compile code and ac"
+              },
+              {
+                "id": "if_all_uppercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "COFFEE IS A BEAN DRINK THAT BOOSTS MIND AND BODY."
+              },
+              {
+                "id": "if_all_lowercase",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rain falls softly."
+              },
+              {
+                "id": "if_start_end_wrap",
+                "category": "ifeval",
+                "pass": false,
+                "detail": "SUMMARY: Backups are essential because they protect data from loss due to hardwa"
+              },
+              {
+                "id": "if_csv_3_rows",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "rows=4 hdr='name,role,port'"
+              },
+              {
+                "id": "if_5_items_one_line",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "Python, Java, C++, JavaScript, Ruby"
+              },
+              {
+                "id": "if_keyword_twice",
+                "category": "ifeval",
+                "pass": true,
+                "detail": "RDNA4_count=2"
+              }
+            ]
+          },
+          "niah": {
+            "passed": 3,
+            "total": 3,
+            "lengths": [
+              7168
+            ],
+            "depths": [
+              0.1,
+              0.5,
+              0.9
+            ],
+            "grid": [
+              {
+                "ctx": 7168,
+                "depth": 0.1,
+                "pt": 7500,
+                "pass": true,
+                "total_ms": 1995.3,
+                "expected": "757069",
+                "reply": "757069"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.5,
+                "pt": 7527,
+                "pass": true,
+                "total_ms": 2065.6,
+                "expected": "480960",
+                "reply": "480960"
+              },
+              {
+                "ctx": 7168,
+                "depth": 0.9,
+                "pt": 7507,
+                "pass": true,
+                "total_ms": 2023.8,
+                "expected": "668056",
+                "reply": "668056"
+              }
+            ]
+          }
         }
       },
       "rocm": {
