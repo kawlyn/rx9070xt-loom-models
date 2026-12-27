@@ -966,6 +966,124 @@
           }
         }
       }
+    },
+    {
+      "key": "granite-4.0-h-tiny",
+      "label": "IBM Granite-4.0-H-Tiny (Q4_K_M)",
+      "gb": 4.21,
+      "loom": {
+        "status": "ok",
+        "load_s": 2.43,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 218.5,
+            "tok_s": 27.8,
+            "pp_tok_s": 224.2
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 291.5,
+            "tok_s": 28.0,
+            "pp_tok_s": 188.7
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 32,
+            "ttft_ms": 1375.7,
+            "tok_s": 29.2,
+            "pp_tok_s": 757.4
+          }
+        }
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 2.71,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 264.3,
+            "tok_s": 26.6,
+            "pp_tok_s": 185.4
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 324.4,
+            "tok_s": 27.5,
+            "pp_tok_s": 169.5
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 32,
+            "ttft_ms": 2162.3,
+            "tok_s": 27.3,
+            "pp_tok_s": 481.9
+          }
+        }
+      }
+    },
+    {
+      "key": "granite-4.0-h-tiny-q8_0",
+      "label": "IBM Granite-4.0-H-Tiny (Q8_0)",
+      "gb": 7.42,
+      "loom": {
+        "status": "ok",
+        "load_s": 2.12,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 447.6,
+            "tok_s": 19.1,
+            "pp_tok_s": 109.5
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 354.3,
+            "tok_s": 19.2,
+            "pp_tok_s": 155.2
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 35,
+            "ttft_ms": 1929.5,
+            "tok_s": 19.8,
+            "pp_tok_s": 540.0
+          }
+        }
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 3.91,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 361.0,
+            "tok_s": 18.1,
+            "pp_tok_s": 135.7
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 420.4,
+            "tok_s": 18.1,
+            "pp_tok_s": 130.8
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 35,
+            "ttft_ms": 2175.1,
+            "tok_s": 18.2,
+            "pp_tok_s": 479.1
+          }
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,537 @@
+{
+  "model": "ibm-granite/granite-4.0-h-tiny",
+  "quant": "Q4_K_M",
+  "ctx": 16384,
+  "rows": 4,
+  "prefill": 1024,
+  "harness": "loom-serve v0.3.0 + llama.cpp b12973 (ROCm & Vulkan)",
+  "loom": {
+    "harness": "loom-serve v0.3.0 (@rdna4)",
+    "backend": "loom",
+    "model": "ibm-granite/granite-4.0-h-tiny",
+    "ctx": 16384,
+    "rows": 4,
+    "prefill": 1024,
+    "load_s": 2.14,
+    "metrics": {
+      "short": {
+        "pt": 42,
+        "ct": 2,
+        "ttft_ms": 18.4,
+        "content_ttft_ms": 18.4,
+        "total_s": 0.02,
+        "tok_s": 217.2,
+        "pp_tok_s": 2282.9,
+        "itl_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "samples": 0,
+          "norm_tok_mean_ms": 4.6
+        }
+      },
+      "essay": {
+        "pt": 49,
+        "ct": 256,
+        "ttft_ms": 19.8,
+        "content_ttft_ms": 19.8,
+        "total_s": 1.21,
+        "tok_s": 214.5,
+        "pp_tok_s": 2474.6,
+        "itl_ms": {
+          "p50": 4.59,
+          "p95": 5.16,
+          "p99": 6.44,
+          "mean": 4.68,
+          "samples": 254,
+          "norm_tok_mean_ms": 4.66
+        }
+      },
+      "code": {
+        "pt": 55,
+        "ct": 256,
+        "ttft_ms": 18.8,
+        "content_ttft_ms": 18.8,
+        "total_s": 1.21,
+        "tok_s": 214.5,
+        "pp_tok_s": 2929.4,
+        "itl_ms": {
+          "p50": 4.59,
+          "p95": 9.33,
+          "p99": 13.82,
+          "mean": 5.43,
+          "samples": 219,
+          "norm_tok_mean_ms": 4.66
+        }
+      },
+      "1k_pp": {
+        "pt": 1042,
+        "ct": 32,
+        "ttft_ms": 116.5,
+        "content_ttft_ms": 116.5,
+        "total_s": 0.26,
+        "tok_s": 209.2,
+        "pp_tok_s": 8943.1,
+        "itl_ms": {
+          "p50": 4.58,
+          "p95": 5.19,
+          "p99": 7.9,
+          "mean": 4.78,
+          "samples": 30,
+          "norm_tok_mean_ms": 4.78
+        }
+      },
+      "2k_dec": {
+        "pt": 2053,
+        "ct": 156,
+        "ttft_ms": 192.1,
+        "content_ttft_ms": 192.1,
+        "total_s": 0.93,
+        "tok_s": 208.8,
+        "pp_tok_s": 10686.5,
+        "itl_ms": {
+          "p50": 4.66,
+          "p95": 5.37,
+          "p99": 8.13,
+          "mean": 4.79,
+          "samples": 154,
+          "norm_tok_mean_ms": 4.79
+        }
+      },
+      "8k_pp": {
+        "pt": 8042,
+        "ct": 19,
+        "ttft_ms": 616.2,
+        "content_ttft_ms": 616.2,
+        "total_s": 0.7,
+        "tok_s": 207.7,
+        "pp_tok_s": 13050.5,
+        "itl_ms": {
+          "p50": 4.72,
+          "p95": 5.26,
+          "p99": 5.3,
+          "mean": 4.8,
+          "samples": 17,
+          "norm_tok_mean_ms": 4.81
+        }
+      },
+      "8k_dec": {
+        "pt": 8055,
+        "ct": 256,
+        "ttft_ms": 618.1,
+        "content_ttft_ms": 618.1,
+        "total_s": 1.85,
+        "tok_s": 207.0,
+        "pp_tok_s": 13032.9,
+        "itl_ms": {
+          "p50": 4.75,
+          "p95": 5.47,
+          "p99": 9.36,
+          "mean": 4.91,
+          "samples": 251,
+          "norm_tok_mean_ms": 4.83
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Title: Understanding Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a crucial feature of modern operating systems that allows a computer to compensate for shortages of physical memory by temporarily transferring pages of data from random access memory (RAM) to disk storage. This process enables the execution of processes that may not fit entirely in the physical memory, thereby enhancing the system's multitasking capabilities and overall efficiency.\n\nThe concept of virtual memory is built upon the idea of dividing the memory into fixed-size blocks called \"pages\". Each process running on the system is also divided into pages of the same size. These pages are then stored in the main memory (RAM) and on the disk. The operating system maintains a data structure known as the \"page table\" to keep track of the mapping between the pages in the process's virtual address space and the physical frames in the RAM.\n\nPage tables are fundamental to the implementation of virtual memory. They are essentially tables that map virtual memory addresses used by a process to physical memory addresses. Each entry in the page table corresponds to a page of the process's virtual address space and contains information about the physical frame where the page is stored, whether it's in RAM or on the disk, and other metadata.\n\nWhen a process accesses a page, the CPU generates",
+      "code": "Sure, here is a simple implementation of an LRU (Least Recently Used) cache using a doubly linked list and a hash map in Python:\n\n```python\nfrom typing import Any, Dict, Optional\n\nclass Node:\n    \"\"\"\n    Node class for the doubly linked list.\n    \"\"\"\n    def __init__(self, key: int, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\nclass LRUCache:\n    \"\"\"\n    LRU Cache implementation using a doubly linked list and a hash map.\n    \"\"\"\n    def __init__(self, capacity: int):\n        self.capacity: int = capacity\n        self.cache: Dict[int, Node] = {}\n        self.head: Optional[Node] = Node(0, 0)\n        self.tail: Optional[Node] = Node(0, 0)\n        self.head!.next = self.tail\n        self.tail.prev = self.head\n\n    def get(self, key: int) -> Any:\n        \"\"\"\n        Get the value of the key if the key exists in the cache.\n        \"\"\"\n        if key in self.cache:\n            node = self.cache[key]\n            self",
+      "1k_pp": "A bridge is a structure built to span physical obstacles such as bodies of water, valleys, or roads, for the purpose of providing passage over the obstacle.",
+      "2k_dec": "TCP congestion control is a mechanism used in the Transmission Control Protocol (TCP) to manage the amount of data that can be sent over a network without causing congestion. It works by monitoring the network's capacity and adjusting the data transmission rate accordingly. When the network is congested, TCP reduces the rate of data transmission to prevent overwhelming the network. This is achieved through a process called slow-start, where the sender starts with a small amount of data and gradually increases it as long as there are no signs of congestion. If congestion is detected, the sender will reduce the rate of data transmission and wait for acknowledgments from the receiver before increasing the rate again. This process helps maintain a balance between efficient data transmission and network stability, ensuring that data is delivered reliably without causing network congestion.",
+      "8k_pp": "Harbor refers to a sheltered body of water where ships can dock and be repaired.",
+      "8k_dec": "TLS (Transport Layer Security) 1.3 is a cryptographic protocol that provides secure communication over a computer network. The TLS 1.3 handshake process involves several steps to establish a secure connection between a client (usually a web browser) and a server.\n\n1. Client Hello: The client initiates the handshake by sending a \"Client Hello\" message to the server. This message includes the highest TLS version supported by the client (TLS 1.3), a random number, a list of supported cipher suites (encryption algorithms), and a list of supported extensions.\n\n2. Server Hello: The server responds with a \"Server Hello\" message, which includes the chosen TLS version (TLS 1.3), a random number, the selected cipher suite, and a list of supported extensions.\n\n3. Certificate: The server sends its digital certificate to the client. This certificate contains the server's public key and is issued by a trusted Certificate Authority (CA). The client verifies the certificate's authenticity and ensures it has not expired or been revoked.\n\n4. Certificate Verify: If the server requires client authentication, it sends a \"Certificate Verify\" message to the client. The client then signs a hash of the handshake messages using its private key and sends the signature back to the server.\n\n"
+    },
+    "niah": {
+      "passed": 3,
+      "total": 3,
+      "cases": [
+        {
+          "case": "niah_1k",
+          "pt": 1064,
+          "needle": "ZEPPELIN-904",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is ZEPPELIN-904.",
+          "ttft_ms": 107.3
+        },
+        {
+          "case": "niah_4k",
+          "pt": 4063,
+          "needle": "QUARTZ-318",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is QUARTZ-318.",
+          "ttft_ms": 360.1
+        },
+        {
+          "case": "niah_8k",
+          "pt": 8063,
+          "needle": "COBALT-557",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is COBALT-557.",
+          "ttft_ms": 620.7
+        }
+      ]
+    },
+    "usability": {
+      "passed": 4,
+      "total": 4,
+      "cases": [
+        {
+          "case": "math_word",
+          "pass": true,
+          "reply": "Sure, let's solve this problem step by step.\n\n1. First, we need to determine how far the first train travels before the second train starts. The first train leaves at 9:15 AM and the second train leaves at 9:45 AM, so the first train travels for 30 minutes or 0.5 hours. At a speed of 60 mph, the fir"
+        },
+        {
+          "case": "json_extract",
+          "pass": true,
+          "reply": "{\n  \"name\": \"Elena Rostova\",\n  \"age\": 42,\n  \"city\": \"Zurich\"\n}"
+        },
+        {
+          "case": "logic_order",
+          "pass": true,
+          "reply": "Based on the information provided, the order from shortest to tallest would be: Charlie, Bob, Alice, Dana."
+        },
+        {
+          "case": "code_bug",
+          "pass": true,
+          "reply": "The bug in the function is that it starts the loop from index 1 instead of 0, which causes it to skip the first element of the list. Here's the fixed code:\n\n```python\ndef avg(nums):\n    total = 0\n    for i in range(len(nums)):\n        total += nums[i]\n    return total / len(nums)\n```"
+        }
+      ]
+    }
+  },
+  "llamacpp": {
+    "harness": "llama.cpp b12973 (ROCm)",
+    "backend": "llama",
+    "model": "ibm-granite/granite-4.0-h-tiny",
+    "ctx": 16384,
+    "rows": 1,
+    "prefill": 2048,
+    "load_s": 2.15,
+    "metrics": {
+      "short": {
+        "pt": 42,
+        "ct": 2,
+        "ttft_ms": 118.9,
+        "content_ttft_ms": 118.9,
+        "total_s": 0.13,
+        "tok_s": 65.0,
+        "pp_tok_s": 353.2,
+        "itl_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "samples": 0,
+          "norm_tok_mean_ms": 15.39
+        }
+      },
+      "essay": {
+        "pt": 49,
+        "ct": 256,
+        "ttft_ms": 119.8,
+        "content_ttft_ms": 119.8,
+        "total_s": 2.39,
+        "tok_s": 112.3,
+        "pp_tok_s": 409.1,
+        "itl_ms": {
+          "p50": 8.12,
+          "p95": 12.46,
+          "p99": 12.79,
+          "mean": 8.9,
+          "samples": 255,
+          "norm_tok_mean_ms": 8.9
+        }
+      },
+      "code": {
+        "pt": 55,
+        "ct": 256,
+        "ttft_ms": 128.6,
+        "content_ttft_ms": 128.6,
+        "total_s": 2.14,
+        "tok_s": 127.0,
+        "pp_tok_s": 427.6,
+        "itl_ms": {
+          "p50": 7.85,
+          "p95": 8.04,
+          "p99": 8.38,
+          "mean": 7.87,
+          "samples": 255,
+          "norm_tok_mean_ms": 7.87
+        }
+      },
+      "1k_pp": {
+        "pt": 1042,
+        "ct": 32,
+        "ttft_ms": 330.2,
+        "content_ttft_ms": 330.2,
+        "total_s": 0.58,
+        "tok_s": 124.2,
+        "pp_tok_s": 3155.5,
+        "itl_ms": {
+          "p50": 7.96,
+          "p95": 8.42,
+          "p99": 10.02,
+          "mean": 8.06,
+          "samples": 30,
+          "norm_tok_mean_ms": 8.05
+        }
+      },
+      "2k_dec": {
+        "pt": 2053,
+        "ct": 166,
+        "ttft_ms": 511.0,
+        "content_ttft_ms": 511.0,
+        "total_s": 1.83,
+        "tok_s": 125.1,
+        "pp_tok_s": 4017.4,
+        "itl_ms": {
+          "p50": 7.97,
+          "p95": 8.24,
+          "p99": 8.45,
+          "mean": 7.99,
+          "samples": 164,
+          "norm_tok_mean_ms": 7.99
+        }
+      },
+      "8k_pp": {
+        "pt": 8042,
+        "ct": 19,
+        "ttft_ms": 1394.8,
+        "content_ttft_ms": 1394.8,
+        "total_s": 1.55,
+        "tok_s": 119.0,
+        "pp_tok_s": 5765.5,
+        "itl_ms": {
+          "p50": 8.24,
+          "p95": 9.32,
+          "p99": 10.62,
+          "mean": 8.41,
+          "samples": 17,
+          "norm_tok_mean_ms": 8.41
+        }
+      },
+      "8k_dec": {
+        "pt": 8055,
+        "ct": 256,
+        "ttft_ms": 1304.1,
+        "content_ttft_ms": 1304.1,
+        "total_s": 3.39,
+        "tok_s": 122.4,
+        "pp_tok_s": 6176.7,
+        "itl_ms": {
+          "p50": 8.16,
+          "p95": 8.38,
+          "p99": 8.79,
+          "mean": 8.17,
+          "samples": 255,
+          "norm_tok_mean_ms": 8.17
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Title: Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a crucial feature of modern operating systems that allows a computer to compensate for shortages of physical memory by temporarily transferring pages of data from random access memory (RAM) to disk storage. This process enables the execution of processes that may not entirely fit into the physical memory of a computer. \n\nThe concept of virtual memory is based on the idea of dividing the memory into blocks of a fixed size, known as 'pages'. Each process running on the computer is also divided into similar-sized blocks of memory, also called 'pages'. The operating system maintains a data structure known as a 'page table' for each process. The page table is essentially a mapping between the virtual memory of a process and the physical memory of the computer.\n\nWhen a process is executed, the CPU generates a virtual address that needs to be translated into a physical address. This translation is done by the Memory Management Unit (MMU) in the CPU, which uses the page table to find the corresponding physical address for each virtual address. If the required page is not currently in the physical memory, the MMU triggers a 'page fault'. The operating system then handles this page fault by reading the required page from the disk storage into the physical memory and",
+      "code": "Sure, here is a simple implementation of an LRU (Least Recently Used) cache using a doubly linked list and a hash map in Python:\n\n```python\nfrom typing import Any\n\nclass Node:\n    \"\"\"\n    Node class for the doubly linked list.\n    \"\"\"\n    def __init__(self, key: int, value: Any):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\nclass LRUCache:\n    \"\"\"\n    LRU Cache implementation using a doubly linked list and a hash map.\n    \"\"\"\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}  # Hash map for storing key-node pairs\n        self.head = Node(0, 0)  # Dummy head node\n        self.tail = Node(0, 0)  # Dummy tail node\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def get(self, key: int) -> Any:\n        \"\"\"\n        Get the value of the key if the key exists in the cache.\n        \"\"\"\n        if key in self.cache:\n            node = self.cache[key]\n            self._remove(node)\n            self._add(node)\n           ",
+      "1k_pp": "A bridge is a structure built to span physical obstacles such as bodies of water, valleys, or roads, for the purpose of providing passage over the obstacle.",
+      "2k_dec": "TCP congestion control is a mechanism used in the Transmission Control Protocol (TCP) to manage the amount of data that can be sent over a network without causing congestion. It works by monitoring the network's capacity and adjusting the data transmission rate accordingly. When the network is congested, TCP reduces the rate of data transmission to prevent overwhelming the network. This is achieved through a process called slow-start, where the sender starts with a small amount of data and gradually increases it as long as there are no signs of congestion. If congestion is detected, TCP enters a congestion avoidance phase where it reduces the rate of data transmission. This process continues until the network is no longer congested, at which point the data transmission rate can be increased again. This dynamic adjustment of the data transmission rate helps to maintain the efficiency and stability of the network.",
+      "8k_pp": "Harbor refers to a sheltered body of water where ships can dock and be repaired.",
+      "8k_dec": "TLS 1.3 handshakes are a crucial part of establishing secure communication over the internet. They involve a series of steps that allow two parties, typically a client and a server, to agree on the cryptographic parameters for their communication and ensure the confidentiality and integrity of the data exchanged.\n\nHere's a simplified overview of the TLS 1.3 handshake process:\n\n1. **ClientHello**: The client initiates the handshake by sending a \"ClientHello\" message to the server. This message includes the highest TLS version the client supports (1.3 in this case), a random number, a list of supported cipher suites (algorithms for encryption and authentication), and a list of supported extensions.\n\n2. **ServerHello**: In response, the server sends a \"ServerHello\" message. This message includes the chosen TLS version (which will be 1.3 if supported), a random number, the chosen cipher suite, and a server certificate (if required).\n\n3. **Certificate**: If the server requires client authentication, it may send a \"CertificateRequest\" message to request the client's certificate. The client can then respond with a \"Certificate\" message containing its certificate.\n\n4. **CertificateVerify**: If client authentication is required, the client sends a \"CertificateVerify"
+    },
+    "niah": {
+      "passed": 3,
+      "total": 3,
+      "cases": [
+        {
+          "case": "niah_1k",
+          "pt": 1064,
+          "needle": "ZEPPELIN-904",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is ZEPPELIN-904.",
+          "ttft_ms": 437.4
+        },
+        {
+          "case": "niah_4k",
+          "pt": 4063,
+          "needle": "QUARTZ-318",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is QUARTZ-318.",
+          "ttft_ms": 859.7
+        },
+        {
+          "case": "niah_8k",
+          "pt": 8063,
+          "needle": "COBALT-557",
+          "pass": true,
+          "reply": "The secret passphrase mentioned in the text is COBALT-557.",
+          "ttft_ms": 1479.4
+        }
+      ]
+    },
+    "usability": {
+      "passed": 4,
+      "total": 4,
+      "cases": [
+        {
+          "case": "math_word",
+          "pass": true,
+          "reply": "Sure, let's solve this problem step by step.\n\n1. First, we need to determine how far the first train travels before the second train starts. The first train leaves at 9:15 AM and the second train leaves at 9:45 AM, so the first train travels for 30 minutes before the second train starts. \n\n2. Conver"
+        },
+        {
+          "case": "json_extract",
+          "pass": true,
+          "reply": "{\n  \"name\": \"Elena Rostova\",\n  \"age\": 42,\n  \"city\": \"Zurich\"\n}"
+        },
+        {
+          "case": "logic_order",
+          "pass": true,
+          "reply": "Based on the information provided, the order from shortest to tallest would be: Charlie, Bob, Alice, Dana."
+        },
+        {
+          "case": "code_bug",
+          "pass": true,
+          "reply": "The bug in the function is that it starts the loop from index 1 instead of 0, which causes it to skip the first element of the list. Here's the fixed code:\n\n```python\ndef avg(nums):\n    total = 0\n    for i in range(len(nums)):\n        total += nums[i]\n    return total / len(nums)\n```"
+        }
+      ]
+    }
+  },
+  "llamacpp_vulkan": {
+    "harness": "llama.cpp (Vulkan0)",
+    "backend": "llama-vulkan",
+    "model": "ibm-granite/granite-4.0-h-tiny",
+    "ctx": 16384,
+    "rows": 1,
+    "prefill": 2048,
+    "load_s": 2.16,
+    "metrics": {
+      "short": {
+        "pt": 42,
+        "ct": 2,
+        "ttft_ms": 127.3,
+        "content_ttft_ms": 127.3,
+        "total_s": 0.14,
+        "tok_s": 120.0,
+        "pp_tok_s": 330.1,
+        "itl_ms": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "samples": 0,
+          "norm_tok_mean_ms": 8.33
+        }
+      },
+      "essay": {
+        "pt": 49,
+        "ct": 256,
+        "ttft_ms": 125.8,
+        "content_ttft_ms": 125.8,
+        "total_s": 1.5,
+        "tok_s": 185.3,
+        "pp_tok_s": 389.4,
+        "itl_ms": {
+          "p50": 5.4,
+          "p95": 5.64,
+          "p99": 5.86,
+          "mean": 5.4,
+          "samples": 255,
+          "norm_tok_mean_ms": 5.4
+        }
+      },
+      "code": {
+        "pt": 55,
+        "ct": 256,
+        "ttft_ms": 176.7,
+        "content_ttft_ms": 176.7,
+        "total_s": 1.5,
+        "tok_s": 192.9,
+        "pp_tok_s": 311.3,
+        "itl_ms": {
+          "p50": 5.28,
+          "p95": 5.63,
+          "p99": 5.78,
+          "mean": 5.18,
+          "samples": 255,
+          "norm_tok_mean_ms": 5.18
+        }
+      },
+      "1k_pp": {
+        "pt": 1042,
+        "ct": 32,
+        "ttft_ms": 436.5,
+        "content_ttft_ms": 436.5,
+        "total_s": 0.62,
+        "tok_s": 168.5,
+        "pp_tok_s": 2387.4,
+        "itl_ms": {
+          "p50": 5.73,
+          "p95": 6.3,
+          "p99": 9.2,
+          "mean": 5.93,
+          "samples": 30,
+          "norm_tok_mean_ms": 5.93
+        }
+      },
+      "2k_dec": {
+        "pt": 2053,
+        "ct": 163,
+        "ttft_ms": 607.4,
+        "content_ttft_ms": 607.4,
+        "total_s": 1.53,
+        "tok_s": 176.0,
+        "pp_tok_s": 3380.0,
+        "itl_ms": {
+          "p50": 5.65,
+          "p95": 5.84,
+          "p99": 6.28,
+          "mean": 5.68,
+          "samples": 161,
+          "norm_tok_mean_ms": 5.68
+        }
+      },
+      "8k_pp": {
+        "pt": 8042,
+        "ct": 23,
+        "ttft_ms": 1339.9,
+        "content_ttft_ms": 1339.9,
+        "total_s": 1.45,
+        "tok_s": 202.1,
+        "pp_tok_s": 6001.8,
+        "itl_ms": {
+          "p50": 4.79,
+          "p95": 5.03,
+          "p99": 7.63,
+          "mean": 4.95,
+          "samples": 21,
+          "norm_tok_mean_ms": 4.95
+        }
+      },
+      "8k_dec": {
+        "pt": 8055,
+        "ct": 256,
+        "ttft_ms": 1308.5,
+        "content_ttft_ms": 1308.5,
+        "total_s": 2.53,
+        "tok_s": 209.5,
+        "pp_tok_s": 6156.1,
+        "itl_ms": {
+          "p50": 4.74,
+          "p95": 5.05,
+          "p99": 5.32,
+          "mean": 4.77,
+          "samples": 255,
+          "norm_tok_mean_ms": 4.77
+        }
+      }
+    },
+    "outputs": {
+      "short": "Paris",
+      "essay": "Title: Understanding Virtual Memory and Page Tables in Modern Operating Systems\n\nVirtual memory is a crucial feature of modern operating systems that allows a computer to compensate for shortages of physical memory by temporarily transferring pages of data from random access memory (RAM) to disk storage. This process enables the execution of processes that may not entirely fit into the physical memory of the system. \n\nThe concept of virtual memory is built upon the idea of dividing the memory into fixed-size blocks called 'pages'. Each process running on the system is allocated its own virtual address space, which is divided into pages of the same size. This division allows the operating system to manage memory more efficiently and provides a level of abstraction between the physical memory and the processes running on it.\n\nPage tables are data structures used by the operating system to manage this virtual memory. They map the virtual addresses used by a process to the physical addresses in the RAM. Each entry in the page table corresponds to a page of the process's virtual address space and contains the physical address of the page in the RAM, or a special value indicating that the page is not currently in the RAM but on the disk.\n\nWhen a process attempts to access a page that is not currently in the RAM, a 'page fault' occurs. The operating system handles this fault",
+      "code": "Sure, here is a simple implementation of an LRU (Least Recently Used) cache using a doubly linked list and a hash map in Python:\n\n```python\nfrom typing import Any, Dict, Optional\n\nclass Node:\n    \"\"\"\n    Node class for the doubly linked list.\n    \"\"\"\n    def __init__(self, key: int, value: Any):\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node] = None\n        self.next: Optional[Node] = None\n\nclass LRUCache:\n    \"\"\"\n    LRU Cache implementation using a doubly linked list and a hash map.\n    \"\"\"\n    def __init__(self, capacity: int):\n        self.capacity: int = capacity\n        self.cache: Dict[int, Node] = {}\n        self.head: Optional[Node] = Node(0, 0)\n        self.tail: Optional[Node] = Node(0, 0)\n        self.head!.next = self.tail\n        self.tail.prev = self.head\n\n    def get(self, key: int) -> Any:\n        \"\"\"\n        Get the value of the key if the key exists in the cache.\n        \"\"\"\n        if key in self.cache:\n            node = self.cache[key]\n            self",
+      "1k_pp": "A bridge is a structure built to span physical obstacles such as bodies of water, valleys, or roads, for the purpose of providing passage over the obstacle.",
+      "2k_dec": "TCP congestion control is a mechanism used in the Transmission Control Protocol (TCP) to manage the amount of data that can be sent over a network without causing congestion. It works by monitoring the network's capacity and adjusting the data transmission rate accordingly. When the network is congested, TCP reduces the rate of data transmission to prevent overwhelming the network. This is achieved through a process called slow-start, where the sender starts with a small amount of data and gradually increases it as long as there are no signs of congestion. If congestion is detected, TCP enters a congestion avoidance phase, where it reduces the rate of data transmission and waits for acknowledgments from the receiver before increasing the rate again. This process helps to maintain a balance between efficient data transmission and network stability, ensuring that data is delivered reliably without causing network congestion.",
+      "8k_pp": "Harbor refers to a sheltered body of water where ships can dock and be repaired or protected from storms.",
+      "8k_dec": "TLS (Transport Layer Security) 1.3 is a cryptographic protocol that provides secure communication over a computer network. The TLS 1.3 handshake process involves several steps to establish a secure connection between a client (usually a web browser) and a server.\n\n1. Client Hello: The client initiates the handshake by sending a \"Client Hello\" message to the server. This message includes the client's supported protocol versions, cipher suites, and a random number called the \"ClientHello.random\".\n\n2. Server Hello: The server responds with a \"Server Hello\" message, which includes the chosen protocol version, cipher suite, and a random number called the \"ServerHello.random\".\n\n3. Certificate: The server sends its digital certificate to the client. This certificate contains the server's public key and is issued by a trusted Certificate Authority (CA). The client verifies the certificate's authenticity by checking its validity, ensuring it was issued by a trusted CA, and matching the server's domain name.\n\n4. Certificate Verify (optional): If the chosen cipher suite requires it, the server sends a \"Certificate Verify\" message, which contains a signature generated using the server's private key. The client verifies this signature to ensure the server possesses the corresponding private key.\n\n5. Key Exchange: The"
+    }
+  }
+}
