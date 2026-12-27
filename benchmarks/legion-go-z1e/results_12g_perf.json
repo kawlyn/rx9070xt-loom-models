@@ -931,6 +931,47 @@
           "max_gtt_gib": 4.2,
           "code_tok_s_per_w": 2.195
         }
+      },
+      "rocm": {
+        "status": "ok",
+        "ctx": 8192,
+        "kv_quant": null,
+        "load_s": 2.42,
+        "metrics": {
+          "essay": {
+            "pt": 62,
+            "ct": 256,
+            "ttft_ms": 166.2,
+            "tok_s": 65.5,
+            "pp_tok_s": 373.0,
+            "itl_p50_ms": 15.23,
+            "itl_p95_ms": 15.47
+          },
+          "code": {
+            "pt": 63,
+            "ct": 256,
+            "ttft_ms": 192.6,
+            "tok_s": 65.4,
+            "pp_tok_s": 327.1,
+            "itl_p50_ms": 15.26,
+            "itl_p95_ms": 15.5
+          },
+          "1k_pp": {
+            "pt": 999,
+            "ct": 32,
+            "ttft_ms": 1302.2,
+            "tok_s": 63.7,
+            "pp_tok_s": 767.2,
+            "itl_p50_ms": 15.54,
+            "itl_p95_ms": 16.71
+          }
+        },
+        "telemetry": {
+          "avg_watts": 32.42,
+          "max_vram_gib": 0.08,
+          "max_gtt_gib": 4.36,
+          "code_tok_s_per_w": 2.017
+        }
       }
     },
     {

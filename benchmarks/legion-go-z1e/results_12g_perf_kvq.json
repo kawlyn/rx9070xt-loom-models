@@ -1306,6 +1306,175 @@
           }
         }
       }
+    },
+    {
+      "key": "granite-4.0-h-tiny",
+      "label": "IBM Granite-4.0-H-Tiny (Q4_K_M)",
+      "gb": 4.21,
+      "vulkan_kv_q8_0": {
+        "status": "ok",
+        "ctx": 8192,
+        "kv_quant": "q8_0",
+        "load_s": 1.51,
+        "metrics": {
+          "essay": {
+            "pt": 62,
+            "ct": 256,
+            "ttft_ms": 175.9,
+            "tok_s": 69.2,
+            "pp_tok_s": 352.4,
+            "itl_p50_ms": 14.4,
+            "itl_p95_ms": 14.53
+          },
+          "code": {
+            "pt": 63,
+            "ct": 256,
+            "ttft_ms": 180.0,
+            "tok_s": 68.6,
+            "pp_tok_s": 350.1,
+            "itl_p50_ms": 14.42,
+            "itl_p95_ms": 14.96
+          },
+          "1k_pp": {
+            "pt": 999,
+            "ct": 32,
+            "ttft_ms": 1111.2,
+            "tok_s": 66.0,
+            "pp_tok_s": 899.0,
+            "itl_p50_ms": 14.92,
+            "itl_p95_ms": 16.72
+          }
+        },
+        "telemetry": {
+          "avg_watts": 31.57,
+          "max_vram_gib": 0.23,
+          "max_gtt_gib": 4.19,
+          "code_tok_s_per_w": 2.173
+        }
+      },
+      "vulkan_kv_q4_0": {
+        "status": "ok",
+        "ctx": 8192,
+        "kv_quant": "q4_0",
+        "load_s": 1.21,
+        "metrics": {
+          "essay": {
+            "pt": 62,
+            "ct": 256,
+            "ttft_ms": 162.6,
+            "tok_s": 69.0,
+            "pp_tok_s": 381.3,
+            "itl_p50_ms": 14.45,
+            "itl_p95_ms": 14.64
+          },
+          "code": {
+            "pt": 63,
+            "ct": 256,
+            "ttft_ms": 179.3,
+            "tok_s": 68.7,
+            "pp_tok_s": 351.5,
+            "itl_p50_ms": 14.45,
+            "itl_p95_ms": 14.93
+          },
+          "1k_pp": {
+            "pt": 999,
+            "ct": 32,
+            "ttft_ms": 1109.6,
+            "tok_s": 65.1,
+            "pp_tok_s": 900.4,
+            "itl_p50_ms": 15.0,
+            "itl_p95_ms": 16.89
+          }
+        },
+        "telemetry": {
+          "avg_watts": 31.58,
+          "max_vram_gib": 0.22,
+          "max_gtt_gib": 4.19,
+          "code_tok_s_per_w": 2.175
+        }
+      },
+      "rocm_kv_q8_0": {
+        "status": "ok",
+        "ctx": 8192,
+        "kv_quant": "q8_0",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 62,
+            "ct": 256,
+            "ttft_ms": 172.3,
+            "tok_s": 64.8,
+            "pp_tok_s": 359.9,
+            "itl_p50_ms": 15.39,
+            "itl_p95_ms": 15.63
+          },
+          "code": {
+            "pt": 63,
+            "ct": 256,
+            "ttft_ms": 208.6,
+            "tok_s": 64.6,
+            "pp_tok_s": 302.1,
+            "itl_p50_ms": 15.43,
+            "itl_p95_ms": 15.71
+          },
+          "1k_pp": {
+            "pt": 999,
+            "ct": 32,
+            "ttft_ms": 1389.3,
+            "tok_s": 62.6,
+            "pp_tok_s": 719.1,
+            "itl_p50_ms": 15.54,
+            "itl_p95_ms": 18.99
+          }
+        },
+        "telemetry": {
+          "avg_watts": 31.9,
+          "max_vram_gib": 0.08,
+          "max_gtt_gib": 4.33,
+          "code_tok_s_per_w": 2.025
+        }
+      },
+      "rocm_kv_q4_0": {
+        "status": "ok",
+        "ctx": 8192,
+        "kv_quant": "q4_0",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 62,
+            "ct": 256,
+            "ttft_ms": 151.8,
+            "tok_s": 64.9,
+            "pp_tok_s": 408.5,
+            "itl_p50_ms": 15.36,
+            "itl_p95_ms": 15.62
+          },
+          "code": {
+            "pt": 63,
+            "ct": 256,
+            "ttft_ms": 217.0,
+            "tok_s": 64.5,
+            "pp_tok_s": 290.4,
+            "itl_p50_ms": 15.45,
+            "itl_p95_ms": 15.7
+          },
+          "1k_pp": {
+            "pt": 999,
+            "ct": 32,
+            "ttft_ms": 1384.7,
+            "tok_s": 63.3,
+            "pp_tok_s": 721.5,
+            "itl_p50_ms": 15.49,
+            "itl_p95_ms": 17.86
+          }
+        },
+        "telemetry": {
+          "avg_watts": 31.93,
+          "max_vram_gib": 0.08,
+          "max_gtt_gib": 4.31,
+          "code_tok_s_per_w": 2.02
+        }
+      }
     }
   ]
 }
