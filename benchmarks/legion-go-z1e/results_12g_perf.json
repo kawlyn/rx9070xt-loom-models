@@ -653,10 +653,44 @@
         }
       },
       "loom": {
-        "status": "error",
-        "preset": "chat",
-        "load_s": 67.66,
-        "error": "<urlopen error [Errno 111] Connection refused>\n{\"event\":\"ready\",\"address\":\"0.0.0.0:13306\",\"models\":1}\n"
+        "status": "ok",
+        "preset": "chat-12gb",
+        "load_s": 1.52,
+        "metrics": {
+          "essay": {
+            "pt": 45,
+            "ct": 256,
+            "ttft_ms": 201.2,
+            "tok_s": 43.6,
+            "pp_tok_s": 223.6,
+            "itl_p50_ms": 22.91,
+            "itl_p95_ms": 23.34
+          },
+          "code": {
+            "pt": 48,
+            "ct": 256,
+            "ttft_ms": 166.2,
+            "tok_s": 43.9,
+            "pp_tok_s": 288.8,
+            "itl_p50_ms": 22.83,
+            "itl_p95_ms": 45.94
+          },
+          "1k_pp": {
+            "pt": 982,
+            "ct": 32,
+            "ttft_ms": 1105.2,
+            "tok_s": 41.6,
+            "pp_tok_s": 888.5,
+            "itl_p50_ms": 24.02,
+            "itl_p95_ms": 24.56
+          }
+        },
+        "telemetry": {
+          "avg_watts": 33.41,
+          "max_vram_gib": 0.1,
+          "max_gtt_gib": 9.12,
+          "code_tok_s_per_w": 1.314
+        }
       }
     },
     {
@@ -846,6 +880,46 @@
             "itl_p50_ms": 31.74,
             "itl_p95_ms": 32.99
           }
+        }
+      },
+      "loom": {
+        "status": "ok",
+        "preset": "chat-12gb",
+        "load_s": 1.52,
+        "metrics": {
+          "essay": {
+            "pt": 88,
+            "ct": 256,
+            "ttft_ms": 516.0,
+            "tok_s": 34.5,
+            "pp_tok_s": 170.5,
+            "itl_p50_ms": 29.19,
+            "itl_p95_ms": 30.19
+          },
+          "code": {
+            "pt": 89,
+            "ct": 256,
+            "ttft_ms": 395.6,
+            "tok_s": 34.6,
+            "pp_tok_s": 225.0,
+            "itl_p50_ms": 29.24,
+            "itl_p95_ms": 29.63
+          },
+          "1k_pp": {
+            "pt": 1025,
+            "ct": 32,
+            "ttft_ms": 1758.4,
+            "tok_s": 37.0,
+            "pp_tok_s": 582.9,
+            "itl_p50_ms": 29.96,
+            "itl_p95_ms": 30.08
+          }
+        },
+        "telemetry": {
+          "avg_watts": 32.45,
+          "max_vram_gib": 0.09,
+          "max_gtt_gib": 11.39,
+          "code_tok_s_per_w": 1.066
         }
       }
     },
