@@ -29,6 +29,34 @@
     --accent: #ef4444; --loom: #22c55e; --vulkan: #38bdf8; --rocm: #ef4444;
     --rx: #ef4444; --i780: #22c55e; --z1: #eab308;
   }
+  [data-palette="dracula"] {
+    --bg: #282a36; --card: #313442; --card-2: #21222c; --border: #44475a;
+    --text: #f8f8f2; --muted: #8a94b8; --accent: #bd93f9;
+    --loom: #50fa7b; --rocm: #ff5555; --vulkan: #8be9fd;
+    --q8: #f1fa8c; --q4: #ff79c6; --win: #50fa7b;
+    --rx: #ff79c6; --rx9060: #50fa7b; --i780: #bd93f9; --z1: #f1fa8c;
+  }
+  [data-theme="light"][data-palette="dracula"] {
+    --bg: #f6f6fb; --card: #ffffff; --card-2: #ececf4; --border: #cfd2e2;
+    --text: #282a36; --muted: #5c607a; --accent: #7c4dff;
+    --loom: #1b8f4c; --rocm: #d93838; --vulkan: #0b84a5;
+    --q8: #a17c00; --q4: #c2185b; --win: #1b8f4c;
+    --rx: #c2185b; --rx9060: #1b8f4c; --i780: #7c4dff; --z1: #a17c00;
+  }
+  [data-palette="cappuccino"] {
+    --bg: #1e1916; --card: #2a221d; --card-2: #191411; --border: #4a3b32;
+    --text: #ede0d4; --muted: #a69080; --accent: #d4a373;
+    --loom: #9db47b; --rocm: #d4726a; --vulkan: #8db3b8;
+    --q8: #e6be8a; --q4: #b997b3; --win: #9db47b;
+    --rx: #d4726a; --rx9060: #8db3b8; --i780: #c9a27e; --z1: #e6be8a;
+  }
+  [data-theme="light"][data-palette="cappuccino"] {
+    --bg: #efe6db; --card: #faf5ee; --card-2: #e5d8c8; --border: #c9b6a0;
+    --text: #3d2c22; --muted: #755e4f; --accent: #8c5a3c;
+    --loom: #4f6f3e; --rocm: #a6423a; --vulkan: #3f6f7a;
+    --q8: #9c6b2f; --q4: #7d546e; --win: #4f6f3e;
+    --rx: #a6423a; --rx9060: #3f6f7a; --i780: #8c5a3c; --z1: #b07d35;
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
   .wrap { max-width: 1400px; margin: 0 auto; padding: 22px 20px 44px; }
@@ -169,6 +197,8 @@
         <option value="christmas" selected>Christmas</option>
         <option value="tokyonight">Tokyo Night</option>
         <option value="tealdeer">Tealdeer</option>
+        <option value="dracula">Dracula</option>
+        <option value="cappuccino">Cappuccino</option>
       </select>
     </div>
   </header>
@@ -236,6 +266,7 @@
         <span class="drawer-meta">Click to expand</span>
       </button>
       <div class="drawer-body">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">Click any model name for its Hugging Face Loom bundle</div>
         <div class="roster-grid" id="rosterGrid8gb"></div>
       </div>
     </div>
