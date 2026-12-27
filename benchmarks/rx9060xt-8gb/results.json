@@ -1,0 +1,787 @@
+{
+  "device": "AMD Radeon RX 9060 XT (Navi 44, gfx1200, 8 GB GDDR6)",
+  "ctx": 8192,
+  "harness": "loom-serve v0.3.0 (@rdna4) + llama.cpp Vulkan (Vulkan0)",
+  "models": [
+    {
+      "key": "gemma-4-e2b-it-mtp",
+      "label": "Gemma 4 E2B MTP",
+      "quant": "Q4_K_M",
+      "gb": 3.3,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.62,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 13.2,
+            "tok_s": 199.7,
+            "pp_tok_s": 2116.2,
+            "itl_p50_ms": 9.78,
+            "itl_p95_ms": 9.89
+          },
+          "code": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 15.2,
+            "tok_s": 288.6,
+            "pp_tok_s": 2234.4,
+            "itl_p50_ms": 9.65,
+            "itl_p95_ms": 9.77
+          },
+          "1k_pp": {
+            "pt": 1021,
+            "ct": 19,
+            "ttft_ms": 111.9,
+            "tok_s": 176.6,
+            "pp_tok_s": 9126.4,
+            "itl_p50_ms": 10.21,
+            "itl_p95_ms": 10.31
+          }
+        },
+        "telemetry": {
+          "avg_watts": 91.5,
+          "max_vram_gib": 3.21,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 3.154
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 1.6,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 28.3,
+            "tok_s": 147.8,
+            "pp_tok_s": 989.0,
+            "itl_p50_ms": 6.71,
+            "itl_p95_ms": 7.11
+          },
+          "code": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 18.4,
+            "tok_s": 156.1,
+            "pp_tok_s": 1843.8,
+            "itl_p50_ms": 6.39,
+            "itl_p95_ms": 6.45
+          },
+          "1k_pp": {
+            "pt": 1021,
+            "ct": 19,
+            "ttft_ms": 277.4,
+            "tok_s": 144.9,
+            "pp_tok_s": 3680.0,
+            "itl_p50_ms": 6.74,
+            "itl_p95_ms": 8.17
+          }
+        },
+        "telemetry": {
+          "avg_watts": 92.2,
+          "max_vram_gib": 2.53,
+          "max_gtt_gib": 0.24,
+          "code_tok_s_per_w": 1.693
+        }
+      }
+    },
+    {
+      "key": "granite-4.0-h-tiny",
+      "label": "IBM Granite-4.0-H-Tiny",
+      "quant": "Q4_K_M",
+      "gb": 4.21,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 26.7,
+            "tok_s": 163.5,
+            "pp_tok_s": 1835.9,
+            "itl_p50_ms": 6.12,
+            "itl_p95_ms": 6.17
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 27.3,
+            "tok_s": 165.6,
+            "pp_tok_s": 2016.0,
+            "itl_p50_ms": 6.04,
+            "itl_p95_ms": 12.09
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 32,
+            "ttft_ms": 214.5,
+            "tok_s": 165.2,
+            "pp_tok_s": 4858.4,
+            "itl_p50_ms": 6.05,
+            "itl_p95_ms": 6.09
+          }
+        },
+        "telemetry": {
+          "avg_watts": 97.2,
+          "max_vram_gib": 5.23,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 1.704
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 0.8,
+        "metrics": {
+          "essay": {
+            "pt": 49,
+            "ct": 256,
+            "ttft_ms": 74.4,
+            "tok_s": 175.3,
+            "pp_tok_s": 658.3,
+            "itl_p50_ms": 5.55,
+            "itl_p95_ms": 6.24
+          },
+          "code": {
+            "pt": 55,
+            "ct": 256,
+            "ttft_ms": 82.6,
+            "tok_s": 186.7,
+            "pp_tok_s": 665.9,
+            "itl_p50_ms": 5.33,
+            "itl_p95_ms": 5.41
+          },
+          "1k_pp": {
+            "pt": 1042,
+            "ct": 32,
+            "ttft_ms": 291.2,
+            "tok_s": 179.8,
+            "pp_tok_s": 3578.8,
+            "itl_p50_ms": 5.49,
+            "itl_p95_ms": 5.57
+          }
+        },
+        "telemetry": {
+          "avg_watts": 90.0,
+          "max_vram_gib": 5.17,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 2.074
+        }
+      }
+    },
+    {
+      "key": "qwen3.5-4b-q8_0",
+      "label": "Qwen3.5 4B",
+      "quant": "Q8_0",
+      "gb": 4.48,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 23.9,
+            "tok_s": 63.6,
+            "pp_tok_s": 1294.7,
+            "itl_p50_ms": 15.72,
+            "itl_p95_ms": 15.77
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 24.6,
+            "tok_s": 63.7,
+            "pp_tok_s": 1503.1,
+            "itl_p50_ms": 15.71,
+            "itl_p95_ms": 47.11
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 32,
+            "ttft_ms": 191.1,
+            "tok_s": 63.1,
+            "pp_tok_s": 5358.6,
+            "itl_p50_ms": 15.84,
+            "itl_p95_ms": 15.88
+          }
+        },
+        "telemetry": {
+          "avg_watts": 109.0,
+          "max_vram_gib": 5.33,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 0.584
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 1.24,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 69.1,
+            "tok_s": 61.1,
+            "pp_tok_s": 448.9,
+            "itl_p50_ms": 16.32,
+            "itl_p95_ms": 16.58
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 101.8,
+            "tok_s": 61.2,
+            "pp_tok_s": 363.4,
+            "itl_p50_ms": 16.32,
+            "itl_p95_ms": 16.4
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 32,
+            "ttft_ms": 358.9,
+            "tok_s": 60.5,
+            "pp_tok_s": 2853.1,
+            "itl_p50_ms": 16.45,
+            "itl_p95_ms": 16.59
+          }
+        },
+        "telemetry": {
+          "avg_watts": 133.58,
+          "max_vram_gib": 5.58,
+          "max_gtt_gib": 0.28,
+          "code_tok_s_per_w": 0.458
+        }
+      }
+    },
+    {
+      "key": "qwen2.5-coder-7b-instruct",
+      "label": "Qwen2.5-Coder 7B",
+      "quant": "Q4_K_M",
+      "gb": 4.68,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.21,
+        "metrics": {
+          "essay": {
+            "pt": 48,
+            "ct": 256,
+            "ttft_ms": 30.0,
+            "tok_s": 65.6,
+            "pp_tok_s": 1601.9,
+            "itl_p50_ms": 15.24,
+            "itl_p95_ms": 15.33
+          },
+          "code": {
+            "pt": 54,
+            "ct": 256,
+            "ttft_ms": 31.2,
+            "tok_s": 65.5,
+            "pp_tok_s": 1729.2,
+            "itl_p50_ms": 15.27,
+            "itl_p95_ms": 30.69
+          },
+          "1k_pp": {
+            "pt": 1041,
+            "ct": 31,
+            "ttft_ms": 330.4,
+            "tok_s": 63.8,
+            "pp_tok_s": 3150.6,
+            "itl_p50_ms": 15.67,
+            "itl_p95_ms": 15.71
+          }
+        },
+        "telemetry": {
+          "avg_watts": 139.64,
+          "max_vram_gib": 5.7,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 0.469
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 48,
+            "ct": 256,
+            "ttft_ms": 43.8,
+            "tok_s": 66.9,
+            "pp_tok_s": 1094.8,
+            "itl_p50_ms": 14.92,
+            "itl_p95_ms": 15.06
+          },
+          "code": {
+            "pt": 54,
+            "ct": 256,
+            "ttft_ms": 46.4,
+            "tok_s": 66.9,
+            "pp_tok_s": 1164.1,
+            "itl_p50_ms": 14.94,
+            "itl_p95_ms": 15.01
+          },
+          "1k_pp": {
+            "pt": 1041,
+            "ct": 31,
+            "ttft_ms": 426.9,
+            "tok_s": 66.0,
+            "pp_tok_s": 2438.3,
+            "itl_p50_ms": 15.12,
+            "itl_p95_ms": 15.17
+          }
+        },
+        "telemetry": {
+          "avg_watts": 136.55,
+          "max_vram_gib": 5.7,
+          "max_gtt_gib": 0.24,
+          "code_tok_s_per_w": 0.49
+        }
+      }
+    },
+    {
+      "key": "qwen3-8b",
+      "label": "Qwen3 8B",
+      "quant": "Q4_K_M",
+      "gb": 5.03,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 39.5,
+            "tok_s": 61.6,
+            "pp_tok_s": 784.0,
+            "itl_p50_ms": 16.25,
+            "itl_p95_ms": 16.34
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 32.3,
+            "tok_s": 61.5,
+            "pp_tok_s": 1145.7,
+            "itl_p50_ms": 16.24,
+            "itl_p95_ms": 32.53
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 21,
+            "ttft_ms": 298.2,
+            "tok_s": 59.2,
+            "pp_tok_s": 3433.9,
+            "itl_p50_ms": 16.87,
+            "itl_p95_ms": 16.98
+          }
+        },
+        "telemetry": {
+          "avg_watts": 139.5,
+          "max_vram_gib": 6.13,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 0.441
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 49.7,
+            "tok_s": 62.0,
+            "pp_tok_s": 624.3,
+            "itl_p50_ms": 16.11,
+            "itl_p95_ms": 16.23
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 55.6,
+            "tok_s": 62.0,
+            "pp_tok_s": 665.8,
+            "itl_p50_ms": 16.12,
+            "itl_p95_ms": 16.19
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 21,
+            "ttft_ms": 456.3,
+            "tok_s": 60.0,
+            "pp_tok_s": 2244.0,
+            "itl_p50_ms": 16.58,
+            "itl_p95_ms": 16.76
+          }
+        },
+        "telemetry": {
+          "avg_watts": 135.58,
+          "max_vram_gib": 6.64,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 0.457
+        }
+      }
+    },
+    {
+      "key": "lfm2-8b-a1b",
+      "label": "LFM2 8B-A1B",
+      "quant": "Q4_K_M",
+      "gb": 5.14,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 43.3,
+            "tok_s": 238.9,
+            "pp_tok_s": 647.1,
+            "itl_p50_ms": 4.18,
+            "itl_p95_ms": 4.21
+          },
+          "code": {
+            "pt": 35,
+            "ct": 256,
+            "ttft_ms": 24.4,
+            "tok_s": 241.2,
+            "pp_tok_s": 1436.7,
+            "itl_p50_ms": 4.14,
+            "itl_p95_ms": 4.17
+          },
+          "1k_pp": {
+            "pt": 1083,
+            "ct": 32,
+            "ttft_ms": 139.3,
+            "tok_s": 235.8,
+            "pp_tok_s": 7774.8,
+            "itl_p50_ms": 4.23,
+            "itl_p95_ms": 4.3
+          }
+        },
+        "telemetry": {
+          "avg_watts": 107.0,
+          "max_vram_gib": 6.0,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 2.254
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 0.8,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 51.7,
+            "tok_s": 247.6,
+            "pp_tok_s": 541.6,
+            "itl_p50_ms": 3.99,
+            "itl_p95_ms": 4.24
+          },
+          "code": {
+            "pt": 35,
+            "ct": 256,
+            "ttft_ms": 39.3,
+            "tok_s": 254.8,
+            "pp_tok_s": 890.8,
+            "itl_p50_ms": 3.91,
+            "itl_p95_ms": 3.94
+          },
+          "1k_pp": {
+            "pt": 1083,
+            "ct": 32,
+            "ttft_ms": 192.4,
+            "tok_s": 249.9,
+            "pp_tok_s": 5627.5,
+            "itl_p50_ms": 3.96,
+            "itl_p95_ms": 4.0
+          }
+        },
+        "telemetry": {
+          "avg_watts": 93.75,
+          "max_vram_gib": 5.88,
+          "max_gtt_gib": 0.22,
+          "code_tok_s_per_w": 2.718
+        }
+      }
+    },
+    {
+      "key": "qwen3.5-9b",
+      "label": "Qwen3.5 9B",
+      "quant": "Q4_K_M",
+      "gb": 5.68,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.21,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 40.8,
+            "tok_s": 55.6,
+            "pp_tok_s": 760.2,
+            "itl_p50_ms": 17.99,
+            "itl_p95_ms": 18.02
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 33.6,
+            "tok_s": 55.6,
+            "pp_tok_s": 1100.4,
+            "itl_p50_ms": 18.0,
+            "itl_p95_ms": 53.98
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 32,
+            "ttft_ms": 325.5,
+            "tok_s": 55.2,
+            "pp_tok_s": 3146.1,
+            "itl_p50_ms": 18.12,
+            "itl_p95_ms": 18.17
+          }
+        },
+        "telemetry": {
+          "avg_watts": 138.23,
+          "max_vram_gib": 6.81,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 0.402
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 1.2,
+        "metrics": {
+          "essay": {
+            "pt": 31,
+            "ct": 256,
+            "ttft_ms": 105.4,
+            "tok_s": 54.0,
+            "pp_tok_s": 294.2,
+            "itl_p50_ms": 18.48,
+            "itl_p95_ms": 18.81
+          },
+          "code": {
+            "pt": 37,
+            "ct": 256,
+            "ttft_ms": 114.1,
+            "tok_s": 54.1,
+            "pp_tok_s": 324.2,
+            "itl_p50_ms": 18.46,
+            "itl_p95_ms": 18.52
+          },
+          "1k_pp": {
+            "pt": 1024,
+            "ct": 32,
+            "ttft_ms": 535.5,
+            "tok_s": 53.7,
+            "pp_tok_s": 1912.1,
+            "itl_p50_ms": 18.56,
+            "itl_p95_ms": 18.61
+          }
+        },
+        "telemetry": {
+          "avg_watts": 134.71,
+          "max_vram_gib": 6.21,
+          "max_gtt_gib": 0.29,
+          "code_tok_s_per_w": 0.402
+        }
+      }
+    },
+    {
+      "key": "gemma-4-e4b-it-mtp",
+      "label": "Gemma 4 E4B MTP",
+      "quant": "Q4_K_M",
+      "gb": 6.07,
+      "loom": {
+        "status": "ok",
+        "load_s": 1.62,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 22.4,
+            "tok_s": 140.9,
+            "pp_tok_s": 1251.5,
+            "itl_p50_ms": 15.38,
+            "itl_p95_ms": 15.47
+          },
+          "code": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 25.0,
+            "tok_s": 198.8,
+            "pp_tok_s": 1360.2,
+            "itl_p50_ms": 15.26,
+            "itl_p95_ms": 15.46
+          },
+          "1k_pp": {
+            "pt": 1021,
+            "ct": 29,
+            "ttft_ms": 205.3,
+            "tok_s": 124.3,
+            "pp_tok_s": 4972.7,
+            "itl_p50_ms": 15.98,
+            "itl_p95_ms": 16.63
+          }
+        },
+        "telemetry": {
+          "avg_watts": 120.0,
+          "max_vram_gib": 4.87,
+          "max_gtt_gib": 0.27,
+          "code_tok_s_per_w": 1.657
+        },
+        "preset": "chat-8gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 2.03,
+        "metrics": {
+          "essay": {
+            "pt": 28,
+            "ct": 256,
+            "ttft_ms": 40.9,
+            "tok_s": 84.3,
+            "pp_tok_s": 684.8,
+            "itl_p50_ms": 11.8,
+            "itl_p95_ms": 12.31
+          },
+          "code": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 41.6,
+            "tok_s": 85.1,
+            "pp_tok_s": 817.6,
+            "itl_p50_ms": 11.72,
+            "itl_p95_ms": 11.81
+          },
+          "1k_pp": {
+            "pt": 1021,
+            "ct": 29,
+            "ttft_ms": 224.6,
+            "tok_s": 82.0,
+            "pp_tok_s": 4545.8,
+            "itl_p50_ms": 12.05,
+            "itl_p95_ms": 13.47
+          }
+        },
+        "telemetry": {
+          "avg_watts": 121.56,
+          "max_vram_gib": 4.15,
+          "max_gtt_gib": 0.26,
+          "code_tok_s_per_w": 0.7
+        }
+      }
+    },
+    {
+      "key": "mellum2.1-thinking",
+      "label": "Mellum2.1 Thinking",
+      "quant": "MXFP4_MOE",
+      "gb": 7.27,
+      "loom": {
+        "status": "error",
+        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13410\",\"models\":1}",
+        "preset": "chat-16gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 2.4,
+        "metrics": {
+          "essay": {
+            "pt": 34,
+            "ct": 256,
+            "ttft_ms": 64.5,
+            "tok_s": 142.0,
+            "pp_tok_s": 527.1,
+            "itl_p50_ms": 6.88,
+            "itl_p95_ms": 7.72
+          },
+          "code": {
+            "pt": 40,
+            "ct": 256,
+            "ttft_ms": 80.8,
+            "tok_s": 145.6,
+            "pp_tok_s": 495.3,
+            "itl_p50_ms": 6.85,
+            "itl_p95_ms": 6.91
+          },
+          "1k_pp": {
+            "pt": 1027,
+            "ct": 19,
+            "ttft_ms": 289.4,
+            "tok_s": 139.0,
+            "pp_tok_s": 3548.4,
+            "itl_p50_ms": 7.08,
+            "itl_p95_ms": 7.52
+          }
+        },
+        "telemetry": {
+          "avg_watts": 112.33,
+          "max_vram_gib": 7.63,
+          "max_gtt_gib": 0.26,
+          "code_tok_s_per_w": 1.296
+        }
+      }
+    },
+    {
+      "key": "gemma-4-12b-it-mtp",
+      "label": "Gemma 4 12B MTP",
+      "quant": "Q4_K_M",
+      "gb": 7.59,
+      "loom": {
+        "status": "error",
+        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13410\",\"models\":1}",
+        "preset": "chat-16gb"
+      },
+      "vulkan": {
+        "status": "ok",
+        "load_s": 2.81,
+        "metrics": {
+          "essay": {
+            "pt": 32,
+            "ct": 256,
+            "ttft_ms": 114.6,
+            "tok_s": 37.3,
+            "pp_tok_s": 279.2,
+            "itl_p50_ms": 26.73,
+            "itl_p95_ms": 27.6
+          },
+          "code": {
+            "pt": 38,
+            "ct": 256,
+            "ttft_ms": 144.8,
+            "tok_s": 37.3,
+            "pp_tok_s": 262.5,
+            "itl_p50_ms": 26.76,
+            "itl_p95_ms": 27.61
+          },
+          "1k_pp": {
+            "pt": 1025,
+            "ct": 29,
+            "ttft_ms": 1013.4,
+            "tok_s": 29.7,
+            "pp_tok_s": 1011.5,
+            "itl_p50_ms": 33.62,
+            "itl_p95_ms": 33.81
+          }
+        },
+        "telemetry": {
+          "avg_watts": 139.25,
+          "max_vram_gib": 7.81,
+          "max_gtt_gib": 1.14,
+          "code_tok_s_per_w": 0.268
+        }
+      }
+    }
+  ]
+}
