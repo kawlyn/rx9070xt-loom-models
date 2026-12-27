@@ -342,20 +342,7 @@ function renderOverview() {
     ["igpu780m", "var(--i780)"],
     ["legion", "var(--z1)"],
   ];
-  $("ovKpis").innerHTML = gMeta.map(([gk]) => {
-    const b = bestInGpuMetric(gk, m);
-    return `<div class="kpi">
-      <div class="k-label">Best · ${esc(DATA[gk].short)}</div>
-      <div class="k-val">${b ? fmt(b.v, m) + " " + UNIT[m] : "—"}</div>
-      <div class="k-sub">${b ? `${esc(b.name)} · ${RT_META[b.rt].label}${b.kv && b.kv !== "fp16" ? " ("+b.kv+")" : ""}` : "—"}</div>
-    </div>`;
-  }).join("") + `<div class="kpi">
-    <div class="k-label">Unique Models Tested</div>
-    <div class="k-val">${ROSTER.length}</div>
-    <div class="k-sub">Across RX 9070 XT, 780M &amp; Legion Go</div>
-  </div>`;
-
-  // Collect union of all models across all 3 GPUs
+  // Collect union of all models across all 4 GPUs, and identify models tested on ALL 4 GPUs
   const map = new Map();
   for (const [gk] of gMeta) {
     for (const r of DATA[gk].rows) {
@@ -363,6 +350,31 @@ function renderOverview() {
       map.get(r.name).gpus[gk] = bestEntryForModel(r, DATA[gk].runtimes, DATA[gk].kvQuants, m);
     }
   }
+  const common4 = [...map.values()].filter(r => gMeta.every(([gk]) => r.gpus[gk] != null));
+  const bestCommon = (gk) => {
+    let best = null;
+    for (const r of common4) {
+      const b = r.gpus[gk];
+      if (!b) continue;
+      if (!best || (lower ? b.v < best.v : b.v > best.v)) {
+        best = { name: r.name, v: b.v, rt: b.rt, kv: b.q };
+      }
+    }
+    return best;
+  };
+  $("ovKpis").innerHTML = gMeta.map(([gk]) => {
+    const b = bestCommon(gk);
+    return `<div class="kpi">
+      <div class="k-label">Best Shared · ${esc(DATA[gk].short)}</div>
+      <div class="k-val">${b ? fmt(b.v, m) + " " + UNIT[m] : "—"}</div>
+      <div class="k-sub">${b ? `${esc(b.name)} · ${RT_META[b.rt].label}${b.kv && b.kv !== "fp16" ? " ("+b.kv+")" : ""}` : "—"}</div>
+    </div>`;
+  }).join("") + `<div class="kpi">
+    <div class="k-label">Tested on All 4 GPUs</div>
+    <div class="k-val">${common4.length}</div>
+    <div class="k-sub">${map.size} unique across 4 GPUs</div>
+  </div>`;
+
   const rows = [...map.values()].sort((a, b) => {
     const va = a.gpus.rx9070?.v ?? a.gpus.rx9060?.v ?? a.gpus.legion?.v ?? a.gpus.igpu780m?.v ?? (lower ? 1e9 : -1);
     const vb = b.gpus.rx9070?.v ?? b.gpus.rx9060?.v ?? b.gpus.legion?.v ?? b.gpus.igpu780m?.v ?? (lower ? 1e9 : -1);
