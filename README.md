@@ -2,11 +2,11 @@
 
 Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 9070 XT**, `gfx1201`, 16 GB VRAM — plus verified `chat-8gb` presets on `Gemma 4 E4B-it`, `Qwen3.5 4B`, and `Ling-mini-2.0` for 8 GB cards & RDNA3 APUs) to run a curated **Core Roster** across three backends: **Loom (`hrx-loom v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`llama.cpp` Vulkan (`b12973`, Mesa RADV)**.
 
-**[Interactive Multi-Backend Dashboard (RX 9070 XT · Radeon 780M · Legion Go Z1E)](https://kawlyn.github.io/rx9070xt-loom-models/)** · Self-contained source in [`docs/index.html`](docs/index.html)
+**[Interactive Multi-Backend Dashboard (RX 9070 XT · Radeon 780M · Legion Go Z1E)](https://lemoncream.paniclab.org/)** · Self-contained source in [`docs/index.html`](docs/index.html)
 
 > **Built In-House:** Every `.loom` bundle in this repository (and all 18 `Kawlyn/*-loom` repos on Hugging Face) was **compiled, tuned, and verified from scratch** on consumer AMD hardware — shipping dual **`@rdna4` (`gfx1201`) + `@rdna3` (`gfx1103`)** kernels, custom `chat-16gb` / `chat-8gb` memory presets, wired `gemma4v` vision encoders, and our custom **Wave32 8-group top-4 MoE router** for `bailingmoe2` (`Ling-mini-2.0` / `Ring-mini-2.0`). See [`docs/conversion-guide.md`](docs/conversion-guide.md) for the full build workflow.
 
-[![Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)](docs/assets/core8-decode-speed.svg)](https://kawlyn.github.io/rx9070xt-loom-models/)
+[![Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)](docs/assets/core8-decode-speed.svg)](https://lemoncream.paniclab.org/)
 
 > Large `*.gguf` model weights are **not** committed to git; exact Hugging Face repositories, commit SHAs, file sizes, and SHA-256 digests are pinned in each model's `model.json` and `model.json.lock`. All 7 earlier experimental Hugging Face repos remain live and untouched — see the [Archived Hugging Face Experiments](#archived-hugging-face-experiments) table below (and the collapsible drawer on the dashboard).
 
@@ -47,7 +47,7 @@ Using **Lemonade Server** on off-the-shelf AMD gaming hardware (**AMD Radeon RX 
 <details>
 <summary><strong>3-Way Backend Speed (RX 9070 XT · Lemonade Server <code>2026.51.5</code> · Loom / ROCm / Vulkan)</strong></summary>
 
-> Measured end-to-end through **Lemonade Server `2026.51.5`** (`http://127.0.0.1:13305`), including real server load/unload lifecycle and OpenAI-compatible HTTP routing. Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[kawlyn.github.io/rx9070xt-loom-models](https://kawlyn.github.io/rx9070xt-loom-models/)**.
+> Measured end-to-end through **Lemonade Server `2026.51.5`** (`http://127.0.0.1:13305`), including real server load/unload lifecycle and OpenAI-compatible HTTP routing. Explore interactively with 3-way charts, `Compare vs: ROCm | Vulkan` toggle, and an **Archived History drawer** at **[lemoncream.paniclab.org](https://lemoncream.paniclab.org/)**.
 
 | Model | Load (s) | Essay dec (tok/s) | Code dec (tok/s) | 1k pp (tok/s) | 2k pp (tok/s) | 8k pp (tok/s) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |

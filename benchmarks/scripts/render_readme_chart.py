@@ -166,7 +166,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
     )
     parts.append(
         f'<text x="{W-24}" y="{fy+11}" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">'
-        f'kawlyn.github.io/rx9070xt-loom-models</text>'
+        f'lemoncream.paniclab.org</text>'
     )
     parts.append('</svg>\n')
 

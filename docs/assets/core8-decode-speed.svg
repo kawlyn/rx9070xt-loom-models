@@ -51,5 +51,5 @@
 <rect x="828" y="614" width="66" height="22" rx="6" fill="#0c2c27" stroke="#22d3a6" stroke-opacity="0.5"/><text x="861" y="629" text-anchor="middle" fill="#22d3a6" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">1.13×</text>
 <line x1="24" y1="696" x2="896" y2="696" stroke="#203647" stroke-width="1"/>
 <text x="24" y="715" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Peak: <tspan fill="#00c896" font-weight="700">286.4 tok/s</tspan> (Ling-mini-2.0)  ·  Median Speedup: <tspan fill="#38bdf8" font-weight="700">1.30×</tspan>  ·  All 8 bundles verified inside 15 GB VRAM</text>
-<text x="896" y="715" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">kawlyn.github.io/rx9070xt-loom-models</text>
+<text x="896" y="715" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">lemoncream.paniclab.org</text>
 </svg>
