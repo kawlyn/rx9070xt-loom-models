@@ -854,63 +854,40 @@ function renderGpuPanel(gk) {
       </div>
     </div>`;
 
-  if (gk === "rx9060") {
-    const us = renderUsabilitySplash(g.rows);
-    const usabilityView = `
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>${esc(g.label)} — Usability Index</h2>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px">18-case deterministic v2 suite (8 JSON/Tools + 10 IFEval) vs. best code decode speed</div>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
-            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">Score Breakdown (Vertical Stacked / 18)</div>
-            ${us.bsvg}
-          </div>
-          <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
-            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">Speed vs. Usability (Pareto Frontier)</div>
-            ${us.ssvg}
-          </div>
+  const us = renderUsabilitySplash(g.rows);
+  const usabilityView = `
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>${esc(g.label)} — Usability Index</h2>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">18-case deterministic v2 suite (8 JSON/Tools + 10 IFEval) vs. best code decode speed</div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-head">
-          <h2>v2 Usability, JSON/Tool Calling, IFEval &amp; NIAH Recall</h2>
+      <div class="grid-2">
+        <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">Score Breakdown (Vertical Stacked / 18)</div>
+          ${us.bsvg}
         </div>
-        ${usabilityTableBody}
-      </div>`;
-    panel.innerHTML = `
-      <div class="kpis">${kpisHtml}</div>
-      <div class="subtabs">
-        <button class="subtab ${st.subTab==="speed"?"active":""}" type="button" data-subtab="speed">Speed &amp; Feeds</button>
-        <button class="subtab ${st.subTab==="usability"?"active":""}" type="button" data-subtab="usability">Usability</button>
-      </div>
-      ${st.subTab === "usability" ? usabilityView : (speedCard + perfTableCard)}
-    `;
-  } else {
-    panel.innerHTML = `
-      <div class="kpis">${kpisHtml}</div>
-      ${speedCard}
-      <div class="accordion" data-acc-gk="${gk}">
-        <div class="drawer ${st.openDrawer==="perf"?"open":""}">
-          <button class="drawer-head" type="button" data-drawer="perf">
-            <span class="drawer-title"><span class="drawer-chev">&#9654;</span> Detailed Results Table — Click Any Header to Sort</span>
-            <span class="drawer-meta">${flatRows.length} rows · Click to ${st.openDrawer==="perf"?"collapse":"expand"}</span>
-          </button>
-          <div class="drawer-body">${perfTableCard.replace('<div class="card">', '<div>').replace(/<\/div>$/, '</div>')}</div>
-        </div>
-        <div class="drawer ${st.openDrawer==="v2"?"open":""}">
-          <button class="drawer-head" type="button" data-drawer="v2">
-            <span class="drawer-title"><span class="drawer-chev">&#9654;</span> v2 Usability, JSON/Tool Calling, IFEval &amp; NIAH Recall</span>
-            <span class="drawer-meta">${g.rows.length} models · Click to ${st.openDrawer==="v2"?"collapse":"expand"}</span>
-          </button>
-          <div class="drawer-body">${usabilityTableBody}</div>
+        <div style="background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:12px">
+          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px">Speed vs. Usability (Pareto Frontier)</div>
+          ${us.ssvg}
         </div>
       </div>
-    `;
-  }
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>v2 Usability, JSON/Tool Calling, IFEval &amp; NIAH Recall</h2>
+      </div>
+      ${usabilityTableBody}
+    </div>`;
+  panel.innerHTML = `
+    <div class="kpis">${kpisHtml}</div>
+    <div class="subtabs">
+      <button class="subtab ${st.subTab==="speed"?"active":""}" type="button" data-subtab="speed">Speed &amp; Feeds</button>
+      <button class="subtab ${st.subTab==="usability"?"active":""}" type="button" data-subtab="usability">Usability</button>
+    </div>
+    ${st.subTab === "usability" ? usabilityView : (speedCard + perfTableCard)}
+  `;
 
   const bind = (sel, ev, fn) => { const el = panel.querySelector(sel); if (el) el.addEventListener(ev, fn); };
   bind(`[data-metric-gk="${gk}"]`, "change", e => { st.metric = e.target.value; renderGpuPanel(gk); });
