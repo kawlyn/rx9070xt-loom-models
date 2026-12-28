@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# commit-msg hook — tag commits with the AI agent that produced them.
+#
+# Appends a "Co-Authored-By:" trailer built from the AI_AGENT environment
+# variable, so attribution survives swapping agents / models / tools:
+#
+#   AI_AGENT="Zed (local qwen3)" git commit -m "..."             # email derived
+#   AI_AGENT="OpenCode <opencode@ai.local>" git commit -m "..."  # explicit email
+#
+# Install from the repo root:    git config core.hooksPath hooks
+# Uninstall:                     git config --unset core.hooksPath
+#
+# No-op when AI_AGENT is unset, on merge commits, or when the same
+# identity is already credited in the message.
+
+set -uo pipefail
+
+MSG_FILE="$1"
+[ -f "$MSG_FILE" ] || exit 0
+
+# skip merge commits
+GIT_DIR=$(git rev-parse --git-dir 2>/dev/null || echo ".git")
+[ -f "$GIT_DIR/MERGE_HEAD" ] && exit 0
+
+AGENT="${AI_AGENT:-}"
+[ -n "$AGENT" ] || exit 0
+
+# normalize to "Name <email>"; derive a slug email for bare names
+case "$AGENT" in
+  *"<"*) ;;
+  *)
+    slug=$(printf '%s' "$AGENT" | tr '[:upper:]' '[:lower:]' | sed -e 's/[^a-z0-9]\+/-/g' -e 's/^-*//' -e 's/-*$//')
+    AGENT="$AGENT <${slug:-ai-agent}@ai.local>"
+    ;;
+esac
+
+# idempotent: already credited?
+if grep -qiF "Co-Authored-By: $AGENT" "$MSG_FILE"; then
+  exit 0
+fi
+
+# append inside the existing trailer block when there is one,
+# otherwise start a new trailer paragraph
+last=$(grep -v '^[[:space:]]*$' "$MSG_FILE" | tail -n 1 || true)
+if printf '%s' "$last" | grep -qE '^[A-Za-z][A-Za-z0-9-]*: .+'; then
+  printf 'Co-Authored-By: %s\n' "$AGENT" >> "$MSG_FILE"
+else
+  printf '\nCo-Authored-By: %s\n' "$AGENT" >> "$MSG_FILE"
+fi
