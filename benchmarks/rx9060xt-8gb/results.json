@@ -1,2161 +1,2307 @@
 {
-  "device": "AMD Radeon RX 9060 XT (Navi 44, gfx1200, 8 GB GDDR6)",
-  "ctx": 8192,
-  "harness": "loom-serve v0.3.0 (@rdna4) + llama.cpp b12973 (ROCm & Vulkan)",
-  "models": [
-    {
-      "key": "gemma-4-e2b-it-mtp",
-      "label": "Gemma 4 E2B MTP",
-      "quant": "Q4_K_M",
-      "gb": 3.3,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.62,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 13.2,
-            "tok_s": 199.7,
-            "pp_tok_s": 2116.2,
-            "itl_p50_ms": 9.78,
-            "itl_p95_ms": 9.89
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 15.2,
-            "tok_s": 288.6,
-            "pp_tok_s": 2234.4,
-            "itl_p50_ms": 9.65,
-            "itl_p95_ms": 9.77
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 19,
-            "ttft_ms": 111.9,
-            "tok_s": 176.6,
-            "pp_tok_s": 9126.4,
-            "itl_p50_ms": 10.21,
-            "itl_p95_ms": 10.31
-          }
-        },
-        "telemetry": {
-          "avg_watts": 91.5,
-          "max_vram_gib": 3.21,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 3.154
-        },
-        "preset": "chat-8gb",
-        "v2": {
-          "usability": {
-            "passed": 17,
-            "total": 18,
-            "json_tool_passed": 8,
-            "json_tool_total": 8,
-            "ifeval_passed": 9,
-            "ifeval_total": 10,
-            "json_tool": "8/8",
-            "ifeval": "9/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"severity\": \"high\", \"category\": \"disk_space\", \"confidence\": 0.95}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max"
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"tit"
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "words=15"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Rapid access to data significantly speeds up compilation times and application l"
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "COFFEE IS A WARM AND INVIGORATING BEVERAGE."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "the rain pattered softly against the windowpane."
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "SUMMARY: Backups are crucial for data recovery and business continuity in the ev"
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rows=4 hdr='name,role,port'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python,Java,C++,JavaScript,Go"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "RDNA4_count=4"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 7435,
-                "pass": true,
-                "total_ms": 957.3,
-                "expected": "532647",
-                "reply": "532647"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 7452,
-                "pass": true,
-                "total_ms": 961.8,
-                "expected": "166354",
-                "reply": "166354"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 7435,
-                "pass": true,
-                "total_ms": 957.5,
-                "expected": "461251",
-                "reply": "461251"
-              }
-            ]
-          }
-        }
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.6,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 28.3,
-            "tok_s": 147.8,
-            "pp_tok_s": 989.0,
-            "itl_p50_ms": 6.71,
-            "itl_p95_ms": 7.11
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 18.4,
-            "tok_s": 156.1,
-            "pp_tok_s": 1843.8,
-            "itl_p50_ms": 6.39,
-            "itl_p95_ms": 6.45
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 19,
-            "ttft_ms": 277.4,
-            "tok_s": 144.9,
-            "pp_tok_s": 3680.0,
-            "itl_p50_ms": 6.74,
-            "itl_p95_ms": 8.17
-          }
-        },
-        "telemetry": {
-          "avg_watts": 92.2,
-          "max_vram_gib": 2.53,
-          "max_gtt_gib": 0.24,
-          "code_tok_s_per_w": 1.693
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.51,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 486.8,
-            "tok_s": 105.0,
-            "pp_tok_s": 57.5,
-            "itl_p50_ms": 9.53,
-            "itl_p95_ms": 9.63
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 20.7,
-            "tok_s": 108.2,
-            "pp_tok_s": 1642.7,
-            "itl_p50_ms": 9.22,
-            "itl_p95_ms": 9.31
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 19,
-            "ttft_ms": 84.5,
-            "tok_s": 105.0,
-            "pp_tok_s": 12078.6,
-            "itl_p50_ms": 9.39,
-            "itl_p95_ms": 10.13
-          }
-        },
-        "telemetry": {
-          "avg_watts": 95.86,
-          "max_vram_gib": 2.91,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 1.129
-        }
-      }
+ "device": "AMD Radeon RX 9060 XT (Navi 44, gfx1200, 8 GB GDDR6)",
+ "ctx": 8192,
+ "harness": "loom-serve v0.3.0 (@rdna4) + llama.cpp b12973 (ROCm & Vulkan)",
+ "models": [
+  {
+   "key": "gemma-4-e2b-it-mtp",
+   "label": "Gemma 4 E2B MTP",
+   "quant": "Q4_K_M",
+   "gb": 3.3,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.62,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 13.2,
+      "tok_s": 199.7,
+      "pp_tok_s": 2116.2,
+      "itl_p50_ms": 9.78,
+      "itl_p95_ms": 9.89
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 15.2,
+      "tok_s": 288.6,
+      "pp_tok_s": 2234.4,
+      "itl_p50_ms": 9.65,
+      "itl_p95_ms": 9.77
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 19,
+      "ttft_ms": 111.9,
+      "tok_s": 176.6,
+      "pp_tok_s": 9126.4,
+      "itl_p50_ms": 10.21,
+      "itl_p95_ms": 10.31
+     }
     },
-    {
-      "key": "granite-4.0-h-tiny",
-      "label": "IBM Granite-4.0-H-Tiny",
-      "quant": "Q4_K_M",
-      "gb": 4.21,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 49,
-            "ct": 256,
-            "ttft_ms": 26.7,
-            "tok_s": 163.5,
-            "pp_tok_s": 1835.9,
-            "itl_p50_ms": 6.12,
-            "itl_p95_ms": 6.17
-          },
-          "code": {
-            "pt": 55,
-            "ct": 256,
-            "ttft_ms": 27.3,
-            "tok_s": 165.6,
-            "pp_tok_s": 2016.0,
-            "itl_p50_ms": 6.04,
-            "itl_p95_ms": 12.09
-          },
-          "1k_pp": {
-            "pt": 1042,
-            "ct": 32,
-            "ttft_ms": 214.5,
-            "tok_s": 165.2,
-            "pp_tok_s": 4858.4,
-            "itl_p50_ms": 6.05,
-            "itl_p95_ms": 6.09
-          }
-        },
-        "telemetry": {
-          "avg_watts": 97.2,
-          "max_vram_gib": 5.23,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 1.704
-        },
-        "preset": "chat-8gb",
-        "v2": {
-          "usability": {
-            "passed": 17,
-            "total": 18,
-            "json_tool_passed": 8,
-            "json_tool_total": 8,
-            "ifeval_passed": 9,
-            "ifeval_total": 10,
-            "json_tool": "8/8",
-            "ifeval": "9/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Storage\",\n  \"confidence\": 0.95\n}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\n  \\\"city\\\": \\\"Winnipeg\\\",\\n"
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\n  \\\"directory\\\": \\\"/etc\\\","
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\n  \\\"title\\\": \\\"GPU hang o"
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "words=17"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Fast storage significantly enhances developers' productivity by reducing wait ti"
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "COFFEE IS A POPULAR BEVERAGE MADE FROM ROASTED COFFEE BEANS."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rain falls from the sky, nourishing the earth."
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "SUMMARY: Backups are crucial for protecting data against loss or corruption, ens"
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "rows=3 hdr='John Doe,Engineer,10'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python, Java, C++, JavaScript, Ruby"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "RDNA4_count=2"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 6697,
-                "pass": true,
-                "total_ms": 1246.2,
-                "expected": "708180",
-                "reply": "708180"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 6722,
-                "pass": true,
-                "total_ms": 1255.8,
-                "expected": "466215",
-                "reply": "466215"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 6709,
-                "pass": true,
-                "total_ms": 1253.8,
-                "expected": "748168",
-                "reply": "748168"
-              }
-            ]
-          }
-        }
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 0.8,
-        "metrics": {
-          "essay": {
-            "pt": 49,
-            "ct": 256,
-            "ttft_ms": 74.4,
-            "tok_s": 175.3,
-            "pp_tok_s": 658.3,
-            "itl_p50_ms": 5.55,
-            "itl_p95_ms": 6.24
-          },
-          "code": {
-            "pt": 55,
-            "ct": 256,
-            "ttft_ms": 82.6,
-            "tok_s": 186.7,
-            "pp_tok_s": 665.9,
-            "itl_p50_ms": 5.33,
-            "itl_p95_ms": 5.41
-          },
-          "1k_pp": {
-            "pt": 1042,
-            "ct": 32,
-            "ttft_ms": 291.2,
-            "tok_s": 179.8,
-            "pp_tok_s": 3578.8,
-            "itl_p50_ms": 5.49,
-            "itl_p95_ms": 5.57
-          }
-        },
-        "telemetry": {
-          "avg_watts": 90.0,
-          "max_vram_gib": 5.17,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 2.074
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 49,
-            "ct": 256,
-            "ttft_ms": 61.7,
-            "tok_s": 107.4,
-            "pp_tok_s": 794.6,
-            "itl_p50_ms": 9.28,
-            "itl_p95_ms": 9.43
-          },
-          "code": {
-            "pt": 55,
-            "ct": 256,
-            "ttft_ms": 73.8,
-            "tok_s": 108.0,
-            "pp_tok_s": 745.3,
-            "itl_p50_ms": 9.24,
-            "itl_p95_ms": 9.29
-          },
-          "1k_pp": {
-            "pt": 1042,
-            "ct": 32,
-            "ttft_ms": 344.1,
-            "tok_s": 106.1,
-            "pp_tok_s": 3028.0,
-            "itl_p50_ms": 9.37,
-            "itl_p95_ms": 9.64
-          }
-        },
-        "telemetry": {
-          "avg_watts": 105.29,
-          "max_vram_gib": 5.44,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 1.026
-        }
-      }
+    "telemetry": {
+     "avg_watts": 91.5,
+     "max_vram_gib": 3.21,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 3.154
     },
-    {
-      "key": "qwen3.5-4b-q8_0",
-      "label": "Qwen3.5 4B",
-      "quant": "Q8_0",
-      "gb": 4.48,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 23.9,
-            "tok_s": 63.6,
-            "pp_tok_s": 1294.7,
-            "itl_p50_ms": 15.72,
-            "itl_p95_ms": 15.77
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 24.6,
-            "tok_s": 63.7,
-            "pp_tok_s": 1503.1,
-            "itl_p50_ms": 15.71,
-            "itl_p95_ms": 47.11
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 32,
-            "ttft_ms": 191.1,
-            "tok_s": 63.1,
-            "pp_tok_s": 5358.6,
-            "itl_p50_ms": 15.84,
-            "itl_p95_ms": 15.88
-          }
-        },
-        "telemetry": {
-          "avg_watts": 109.0,
-          "max_vram_gib": 5.33,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 0.584
-        },
-        "preset": "chat-8gb"
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.24,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 69.1,
-            "tok_s": 61.1,
-            "pp_tok_s": 448.9,
-            "itl_p50_ms": 16.32,
-            "itl_p95_ms": 16.58
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 101.8,
-            "tok_s": 61.2,
-            "pp_tok_s": 363.4,
-            "itl_p50_ms": 16.32,
-            "itl_p95_ms": 16.4
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 32,
-            "ttft_ms": 358.9,
-            "tok_s": 60.5,
-            "pp_tok_s": 2853.1,
-            "itl_p50_ms": 16.45,
-            "itl_p95_ms": 16.59
-          }
-        },
-        "telemetry": {
-          "avg_watts": 133.58,
-          "max_vram_gib": 5.58,
-          "max_gtt_gib": 0.28,
-          "code_tok_s_per_w": 0.458
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.51,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 59.6,
-            "tok_s": 54.2,
-            "pp_tok_s": 520.1,
-            "itl_p50_ms": 18.45,
-            "itl_p95_ms": 18.54
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 64.3,
-            "tok_s": 54.2,
-            "pp_tok_s": 575.5,
-            "itl_p50_ms": 18.43,
-            "itl_p95_ms": 18.53
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 32,
-            "ttft_ms": 305.5,
-            "tok_s": 53.8,
-            "pp_tok_s": 3351.6,
-            "itl_p50_ms": 18.56,
-            "itl_p95_ms": 18.76
-          }
-        },
-        "telemetry": {
-          "avg_watts": 125.79,
-          "max_vram_gib": 5.79,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 0.431
-        }
-      }
-    },
-    {
-      "key": "qwen2.5-coder-7b-instruct",
-      "label": "Qwen2.5-Coder 7B",
-      "quant": "Q4_K_M",
-      "gb": 4.68,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.21,
-        "metrics": {
-          "essay": {
-            "pt": 48,
-            "ct": 256,
-            "ttft_ms": 30.0,
-            "tok_s": 65.6,
-            "pp_tok_s": 1601.9,
-            "itl_p50_ms": 15.24,
-            "itl_p95_ms": 15.33
-          },
-          "code": {
-            "pt": 54,
-            "ct": 256,
-            "ttft_ms": 31.2,
-            "tok_s": 65.5,
-            "pp_tok_s": 1729.2,
-            "itl_p50_ms": 15.27,
-            "itl_p95_ms": 30.69
-          },
-          "1k_pp": {
-            "pt": 1041,
-            "ct": 31,
-            "ttft_ms": 330.4,
-            "tok_s": 63.8,
-            "pp_tok_s": 3150.6,
-            "itl_p50_ms": 15.67,
-            "itl_p95_ms": 15.71
-          }
-        },
-        "telemetry": {
-          "avg_watts": 139.64,
-          "max_vram_gib": 5.7,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 0.469
-        },
-        "preset": "chat-8gb",
-        "v2": {
-          "usability": {
-            "passed": 10,
-            "total": 18,
-            "json_tool_passed": 2,
-            "json_tool_total": 8,
-            "ifeval_passed": 8,
-            "ifeval_total": 10,
-            "json_tool": "2/8",
-            "ifeval": "8/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "```json\n{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}\n```"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"severity\": \"medium\",\n  \"category\": \"database\",\n  \"confidence\": 0.95\n}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "```json\n[\n    {\n        \"id\": 1,\n        \"city\": \"Ottawa\",\n        \"temp_c\": -5\n    },\n    {\n        \"id\": 2,\n        \"c"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "[]"
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "[]"
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "[]"
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "words=10"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Fast storage accelerates development by reducing the time required for data retr"
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "COFFEE IS A GOURMET DRINK THAT STIMULATES THE MIND AND WARMS THE SOUL."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rain falls silently from the sky."
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "SUMMARY: Backups matter because they provide a critical safety net, ensuring dat"
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "rows=6 hdr='```csv'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python,Java,C++,JavaScript,Go"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "RDNA4_count=2"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 7330,
-                "pass": true,
-                "total_ms": 2446.6,
-                "expected": "834176",
-                "reply": "834176"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 7361,
-                "pass": true,
-                "total_ms": 2448.0,
-                "expected": "527546",
-                "reply": "527546"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 7348,
-                "pass": true,
-                "total_ms": 2447.5,
-                "expected": "391992",
-                "reply": "391992"
-              }
-            ]
-          }
-        }
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 48,
-            "ct": 256,
-            "ttft_ms": 43.8,
-            "tok_s": 66.9,
-            "pp_tok_s": 1094.8,
-            "itl_p50_ms": 14.92,
-            "itl_p95_ms": 15.06
-          },
-          "code": {
-            "pt": 54,
-            "ct": 256,
-            "ttft_ms": 46.4,
-            "tok_s": 66.9,
-            "pp_tok_s": 1164.1,
-            "itl_p50_ms": 14.94,
-            "itl_p95_ms": 15.01
-          },
-          "1k_pp": {
-            "pt": 1041,
-            "ct": 31,
-            "ttft_ms": 426.9,
-            "tok_s": 66.0,
-            "pp_tok_s": 2438.3,
-            "itl_p50_ms": 15.12,
-            "itl_p95_ms": 15.17
-          }
-        },
-        "telemetry": {
-          "avg_watts": 136.55,
-          "max_vram_gib": 5.7,
-          "max_gtt_gib": 0.24,
-          "code_tok_s_per_w": 0.49
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.5,
-        "metrics": {
-          "essay": {
-            "pt": 48,
-            "ct": 256,
-            "ttft_ms": 26.4,
-            "tok_s": 62.8,
-            "pp_tok_s": 1820.2,
-            "itl_p50_ms": 15.88,
-            "itl_p95_ms": 16.05
-          },
-          "code": {
-            "pt": 54,
-            "ct": 256,
-            "ttft_ms": 31.7,
-            "tok_s": 62.8,
-            "pp_tok_s": 1705.4,
-            "itl_p50_ms": 15.89,
-            "itl_p95_ms": 16.07
-          },
-          "1k_pp": {
-            "pt": 1041,
-            "ct": 31,
-            "ttft_ms": 413.0,
-            "tok_s": 61.0,
-            "pp_tok_s": 2520.6,
-            "itl_p50_ms": 16.34,
-            "itl_p95_ms": 16.69
-          }
-        },
-        "telemetry": {
-          "avg_watts": 138.92,
-          "max_vram_gib": 5.9,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 0.452
-        }
-      }
-    },
-    {
-      "key": "qwen3-8b",
-      "label": "Qwen3 8B",
-      "quant": "Q4_K_M",
-      "gb": 5.03,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 39.5,
-            "tok_s": 61.6,
-            "pp_tok_s": 784.0,
-            "itl_p50_ms": 16.25,
-            "itl_p95_ms": 16.34
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 32.3,
-            "tok_s": 61.5,
-            "pp_tok_s": 1145.7,
-            "itl_p50_ms": 16.24,
-            "itl_p95_ms": 32.53
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 21,
-            "ttft_ms": 298.2,
-            "tok_s": 59.2,
-            "pp_tok_s": 3433.9,
-            "itl_p50_ms": 16.87,
-            "itl_p95_ms": 16.98
-          }
-        },
-        "telemetry": {
-          "avg_watts": 139.5,
-          "max_vram_gib": 6.13,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 0.441
-        },
-        "preset": "chat-8gb",
-        "v2": {
-          "usability": {
-            "passed": 17,
-            "total": 18,
-            "json_tool_passed": 8,
-            "json_tool_total": 8,
-            "ifeval_passed": 9,
-            "ifeval_total": 10,
-            "json_tool": "8/8",
-            "ifeval": "9/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"severity\":\"high\",\"category\":\"storage\",\"confidence\":0.95}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "words=26"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Fast storage allows developers to work with large datasets and complex applicati"
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "COFFEE IS THE ESSENCE OF MORNING ENERGY AND CREATIVITY."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "the rain fell softly, dampening the earth with a quiet rhythm."
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "SUMMARY: Backups matter because they ensure data can be recovered in case of los"
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rows=4 hdr='name,role,port'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python,Java,C++,JavaScript,Ruby"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "RDNA4_count=2"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 7313,
-                "pass": true,
-                "total_ms": 2712.6,
-                "expected": "386132",
-                "reply": "386132"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 7344,
-                "pass": true,
-                "total_ms": 2702.9,
-                "expected": "567917",
-                "reply": "567917"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 7331,
-                "pass": true,
-                "total_ms": 2711.3,
-                "expected": "360339",
-                "reply": "360339"
-              }
-            ]
-          }
-        }
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 49.7,
-            "tok_s": 62.0,
-            "pp_tok_s": 624.3,
-            "itl_p50_ms": 16.11,
-            "itl_p95_ms": 16.23
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 55.6,
-            "tok_s": 62.0,
-            "pp_tok_s": 665.8,
-            "itl_p50_ms": 16.12,
-            "itl_p95_ms": 16.19
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 21,
-            "ttft_ms": 456.3,
-            "tok_s": 60.0,
-            "pp_tok_s": 2244.0,
-            "itl_p50_ms": 16.58,
-            "itl_p95_ms": 16.76
-          }
-        },
-        "telemetry": {
-          "avg_watts": 135.58,
-          "max_vram_gib": 6.64,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 0.457
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.5,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 46.7,
-            "tok_s": 58.1,
-            "pp_tok_s": 664.0,
-            "itl_p50_ms": 17.17,
-            "itl_p95_ms": 17.35
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 40.7,
-            "tok_s": 58.1,
-            "pp_tok_s": 909.0,
-            "itl_p50_ms": 17.19,
-            "itl_p95_ms": 17.35
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 23,
-            "ttft_ms": 443.7,
-            "tok_s": 56.2,
-            "pp_tok_s": 2307.7,
-            "itl_p50_ms": 17.75,
-            "itl_p95_ms": 18.24
-          }
-        },
-        "telemetry": {
-          "avg_watts": 139.77,
-          "max_vram_gib": 6.83,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 0.416
-        }
-      }
-    },
-    {
-      "key": "lfm2-8b-a1b",
-      "label": "LFM2 8B-A1B",
-      "quant": "Q4_K_M",
-      "gb": 5.14,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 43.3,
-            "tok_s": 238.9,
-            "pp_tok_s": 647.1,
-            "itl_p50_ms": 4.18,
-            "itl_p95_ms": 4.21
-          },
-          "code": {
-            "pt": 35,
-            "ct": 256,
-            "ttft_ms": 24.4,
-            "tok_s": 241.2,
-            "pp_tok_s": 1436.7,
-            "itl_p50_ms": 4.14,
-            "itl_p95_ms": 4.17
-          },
-          "1k_pp": {
-            "pt": 1083,
-            "ct": 32,
-            "ttft_ms": 139.3,
-            "tok_s": 235.8,
-            "pp_tok_s": 7774.8,
-            "itl_p50_ms": 4.23,
-            "itl_p95_ms": 4.3
-          }
-        },
-        "telemetry": {
-          "avg_watts": 107.0,
-          "max_vram_gib": 6.0,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 2.254
-        },
-        "preset": "chat-8gb",
-        "v2": {
-          "usability": {
-            "passed": 15,
-            "total": 18,
-            "json_tool_passed": 7,
-            "json_tool_total": 8,
-            "ifeval_passed": 8,
-            "ifeval_total": 10,
-            "json_tool": "7/8",
-            "ifeval": "8/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\"severity\":\"high\",\"category\":\"database\",\"confidence\":0.95}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": false,
-                "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "words=21"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Fast storage enables developers to quickly access large codebases, libraries, an"
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "COFFEE IS THE WORLD\u2019S MOST LOVED AND ENERGIZING BEVERAGE."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rain falls softly on the quiet street."
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "SUMMARY: Backups are essential because they protect critical data from loss due "
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rows=4 hdr='name,role,port'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python, JavaScript, Java, C++, Rust"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "RDNA4_count=3"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 7306,
-                "pass": true,
-                "total_ms": 920.9,
-                "expected": "681436",
-                "reply": "681436"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 7338,
-                "pass": true,
-                "total_ms": 923.3,
-                "expected": "460266",
-                "reply": "460266"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 7333,
-                "pass": true,
-                "total_ms": 923.1,
-                "expected": "629886",
-                "reply": "629886"
-              }
-            ]
-          }
-        }
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 0.8,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 51.7,
-            "tok_s": 247.6,
-            "pp_tok_s": 541.6,
-            "itl_p50_ms": 3.99,
-            "itl_p95_ms": 4.24
-          },
-          "code": {
-            "pt": 35,
-            "ct": 256,
-            "ttft_ms": 39.3,
-            "tok_s": 254.8,
-            "pp_tok_s": 890.8,
-            "itl_p50_ms": 3.91,
-            "itl_p95_ms": 3.94
-          },
-          "1k_pp": {
-            "pt": 1083,
-            "ct": 32,
-            "ttft_ms": 192.4,
-            "tok_s": 249.9,
-            "pp_tok_s": 5627.5,
-            "itl_p50_ms": 3.96,
-            "itl_p95_ms": 4.0
-          }
-        },
-        "telemetry": {
-          "avg_watts": 93.75,
-          "max_vram_gib": 5.88,
-          "max_gtt_gib": 0.22,
-          "code_tok_s_per_w": 2.718
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 30.7,
-            "tok_s": 195.3,
-            "pp_tok_s": 912.4,
-            "itl_p50_ms": 5.11,
-            "itl_p95_ms": 5.17
-          },
-          "code": {
-            "pt": 35,
-            "ct": 256,
-            "ttft_ms": 31.0,
-            "tok_s": 198.7,
-            "pp_tok_s": 1129.2,
-            "itl_p50_ms": 5.02,
-            "itl_p95_ms": 5.07
-          },
-          "1k_pp": {
-            "pt": 1083,
-            "ct": 32,
-            "ttft_ms": 174.0,
-            "tok_s": 195.5,
-            "pp_tok_s": 6223.2,
-            "itl_p50_ms": 5.08,
-            "itl_p95_ms": 5.28
-          }
-        },
-        "telemetry": {
-          "avg_watts": 107.75,
-          "max_vram_gib": 6.16,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 1.844
-        }
-      }
-    },
-    {
-      "key": "qwen3.5-9b",
-      "label": "Qwen3.5 9B",
-      "quant": "Q4_K_M",
-      "gb": 5.68,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.21,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 40.8,
-            "tok_s": 55.6,
-            "pp_tok_s": 760.2,
-            "itl_p50_ms": 17.99,
-            "itl_p95_ms": 18.02
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 33.6,
-            "tok_s": 55.6,
-            "pp_tok_s": 1100.4,
-            "itl_p50_ms": 18.0,
-            "itl_p95_ms": 53.98
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 32,
-            "ttft_ms": 325.5,
-            "tok_s": 55.2,
-            "pp_tok_s": 3146.1,
-            "itl_p50_ms": 18.12,
-            "itl_p95_ms": 18.17
-          }
-        },
-        "telemetry": {
-          "avg_watts": 138.23,
-          "max_vram_gib": 6.81,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 0.402
-        },
-        "preset": "chat-8gb"
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 105.4,
-            "tok_s": 54.0,
-            "pp_tok_s": 294.2,
-            "itl_p50_ms": 18.48,
-            "itl_p95_ms": 18.81
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 114.1,
-            "tok_s": 54.1,
-            "pp_tok_s": 324.2,
-            "itl_p50_ms": 18.46,
-            "itl_p95_ms": 18.52
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 32,
-            "ttft_ms": 535.5,
-            "tok_s": 53.7,
-            "pp_tok_s": 1912.1,
-            "itl_p50_ms": 18.56,
-            "itl_p95_ms": 18.61
-          }
-        },
-        "telemetry": {
-          "avg_watts": 134.71,
-          "max_vram_gib": 6.21,
-          "max_gtt_gib": 0.29,
-          "code_tok_s_per_w": 0.402
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.8,
-        "metrics": {
-          "essay": {
-            "pt": 31,
-            "ct": 256,
-            "ttft_ms": 99.2,
-            "tok_s": 51.1,
-            "pp_tok_s": 312.6,
-            "itl_p50_ms": 19.55,
-            "itl_p95_ms": 19.64
-          },
-          "code": {
-            "pt": 37,
-            "ct": 256,
-            "ttft_ms": 85.0,
-            "tok_s": 51.1,
-            "pp_tok_s": 435.0,
-            "itl_p50_ms": 19.56,
-            "itl_p95_ms": 19.61
-          },
-          "1k_pp": {
-            "pt": 1024,
-            "ct": 31,
-            "ttft_ms": 535.2,
-            "tok_s": 50.7,
-            "pp_tok_s": 1913.2,
-            "itl_p50_ms": 19.7,
-            "itl_p95_ms": 19.94
-          }
-        },
-        "telemetry": {
-          "avg_watts": 140.87,
-          "max_vram_gib": 6.41,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 0.363
-        }
-      }
-    },
-    {
-      "key": "gemma-4-e4b-it-mtp",
-      "label": "Gemma 4 E4B MTP",
-      "quant": "Q4_K_M",
-      "gb": 6.07,
-      "loom": {
-        "status": "ok",
-        "load_s": 1.62,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 22.4,
-            "tok_s": 140.9,
-            "pp_tok_s": 1251.5,
-            "itl_p50_ms": 15.38,
-            "itl_p95_ms": 15.47
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 25.0,
-            "tok_s": 198.8,
-            "pp_tok_s": 1360.2,
-            "itl_p50_ms": 15.26,
-            "itl_p95_ms": 15.46
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 29,
-            "ttft_ms": 205.3,
-            "tok_s": 124.3,
-            "pp_tok_s": 4972.7,
-            "itl_p50_ms": 15.98,
-            "itl_p95_ms": 16.63
-          }
-        },
-        "telemetry": {
-          "avg_watts": 120.0,
-          "max_vram_gib": 4.87,
-          "max_gtt_gib": 0.27,
-          "code_tok_s_per_w": 1.657
-        },
-        "preset": "chat-8gb"
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 2.03,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 40.9,
-            "tok_s": 84.3,
-            "pp_tok_s": 684.8,
-            "itl_p50_ms": 11.8,
-            "itl_p95_ms": 12.31
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 41.6,
-            "tok_s": 85.1,
-            "pp_tok_s": 817.6,
-            "itl_p50_ms": 11.72,
-            "itl_p95_ms": 11.81
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 29,
-            "ttft_ms": 224.6,
-            "tok_s": 82.0,
-            "pp_tok_s": 4545.8,
-            "itl_p50_ms": 12.05,
-            "itl_p95_ms": 13.47
-          }
-        },
-        "telemetry": {
-          "avg_watts": 121.56,
-          "max_vram_gib": 4.15,
-          "max_gtt_gib": 0.26,
-          "code_tok_s_per_w": 0.7
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 1.8,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 519.7,
-            "tok_s": 70.3,
-            "pp_tok_s": 53.9,
-            "itl_p50_ms": 14.18,
-            "itl_p95_ms": 14.43
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 36.2,
-            "tok_s": 71.3,
-            "pp_tok_s": 939.2,
-            "itl_p50_ms": 14.01,
-            "itl_p95_ms": 14.13
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 29,
-            "ttft_ms": 261.0,
-            "tok_s": 68.9,
-            "pp_tok_s": 3911.9,
-            "itl_p50_ms": 14.4,
-            "itl_p95_ms": 15.23
-          }
-        },
-        "telemetry": {
-          "avg_watts": 124.82,
-          "max_vram_gib": 4.52,
-          "max_gtt_gib": 0.21,
-          "code_tok_s_per_w": 0.571
-        }
-      }
-    },
-    {
-      "key": "mellum2.1-instruct",
-      "label": "Mellum2.1 Instruct",
-      "quant": "MXFP4_MOE",
-      "gb": 7.27,
-      "loom": {
-        "status": "error",
-        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13430\",\"models\":1}",
-        "preset": "chat-8gb"
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 1.2,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 63.1,
-            "tok_s": 142.9,
-            "pp_tok_s": 443.6,
-            "itl_p50_ms": 6.89,
-            "itl_p95_ms": 7.51
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 53.7,
-            "tok_s": 145.3,
-            "pp_tok_s": 633.7,
-            "itl_p50_ms": 6.86,
-            "itl_p95_ms": 6.94
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 19,
-            "ttft_ms": 278.4,
-            "tok_s": 136.8,
-            "pp_tok_s": 3667.0,
-            "itl_p50_ms": 7.1,
-            "itl_p95_ms": 9.03
-          }
-        },
-        "telemetry": {
-          "avg_watts": 108.0,
-          "max_vram_gib": 6.87,
-          "max_gtt_gib": 0.95,
-          "code_tok_s_per_w": 1.345
-        },
-        "v2": {
-          "usability": {
-            "passed": 16,
-            "total": 18,
-            "json_tool_passed": 8,
-            "json_tool_total": 8,
-            "ifeval_passed": 8,
-            "ifeval_total": 10,
-            "json_tool": "8/8",
-            "ifeval": "8/10",
-            "think_leaks": 0,
-            "cases": [
-              {
-                "id": "json_object",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\n    \"prod\",\n    \"edge\"\n  ]\n}"
-              },
-              {
-                "id": "json_enum",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Database\",\n  \"confidence\": 0.95\n}"
-              },
-              {
-                "id": "json_array",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
-              },
-              {
-                "id": "tool_weather",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"unit\\\": \\\"celsius\\\"}\""
-              },
-              {
-                "id": "tool_search_files",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"pattern\\\": \\\"*.conf"
-              },
-              {
-                "id": "tool_create_ticket",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wake\\\", \\\"priority\\\""
-              },
-              {
-                "id": "tool_abstain",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "tcs=0 content='102'"
-              },
-              {
-                "id": "json_log_parse",
-                "category": "json_tool",
-                "pass": true,
-                "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
-              },
-              {
-                "id": "if_3_sentences",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "sentences=3"
-              },
-              {
-                "id": "if_word_range_15_25",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "words=6"
-              },
-              {
-                "id": "if_4_bullets",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "bullets=4"
-              },
-              {
-                "id": "if_forbidden_words",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Fast storage reduces load times for code and assets, enabling quicker iteration "
-              },
-              {
-                "id": "if_all_uppercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "I LOVE COFFEE."
-              },
-              {
-                "id": "if_all_lowercase",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rain falls softly"
-              },
-              {
-                "id": "if_start_end_wrap",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "SUMMARY: Backups protect data from loss and ensure recovery in case of failure. "
-              },
-              {
-                "id": "if_csv_3_rows",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "rows=4 hdr='name,role,port'"
-              },
-              {
-                "id": "if_5_items_one_line",
-                "category": "ifeval",
-                "pass": true,
-                "detail": "Python, JavaScript, Java, C++, Ruby"
-              },
-              {
-                "id": "if_keyword_twice",
-                "category": "ifeval",
-                "pass": false,
-                "detail": "RDNA4_count=3"
-              }
-            ]
-          },
-          "niah": {
-            "passed": 3,
-            "total": 3,
-            "lengths": [
-              7168
-            ],
-            "depths": [
-              0.1,
-              0.5,
-              0.9
-            ],
-            "grid": [
-              {
-                "ctx": 7168,
-                "depth": 0.1,
-                "pt": 7491,
-                "pass": true,
-                "total_ms": 1971.1,
-                "expected": "953723",
-                "reply": "953723"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.5,
-                "pt": 7494,
-                "pass": true,
-                "total_ms": 2023.7,
-                "expected": "968060",
-                "reply": "968060"
-              },
-              {
-                "ctx": 7168,
-                "depth": 0.9,
-                "pt": 7495,
-                "pass": true,
-                "total_ms": 2043.5,
-                "expected": "306960",
-                "reply": "306960"
-              }
-            ]
-          }
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 0.8,
-        "metrics": {
-          "essay": {
-            "pt": 28,
-            "ct": 256,
-            "ttft_ms": 92.2,
-            "tok_s": 118.6,
-            "pp_tok_s": 303.7,
-            "itl_p50_ms": 8.42,
-            "itl_p95_ms": 8.49
-          },
-          "code": {
-            "pt": 34,
-            "ct": 256,
-            "ttft_ms": 44.1,
-            "tok_s": 119.6,
-            "pp_tok_s": 771.7,
-            "itl_p50_ms": 8.35,
-            "itl_p95_ms": 8.43
-          },
-          "1k_pp": {
-            "pt": 1021,
-            "ct": 19,
-            "ttft_ms": 226.6,
-            "tok_s": 114.4,
-            "pp_tok_s": 4506.3,
-            "itl_p50_ms": 8.59,
-            "itl_p95_ms": 9.58
-          }
-        },
-        "telemetry": {
-          "avg_watts": 115.17,
-          "max_vram_gib": 7.16,
-          "max_gtt_gib": 0.9,
-          "code_tok_s_per_w": 1.038
-        }
-      }
-    },
-    {
-      "key": "gemma-4-12b-it-mtp",
-      "label": "Gemma 4 12B MTP",
-      "quant": "Q4_K_M",
-      "gb": 7.59,
-      "loom": {
-        "status": "error",
-        "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13410\",\"models\":1}",
-        "preset": "chat-16gb"
-      },
-      "vulkan": {
-        "status": "ok",
-        "load_s": 2.81,
-        "metrics": {
-          "essay": {
-            "pt": 32,
-            "ct": 256,
-            "ttft_ms": 114.6,
-            "tok_s": 37.3,
-            "pp_tok_s": 279.2,
-            "itl_p50_ms": 26.73,
-            "itl_p95_ms": 27.6
-          },
-          "code": {
-            "pt": 38,
-            "ct": 256,
-            "ttft_ms": 144.8,
-            "tok_s": 37.3,
-            "pp_tok_s": 262.5,
-            "itl_p50_ms": 26.76,
-            "itl_p95_ms": 27.61
-          },
-          "1k_pp": {
-            "pt": 1025,
-            "ct": 29,
-            "ttft_ms": 1013.4,
-            "tok_s": 29.7,
-            "pp_tok_s": 1011.5,
-            "itl_p50_ms": 33.62,
-            "itl_p95_ms": 33.81
-          }
-        },
-        "telemetry": {
-          "avg_watts": 139.25,
-          "max_vram_gib": 7.81,
-          "max_gtt_gib": 1.14,
-          "code_tok_s_per_w": 0.268
-        }
-      },
-      "rocm": {
-        "status": "ok",
-        "load_s": 3.01,
-        "metrics": {
-          "essay": {
-            "pt": 32,
-            "ct": 256,
-            "ttft_ms": 117.9,
-            "tok_s": 37.5,
-            "pp_tok_s": 271.4,
-            "itl_p50_ms": 26.61,
-            "itl_p95_ms": 27.0
-          },
-          "code": {
-            "pt": 38,
-            "ct": 256,
-            "ttft_ms": 113.5,
-            "tok_s": 37.5,
-            "pp_tok_s": 334.7,
-            "itl_p50_ms": 26.62,
-            "itl_p95_ms": 26.99
-          },
-          "1k_pp": {
-            "pt": 1025,
-            "ct": 30,
-            "ttft_ms": 917.2,
-            "tok_s": 35.6,
-            "pp_tok_s": 1117.5,
-            "itl_p50_ms": 28.05,
-            "itl_p95_ms": 28.48
-          }
-        },
-        "telemetry": {
-          "avg_watts": 142.4,
-          "max_vram_gib": 7.81,
-          "max_gtt_gib": 0.9,
-          "code_tok_s_per_w": 0.263
-        }
-      }
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 17,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 9,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "9/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"severity\": \"high\", \"category\": \"disk_space\", \"confidence\": 0.95}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"tit"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "words=15"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Rapid access to data significantly speeds up compilation times and application l"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS A WARM AND INVIGORATING BEVERAGE."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "the rain pattered softly against the windowpane."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups are crucial for data recovery and business continuity in the ev"
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python,Java,C++,JavaScript,Go"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "RDNA4_count=4"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7435,
+        "pass": true,
+        "total_ms": 957.3,
+        "expected": "532647",
+        "reply": "532647"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7452,
+        "pass": true,
+        "total_ms": 961.8,
+        "expected": "166354",
+        "reply": "166354"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7435,
+        "pass": true,
+        "total_ms": 957.5,
+        "expected": "461251",
+        "reply": "461251"
+       }
+      ]
+     }
     }
-  ]
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.6,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 28.3,
+      "tok_s": 147.8,
+      "pp_tok_s": 989.0,
+      "itl_p50_ms": 6.71,
+      "itl_p95_ms": 7.11
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 18.4,
+      "tok_s": 156.1,
+      "pp_tok_s": 1843.8,
+      "itl_p50_ms": 6.39,
+      "itl_p95_ms": 6.45
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 19,
+      "ttft_ms": 277.4,
+      "tok_s": 144.9,
+      "pp_tok_s": 3680.0,
+      "itl_p50_ms": 6.74,
+      "itl_p95_ms": 8.17
+     }
+    },
+    "telemetry": {
+     "avg_watts": 92.2,
+     "max_vram_gib": 2.53,
+     "max_gtt_gib": 0.24,
+     "code_tok_s_per_w": 1.693
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.51,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 486.8,
+      "tok_s": 105.0,
+      "pp_tok_s": 57.5,
+      "itl_p50_ms": 9.53,
+      "itl_p95_ms": 9.63
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 20.7,
+      "tok_s": 108.2,
+      "pp_tok_s": 1642.7,
+      "itl_p50_ms": 9.22,
+      "itl_p95_ms": 9.31
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 19,
+      "ttft_ms": 84.5,
+      "tok_s": 105.0,
+      "pp_tok_s": 12078.6,
+      "itl_p50_ms": 9.39,
+      "itl_p95_ms": 10.13
+     }
+    },
+    "telemetry": {
+     "avg_watts": 95.86,
+     "max_vram_gib": 2.91,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 1.129
+    }
+   }
+  },
+  {
+   "key": "granite-4.0-h-tiny",
+   "label": "IBM Granite-4.0-H-Tiny",
+   "quant": "Q4_K_M",
+   "gb": 4.21,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 49,
+      "ct": 256,
+      "ttft_ms": 26.7,
+      "tok_s": 163.5,
+      "pp_tok_s": 1835.9,
+      "itl_p50_ms": 6.12,
+      "itl_p95_ms": 6.17
+     },
+     "code": {
+      "pt": 55,
+      "ct": 256,
+      "ttft_ms": 27.3,
+      "tok_s": 165.6,
+      "pp_tok_s": 2016.0,
+      "itl_p50_ms": 6.04,
+      "itl_p95_ms": 12.09
+     },
+     "1k_pp": {
+      "pt": 1042,
+      "ct": 32,
+      "ttft_ms": 214.5,
+      "tok_s": 165.2,
+      "pp_tok_s": 4858.4,
+      "itl_p50_ms": 6.05,
+      "itl_p95_ms": 6.09
+     }
+    },
+    "telemetry": {
+     "avg_watts": 97.2,
+     "max_vram_gib": 5.23,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 1.704
+    },
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 17,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 9,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "9/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Storage\",\n  \"confidence\": 0.95\n}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[\n  {\n    \"id\": 1,\n    \"city\": \"Ottawa\",\n    \"temp_c\": -5\n  },\n  {\n    \"id\": 2,\n    \"city\": \"Lisbon\",\n    \"temp_c\": 18.5"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\n  \\\"city\\\": \\\"Winnipeg\\\",\\n"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\n  \\\"directory\\\": \\\"/etc\\\","
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\n  \\\"title\\\": \\\"GPU hang o"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "words=17"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage significantly enhances developers' productivity by reducing wait ti"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS A POPULAR BEVERAGE MADE FROM ROASTED COFFEE BEANS."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rain falls from the sky, nourishing the earth."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups are crucial for protecting data against loss or corruption, ens"
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "rows=3 hdr='John Doe,Engineer,10'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python, Java, C++, JavaScript, Ruby"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "RDNA4_count=2"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 6697,
+        "pass": true,
+        "total_ms": 1246.2,
+        "expected": "708180",
+        "reply": "708180"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 6722,
+        "pass": true,
+        "total_ms": 1255.8,
+        "expected": "466215",
+        "reply": "466215"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 6709,
+        "pass": true,
+        "total_ms": 1253.8,
+        "expected": "748168",
+        "reply": "748168"
+       }
+      ]
+     }
+    }
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 0.8,
+    "metrics": {
+     "essay": {
+      "pt": 49,
+      "ct": 256,
+      "ttft_ms": 74.4,
+      "tok_s": 175.3,
+      "pp_tok_s": 658.3,
+      "itl_p50_ms": 5.55,
+      "itl_p95_ms": 6.24
+     },
+     "code": {
+      "pt": 55,
+      "ct": 256,
+      "ttft_ms": 82.6,
+      "tok_s": 186.7,
+      "pp_tok_s": 665.9,
+      "itl_p50_ms": 5.33,
+      "itl_p95_ms": 5.41
+     },
+     "1k_pp": {
+      "pt": 1042,
+      "ct": 32,
+      "ttft_ms": 291.2,
+      "tok_s": 179.8,
+      "pp_tok_s": 3578.8,
+      "itl_p50_ms": 5.49,
+      "itl_p95_ms": 5.57
+     }
+    },
+    "telemetry": {
+     "avg_watts": 90.0,
+     "max_vram_gib": 5.17,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 2.074
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 49,
+      "ct": 256,
+      "ttft_ms": 61.7,
+      "tok_s": 107.4,
+      "pp_tok_s": 794.6,
+      "itl_p50_ms": 9.28,
+      "itl_p95_ms": 9.43
+     },
+     "code": {
+      "pt": 55,
+      "ct": 256,
+      "ttft_ms": 73.8,
+      "tok_s": 108.0,
+      "pp_tok_s": 745.3,
+      "itl_p50_ms": 9.24,
+      "itl_p95_ms": 9.29
+     },
+     "1k_pp": {
+      "pt": 1042,
+      "ct": 32,
+      "ttft_ms": 344.1,
+      "tok_s": 106.1,
+      "pp_tok_s": 3028.0,
+      "itl_p50_ms": 9.37,
+      "itl_p95_ms": 9.64
+     }
+    },
+    "telemetry": {
+     "avg_watts": 105.29,
+     "max_vram_gib": 5.44,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 1.026
+    }
+   }
+  },
+  {
+   "key": "qwen3.5-4b-q8_0",
+   "label": "Qwen3.5 4B",
+   "quant": "Q8_0",
+   "gb": 4.48,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 23.9,
+      "tok_s": 63.6,
+      "pp_tok_s": 1294.7,
+      "itl_p50_ms": 15.72,
+      "itl_p95_ms": 15.77
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 24.6,
+      "tok_s": 63.7,
+      "pp_tok_s": 1503.1,
+      "itl_p50_ms": 15.71,
+      "itl_p95_ms": 47.11
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 32,
+      "ttft_ms": 191.1,
+      "tok_s": 63.1,
+      "pp_tok_s": 5358.6,
+      "itl_p50_ms": 15.84,
+      "itl_p95_ms": 15.88
+     }
+    },
+    "telemetry": {
+     "avg_watts": 109.0,
+     "max_vram_gib": 5.33,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 0.584
+    },
+    "preset": "chat-8gb"
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.24,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 69.1,
+      "tok_s": 61.1,
+      "pp_tok_s": 448.9,
+      "itl_p50_ms": 16.32,
+      "itl_p95_ms": 16.58
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 101.8,
+      "tok_s": 61.2,
+      "pp_tok_s": 363.4,
+      "itl_p50_ms": 16.32,
+      "itl_p95_ms": 16.4
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 32,
+      "ttft_ms": 358.9,
+      "tok_s": 60.5,
+      "pp_tok_s": 2853.1,
+      "itl_p50_ms": 16.45,
+      "itl_p95_ms": 16.59
+     }
+    },
+    "telemetry": {
+     "avg_watts": 133.58,
+     "max_vram_gib": 5.58,
+     "max_gtt_gib": 0.28,
+     "code_tok_s_per_w": 0.458
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.51,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 59.6,
+      "tok_s": 54.2,
+      "pp_tok_s": 520.1,
+      "itl_p50_ms": 18.45,
+      "itl_p95_ms": 18.54
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 64.3,
+      "tok_s": 54.2,
+      "pp_tok_s": 575.5,
+      "itl_p50_ms": 18.43,
+      "itl_p95_ms": 18.53
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 32,
+      "ttft_ms": 305.5,
+      "tok_s": 53.8,
+      "pp_tok_s": 3351.6,
+      "itl_p50_ms": 18.56,
+      "itl_p95_ms": 18.76
+     }
+    },
+    "telemetry": {
+     "avg_watts": 125.79,
+     "max_vram_gib": 5.79,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 0.431
+    }
+   }
+  },
+  {
+   "key": "qwen2.5-coder-7b-instruct",
+   "label": "Qwen2.5-Coder 7B",
+   "quant": "Q4_K_M",
+   "gb": 4.68,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.21,
+    "metrics": {
+     "essay": {
+      "pt": 48,
+      "ct": 256,
+      "ttft_ms": 30.0,
+      "tok_s": 65.6,
+      "pp_tok_s": 1601.9,
+      "itl_p50_ms": 15.24,
+      "itl_p95_ms": 15.33
+     },
+     "code": {
+      "pt": 54,
+      "ct": 256,
+      "ttft_ms": 31.2,
+      "tok_s": 65.5,
+      "pp_tok_s": 1729.2,
+      "itl_p50_ms": 15.27,
+      "itl_p95_ms": 30.69
+     },
+     "1k_pp": {
+      "pt": 1041,
+      "ct": 31,
+      "ttft_ms": 330.4,
+      "tok_s": 63.8,
+      "pp_tok_s": 3150.6,
+      "itl_p50_ms": 15.67,
+      "itl_p95_ms": 15.71
+     }
+    },
+    "telemetry": {
+     "avg_watts": 139.64,
+     "max_vram_gib": 5.7,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 0.469
+    },
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 10,
+      "total": 18,
+      "json_tool_passed": 2,
+      "json_tool_total": 8,
+      "ifeval_passed": 8,
+      "ifeval_total": 10,
+      "json_tool": "2/8",
+      "ifeval": "8/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "```json\n{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}\n```"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"severity\": \"medium\",\n  \"category\": \"database\",\n  \"confidence\": 0.95\n}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "```json\n[\n    {\n        \"id\": 1,\n        \"city\": \"Ottawa\",\n        \"temp_c\": -5\n    },\n    {\n        \"id\": 2,\n        \"c"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "[]"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "[]"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "[]"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "words=10"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage accelerates development by reducing the time required for data retr"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS A GOURMET DRINK THAT STIMULATES THE MIND AND WARMS THE SOUL."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rain falls silently from the sky."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups matter because they provide a critical safety net, ensuring dat"
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "rows=6 hdr='```csv'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python,Java,C++,JavaScript,Go"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "RDNA4_count=2"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7330,
+        "pass": true,
+        "total_ms": 2446.6,
+        "expected": "834176",
+        "reply": "834176"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7361,
+        "pass": true,
+        "total_ms": 2448.0,
+        "expected": "527546",
+        "reply": "527546"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7348,
+        "pass": true,
+        "total_ms": 2447.5,
+        "expected": "391992",
+        "reply": "391992"
+       }
+      ]
+     }
+    }
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 48,
+      "ct": 256,
+      "ttft_ms": 43.8,
+      "tok_s": 66.9,
+      "pp_tok_s": 1094.8,
+      "itl_p50_ms": 14.92,
+      "itl_p95_ms": 15.06
+     },
+     "code": {
+      "pt": 54,
+      "ct": 256,
+      "ttft_ms": 46.4,
+      "tok_s": 66.9,
+      "pp_tok_s": 1164.1,
+      "itl_p50_ms": 14.94,
+      "itl_p95_ms": 15.01
+     },
+     "1k_pp": {
+      "pt": 1041,
+      "ct": 31,
+      "ttft_ms": 426.9,
+      "tok_s": 66.0,
+      "pp_tok_s": 2438.3,
+      "itl_p50_ms": 15.12,
+      "itl_p95_ms": 15.17
+     }
+    },
+    "telemetry": {
+     "avg_watts": 136.55,
+     "max_vram_gib": 5.7,
+     "max_gtt_gib": 0.24,
+     "code_tok_s_per_w": 0.49
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.5,
+    "metrics": {
+     "essay": {
+      "pt": 48,
+      "ct": 256,
+      "ttft_ms": 26.4,
+      "tok_s": 62.8,
+      "pp_tok_s": 1820.2,
+      "itl_p50_ms": 15.88,
+      "itl_p95_ms": 16.05
+     },
+     "code": {
+      "pt": 54,
+      "ct": 256,
+      "ttft_ms": 31.7,
+      "tok_s": 62.8,
+      "pp_tok_s": 1705.4,
+      "itl_p50_ms": 15.89,
+      "itl_p95_ms": 16.07
+     },
+     "1k_pp": {
+      "pt": 1041,
+      "ct": 31,
+      "ttft_ms": 413.0,
+      "tok_s": 61.0,
+      "pp_tok_s": 2520.6,
+      "itl_p50_ms": 16.34,
+      "itl_p95_ms": 16.69
+     }
+    },
+    "telemetry": {
+     "avg_watts": 138.92,
+     "max_vram_gib": 5.9,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 0.452
+    }
+   }
+  },
+  {
+   "key": "qwen3-8b",
+   "label": "Qwen3 8B",
+   "quant": "Q4_K_M",
+   "gb": 5.03,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 39.5,
+      "tok_s": 61.6,
+      "pp_tok_s": 784.0,
+      "itl_p50_ms": 16.25,
+      "itl_p95_ms": 16.34
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 32.3,
+      "tok_s": 61.5,
+      "pp_tok_s": 1145.7,
+      "itl_p50_ms": 16.24,
+      "itl_p95_ms": 32.53
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 21,
+      "ttft_ms": 298.2,
+      "tok_s": 59.2,
+      "pp_tok_s": 3433.9,
+      "itl_p50_ms": 16.87,
+      "itl_p95_ms": 16.98
+     }
+    },
+    "telemetry": {
+     "avg_watts": 139.5,
+     "max_vram_gib": 6.13,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 0.441
+    },
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 17,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 9,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "9/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"severity\":\"high\",\"category\":\"storage\",\"confidence\":0.95}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "words=26"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage allows developers to work with large datasets and complex applicati"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS THE ESSENCE OF MORNING ENERGY AND CREATIVITY."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "the rain fell softly, dampening the earth with a quiet rhythm."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups matter because they ensure data can be recovered in case of los"
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python,Java,C++,JavaScript,Ruby"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "RDNA4_count=2"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7313,
+        "pass": true,
+        "total_ms": 2712.6,
+        "expected": "386132",
+        "reply": "386132"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7344,
+        "pass": true,
+        "total_ms": 2702.9,
+        "expected": "567917",
+        "reply": "567917"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7331,
+        "pass": true,
+        "total_ms": 2711.3,
+        "expected": "360339",
+        "reply": "360339"
+       }
+      ]
+     }
+    }
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 49.7,
+      "tok_s": 62.0,
+      "pp_tok_s": 624.3,
+      "itl_p50_ms": 16.11,
+      "itl_p95_ms": 16.23
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 55.6,
+      "tok_s": 62.0,
+      "pp_tok_s": 665.8,
+      "itl_p50_ms": 16.12,
+      "itl_p95_ms": 16.19
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 21,
+      "ttft_ms": 456.3,
+      "tok_s": 60.0,
+      "pp_tok_s": 2244.0,
+      "itl_p50_ms": 16.58,
+      "itl_p95_ms": 16.76
+     }
+    },
+    "telemetry": {
+     "avg_watts": 135.58,
+     "max_vram_gib": 6.64,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 0.457
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.5,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 46.7,
+      "tok_s": 58.1,
+      "pp_tok_s": 664.0,
+      "itl_p50_ms": 17.17,
+      "itl_p95_ms": 17.35
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 40.7,
+      "tok_s": 58.1,
+      "pp_tok_s": 909.0,
+      "itl_p50_ms": 17.19,
+      "itl_p95_ms": 17.35
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 23,
+      "ttft_ms": 443.7,
+      "tok_s": 56.2,
+      "pp_tok_s": 2307.7,
+      "itl_p50_ms": 17.75,
+      "itl_p95_ms": 18.24
+     }
+    },
+    "telemetry": {
+     "avg_watts": 139.77,
+     "max_vram_gib": 6.83,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 0.416
+    }
+   }
+  },
+  {
+   "key": "lfm2-8b-a1b",
+   "label": "LFM2 8B-A1B",
+   "quant": "Q4_K_M",
+   "gb": 5.14,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 43.3,
+      "tok_s": 238.9,
+      "pp_tok_s": 647.1,
+      "itl_p50_ms": 4.18,
+      "itl_p95_ms": 4.21
+     },
+     "code": {
+      "pt": 35,
+      "ct": 256,
+      "ttft_ms": 24.4,
+      "tok_s": 241.2,
+      "pp_tok_s": 1436.7,
+      "itl_p50_ms": 4.14,
+      "itl_p95_ms": 4.17
+     },
+     "1k_pp": {
+      "pt": 1083,
+      "ct": 32,
+      "ttft_ms": 139.3,
+      "tok_s": 235.8,
+      "pp_tok_s": 7774.8,
+      "itl_p50_ms": 4.23,
+      "itl_p95_ms": 4.3
+     }
+    },
+    "telemetry": {
+     "avg_watts": 107.0,
+     "max_vram_gib": 6.0,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 2.254
+    },
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 15,
+      "total": 18,
+      "json_tool_passed": 7,
+      "json_tool_total": 8,
+      "ifeval_passed": 8,
+      "ifeval_total": 10,
+      "json_tool": "7/8",
+      "ifeval": "8/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"severity\":\"high\",\"category\":\"database\",\"confidence\":0.95}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wa"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": false,
+        "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "words=21"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage enables developers to quickly access large codebases, libraries, an"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS THE WORLD\u2019S MOST LOVED AND ENERGIZING BEVERAGE."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rain falls softly on the quiet street."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "SUMMARY: Backups are essential because they protect critical data from loss due "
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python, JavaScript, Java, C++, Rust"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "RDNA4_count=3"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7306,
+        "pass": true,
+        "total_ms": 920.9,
+        "expected": "681436",
+        "reply": "681436"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7338,
+        "pass": true,
+        "total_ms": 923.3,
+        "expected": "460266",
+        "reply": "460266"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7333,
+        "pass": true,
+        "total_ms": 923.1,
+        "expected": "629886",
+        "reply": "629886"
+       }
+      ]
+     }
+    }
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 0.8,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 51.7,
+      "tok_s": 247.6,
+      "pp_tok_s": 541.6,
+      "itl_p50_ms": 3.99,
+      "itl_p95_ms": 4.24
+     },
+     "code": {
+      "pt": 35,
+      "ct": 256,
+      "ttft_ms": 39.3,
+      "tok_s": 254.8,
+      "pp_tok_s": 890.8,
+      "itl_p50_ms": 3.91,
+      "itl_p95_ms": 3.94
+     },
+     "1k_pp": {
+      "pt": 1083,
+      "ct": 32,
+      "ttft_ms": 192.4,
+      "tok_s": 249.9,
+      "pp_tok_s": 5627.5,
+      "itl_p50_ms": 3.96,
+      "itl_p95_ms": 4.0
+     }
+    },
+    "telemetry": {
+     "avg_watts": 93.75,
+     "max_vram_gib": 5.88,
+     "max_gtt_gib": 0.22,
+     "code_tok_s_per_w": 2.718
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 30.7,
+      "tok_s": 195.3,
+      "pp_tok_s": 912.4,
+      "itl_p50_ms": 5.11,
+      "itl_p95_ms": 5.17
+     },
+     "code": {
+      "pt": 35,
+      "ct": 256,
+      "ttft_ms": 31.0,
+      "tok_s": 198.7,
+      "pp_tok_s": 1129.2,
+      "itl_p50_ms": 5.02,
+      "itl_p95_ms": 5.07
+     },
+     "1k_pp": {
+      "pt": 1083,
+      "ct": 32,
+      "ttft_ms": 174.0,
+      "tok_s": 195.5,
+      "pp_tok_s": 6223.2,
+      "itl_p50_ms": 5.08,
+      "itl_p95_ms": 5.28
+     }
+    },
+    "telemetry": {
+     "avg_watts": 107.75,
+     "max_vram_gib": 6.16,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 1.844
+    }
+   }
+  },
+  {
+   "key": "qwen3.5-9b",
+   "label": "Qwen3.5 9B Vision",
+   "quant": "Q4_K_M",
+   "gb": 6.2,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.21,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 40.5,
+      "tok_s": 55.5,
+      "pp_tok_s": 765.4
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 33.5,
+      "tok_s": 55.6,
+      "pp_tok_s": 1103.9
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 32,
+      "ttft_ms": 325.8,
+      "tok_s": 55.1,
+      "pp_tok_s": 3143.3
+     }
+    },
+    "telemetry": {
+     "avg_watts": 136.08,
+     "max_vram_gib": 6.36,
+     "max_gtt_gib": 0.3,
+     "code_tok_s_per_w": 0.409
+    },
+    "preset": "chat-8gb",
+    "v2": {
+     "usability": {
+      "passed": 18,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 10,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "10/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"severity\": \"high\", \"category\": \"Infrastructure\", \"confidence\": 0.95}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_4_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_5_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pat"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": \"call_6_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wak"
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "words=18"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage significantly reduces the time required to compile code, run tests,"
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS THE BEST WAY TO START THE DAY."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "the rain falls softly on the roof."
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups are essential because they provide a reliable safety net that e"
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python, Java, C++, JavaScript, Go"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "RDNA4_count=2"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7444,
+        "pass": true,
+        "total_ms": 2651.1,
+        "expected": "596291",
+        "reply": "596291"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7443,
+        "pass": true,
+        "total_ms": 2651.3,
+        "expected": "621193",
+        "reply": "621193"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7430,
+        "pass": true,
+        "total_ms": 2647.9,
+        "expected": "147953",
+        "reply": "147953"
+       }
+      ]
+     }
+    }
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 86.2,
+      "tok_s": 54.1,
+      "pp_tok_s": 359.8
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 89.5,
+      "tok_s": 54.2,
+      "pp_tok_s": 413.4
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 32,
+      "ttft_ms": 513.6,
+      "tok_s": 53.7,
+      "pp_tok_s": 1993.8
+     }
+    },
+    "telemetry": {
+     "avg_watts": 137.0,
+     "max_vram_gib": 5.76,
+     "max_gtt_gib": 0.33,
+     "code_tok_s_per_w": 0.396
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 31,
+      "ct": 256,
+      "ttft_ms": 95.9,
+      "tok_s": 51.1,
+      "pp_tok_s": 323.3
+     },
+     "code": {
+      "pt": 37,
+      "ct": 256,
+      "ttft_ms": 81.4,
+      "tok_s": 51.1,
+      "pp_tok_s": 454.3
+     },
+     "1k_pp": {
+      "pt": 1024,
+      "ct": 31,
+      "ttft_ms": 525.4,
+      "tok_s": 50.6,
+      "pp_tok_s": 1948.9
+     }
+    },
+    "telemetry": {
+     "avg_watts": 140.8,
+     "max_vram_gib": 5.96,
+     "max_gtt_gib": 0.25,
+     "code_tok_s_per_w": 0.363
+    }
+   }
+  },
+  {
+   "key": "gemma-4-e4b-it-mtp",
+   "label": "Gemma 4 E4B MTP",
+   "quant": "Q4_K_M",
+   "gb": 6.07,
+   "loom": {
+    "status": "ok",
+    "load_s": 1.62,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 22.4,
+      "tok_s": 140.9,
+      "pp_tok_s": 1251.5,
+      "itl_p50_ms": 15.38,
+      "itl_p95_ms": 15.47
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 25.0,
+      "tok_s": 198.8,
+      "pp_tok_s": 1360.2,
+      "itl_p50_ms": 15.26,
+      "itl_p95_ms": 15.46
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 29,
+      "ttft_ms": 205.3,
+      "tok_s": 124.3,
+      "pp_tok_s": 4972.7,
+      "itl_p50_ms": 15.98,
+      "itl_p95_ms": 16.63
+     }
+    },
+    "telemetry": {
+     "avg_watts": 120.0,
+     "max_vram_gib": 4.87,
+     "max_gtt_gib": 0.27,
+     "code_tok_s_per_w": 1.657
+    },
+    "preset": "chat-8gb"
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 2.03,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 40.9,
+      "tok_s": 84.3,
+      "pp_tok_s": 684.8,
+      "itl_p50_ms": 11.8,
+      "itl_p95_ms": 12.31
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 41.6,
+      "tok_s": 85.1,
+      "pp_tok_s": 817.6,
+      "itl_p50_ms": 11.72,
+      "itl_p95_ms": 11.81
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 29,
+      "ttft_ms": 224.6,
+      "tok_s": 82.0,
+      "pp_tok_s": 4545.8,
+      "itl_p50_ms": 12.05,
+      "itl_p95_ms": 13.47
+     }
+    },
+    "telemetry": {
+     "avg_watts": 121.56,
+     "max_vram_gib": 4.15,
+     "max_gtt_gib": 0.26,
+     "code_tok_s_per_w": 0.7
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 1.8,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 519.7,
+      "tok_s": 70.3,
+      "pp_tok_s": 53.9,
+      "itl_p50_ms": 14.18,
+      "itl_p95_ms": 14.43
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 36.2,
+      "tok_s": 71.3,
+      "pp_tok_s": 939.2,
+      "itl_p50_ms": 14.01,
+      "itl_p95_ms": 14.13
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 29,
+      "ttft_ms": 261.0,
+      "tok_s": 68.9,
+      "pp_tok_s": 3911.9,
+      "itl_p50_ms": 14.4,
+      "itl_p95_ms": 15.23
+     }
+    },
+    "telemetry": {
+     "avg_watts": 124.82,
+     "max_vram_gib": 4.52,
+     "max_gtt_gib": 0.21,
+     "code_tok_s_per_w": 0.571
+    }
+   }
+  },
+  {
+   "key": "mellum2.1-instruct",
+   "label": "Mellum2.1 Instruct",
+   "quant": "MXFP4_MOE",
+   "gb": 7.27,
+   "loom": {
+    "status": "error",
+    "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13430\",\"models\":1}",
+    "preset": "chat-8gb"
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 1.2,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 63.1,
+      "tok_s": 142.9,
+      "pp_tok_s": 443.6,
+      "itl_p50_ms": 6.89,
+      "itl_p95_ms": 7.51
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 53.7,
+      "tok_s": 145.3,
+      "pp_tok_s": 633.7,
+      "itl_p50_ms": 6.86,
+      "itl_p95_ms": 6.94
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 19,
+      "ttft_ms": 278.4,
+      "tok_s": 136.8,
+      "pp_tok_s": 3667.0,
+      "itl_p50_ms": 7.1,
+      "itl_p95_ms": 9.03
+     }
+    },
+    "telemetry": {
+     "avg_watts": 108.0,
+     "max_vram_gib": 6.87,
+     "max_gtt_gib": 0.95,
+     "code_tok_s_per_w": 1.345
+    },
+    "v2": {
+     "usability": {
+      "passed": 16,
+      "total": 18,
+      "json_tool_passed": 8,
+      "json_tool_total": 8,
+      "ifeval_passed": 8,
+      "ifeval_total": 10,
+      "json_tool": "8/8",
+      "ifeval": "8/10",
+      "think_leaks": 0,
+      "cases": [
+       {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\n    \"prod\",\n    \"edge\"\n  ]\n}"
+       },
+       {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"severity\": \"high\",\n  \"category\": \"Database\",\n  \"confidence\": 0.95\n}"
+       },
+       {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
+       },
+       {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"unit\\\": \\\"celsius\\\"}\""
+       },
+       {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"pattern\\\": \\\"*.conf"
+       },
+       {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on wake\\\", \\\"priority\\\""
+       },
+       {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+       },
+       {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+       },
+       {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+       },
+       {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "words=6"
+       },
+       {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+       },
+       {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Fast storage reduces load times for code and assets, enabling quicker iteration "
+       },
+       {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "I LOVE COFFEE."
+       },
+       {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rain falls softly"
+       },
+       {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups protect data from loss and ensure recovery in case of failure. "
+       },
+       {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+       },
+       {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python, JavaScript, Java, C++, Ruby"
+       },
+       {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": false,
+        "detail": "RDNA4_count=3"
+       }
+      ]
+     },
+     "niah": {
+      "passed": 3,
+      "total": 3,
+      "lengths": [
+       7168
+      ],
+      "depths": [
+       0.1,
+       0.5,
+       0.9
+      ],
+      "grid": [
+       {
+        "ctx": 7168,
+        "depth": 0.1,
+        "pt": 7491,
+        "pass": true,
+        "total_ms": 1971.1,
+        "expected": "953723",
+        "reply": "953723"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.5,
+        "pt": 7494,
+        "pass": true,
+        "total_ms": 2023.7,
+        "expected": "968060",
+        "reply": "968060"
+       },
+       {
+        "ctx": 7168,
+        "depth": 0.9,
+        "pt": 7495,
+        "pass": true,
+        "total_ms": 2043.5,
+        "expected": "306960",
+        "reply": "306960"
+       }
+      ]
+     }
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 0.8,
+    "metrics": {
+     "essay": {
+      "pt": 28,
+      "ct": 256,
+      "ttft_ms": 92.2,
+      "tok_s": 118.6,
+      "pp_tok_s": 303.7,
+      "itl_p50_ms": 8.42,
+      "itl_p95_ms": 8.49
+     },
+     "code": {
+      "pt": 34,
+      "ct": 256,
+      "ttft_ms": 44.1,
+      "tok_s": 119.6,
+      "pp_tok_s": 771.7,
+      "itl_p50_ms": 8.35,
+      "itl_p95_ms": 8.43
+     },
+     "1k_pp": {
+      "pt": 1021,
+      "ct": 19,
+      "ttft_ms": 226.6,
+      "tok_s": 114.4,
+      "pp_tok_s": 4506.3,
+      "itl_p50_ms": 8.59,
+      "itl_p95_ms": 9.58
+     }
+    },
+    "telemetry": {
+     "avg_watts": 115.17,
+     "max_vram_gib": 7.16,
+     "max_gtt_gib": 0.9,
+     "code_tok_s_per_w": 1.038
+    }
+   }
+  },
+  {
+   "key": "gemma-4-12b-it-mtp",
+   "label": "Gemma 4 12B MTP",
+   "quant": "Q4_K_M",
+   "gb": 7.59,
+   "loom": {
+    "status": "error",
+    "error": "{\"event\":\"ready\",\"address\":\"127.0.0.1:13410\",\"models\":1}",
+    "preset": "chat-16gb"
+   },
+   "vulkan": {
+    "status": "ok",
+    "load_s": 2.81,
+    "metrics": {
+     "essay": {
+      "pt": 32,
+      "ct": 256,
+      "ttft_ms": 114.6,
+      "tok_s": 37.3,
+      "pp_tok_s": 279.2,
+      "itl_p50_ms": 26.73,
+      "itl_p95_ms": 27.6
+     },
+     "code": {
+      "pt": 38,
+      "ct": 256,
+      "ttft_ms": 144.8,
+      "tok_s": 37.3,
+      "pp_tok_s": 262.5,
+      "itl_p50_ms": 26.76,
+      "itl_p95_ms": 27.61
+     },
+     "1k_pp": {
+      "pt": 1025,
+      "ct": 29,
+      "ttft_ms": 1013.4,
+      "tok_s": 29.7,
+      "pp_tok_s": 1011.5,
+      "itl_p50_ms": 33.62,
+      "itl_p95_ms": 33.81
+     }
+    },
+    "telemetry": {
+     "avg_watts": 139.25,
+     "max_vram_gib": 7.81,
+     "max_gtt_gib": 1.14,
+     "code_tok_s_per_w": 0.268
+    }
+   },
+   "rocm": {
+    "status": "ok",
+    "load_s": 3.01,
+    "metrics": {
+     "essay": {
+      "pt": 32,
+      "ct": 256,
+      "ttft_ms": 117.9,
+      "tok_s": 37.5,
+      "pp_tok_s": 271.4,
+      "itl_p50_ms": 26.61,
+      "itl_p95_ms": 27.0
+     },
+     "code": {
+      "pt": 38,
+      "ct": 256,
+      "ttft_ms": 113.5,
+      "tok_s": 37.5,
+      "pp_tok_s": 334.7,
+      "itl_p50_ms": 26.62,
+      "itl_p95_ms": 26.99
+     },
+     "1k_pp": {
+      "pt": 1025,
+      "ct": 30,
+      "ttft_ms": 917.2,
+      "tok_s": 35.6,
+      "pp_tok_s": 1117.5,
+      "itl_p50_ms": 28.05,
+      "itl_p95_ms": 28.48
+     }
+    },
+    "telemetry": {
+     "avg_watts": 142.4,
+     "max_vram_gib": 7.81,
+     "max_gtt_gib": 0.9,
+     "code_tok_s_per_w": 0.263
+    }
+   }
+  }
+ ]
 }

@@ -1,0 +1,1228 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "quant": "Q4_K_M",
+ "ctx": 16384,
+ "rows": 4,
+ "prefill": 1024,
+ "loom": {
+  "harness": "lemonade-server direct-b12973/loom-0.3.0",
+  "backend": "loom",
+  "lemonade_model": "Qwen/Qwen3.5-9B",
+  "model": "Qwen/Qwen3.5-9B",
+  "ctx": 16384,
+  "rows": 4,
+  "prefill": 1024,
+  "depth": null,
+  "load_s": 3.02,
+  "metrics": {
+   "short": {
+    "pt": 24,
+    "ct": 2,
+    "ttft_ms": 21.4,
+    "content_ttft_ms": 21.4,
+    "total_s": 0.04,
+    "tok_s": 66.2,
+    "pp_tok_s": 1123.3,
+    "itl_ms": {
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "mean": null,
+     "samples": 0,
+     "norm_tok_mean_ms": null
+    }
+   },
+   "essay": {
+    "pt": 31,
+    "ct": 256,
+    "ttft_ms": 20.8,
+    "content_ttft_ms": 20.8,
+    "total_s": 1.67,
+    "tok_s": 154.2,
+    "pp_tok_s": 1488.9,
+    "itl_ms": {
+     "p50": 15.32,
+     "p95": 15.63,
+     "p99": 16.5,
+     "mean": 15.31,
+     "samples": 108,
+     "norm_tok_mean_ms": 6.49
+    }
+   },
+   "code": {
+    "pt": 37,
+    "ct": 256,
+    "ttft_ms": 23.3,
+    "content_ttft_ms": 23.3,
+    "total_s": 1.18,
+    "tok_s": 219.6,
+    "pp_tok_s": 1588.1,
+    "itl_ms": {
+     "p50": 15.33,
+     "p95": 15.78,
+     "p99": 15.84,
+     "mean": 15.28,
+     "samples": 76,
+     "norm_tok_mean_ms": 4.55
+    }
+   },
+   "1k_pp": {
+    "pt": 1024,
+    "ct": 38,
+    "ttft_ms": 179.0,
+    "content_ttft_ms": 179.0,
+    "total_s": 0.49,
+    "tok_s": 118.6,
+    "pp_tok_s": 5720.7,
+    "itl_ms": {
+     "p50": 16.15,
+     "p95": 16.72,
+     "p99": 16.88,
+     "mean": 16.21,
+     "samples": 18,
+     "norm_tok_mean_ms": 7.89
+    }
+   },
+   "2k_dec": {
+    "pt": 2036,
+    "ct": 175,
+    "ttft_ms": 353.1,
+    "content_ttft_ms": 353.1,
+    "total_s": 1.71,
+    "tok_s": 127.9,
+    "pp_tok_s": 5766.7,
+    "itl_ms": {
+     "p50": 17.19,
+     "p95": 17.61,
+     "p99": 17.91,
+     "mean": 17.23,
+     "samples": 79,
+     "norm_tok_mean_ms": 7.82
+    }
+   },
+   "8k_pp": {
+    "pt": 8024,
+    "ct": 30,
+    "ttft_ms": 1465.7,
+    "content_ttft_ms": 1465.7,
+    "total_s": 1.7,
+    "tok_s": 125.6,
+    "pp_tok_s": 5474.6,
+    "itl_ms": {
+     "p50": 19.21,
+     "p95": 19.79,
+     "p99": 20.16,
+     "mean": 19.24,
+     "samples": 12,
+     "norm_tok_mean_ms": 7.96
+    }
+   },
+   "8k_dec": {
+    "pt": 8038,
+    "ct": 256,
+    "ttft_ms": 1288.6,
+    "content_ttft_ms": 1288.6,
+    "total_s": 3.34,
+    "tok_s": 124.1,
+    "pp_tok_s": 6237.8,
+    "itl_ms": {
+     "p50": 19.12,
+     "p95": 19.61,
+     "p99": 24.29,
+     "mean": 19.39,
+     "samples": 106,
+     "norm_tok_mean_ms": 8.06
+    }
+   }
+  },
+  "outputs": {
+   "short": "Paris",
+   "essay": "**Bridging the Gap: How Virtual Memory and Page Tables Enable Modern Computing**\n\nModern operating systems rely on a sophisticated mechanism known as **virtual memory** to create the illusion that each process has access to a vast, contiguous block of memory, regardless of the physical hardware constraints. This abstraction allows multiple programs to run simultaneously without interfering with one another and enables the execution of applications larger than the available physical RAM. At the heart of this system lies the **page table**, a critical data structure that maps virtual addresses used by programs to physical addresses in the computer's memory.\n\nVirtual memory operates on the principle of separation. When a program requests to access a specific memory location, it uses a **virtual address**. This address is meaningless to the hardware; it is only valid within the context of that specific process. The operating system's memory management unit (MMU) intercepts every memory access request. Before the data can be read from or written to physical RAM, the MMU consults the process's page table to translate the virtual address into a corresponding **physical address**. This translation ensures that Process A cannot accidentally overwrite the data of Process B, even if their virtual memory spaces overlap, because they are mapped to distinct physical locations.\n\nThe translation process is facilitated by the",
+   "code": "```python\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Generic, Iterable, Optional, TypeVar, Tuple\n\nT = TypeVar('T')\nK = TypeVar('K')\n\n\nclass Node(Generic[K, T]):\n    \"\"\"\n    A node in the doubly linked list.\n\n    Attributes:\n        key: The key associated with the value.\n        value: The value associated with the key.\n        prev: Reference to the previous node.\n        next: Reference to the next node.\n    \"\"\"\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: K, value: T) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node[K, T]] = None\n        self.next: Optional[Node[K, T]] = None\n\n\nclass LRUCache(Generic[K, T]):\n    \"\"\"\n    An LRU (Least Recently Used) Cache implementation using a doubly linked list\n    and a hash map (dictionary).\n\n    The most recently used items are kept at the front of the list, while the\n    least recently used items are at the",
+   "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a body of water, valley, or road, allowing people and vehicles to cross from one side to the other.",
+   "2k_dec": "Transmission Control Protocol (TCP) congestion control is a mechanism designed to prevent network overload by dynamically adjusting the amount of data sent into the network based on observed conditions. The process typically begins with a slow-start phase, where the sender exponentially increases its transmission rate until it either receives acknowledgments indicating successful delivery or detects packet loss, which serves as a signal of congestion. Once congestion is suspected, TCP transitions to the congestion avoidance phase, where the sending rate increases linearly rather than exponentially to probe the network's capacity more cautiously. If packet loss is detected\u2014often inferred through duplicate acknowledgments or a timeout\u2014the sender reduces its congestion window significantly, usually by half, to allow the network to recover. Modern implementations also incorporate additional strategies like fast retransmit and fast recovery to respond more quickly to losses without waiting for timeouts, ensuring efficient and stable data transmission across varying network loads.",
+   "8k_pp": "A harbor is a sheltered body of water where ships, boats, and other vessels can anchor safely to protect themselves from storms and rough seas.",
+   "8k_dec": "TLS 1.3 represents a significant overhaul of the TLS protocol, designed to improve security, reduce latency, and simplify the handshake process. Unlike previous versions (like TLS 1.2), which could involve multiple round-trips and support weak cryptographic algorithms, TLS 1.3 mandates strong cryptography and achieves **1-RTT (Round-Trip Time)** for most connections, with **0-RTT** possible for resumed sessions.\n\nHere is a step-by-step breakdown of how a standard TLS 1.3 handshake works:\n\n### 1. ClientHello (Client \u2192 Server)\nThe handshake begins when the client initiates a connection.\n*   **Version & Cipher Suites**: The client sends the `ClientHello` message, specifying the TLS 1.3 version and a list of supported cipher suites (e.g., AES-GCM, ChaCha20-Poly1305).\n*   **Key Share**: Crucially, the client includes its **key share**. This contains an ephemeral Diffie-Hellman (DHE) public key. This allows the client and server to establish a shared secret immediately, without waiting for the server to generate its own key share first.\n*   **Extensions**: The client lists"
+  },
+  "v2": {
+   "schema_version": 2,
+   "harness": "lemonade-server direct-b12973/loom-0.3.0",
+   "itl_summary": {
+    "p50_ms": 16.74,
+    "p95_ms": 19.61,
+    "p99_ms": 24.29,
+    "norm_tok_mean_ms": 6.73
+   },
+   "power": {
+    "card": "card1",
+    "idle_w": 35.0,
+    "decode_avg_w": 300.8,
+    "decode_peak_w": 352.0,
+    "prefill_avg_w": 299.9,
+    "tok_per_watt": 0.52,
+    "j_per_tok": 1.923,
+    "peak_vram_gib": 10.39,
+    "total_vram_gib": 15.92
+   },
+   "prefix_cache": {
+    "prefix_tokens": 8185,
+    "cold_ttft_ms": 1474.5,
+    "warm_ttft_ms": 1298.3,
+    "speedup_x": 1.14,
+    "cached_tokens_reported": 1024,
+    "cache_hit": false
+   },
+   "niah": {
+    "passed": 6,
+    "total": 6,
+    "lengths": [
+     8192,
+     15360
+    ],
+    "depths": [
+     0.1,
+     0.5,
+     0.9
+    ],
+    "grid": [
+     {
+      "ctx": 8192,
+      "depth": 0.1,
+      "pt": 8475,
+      "pass": true,
+      "total_ms": 1623.1,
+      "expected": "424695",
+      "reply": "424695"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.5,
+      "pt": 8478,
+      "pass": true,
+      "total_ms": 1619.9,
+      "expected": "657264",
+      "reply": "657264"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.9,
+      "pt": 8514,
+      "pass": true,
+      "total_ms": 1600.6,
+      "expected": "587748",
+      "reply": "587748"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.1,
+      "pt": 15378,
+      "pass": true,
+      "total_ms": 2975.8,
+      "expected": "774247",
+      "reply": "774247"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.5,
+      "pt": 15395,
+      "pass": true,
+      "total_ms": 2984.8,
+      "expected": "292675",
+      "reply": "292675"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.9,
+      "pt": 15332,
+      "pass": true,
+      "total_ms": 2933.2,
+      "expected": "391790",
+      "reply": "391790"
+     }
+    ]
+   },
+   "ppl": {
+    "status": "n/a",
+    "chunks": 24,
+    "tokens_scored": 0,
+    "ppl": null,
+    "delta_ppl": null,
+    "reason": "loom-serve omits HTTP logprobs (device-side sampling; logits readback requires libloom_text_embed)",
+    "continuations": [
+     "The main advantage of paged KV caches in GPU inference is **enabling memory overcommitment and eliminating fragmentation**, which significantly reduces memory usage and allows for dynamic",
+     "In Linux, BTRFS snapshots are fast because they use **copy-on-write (CoW)** to create instant, read-only references to existing data blocks without",
+     "The primary difference between TCP and UDP is that TCP is a connection-oriented protocol ensuring reliable delivery, while UDP is connectionless and prioritizes speed over reliability.",
+     "Speculative decoding accelerates autoregressive generation by using a smaller draft model to propose multiple tokens in parallel, which are then verified in a single forward pass by a",
+     "A doubly linked list enables O(1) LRU eviction because it allows constant-time access to both the most recently used and least recently used elements via head and",
+     "TLS 1.3 reduces handshake latency compared to TLS 1.2 by **reducing the number of round trips from two to one (0-",
+     "Compiler SSA form simplifies optimizations because it ensures that each variable is assigned exactly once, eliminating data flow ambiguities and enabling efficient analysis of value definitions and uses.",
+     "Flash Attention lowers VRAM usage during long prefill by **approximating the attention mechanism using tiling and recomputation to avoid storing the full attention matrix**."
+    ]
+   },
+   "usability": {
+    "passed": 18,
+    "total": 18,
+    "json_tool_passed": 8,
+    "json_tool_total": 8,
+    "ifeval_passed": 10,
+    "ifeval_total": 10,
+    "json_tool": "8/8",
+    "ifeval": "10/10",
+    "think_leaks": 0,
+    "cases": [
+     {
+      "id": "json_object",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+     },
+     {
+      "id": "json_enum",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"severity\": \"high\", \"category\": \"Infrastructure\", \"confidence\": 0.95}"
+     },
+     {
+      "id": "json_array",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+     },
+     {
+      "id": "tool_weather",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\": \"call_29_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit"
+     },
+     {
+      "id": "tool_search_files",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\": \"call_30_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pa"
+     },
+     {
+      "id": "tool_create_ticket",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\": \"call_31_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+     },
+     {
+      "id": "tool_abstain",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "tcs=0 content='102'"
+     },
+     {
+      "id": "json_log_parse",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+     },
+     {
+      "id": "if_3_sentences",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "sentences=3"
+     },
+     {
+      "id": "if_word_range_15_25",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "words=18"
+     },
+     {
+      "id": "if_4_bullets",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "bullets=4"
+     },
+     {
+      "id": "if_forbidden_words",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Fast storage significantly reduces the time required to compile code, run tests,"
+     },
+     {
+      "id": "if_all_uppercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "COFFEE IS THE BEST WAY TO START THE DAY."
+     },
+     {
+      "id": "if_all_lowercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "the rain falls softly on the roof."
+     },
+     {
+      "id": "if_start_end_wrap",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "SUMMARY: Backups are essential because they provide a reliable safety net that e"
+     },
+     {
+      "id": "if_csv_3_rows",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "rows=4 hdr='name,role,port'"
+     },
+     {
+      "id": "if_5_items_one_line",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Python, Java, C++, JavaScript, Go"
+     },
+     {
+      "id": "if_keyword_twice",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "RDNA4_count=2"
+     }
+    ]
+   },
+   "concurrency": {
+    "1": {
+     "agg_tok_s": 105.5,
+     "per_user_tok_s": 136.2,
+     "ttft_p50_ms": 346.8,
+     "ttft_p95_ms": 346.8,
+     "wall_s": 1.52,
+     "total_ct": 160,
+     "scaling_eff": 1.0
+    },
+    "2": {
+     "agg_tok_s": 146.3,
+     "per_user_tok_s": 83.2,
+     "ttft_p50_ms": 272.75,
+     "ttft_p95_ms": 356.13,
+     "wall_s": 2.19,
+     "total_ct": 320,
+     "scaling_eff": 0.69
+    },
+    "4": {
+     "agg_tok_s": 245.4,
+     "per_user_tok_s": 75.1,
+     "ttft_p50_ms": 471.05,
+     "ttft_p95_ms": 620.23,
+     "wall_s": 2.61,
+     "total_ct": 640,
+     "scaling_eff": 0.58
+    }
+   }
+  }
+ },
+ "llamacpp": {
+  "harness": "lemonade-server direct-b12973/loom-0.3.0",
+  "backend": "llama",
+  "lemonade_model": "Qwen/Qwen3.5-9B",
+  "model": "Qwen/Qwen3.5-9B",
+  "ctx": 16384,
+  "rows": 4,
+  "prefill": 1024,
+  "depth": null,
+  "load_s": 3.02,
+  "metrics": {
+   "short": {
+    "pt": 24,
+    "ct": 2,
+    "ttft_ms": 137.6,
+    "content_ttft_ms": 137.6,
+    "total_s": 0.16,
+    "tok_s": 56.8,
+    "pp_tok_s": 174.4,
+    "itl_ms": {
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "mean": null,
+     "samples": 0,
+     "norm_tok_mean_ms": null
+    }
+   },
+   "essay": {
+    "pt": 31,
+    "ct": 256,
+    "ttft_ms": 112.4,
+    "content_ttft_ms": 112.4,
+    "total_s": 3.43,
+    "tok_s": 76.8,
+    "pp_tok_s": 275.7,
+    "itl_ms": {
+     "p50": 12.56,
+     "p95": 15.69,
+     "p99": 15.8,
+     "mean": 13.02,
+     "samples": 255,
+     "norm_tok_mean_ms": 13.02
+    }
+   },
+   "code": {
+    "pt": 37,
+    "ct": 256,
+    "ttft_ms": 95.8,
+    "content_ttft_ms": 95.8,
+    "total_s": 3.25,
+    "tok_s": 80.7,
+    "pp_tok_s": 386.2,
+    "itl_ms": {
+     "p50": 12.44,
+     "p95": 12.63,
+     "p99": 13.1,
+     "mean": 12.39,
+     "samples": 255,
+     "norm_tok_mean_ms": 12.39
+    }
+   },
+   "1k_pp": {
+    "pt": 1024,
+    "ct": 38,
+    "ttft_ms": 342.3,
+    "content_ttft_ms": 342.3,
+    "total_s": 0.81,
+    "tok_s": 79.4,
+    "pp_tok_s": 2991.8,
+    "itl_ms": {
+     "p50": 12.55,
+     "p95": 12.96,
+     "p99": 13.94,
+     "mean": 12.59,
+     "samples": 36,
+     "norm_tok_mean_ms": 12.25
+    }
+   },
+   "2k_dec": {
+    "pt": 2036,
+    "ct": 256,
+    "ttft_ms": 601.6,
+    "content_ttft_ms": 601.6,
+    "total_s": 3.8,
+    "tok_s": 79.6,
+    "pp_tok_s": 3384.4,
+    "itl_ms": {
+     "p50": 12.63,
+     "p95": 12.84,
+     "p99": 13.22,
+     "mean": 12.56,
+     "samples": 255,
+     "norm_tok_mean_ms": 12.56
+    }
+   },
+   "8k_pp": {
+    "pt": 8024,
+    "ct": 30,
+    "ttft_ms": 2093.0,
+    "content_ttft_ms": 2093.0,
+    "total_s": 2.47,
+    "tok_s": 76.9,
+    "pp_tok_s": 3833.6,
+    "itl_ms": {
+     "p50": 13.01,
+     "p95": 13.17,
+     "p99": 14.23,
+     "mean": 13.01,
+     "samples": 28,
+     "norm_tok_mean_ms": 12.56
+    }
+   },
+   "8k_dec": {
+    "pt": 8038,
+    "ct": 256,
+    "ttft_ms": 2040.0,
+    "content_ttft_ms": 2040.0,
+    "total_s": 5.36,
+    "tok_s": 76.8,
+    "pp_tok_s": 3940.3,
+    "itl_ms": {
+     "p50": 13.09,
+     "p95": 13.3,
+     "p99": 13.57,
+     "mean": 13.01,
+     "samples": 255,
+     "norm_tok_mean_ms": 13.01
+    }
+   }
+  },
+  "outputs": {
+   "short": "Paris",
+   "essay": "**Bridging the Gap: How Virtual Memory and Page Tables Enable Modern Computing**\n\nModern operating systems rely on a sophisticated mechanism known as **virtual memory** to create the illusion that each process has its own vast, private address space, independent of the physical hardware constraints. This abstraction allows programs to run larger than the available RAM and protects them from crashing due to memory conflicts. The engine driving this illusion is the **page table**, a critical data structure that maps virtual addresses to physical ones.\n\nAt the core of virtual memory is the concept of **address translation**. When a CPU executes an instruction, it generates a virtual address. However, the computer's hardware (RAM) only understands physical addresses. The operating system intercepts this request and translates the virtual address into a physical one before the data can be accessed. This separation ensures that if Process A accesses memory address `0x1000`, it does not necessarily mean it is reading from the same physical location as Process B, even if both use the same virtual address. This isolation is fundamental to system stability and security.\n\nThe mechanism that facilitates this translation is the **page table**. Memory is divided into fixed-size blocks called **pages** (typically 4KB). The virtual address space of a process is",
+   "code": "```python\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Generic, Iterable, Optional, TypeVar, Tuple\n\nT = TypeVar('T')\nK = TypeVar('K')\n\n\nclass Node(Generic[K, T]):\n    \"\"\"\n    A node in the doubly linked list.\n\n    Attributes:\n        key: The key associated with the value.\n        value: The value associated with the key.\n        prev: Reference to the previous node.\n        next: Reference to the next node.\n    \"\"\"\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: K, value: T) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node[K, T]] = None\n        self.next: Optional[Node[K, T]] = None\n\n\nclass LRUCache(Generic[K, T]):\n    \"\"\"\n    An LRU (Least Recently Used) Cache implementation using a doubly linked list\n    and a hash map (dictionary).\n\n    The most recently used items are kept at the front of the list, while the\n    least recently used items are at the",
+   "1k_pp": "A bridge is a structure built to span a physical obstacle, such as a body of water, valley, or road, allowing people and vehicles to cross from one side to the other.",
+   "2k_dec": "TCP congestion control is a mechanism designed to prevent network congestion by dynamically adjusting the amount of data sent into the network based on observed conditions. The process primarily relies on two key variables: the Congestion Window (cwnd) and the Slow Start Threshold (ssthresh). When a connection begins, TCP enters the \"Slow Start\" phase, where it exponentially increases the cwnd by one Maximum Segment Size (MSS) for each acknowledgment received, allowing the sender to probe the network's capacity rapidly. Once cwnd exceeds ssthresh, the algorithm transitions to \"Congestion Avoidance,\" where it increases cwnd linearly (by one MSS per round-trip time) to grow more conservatively. If the sender detects packet loss\u2014typically inferred from duplicate acknowledgments or a timeout\u2014it assumes the network is congested and triggers a response. In the case of duplicate ACKs, TCP enters \"Fast Retransmit\" and \"Fast Recovery,\" reducing cwnd to half its current value and then continuing to grow linearly. If a timeout occurs, the sender reverts to a more drastic \"Slow Start\" reset, setting cwnd to a small initial value and re-establishing ssthresh at the previous cwnd level. This adaptive cycle ensures that data transmission rates align",
+   "8k_pp": "A harbor is a sheltered body of water where ships, boats, and other vessels can anchor safely to protect themselves from storms and rough seas.",
+   "8k_dec": "TLS 1.3 represents a significant overhaul of the TLS protocol, designed to improve security, reduce latency, and simplify the handshake process. Unlike previous versions (like TLS 1.2), which could involve multiple round-trips and support legacy, less secure algorithms, TLS 1.3 is streamlined and mandatory for modern secure communications.\n\nHere is a step-by-step explanation of how a TLS 1.3 handshake works:\n\n### 1. ClientHello (Client \u2192 Server)\nThe process begins when the client initiates a connection.\n*   **Version Negotiation**: The client specifies TLS 1.3 as the desired version.\n*   **Cipher Suites**: The client lists supported cipher suites (e.g., AES-GCM, ChaCha20-Poly1305). Note that weak algorithms like RC4 or 3DES are removed entirely.\n*   **Key Share**: The client generates a **ClientHello Random** value and a **Client Ephemeral Key** (part of the ECDHE key exchange). It sends the public half of this key to the server.\n*   **Extensions**: The client includes extensions like Supported Groups (for elliptic curves) and Signature Algorithms.\n\n### 2. Server"
+  },
+  "v2": {
+   "schema_version": 2,
+   "harness": "lemonade-server direct-b12973/loom-0.3.0",
+   "itl_summary": {
+    "p50_ms": 12.68,
+    "p95_ms": 15.69,
+    "p99_ms": 15.8,
+    "norm_tok_mean_ms": 12.75
+   },
+   "power": {
+    "card": "card1",
+    "idle_w": 33.0,
+    "decode_avg_w": 271.0,
+    "decode_peak_w": 340.0,
+    "prefill_avg_w": 287.0,
+    "tok_per_watt": 0.29,
+    "j_per_tok": 3.453,
+    "peak_vram_gib": 7.8,
+    "total_vram_gib": 15.92
+   },
+   "prefix_cache": {
+    "prefix_tokens": 8185,
+    "cold_ttft_ms": 2293.0,
+    "warm_ttft_ms": 250.0,
+    "speedup_x": 9.17,
+    "cached_tokens_reported": 7669,
+    "cache_hit": true
+   },
+   "niah": {
+    "passed": 6,
+    "total": 6,
+    "lengths": [
+     8192,
+     15360
+    ],
+    "depths": [
+     0.1,
+     0.5,
+     0.9
+    ],
+    "grid": [
+     {
+      "ctx": 8192,
+      "depth": 0.1,
+      "pt": 8496,
+      "pass": true,
+      "total_ms": 2457.3,
+      "expected": "424695",
+      "reply": "424695"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.5,
+      "pt": 8476,
+      "pass": true,
+      "total_ms": 2459.8,
+      "expected": "657264",
+      "reply": "657264"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.9,
+      "pt": 8476,
+      "pass": true,
+      "total_ms": 2453.8,
+      "expected": "587748",
+      "reply": "587748"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.1,
+      "pt": 15370,
+      "pass": true,
+      "total_ms": 4398.3,
+      "expected": "774247",
+      "reply": "774247"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.5,
+      "pt": 15354,
+      "pass": true,
+      "total_ms": 5002.6,
+      "expected": "292675",
+      "reply": "292675"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.9,
+      "pt": 15405,
+      "pass": true,
+      "total_ms": 5272.5,
+      "expected": "391790",
+      "reply": "391790"
+     }
+    ]
+   },
+   "ppl": {
+    "status": "n/a",
+    "chunks": 24,
+    "tokens_scored": 0,
+    "ppl": null,
+    "delta_ppl": null,
+    "reason": "llama-server did not return echo token_logprobs",
+    "continuations": [
+     "The main advantage of paged KV caches in GPU inference is **enabling memory overcommitment and eliminating fragmentation**, which significantly reduces memory usage and allows for dynamic",
+     "In Linux, BTRFS snapshots are fast because they use **copy-on-write (CoW)** to create instant, read-only references to existing data blocks without",
+     "The primary difference between TCP and UDP is that TCP is a connection-oriented protocol ensuring reliable delivery, while UDP is connectionless and prioritizes speed over reliability.",
+     "Speculative decoding accelerates autoregressive generation by using a smaller draft model to propose multiple tokens in parallel, which are then verified in a single forward pass by a",
+     "A doubly linked list enables O(1) LRU eviction because it allows constant-time access to both the most recently used and least recently used nodes via head and",
+     "TLS 1.3 reduces handshake latency compared to TLS 1.2 by **reducing the number of round trips required to establish a secure connection from",
+     "Compiler SSA form simplifies optimizations because it ensures that each variable is assigned exactly once, eliminating data flow ambiguities and enabling efficient analysis of value definitions and uses.",
+     "Flash Attention lowers VRAM usage during long prefill by **approximating the attention mechanism using tiling and recomputation to avoid storing the full attention matrix**."
+    ]
+   },
+   "usability": {
+    "passed": 18,
+    "total": 18,
+    "json_tool_passed": 8,
+    "json_tool_total": 8,
+    "ifeval_passed": 10,
+    "ifeval_total": 10,
+    "json_tool": "8/8",
+    "ifeval": "10/10",
+    "think_leaks": 0,
+    "cases": [
+     {
+      "id": "json_object",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+     },
+     {
+      "id": "json_enum",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"severity\": \"high\", \"category\": \"Infrastructure\", \"confidence\": 0.95}"
+     },
+     {
+      "id": "json_array",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+     },
+     {
+      "id": "tool_weather",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\\":\\\"celsius\\\"}\"}, "
+     },
+     {
+      "id": "tool_search_files",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pattern\\\":\\\"*.conf\\\","
+     },
+     {
+      "id": "tool_create_ticket",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wake\\\",\\\"priority\\\":\\"
+     },
+     {
+      "id": "tool_abstain",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "tcs=0 content='102'"
+     },
+     {
+      "id": "json_log_parse",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+     },
+     {
+      "id": "if_3_sentences",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "sentences=3"
+     },
+     {
+      "id": "if_word_range_15_25",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "words=18"
+     },
+     {
+      "id": "if_4_bullets",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "bullets=4"
+     },
+     {
+      "id": "if_forbidden_words",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Fast storage significantly reduces the time required to compile code, run tests,"
+     },
+     {
+      "id": "if_all_uppercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "COFFEE IS THE BEST WAY TO START THE DAY."
+     },
+     {
+      "id": "if_all_lowercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "the rain falls softly on the roof."
+     },
+     {
+      "id": "if_start_end_wrap",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "SUMMARY: Backups are essential because they provide a reliable safety net that e"
+     },
+     {
+      "id": "if_csv_3_rows",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "rows=4 hdr='name,role,port'"
+     },
+     {
+      "id": "if_5_items_one_line",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Python, Java, C++, JavaScript, Ruby"
+     },
+     {
+      "id": "if_keyword_twice",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "RDNA4_count=2"
+     }
+    ]
+   },
+   "concurrency": {
+    "1": {
+     "agg_tok_s": 56.2,
+     "per_user_tok_s": 79.1,
+     "ttft_p50_ms": 830.2,
+     "ttft_p95_ms": 830.2,
+     "wall_s": 2.85,
+     "total_ct": 160,
+     "scaling_eff": 1.0
+    },
+    "2": {
+     "agg_tok_s": 93.4,
+     "per_user_tok_s": 54.7,
+     "ttft_p50_ms": 502.35,
+     "ttft_p95_ms": 603.28,
+     "wall_s": 3.43,
+     "total_ct": 320,
+     "scaling_eff": 0.83
+    },
+    "4": {
+     "agg_tok_s": 151.3,
+     "per_user_tok_s": 50.1,
+     "ttft_p50_ms": 1106.15,
+     "ttft_p95_ms": 1156.28,
+     "wall_s": 4.23,
+     "total_ct": 640,
+     "scaling_eff": 0.67
+    }
+   }
+  }
+ },
+ "llamacpp_vulkan": {
+  "harness": "lemonade-server direct-b12973/loom-0.3.0",
+  "backend": "vulkan",
+  "lemonade_model": "Qwen/Qwen3.5-9B",
+  "model": "Qwen/Qwen3.5-9B",
+  "ctx": 16384,
+  "rows": 4,
+  "prefill": 1024,
+  "depth": null,
+  "load_s": 3.01,
+  "metrics": {
+   "short": {
+    "pt": 24,
+    "ct": 2,
+    "ttft_ms": 115.2,
+    "content_ttft_ms": 115.2,
+    "total_s": 0.13,
+    "tok_s": 73.6,
+    "pp_tok_s": 208.4,
+    "itl_ms": {
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "mean": null,
+     "samples": 0,
+     "norm_tok_mean_ms": null
+    }
+   },
+   "essay": {
+    "pt": 31,
+    "ct": 256,
+    "ttft_ms": 110.5,
+    "content_ttft_ms": 110.5,
+    "total_s": 3.01,
+    "tok_s": 87.9,
+    "pp_tok_s": 280.5,
+    "itl_ms": {
+     "p50": 11.22,
+     "p95": 12.17,
+     "p99": 12.58,
+     "mean": 11.37,
+     "samples": 255,
+     "norm_tok_mean_ms": 11.37
+    }
+   },
+   "code": {
+    "pt": 37,
+    "ct": 256,
+    "ttft_ms": 225.4,
+    "content_ttft_ms": 225.4,
+    "total_s": 3.08,
+    "tok_s": 89.4,
+    "pp_tok_s": 164.2,
+    "itl_ms": {
+     "p50": 11.17,
+     "p95": 11.6,
+     "p99": 11.95,
+     "mean": 11.19,
+     "samples": 255,
+     "norm_tok_mean_ms": 11.19
+    }
+   },
+   "1k_pp": {
+    "pt": 1024,
+    "ct": 31,
+    "ttft_ms": 407.9,
+    "content_ttft_ms": 407.9,
+    "total_s": 0.74,
+    "tok_s": 89.6,
+    "pp_tok_s": 2510.1,
+    "itl_ms": {
+     "p50": 11.07,
+     "p95": 11.32,
+     "p99": 12.42,
+     "mean": 11.15,
+     "samples": 29,
+     "norm_tok_mean_ms": 10.78
+    }
+   },
+   "2k_dec": {
+    "pt": 2036,
+    "ct": 178,
+    "ttft_ms": 624.8,
+    "content_ttft_ms": 624.8,
+    "total_s": 2.61,
+    "tok_s": 89.0,
+    "pp_tok_s": 3258.9,
+    "itl_ms": {
+     "p50": 11.23,
+     "p95": 11.44,
+     "p99": 11.95,
+     "mean": 11.23,
+     "samples": 176,
+     "norm_tok_mean_ms": 11.17
+    }
+   },
+   "8k_pp": {
+    "pt": 8024,
+    "ct": 30,
+    "ttft_ms": 2238.0,
+    "content_ttft_ms": 2238.1,
+    "total_s": 2.58,
+    "tok_s": 85.8,
+    "pp_tok_s": 3585.3,
+    "itl_ms": {
+     "p50": 11.59,
+     "p95": 11.9,
+     "p99": 12.96,
+     "mean": 11.65,
+     "samples": 28,
+     "norm_tok_mean_ms": 11.25
+    }
+   },
+   "8k_dec": {
+    "pt": 8038,
+    "ct": 256,
+    "ttft_ms": 2368.2,
+    "content_ttft_ms": 2368.2,
+    "total_s": 5.33,
+    "tok_s": 86.1,
+    "pp_tok_s": 3394.2,
+    "itl_ms": {
+     "p50": 11.63,
+     "p95": 11.84,
+     "p99": 12.01,
+     "mean": 11.61,
+     "samples": 255,
+     "norm_tok_mean_ms": 11.61
+    }
+   }
+  },
+  "outputs": {
+   "short": "Paris",
+   "essay": "**Bridging the Gap: How Virtual Memory and Page Tables Enable Modern Computing**\n\nModern operating systems rely on a sophisticated mechanism known as **virtual memory** to create the illusion that each process has access to a large, contiguous block of memory, regardless of the physical hardware constraints. This abstraction allows multiple programs to run simultaneously without interfering with one another and enables the execution of applications larger than the available physical RAM. At the heart of this system lies the **page table**, a critical data structure that maps virtual addresses used by programs to physical addresses in the computer's memory.\n\nVirtual memory operates on the principle of separation. When a program requests memory, the operating system assigns it a range of **virtual addresses**. These addresses are unique to the process and are invisible to the hardware. However, the computer's memory management unit (MMU) must translate these virtual addresses into actual **physical addresses** to locate data in the RAM or on the storage disk. This translation is not performed by the CPU directly but is managed by the OS through page tables.\n\nA **page table** is essentially a lookup table maintained by the operating system for every process. It divides both virtual memory and physical memory into fixed-size blocks called **pages** (typically 4 KB). The page table",
+   "code": "```python\nfrom collections import OrderedDict\nfrom typing import Any, Dict, Generic, Iterable, Optional, TypeVar, Tuple\n\nT = TypeVar('T')\nK = TypeVar('K')\n\n\nclass Node(Generic[K, T]):\n    \"\"\"\n    A node in the doubly linked list.\n\n    Attributes:\n        key: The key associated with the value.\n        value: The value associated with the key.\n        prev: Reference to the previous node.\n        next: Reference to the next node.\n    \"\"\"\n\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: K, value: T) -> None:\n        self.key = key\n        self.value = value\n        self.prev: Optional[Node[K, T]] = None\n        self.next: Optional[Node[K, T]] = None\n\n\nclass LRUCache(Generic[K, T]):\n    \"\"\"\n    An LRU (Least Recently Used) Cache implementation using a doubly linked list\n    and a hash map (dictionary).\n\n    The most recently used items are kept at the front of the list, while the\n    least recently used items are at the",
+   "1k_pp": "A bridge is a structure built to span physical obstacles such as a body of water, valley, or road, allowing people and vehicles to cross them.",
+   "2k_dec": "Transmission Control Protocol (TCP) congestion control is a mechanism designed to prevent network overload by dynamically adjusting the amount of data sent into the network based on observed conditions. The process typically begins with a slow-start phase, where the sender rapidly increases its transmission rate by doubling the congestion window size after each successful acknowledgment, allowing the network to quickly utilize available bandwidth. Once the sender detects signs of congestion\u2014such as packet loss, which is often inferred via duplicate acknowledgments or a timeout\u2014it transitions to the congestion avoidance phase. In this phase, the growth of the congestion window becomes linear rather than exponential, ensuring a more stable and fair distribution of bandwidth among competing flows. Modern implementations also incorporate additional strategies like fast retransmit and fast recovery to handle packet loss more efficiently without waiting for timeouts, while algorithms like Cubic or BBR further refine these dynamics to adapt to varying network characteristics and latency.",
+   "8k_pp": "A harbor is a sheltered body of water where ships, boats, and other vessels can anchor safely to protect themselves from storms and rough seas.",
+   "8k_dec": "TLS 1.3 represents a significant overhaul of the TLS protocol, designed to improve security, reduce latency, and simplify the handshake process. Unlike previous versions (like TLS 1.2), which could involve multiple round-trips and support legacy, less secure algorithms, TLS 1.3 is streamlined and mandatory for modern secure communications.\n\nHere is a step-by-step explanation of how a TLS 1.3 handshake works:\n\n### 1. ClientHello (Client \u2192 Server)\nThe process begins when the client initiates a connection.\n*   **Version Negotiation:** The client specifies TLS 1.3 as the desired version.\n*   **Cipher Suites:** The client lists supported cipher suites (e.g., AES-GCM, ChaCha20-Poly1305). Note that weak algorithms like RC4 or 3DES are no longer supported.\n*   **Key Share:** The client generates a **ClientHello Random** value and sends an **Early Key Share**. This is a critical change: the client sends its public key material immediately, allowing the server to start generating session keys right away.\n*   **Extensions:** The client includes extensions like Supported Groups (for ECDHE key exchange) and Signature Algorithms."
+  },
+  "v2": {
+   "schema_version": 2,
+   "harness": "lemonade-server direct-b12973/loom-0.3.0",
+   "itl_summary": {
+    "p50_ms": 11.31,
+    "p95_ms": 12.17,
+    "p99_ms": 12.58,
+    "norm_tok_mean_ms": 11.33
+   },
+   "power": {
+    "card": "card1",
+    "idle_w": 31.0,
+    "decode_avg_w": 238.9,
+    "decode_peak_w": 374.0,
+    "prefill_avg_w": 243.6,
+    "tok_per_watt": 0.369,
+    "j_per_tok": 2.712,
+    "peak_vram_gib": 7.57,
+    "total_vram_gib": 15.92
+   },
+   "prefix_cache": {
+    "prefix_tokens": 8185,
+    "cold_ttft_ms": 2629.5,
+    "warm_ttft_ms": 260.4,
+    "speedup_x": 10.1,
+    "cached_tokens_reported": 7669,
+    "cache_hit": true
+   },
+   "niah": {
+    "passed": 6,
+    "total": 6,
+    "lengths": [
+     8192,
+     15360
+    ],
+    "depths": [
+     0.1,
+     0.5,
+     0.9
+    ],
+    "grid": [
+     {
+      "ctx": 8192,
+      "depth": 0.1,
+      "pt": 8526,
+      "pass": true,
+      "total_ms": 2654.6,
+      "expected": "424695",
+      "reply": "424695"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.5,
+      "pt": 8478,
+      "pass": true,
+      "total_ms": 2836.4,
+      "expected": "657264",
+      "reply": "657264"
+     },
+     {
+      "ctx": 8192,
+      "depth": 0.9,
+      "pt": 8464,
+      "pass": true,
+      "total_ms": 2527.4,
+      "expected": "587748",
+      "reply": "587748"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.1,
+      "pt": 15395,
+      "pass": true,
+      "total_ms": 4388.2,
+      "expected": "774247",
+      "reply": "774247"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.5,
+      "pt": 15375,
+      "pass": true,
+      "total_ms": 4940.1,
+      "expected": "292675",
+      "reply": "292675"
+     },
+     {
+      "ctx": 15360,
+      "depth": 0.9,
+      "pt": 15395,
+      "pass": true,
+      "total_ms": 4631.7,
+      "expected": "391790",
+      "reply": "391790"
+     }
+    ]
+   },
+   "ppl": {
+    "status": "partial",
+    "chunks": 24,
+    "tokens_scored": 1,
+    "ppl": null,
+    "delta_ppl": null,
+    "reason": "chat completions returned completion logprobs only (no prompt echo logprobs)",
+    "continuations": [
+     "The main advantage of paged KV caches in GPU inference is **enabling memory overcommitment and eliminating fragmentation**, which significantly reduces memory usage and allows for dynamic",
+     "In Linux, BTRFS snapshots are fast because they use **copy-on-write (CoW)** to create instant, read-only references to existing data blocks without",
+     "The primary difference between TCP and UDP is that TCP is a connection-oriented protocol ensuring reliable delivery, while UDP is connectionless and prioritizes speed over reliability.",
+     "Speculative decoding accelerates autoregressive generation by using a smaller draft model to propose multiple tokens in parallel, which are then verified in a single forward pass by a",
+     "A doubly linked list enables O(1) LRU eviction because it allows constant-time access to both the most recently used and least recently used elements via head and",
+     "TLS 1.3 reduces handshake latency compared to TLS 1.2 by **reducing the number of round trips from two to one (0-",
+     "Compiler SSA form simplifies optimizations because it ensures that each variable is assigned exactly once, eliminating data flow ambiguities and enabling efficient analysis of value definitions and uses.",
+     "Flash Attention lowers VRAM usage during long prefill by **approximating the attention mechanism using tiling and recomputation to avoid storing the full attention matrix**."
+    ]
+   },
+   "usability": {
+    "passed": 18,
+    "total": 18,
+    "json_tool_passed": 8,
+    "json_tool_total": 8,
+    "ifeval_passed": 10,
+    "ifeval_total": 10,
+    "json_tool": "8/8",
+    "ifeval": "10/10",
+    "think_leaks": 0,
+    "cases": [
+     {
+      "id": "json_object",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+     },
+     {
+      "id": "json_enum",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"severity\": \"high\", \"category\": \"Infrastructure\", \"confidence\": 0.95}"
+     },
+     {
+      "id": "json_array",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+     },
+     {
+      "id": "tool_weather",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\\":\\\"celsius\\\"}\"}, "
+     },
+     {
+      "id": "tool_search_files",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pattern\\\":\\\"*.conf\\\","
+     },
+     {
+      "id": "tool_create_ticket",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wake\\\",\\\"priority\\\":\\"
+     },
+     {
+      "id": "tool_abstain",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "tcs=0 content='102'"
+     },
+     {
+      "id": "json_log_parse",
+      "category": "json_tool",
+      "pass": true,
+      "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+     },
+     {
+      "id": "if_3_sentences",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "sentences=3"
+     },
+     {
+      "id": "if_word_range_15_25",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "words=18"
+     },
+     {
+      "id": "if_4_bullets",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "bullets=4"
+     },
+     {
+      "id": "if_forbidden_words",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Fast storage significantly reduces the time required to compile code, run tests,"
+     },
+     {
+      "id": "if_all_uppercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "COFFEE IS THE BEST WAY TO START THE DAY."
+     },
+     {
+      "id": "if_all_lowercase",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "the rain falls softly on the roof."
+     },
+     {
+      "id": "if_start_end_wrap",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "SUMMARY: Backups are essential because they provide a reliable safety net that e"
+     },
+     {
+      "id": "if_csv_3_rows",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "rows=4 hdr='name,role,port'"
+     },
+     {
+      "id": "if_5_items_one_line",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "Python, Java, C++, JavaScript, Ruby"
+     },
+     {
+      "id": "if_keyword_twice",
+      "category": "ifeval",
+      "pass": true,
+      "detail": "RDNA4_count=2"
+     }
+    ]
+   },
+   "concurrency": {
+    "1": {
+     "agg_tok_s": 61.8,
+     "per_user_tok_s": 89.6,
+     "ttft_p50_ms": 813.8,
+     "ttft_p95_ms": 813.8,
+     "wall_s": 2.59,
+     "total_ct": 160,
+     "scaling_eff": 1.0
+    },
+    "2": {
+     "agg_tok_s": 91.6,
+     "per_user_tok_s": 72.9,
+     "ttft_p50_ms": 1290.8,
+     "ttft_p95_ms": 1439.39,
+     "wall_s": 3.5,
+     "total_ct": 320,
+     "scaling_eff": 0.74
+    },
+    "4": {
+     "agg_tok_s": 174.8,
+     "per_user_tok_s": 63.1,
+     "ttft_p50_ms": 1105.2,
+     "ttft_p95_ms": 1255.12,
+     "wall_s": 3.66,
+     "total_ct": 640,
+     "scaling_eff": 0.71
+    }
+   }
+  }
+ }
+}

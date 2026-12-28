@@ -36,7 +36,7 @@ Benchmarking **HRX Loom (`v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`ll
 | **gpt-oss-20b** | `Q4_K_M` · 11.62 GB | Harmony MoE (3.6B act) | **2.17** / 10.59 / 7.63 | **181.9** / 132.9 / 169.7 | **5,150** / 4,354 / 2,334 | [Kawlyn/gpt-oss-20b-q4_k_m-loom](https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom) |
 | **Qwen3-Coder-REAP-25B** | `IQ4_XS` · 13.44 GB | Pruned 25B MoE (3B act) | **1.67** / 10.74 / 8.58 | 155.7 / 98.4 / **177.1** | **5,298** / 4,790 / 2,243 | [Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom](https://huggingface.co/Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom) |
 | **Gemma 4 12B MTP** | `Q4_K_M` · 7.59 GB | Dense + MTP (`d=3`) | **3.87** / 9.23 / 8.78 | **177.0** / 121.7 / 141.9 | **3,729** / 1,103 / 994 | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |
-| **Qwen3.5 4B** | `Q8_0` · 4.48 GB | Gated DeltaNet Hybrid (`Q8_0`) | **2.67** / 4.57 / 3.82 | **110.0** / 84.1 / 98.8 | **9,687** / 4,171 / 2,777 | [Kawlyn/qwen3.5-4b-q8_0-loom](https://huggingface.co/Kawlyn/qwen3.5-4b-q8_0-loom) |
+| **Qwen3.5 9B Vision** | `Q4_K_M` · 7.48 GB | Gated DeltaNet Hybrid + DFlash2 (`d=3`) + Vision | 3.02 / 3.02 / **3.01** | **219.6** / 80.7 / 89.4 | **5,721** / 2,992 / 2,510 | [Kawlyn/qwen3.5-9b-vision-dflash-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-vision-dflash-q4_k_m-loom) |
 | **Qwen3-14B** | `Q4_K_M` · 9.00 GB | Classic 14B Dense | **2.22** / 8.08 / 6.28 | **62.8** / 55.7 / 62.4 | **3,597** / 2,248 / 1,990 | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
 <!-- CORE_TABLE:END -->
 
@@ -53,7 +53,7 @@ Benchmarking **HRX Loom (`v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`ll
 | **Qwen2.5-Coder 7B** | `Q4_K_M` · 4.68 GB | 65.5 / 62.8 / **66.9** | 10/18 | 3/3 | [Kawlyn/qwen2.5-coder-7b-instruct-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen2.5-coder-7b-instruct-q4_k_m-loom) |
 | **Qwen3 8B** | `Q4_K_M` · 5.03 GB | 61.5 / 58.1 / **62.0** | 17/18 | 3/3 | [Kawlyn/qwen3-8b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-8b-q4_k_m-loom) |
 | **LFM2 8B-A1B** | `Q4_K_M` · 5.14 GB | 241.2 / 198.7 / **254.8** | 15/18 | 3/3 | [Kawlyn/lfm2-8b-a1b-q4_k_m-loom](https://huggingface.co/Kawlyn/lfm2-8b-a1b-q4_k_m-loom) |
-| **Qwen3.5 9B** | `Q4_K_M` · 5.68 GB | **55.6** / 51.1 / 54.1 | **18/18** | 6/6 | [Kawlyn/qwen3.5-9b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-q4_k_m-loom) |
+| **Qwen3.5 9B Vision** | `Q4_K_M` · 6.20 GB | **55.6** / 51.1 / 54.2 | **18/18** | 3/3 | [Kawlyn/qwen3.5-9b-vision-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-vision-q4_k_m-loom) |
 | **Gemma 4 E4B MTP** | `Q4_K_M` · 6.07 GB | **198.8** / 71.3 / 85.1 | **18/18** | 6/6 | [Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom) |
 | **Mellum2.1 Instruct** | `MXFP4_MOE` · 7.27 GB | — / 119.6 / **145.3** | 16/18 | 6/6 | [Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom](https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom) |
 | **Gemma 4 12B MTP** | `Q4_K_M` · 7.59 GB | — / **37.5** / 37.3 | **18/18** | 6/6 | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |

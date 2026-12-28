@@ -1,0 +1,588 @@
+{
+ "generated": "2026-12-28",
+ "harness": "loom-serve 0.3.0 (@rdna4/@rdna3) + llama.cpp b12973 ROCm/Vulkan --mmproj; 6-image golden gate (prompt-token match + token-exact replies)",
+ "models": [
+  {
+   "key": "qwen35-9b-v",
+   "label": "Qwen3.5 9B Vision (A)",
+   "note": "drafter-free"
+  },
+  {
+   "key": "qwen35-9b-vdflash",
+   "label": "Qwen3.5 9B Vision + DFlash2 (B)",
+   "note": "DFlash2 d3 spec-decode"
+  },
+  {
+   "key": "gemma4-e2b",
+   "label": "Gemma 4 E2B Vision + MTP",
+   "note": "MTP assist d3"
+  },
+  {
+   "key": "gemma4-e4b",
+   "label": "Gemma 4 E4B Vision + MTP",
+   "note": "MTP assist d3"
+  }
+ ],
+ "devices": [
+  {
+   "key": "9070XT",
+   "label": "RX 9070 XT 16 GB"
+  },
+  {
+   "key": "9060XT",
+   "label": "RX 9060 XT 8 GB"
+  },
+  {
+   "key": "780M",
+   "label": "Radeon 780M iGPU"
+  },
+  {
+   "key": "Z1E",
+   "label": "Legion Go Z1E 12 GB GTT"
+  }
+ ],
+ "cases": [
+  "shapes",
+  "chart",
+  "photo"
+ ],
+ "gates": {
+  "qwen35-9b-v": {
+   "9070XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "full LEVEL=full gate: all 8 pass"
+   },
+   "9060XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm"
+   },
+   "780M": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "vulkan"
+   },
+   "Z1E": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm"
+   }
+  },
+  "qwen35-9b-vdflash": {
+   "9070XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "full gate: all 8 pass incl. spec equivalence"
+   },
+   "9060XT": {
+    "status": "nofit",
+    "cases": "\u2014",
+    "ref": null,
+    "note": "DFlash2 needs ~11 GB pool; 503 RESOURCE_EXHAUSTED at 9.5/11 GB on 8 GB card"
+   },
+   "780M": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "vulkan",
+    "note": "fits 14.6 GB GTT"
+   },
+   "Z1E": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "fits 11 GB pool on 12 GB GTT"
+   }
+  },
+  "gemma4-e2b": {
+   "9070XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "vision 6/6; full-gate sampling check fails on probe informativeness (gemma-4 family property) \u2014 all Loom-vs-llama comparisons passed"
+   },
+   "9060XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm"
+   },
+   "780M": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "vulkan"
+   },
+   "Z1E": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm"
+   }
+  },
+  "gemma4-e4b": {
+   "9070XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "same sampling-probe caveat as E2B"
+   },
+   "9060XT": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm"
+   },
+   "780M": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "vulkan",
+    "note": "chat-8gb preset (no chat-igpu in bundle)"
+   },
+   "Z1E": {
+    "status": "pass",
+    "cases": "6/6",
+    "ref": "rocm",
+    "note": "chat-8gb preset"
+   }
+  }
+ },
+ "ttft_ms": {
+  "gemma4-e2b": {
+   "loom": {
+    "9070XT": [
+     76.0,
+     86.8,
+     152.8
+    ],
+    "9060XT": [
+     183.7,
+     202.8,
+     388.0
+    ],
+    "780M": [
+     619.4,
+     820.0,
+     1711.3
+    ],
+    "Z1E": [
+     362.1,
+     435.5,
+     973.6
+    ]
+   },
+   "rocm": {
+    "9070XT": [
+     84.0,
+     98.7,
+     195.7
+    ]
+   },
+   "vulkan": {
+    "9070XT": [
+     77.2,
+     90.0,
+     168.5
+    ],
+    "9060XT": [
+     201.7,
+     200.2,
+     594.9
+    ],
+    "780M": [
+     551.2,
+     682.0,
+     1312.9
+    ],
+    "Z1E": [
+     302.4,
+     357.1,
+     576.1
+    ]
+   }
+  },
+  "gemma4-e4b": {
+   "loom": {
+    "9070XT": [
+     64.6,
+     72.3,
+     135.5
+    ],
+    "9060XT": [
+     201.6,
+     202.8,
+     409.5
+    ],
+    "780M": [
+     796.9,
+     991.4,
+     2094.0
+    ],
+    "Z1E": [
+     503.9,
+     581.5,
+     1236.0
+    ]
+   },
+   "rocm": {
+    "9070XT": [
+     144.9,
+     156.9,
+     263.9
+    ]
+   },
+   "vulkan": {
+    "9070XT": [
+     114.0,
+     127.7,
+     220.9
+    ],
+    "9060XT": [
+     202.1,
+     197.0,
+     596.9
+    ],
+    "780M": [
+     899.2,
+     1041.6,
+     1804.1
+    ],
+    "Z1E": [
+     513.9,
+     601.0,
+     904.4
+    ]
+   }
+  },
+  "qwen35-9b-v": {
+   "loom": {
+    "9070XT": [
+     123.6,
+     146.1,
+     311.7
+    ],
+    "9060XT": [
+     406.1,
+     407.2,
+     1006.8
+    ],
+    "780M": [
+     2028.5,
+     2848.9,
+     5382.1
+    ],
+    "Z1E": [
+     1369.3,
+     1652.9,
+     3389.8
+    ]
+   },
+   "rocm": {
+    "9070XT": [
+     262.4,
+     284.0,
+     457.4
+    ]
+   },
+   "vulkan": {
+    "9070XT": [
+     275.0,
+     299.1,
+     500.7
+    ],
+    "9060XT": [
+     406.9,
+     612.0,
+     991.2
+    ],
+    "780M": [
+     3036.2,
+     3815.6,
+     6764.1
+    ],
+    "Z1E": [
+     1956.1,
+     2494.8,
+     4379.0
+    ]
+   }
+  },
+  "qwen35-9b-vdflash": {
+   "loom": {
+    "9070XT": [
+     124.9,
+     149.4,
+     318.9
+    ],
+    "780M": [
+     2099.6,
+     2943.3,
+     5403.7
+    ],
+    "Z1E": [
+     1664.7,
+     1966.1,
+     3990.9
+    ]
+   },
+   "vulkan": {
+    "9060XT": [
+     406.7,
+     611.3,
+     1004.3
+    ],
+    "780M": [
+     3015.1,
+     3840.2,
+     6675.8
+    ],
+    "Z1E": [
+     2087.2,
+     2602.1,
+     4505.2
+    ],
+    "9070XT": null
+   },
+   "rocm": {
+    "9070XT": null
+   }
+  }
+ },
+ "decode_tok_s": {
+  "qwen35-9b-vdflash": {
+   "rocm": {
+    "9070XT": null
+   },
+   "vulkan": {
+    "9070XT": null,
+    "9060XT": 52.1,
+    "780M": 5.7,
+    "Z1E": 17.0
+   },
+   "loom": {
+    "9070XT": 141.2,
+    "780M": 9.3,
+    "Z1E": 21.1
+   }
+  },
+  "qwen35-9b-v": {
+   "loom": {
+    "9070XT": 97.3,
+    "9060XT": 54.3,
+    "780M": 5.8,
+    "Z1E": 17.6
+   },
+   "rocm": {
+    "9070XT": 80.5
+   },
+   "vulkan": {
+    "9070XT": 88.3,
+    "9060XT": 52.0,
+    "780M": 5.6,
+    "Z1E": 16.9
+   }
+  },
+  "gemma4-e2b": {
+   "loom": {
+    "9070XT": 236.2,
+    "9060XT": 178.3,
+    "780M": 27.3,
+    "Z1E": 61.5
+   },
+   "rocm": {
+    "9070XT": 120.7
+   },
+   "vulkan": {
+    "9070XT": 176.7,
+    "9060XT": 147.0,
+    "780M": 19.6,
+    "Z1E": 53.2
+   }
+  },
+  "gemma4-e4b": {
+   "loom": {
+    "9070XT": 184.7,
+    "9060XT": 114.1,
+    "780M": 15.9,
+    "Z1E": 38.2
+   },
+   "rocm": {
+    "9070XT": 91.5
+   },
+   "vulkan": {
+    "9070XT": 125.9,
+    "9060XT": 80.7,
+    "780M": 10.1,
+    "Z1E": 28.2
+   }
+  }
+ },
+ "kv_sweeps": [
+  {
+   "device": "9060XT",
+   "ctx": 9216,
+   "backend": "vulkan",
+   "delta_field": "vram",
+   "rows": [
+    {
+     "model": "gemma4-e2b",
+     "cond": "k8v4",
+     "identical": "3/6",
+     "delta_gib": -0.02,
+     "decode": 147.0,
+     "decode_delta": 0.0
+    },
+    {
+     "model": "gemma4-e2b",
+     "cond": "q4_0",
+     "identical": "3/6",
+     "delta_gib": -0.03,
+     "decode": 138.9,
+     "decode_delta": -8.1
+    },
+    {
+     "model": "gemma4-e2b",
+     "cond": "q8_0",
+     "identical": "6/6",
+     "delta_gib": -0.02,
+     "decode": 138.9,
+     "decode_delta": -8.1
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "k8v4",
+     "identical": "5/6",
+     "delta_gib": -0.09,
+     "decode": 78.1,
+     "decode_delta": -5.2
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "q4_0",
+     "identical": "4/6",
+     "delta_gib": -0.11,
+     "decode": 78.2,
+     "decode_delta": -5.1
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "q8_0",
+     "identical": "5/6",
+     "delta_gib": -0.07,
+     "decode": 78.8,
+     "decode_delta": -4.5
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "k8v4",
+     "identical": "2/6",
+     "delta_gib": -0.17,
+     "decode": 52.1,
+     "decode_delta": 0.0
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "q4_0",
+     "identical": "3/6",
+     "delta_gib": -0.21,
+     "decode": 52.1,
+     "decode_delta": 0.0
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "q8_0",
+     "identical": "5/6",
+     "delta_gib": -0.14,
+     "decode": 52.1,
+     "decode_delta": 0.0
+    }
+   ]
+  },
+  {
+   "device": "Z1E",
+   "ctx": 32768,
+   "backend": "vulkan",
+   "delta_field": "gtt",
+   "rows": [
+    {
+     "model": "gemma4-e2b",
+     "cond": "k8v4",
+     "identical": "4/6",
+     "delta_gib": -0.11,
+     "decode": 48.2,
+     "decode_delta": -1.3
+    },
+    {
+     "model": "gemma4-e2b",
+     "cond": "q4_0",
+     "identical": "4/6",
+     "delta_gib": -0.14,
+     "decode": 48.2,
+     "decode_delta": -1.3
+    },
+    {
+     "model": "gemma4-e2b",
+     "cond": "q8_0",
+     "identical": "6/6",
+     "delta_gib": -0.09,
+     "decode": 48.4,
+     "decode_delta": -1.1
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "k8v4",
+     "identical": "4/6",
+     "delta_gib": -0.5,
+     "decode": 27.4,
+     "decode_delta": -0.2
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "q4_0",
+     "identical": "4/6",
+     "delta_gib": -0.5,
+     "decode": 27.3,
+     "decode_delta": -0.3
+    },
+    {
+     "model": "gemma4-e4b",
+     "cond": "q8_0",
+     "identical": "6/6",
+     "delta_gib": -0.35,
+     "decode": 27.3,
+     "decode_delta": -0.3
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "k8v4",
+     "identical": "3/6",
+     "delta_gib": -0.82,
+     "decode": 16.9,
+     "decode_delta": -0.1
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "q4_0",
+     "identical": "3/6",
+     "delta_gib": -0.87,
+     "decode": 16.9,
+     "decode_delta": -0.1
+    },
+    {
+     "model": "qwen35-9b-v",
+     "cond": "q8_0",
+     "identical": "6/6",
+     "delta_gib": -0.47,
+     "decode": 17.0,
+     "decode_delta": 0.0
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "B (DFlash2) does not fit the 8 GB RX 9060 XT (503 RESOURCE_EXHAUSTED at 9.5/11 GB pools); it fits an 11 GB pool on the Z1E's 12 GB GTT and the 780M's 14.6 GB GTT.",
+  "B's llama.cpp cells equal A's by construction: both bundles parameterize the identical base Qwen3.5-9B-Q4_K_M.gguf + mmproj-F16.gguf (verified same files); speculative decoding is a Loom-side feature. 9070XT B\u00b7ROCm/Vulkan cells were not re-run (shown as \uff1dA).",
+  "DFlash2 decode gains vs A: +45% (9070 XT, 141.2 vs 97.3), +20% (Z1E, 21.1 vs 17.6), +60% (780M, 9.3 vs 5.8); image-TTFT cost +22% (Z1E), +3.5% (780M), ~0 (9070 XT).",
+  "KV quant: q8_0 is near-safe \u2014 6/6 identical replies at 32768 ctx on all 3 swept models, 5-6/6 at 9216 ctx (single-reply divergences on E4B and Qwen3.5 9B). q4_0 diverges on 2-4 of 6 image replies. k8-v4 (K=q8_0/V=q4_0) is pointless in this setup: it saves the same memory as uniform q4_0, diverges within noise of it (never meaningfully better), and adds no decode speed \u2014 mixed-precision-K hypothesis not confirmed. Deterministic answers stay correct in every condition.",
+  "Z1E gemma photo TTFT caveat: llama.cpp encoded the photo at 284 image tokens vs Loom's 354 (~20% less prefill work); shapes/chart token counts match exactly and the gate (which requires prompt-token match) passed 6/6.",
+  "9070XT full-gate sampling check fails for E2B/E4B on probe informativeness (a gemma-4 family property: penalty response too flat for the probe prompts); every actual Loom-vs-llama.cpp comparison passed on both."
+ ]
+}

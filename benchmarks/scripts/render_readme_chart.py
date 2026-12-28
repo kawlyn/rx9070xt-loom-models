@@ -22,7 +22,7 @@ CORE8 = [
     ("04", "Hermes 4 14B", "Q4_K_M Dense", "hermes-4-14b"),
     ("05", "Qwen3.5 9B", "Q6_K Hybrid", "qwen3.5-9b"),
     ("06", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
-    ("07", "Qwen3.5 4B", "Q8_0 Hybrid", "qwen3.5-4b-q8_0"),
+    ("07", "Qwen3.5 9B Vision", "Q4_K_M + DFlash2 d3", "qwen3.5-9b-vision-dflash-q4_k_m"),
     ("08", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
     ("09", "Qwen3-Coder-REAP-25B", "IQ4_XS MoE · 8K", "qwen3-coder-reap-25b-a3b"),
     ("10", "Ling-mini-2.0", "Q4_K_M MoE · 1.4B act", "ling-mini-2.0"),
