@@ -16,16 +16,16 @@ import pathlib
 import statistics
 
 CORE8 = [
-    ("01", "gpt-oss-20b", "Q4_K_M MoE", "gpt-oss-20b"),
-    ("02", "Gemma 4 12B MTP", "Q4_K_M · d=3", "gemma-4-12b-it-mtp"),
-    ("03", "Ministral 3 14B", "Q4_K_M Dense", "ministral-3-14b"),
-    ("04", "Hermes 4 14B", "Q4_K_M Dense", "hermes-4-14b"),
-    ("05", "Qwen3.5 9B", "Q6_K Hybrid", "qwen3.5-9b"),
-    ("06", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
-    ("07", "Qwen3.5 9B Vision", "Q4_K_M + DFlash2 d3", "qwen3.5-9b-vision-dflash-q4_k_m"),
-    ("08", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
-    ("09", "Qwen3-Coder-REAP-25B", "IQ4_XS MoE · 8K", "qwen3-coder-reap-25b-a3b"),
-    ("10", "Ling-mini-2.0", "Q4_K_M MoE · 1.4B act", "ling-mini-2.0"),
+    ("01", "Ling-mini-2.0", "Q4_K_M MoE · 1.4B act", "ling-mini-2.0"),
+    ("02", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
+    ("03", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
+    ("04", "MiniCPM5-15B-A2.5B", "Q4_K_M MoE · 2.5B act", "minicpm5-15b-a2.5b"),
+    ("05", "IBM Granite-4.0-H-Tiny", "Q4_K_M Mamba2 MoE · 1B act", "granite-4.0-h-tiny"),
+    ("06", "gpt-oss-20b", "Q4_K_M MoE", "gpt-oss-20b"),
+    ("07", "Qwen3-Coder-REAP-25B", "IQ4_XS MoE · 8K", "qwen3-coder-reap-25b-a3b"),
+    ("08", "Gemma 4 12B MTP", "Q4_K_M · d=3", "gemma-4-12b-it-mtp"),
+    ("09", "Qwen3.5 9B Vision", "Q4_K_M + DFlash2 d3", "qwen3.5-9b-vision-dflash-q4_k_m"),
+    ("10", "Qwen3-14B", "Q4_K_M Dense", "qwen3-14b"),
 ]
 
 
@@ -162,7 +162,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         f'<text x="24" y="{fy+11}" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">'
         f'Peak: <tspan fill="#00c896" font-weight="700">{peak:.1f} tok/s</tspan> ({esc(peak_name)})  ·  '
         f'Median Speedup: <tspan fill="#38bdf8" font-weight="700">{med_sp:.2f}×</tspan>  ·  '
-        f'All 8 bundles verified inside 15 GB VRAM</text>'
+        f'All {len(rows)} bundles verified inside 15 GB VRAM</text>'
     )
     parts.append(
         f'<text x="{W-24}" y="{fy+11}" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">'
