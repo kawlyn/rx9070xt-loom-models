@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import items from "../data/didnt_make_it.json";
+
+const pillLabel: Record<string, string> = {
+  failed: "Template Trap",
+  slow: "Kernel Gap",
+  blocked: "Engine Limit",
+  partial: "Needs Preset",
+};
+---
+<BaseLayout title="Didn't Quite Make It" sectionLabel="Hall of Memory" activePath="/didnt-make-it/">
+  <div class="page-hero">
+    <h1>Didn't Quite Make It</h1>
+    <p class="page-lead">
+      Models we evaluated or hit real engine, template, or VRAM limits on. Click any drawer for the exact reason and next step.
+    </p>
+  </div>
+
+  <div class="drawer-stack">
+    {items.map((item) => (
+      <details class="archive-drawer">
+        <summary class="archive-drawer-head">
+          <div class="archive-drawer-title-wrap">
+            <span class="archive-chev" aria-hidden="true">▸</span>
+            <div>
+              <span class="archive-drawer-title">{item.name}</span>
+              <span class="archive-drawer-sub">{item.category} · {item.quant} · {item.arch}</span>
+            </div>
+          </div>
+          <span class={`pill ${item.status}`}>{pillLabel[item.status] || item.status}</span>
+        </summary>
+
+        <div class="archive-drawer-body">
+          <p style="margin:0 0 12px;font-size:13px;line-height:1.55;">{item.reason}</p>
+          <div class="archive-meta">
+            <strong>Next step:</strong> {item.next_step}
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</BaseLayout>

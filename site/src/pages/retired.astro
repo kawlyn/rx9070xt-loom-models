@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import retired from "../data/retired.json";
+
+const fmt = (v: number | null | undefined, digits = 1) =>
+  v == null ? "—" : v.toFixed(digits);
+const fmtInt = (v: number | null | undefined) =>
+  v == null ? "—" : Math.round(v).toLocaleString("en-US");
+---
+<BaseLayout title="Retired — Thank You for Your Service" sectionLabel="Hall of Memory" activePath="/retired/">
+  <div class="page-hero">
+    <h1>Retired — Thank You for Your Service</h1>
+    <p class="page-lead">
+      Models that ran full benchmarks on our RX 9070 XT and earned their keep before stepping aside for faster, smaller, or cleaner successors. Click any drawer to inspect archived metrics from <code>benchmarks/*/results.json</code>.
+    </p>
+  </div>
+
+  <div class="drawer-stack">
+    {retired.map((m) => (
+      <details class="archive-drawer">
+        <summary class="archive-drawer-head">
+          <div class="archive-drawer-title-wrap">
+            <span class="archive-chev" aria-hidden="true">▸</span>
+            <div>
+              <span class="archive-drawer-title">{m.name}</span>
+              <span class="archive-drawer-sub">{m.quant} · {m.weights_gb} GB · {m.arch} · Succeeded by {m.successor}</span>
+            </div>
+          </div>
+          <span class="pill retired">Retired</span>
+        </summary>
+
+        <div class="archive-drawer-body">
+          <p style="margin:0 0 12px;font-size:13px;line-height:1.55;">{m.service_note}</p>
+
+          <table class="mini-metrics" aria-label={`${m.name} archived metrics`}>
+            <thead>
+              <tr>
+                <th>Runtime</th>
+                <th>Load (s)</th>
+                <th>Code</th>
+                <th>Essay</th>
+                <th>1K PP</th>
+                <th>Usab</th>
+                <th>NIAH</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(["loom", "rocm", "vulkan"] as const).map((rt) => {
+                const r = m.runs[rt];
+                if (!r) return null;
+                const label = rt === "loom" ? "Loom" : rt === "rocm" ? "ROCm" : "Vulkan";
+                return (
+                  <tr>
+                    <td>{label}</td>
+                    <td>{fmt(r.load, 2)}</td>
+                    <td>{fmt(r.code, 1)}</td>
+                    <td>{fmt(r.essay, 1)}</td>
+                    <td>{fmtInt(r.pp1k)}</td>
+                    <td>{r.usability ?? "—"}</td>
+                    <td>{r.niah ?? "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+
+          <div class="archive-meta" style="margin-top:12px;">
+            <strong>Era:</strong> {m.era} &nbsp;·&nbsp; <strong>Succeeded by:</strong> {m.successor}
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "LFM2.5-8B-A1B",
+    "category": "Template / Integrity Trap",
+    "status": "failed",
+    "quant": "Q4_K_M",
+    "arch": "Short-Conv + MoE",
+    "reason": "Scored 0/6 Mini-NIAH and 7/18 usability under llama.cpp b12973 because its Jinja template ignores enable_thinking: false and forces thinking on every prompt.",
+    "next_step": "Wait for fixed chat template or apply non-thinking patch (like LFM2 8B-A1B)."
+  },
+  {
+    "name": "Devstral Small 2 24B / Qwen3.8-27B",
+    "category": "Kernel Gap (Q3_K)",
+    "status": "slow",
+    "quant": "Q3_K_M / Q3_K_S",
+    "arch": "24B–27B Dense",
+    "reason": "Loom v0.3.0 lacks native RDNA4 Q3_K matvec kernels on gfx1201, forcing fallback to slower generic kernels that trail llama.cpp on 16 GB cards.",
+    "next_step": "Revisit if Loom adds native RDNA4 Q3_K kernels."
+  },
+  {
+    "name": "Gemma 4 12B+ Vision (Loom)",
+    "category": "Engine Limit",
+    "status": "blocked",
+    "quant": "Q4_K_M",
+    "arch": "gemma4v (hidden > 2560)",
+    "reason": "Loom vision/add_vision.py currently supports E2B/E4B cleanly, but blocks 12B/26B/31B because they require bidirectional (non-causal) attention over image tokens on sliding-window layers.",
+    "next_step": "Text/MTP works great; track bidirectional image-token mask support upstream."
+  },
+  {
+    "name": "Ring-mini-2.0",
+    "category": "Template / Tokenizer Trap",
+    "status": "failed",
+    "quant": "Q4_K_M",
+    "arch": "MoE (bailingmoe2 family)",
+    "reason": "Strong efficiency peak (2.804 tok/s/W at 89 W on Vulkan), but HF tokenizer.json leaves token 156895 named <|reserved_token_0|> instead of <|role_end|> and its official chat template ignores tools.",
+    "next_step": "Keep Ling-mini-2.0 as the flagship bailingmoe2 entry until tokenizer/template is cleaned up."
+  },
+  {
+    "name": "Mellum2.1 & Gemma 4 12B MTP (8 GB Loom)",
+    "category": "Preset / VRAM Limit",
+    "status": "partial",
+    "quant": "MXFP4_MOE / Q4_K_M",
+    "arch": "7.27–7.59 GB weights",
+    "reason": "Both benchmark fine on RX 9060 XT (8 GB) via ROCm and Vulkan, but their existing Loom bundles only ship chat-16gb presets and exceed the 7.95 GiB VRAM ceiling without chat-8gb presets.",
+    "next_step": "Add tuned chat-8gb presets to fit natively under 8.1 GB."
+  }
+]

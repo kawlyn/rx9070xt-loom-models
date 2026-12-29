@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Overview" sectionLabel="Benchmarks" pageKey="overview" activePath="/">
+  <div class="page-hero">
+    <h1>AMD Consumer GPU Benchmark Hub</h1>
+    <p class="page-lead">HRX Loom (<code>v0.3.0</code>) vs. <code>llama.cpp</code> ROCm &amp; Vulkan RADV across 4 consumer AMD GPUs.</p>
+  </div>
+
+  <section class="intro-strip">
+    <div class="intro-box" id="introBox"></div>
+    <div class="surprise-box">
+      <div class="surprise-tag" id="surpriseTag">Takeaway</div>
+      <p id="surpriseText"></p>
+    </div>
+  </section>
+
+  <section class="panel active" id="panel-overview">
+    <div class="kpis" id="ovKpis"></div>
+    <div class="card">
+      <div class="card-head">
+        <h2>All Models Across All 3 Processors (Best Runtime per GPU)</h2>
+        <div class="controls">
+          <label>Metric
+            <select id="ovMetric">
+              <option value="code" selected>Code Decode (tok/s)</option>
+              <option value="essay">Essay Decode (tok/s)</option>
+              <option value="pp1k">1K Prefill (tok/s)</option>
+              <option value="ttft_code">Code TTFT (ms, lower better)</option>
+              <option value="load">Cold Load (s, lower better)</option>
+            </select>
+          </label>
+          <label>Scale
+            <select id="ovScale">
+              <option value="linear" selected>Linear</option>
+              <option value="log">Log10</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="filter-row" style="margin-bottom:10px">
+        <span class="filter-label">Processors</span>
+        <span class="dot" style="background:var(--rx)"></span><span style="font-size:12px;margin-right:10px">RX 9070 XT</span>
+        <span class="dot" style="background:var(--i780)"></span><span style="font-size:12px;margin-right:10px">Radeon 780M iGPU</span>
+        <span class="dot" style="background:var(--z1)"></span><span style="font-size:12px">Legion Go Z1E (12.5 GB GTT)</span>
+      </div>
+      <div id="ovChart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Core Roster — Why Each Model Is Here</h2>
+        <span style="font-size:11.5px;color:var(--muted)">Click any model name for its Hugging Face Loom bundle</span>
+      </div>
+      <div class="roster-grid" id="rosterGrid"></div>
+    </div>
+
+    <div class="drawer" id="drawer8gb">
+      <button class="drawer-head" id="drawer8gbBtn" type="button" aria-expanded="false">
+        <span class="drawer-title"><span class="drawer-chev">▸</span> 8 GB Roster (RX 9060 XT) — All 10 Models</span>
+        <span class="drawer-meta">Click to expand</span>
+      </button>
+      <div class="drawer-body">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">Click any model name for its Hugging Face Loom bundle</div>
+        <div class="roster-grid" id="rosterGrid8gb"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

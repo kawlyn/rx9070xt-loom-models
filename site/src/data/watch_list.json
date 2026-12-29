@@ -1,0 +1,12 @@
+[
+  {
+    "name": "NVIDIA Dory2.0 4B",
+    "status": "deferred",
+    "badge": "Watching Upstream",
+    "quant": "BF16 / Q4_K_M",
+    "arch": "Looped Hybrid (Gated DeltaProduct + 1–4 loops)",
+    "reason": "Mainline llama.cpp support (PR #32766) is still not merged as of late Dec 2026, and self-speculative loop_draft currently lives only in vLLM PR #69214 / fork branches (shan18/llama.cpp nemotron-academia for local GGUF testing).",
+    "trigger": "Mainline llama.cpp merges Dory 2.0 support & loop_draft self-speculative decoding.",
+    "next_step": "Skip custom Loom port for now; revisit once mainline lands."
+  }
+]

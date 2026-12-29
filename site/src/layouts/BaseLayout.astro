@@ -1,0 +1,136 @@
+---
+import "../styles/dashboard.css";
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  sectionLabel?: string;
+  pageKey?: string;
+  activePath: string;
+}
+
+const { title, sectionLabel = "Benchmark Hub", pageKey = "static", activePath } = Astro.props;
+
+const navGroups = [
+  {
+    label: "Benchmarks",
+    items: [
+      { href: "/", label: "Overview", badge: "4 GPUs", badgeKind: "" },
+      { href: "/gpus/rx-9070-xt/", label: "RX 9070 XT", arch: "RDNA4", archKind: "rdna4", badge: "16G", badgeKind: "" },
+      { href: "/gpus/rx-9060-xt/", label: "RX 9060 XT", arch: "RDNA4", archKind: "rdna4", badge: "8G", badgeKind: "" },
+      { href: "/gpus/radeon-780m/", label: "Radeon 780M", arch: "RDNA3", archKind: "rdna3", badge: "iGPU", badgeKind: "" },
+      { href: "/gpus/legion-go-z1e/", label: "Legion Go Z1E", arch: "RDNA3", archKind: "rdna3", badge: "12G", badgeKind: "" },
+      { href: "/vision/", label: "Vision Round", badge: "4", badgeKind: "" },
+    ],
+  },
+  {
+    label: "Hall of Memory",
+    items: [
+      { href: "/retired/", label: "Retired Models", badge: "4", badgeKind: "" },
+      { href: "/didnt-make-it/", label: "Didn't Make It", badge: "5", badgeKind: "" },
+      { href: "/watch-list/", label: "Watch List", badge: "1", badgeKind: "" },
+    ],
+  },
+];
+
+function isActive(href: string) {
+  if (href === "/") return activePath === "/";
+  return activePath === href || activePath.startsWith(href);
+}
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-palette="christmas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — AMD GPU Benchmark Hub</title>
+  <script is:inline>
+    (function () {
+      function seasonalDefault() {
+        var now = new Date();
+        var m = now.getMonth() + 1;
+        var d = now.getDate();
+        if (m === 12 && d >= 1 && d <= 30) return "christmas";
+        if ((m === 12 && d === 31) || (m === 1 && d >= 1 && d <= 7)) return "newyear";
+        return "default";
+      }
+      var t = localStorage.getItem("lc-theme") || "dark";
+      var p = localStorage.getItem("lc-palette") || seasonalDefault();
+      document.documentElement.setAttribute("data-theme", t);
+      document.documentElement.setAttribute("data-palette", p);
+    })();
+  </script>
+  <script src="/scripts/dashboard.js" defer is:inline></script>
+</head>
+<body data-page={pageKey}>
+  <div class="app-shell" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a class="brand-link" href="/">
+          <span class="brand-text">
+            <span class="brand-title">LemonCream</span>
+            <span class="brand-sub">Loom &amp; Lemonade Hub</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        {navGroups.map((group) => (
+          <div>
+            <div class="nav-group-label">{group.label}</div>
+            <div class="nav-list">
+              {group.items.map((item) => (
+                <a class={`nav-item ${isActive(item.href) ? "active" : ""}`} href={item.href} title={item.label}>
+                  <span class="nav-label">{item.label}</span>
+                  <span class="nav-pills">
+                    {item.arch && <span class={`arch-pill ${item.archKind}`}>{item.arch}</span>}
+                    {item.badge && <span class="nav-badge">{item.badge}</span>}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://github.com/kawlyn/rx9070xt-loom-models" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+        <a href="https://huggingface.co/Kawlyn" target="_blank" rel="noreferrer">HF Loom Bundles ↗</a>
+        <span>Local preview build</span>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation">☰</button>
+          <span class="topbar-crumb">{sectionLabel} / <strong>{title}</strong></span>
+        </div>
+        <div class="actions">
+          <select class="btn" id="paletteSel" aria-label="Color palette">
+            <option value="christmas">Christmas</option>
+            <option value="newyear">New Year's</option>
+            <option value="default">Tokyo Night</option>
+            <option value="tealdeer">Tealdeer</option>
+            <option value="dracula">Dracula</option>
+            <option value="cappuccino">Cappuccino</option>
+          </select>
+          <button class="btn" id="themeBtn" type="button">Light Mode</button>
+        </div>
+      </div>
+
+      <main class="wrap">
+        <slot />
+        <footer>
+          <span>Lemonade &amp; HRX Loom Benchmarks — RX 9070 XT · RX 9060 XT (8 GB) · Radeon 780M · Legion Go Z1E.</span>
+          <span>Source of truth: <code>benchmarks/*/results*.json</code>.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="tip" id="tip"></div>
+  <canvas id="snowCanvas"></canvas>
+</body>
+</html>

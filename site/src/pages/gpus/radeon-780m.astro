@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Radeon 780M" sectionLabel="Benchmarks" pageKey="igpu780m" activePath="/gpus/radeon-780m/">
+  <div class="page-hero">
+    <div class="hero-title-row">
+      <h1>Radeon 780M iGPU</h1>
+      <span class="arch-pill rdna3 lg">RDNA3</span>
+    </div>
+    <p class="page-lead"><code>gfx1103</code> · 12 CUs · 2 GB UMA + 14.6 GB GTT (DDR5) — Loom <code>@rdna3</code> vs. Vulkan RADV.</p>
+  </div>
+  <section class="intro-strip">
+    <div class="intro-box" id="introBox"></div>
+    <div class="surprise-box">
+      <div class="surprise-tag" id="surpriseTag">Takeaway</div>
+      <p id="surpriseText"></p>
+    </div>
+  </section>
+  <section class="panel active" id="panel-igpu780m"></section>
+</BaseLayout>

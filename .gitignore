@@ -10,3 +10,8 @@ __pycache__/
 .venv/
 .tools/
 .local/
+
+# Astro site build artifacts
+site/node_modules/
+site/dist/
+site/.astro/

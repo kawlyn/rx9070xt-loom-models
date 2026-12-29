@@ -1,0 +1,170 @@
+[
+  {
+    "id": "qwen3.5-9b",
+    "name": "Qwen3.5 9B (Text-Only Q6_K)",
+    "quant": "Q6_K",
+    "weights_gb": 7.64,
+    "arch": "Gated DeltaNet Hybrid",
+    "service_note": "Held the 9B dense/hybrid slot with 18/18 usability and 6/6 NIAH before stepping aside for Qwen3.5 9B Vision + DFlash2 (Q4_K_M), which is ~3x faster on code decode (219.6 tok/s) with vision + spec decode.",
+    "successor": "Qwen3.5 9B Vision (DFlash2)",
+    "era": "Phase 2 \u2192 Vision Round",
+    "runs": {
+      "loom": {
+        "load": 2.67,
+        "code": 73.8,
+        "essay": 72.1,
+        "pp1k": 5847.0,
+        "pp8k": 5608.4,
+        "ttft_code": 25.5,
+        "usability": "18/18",
+        "niah": "6/6"
+      },
+      "rocm": {
+        "load": 4.83,
+        "code": 66.0,
+        "essay": 64.2,
+        "pp1k": 1860.0,
+        "pp8k": 2572.8,
+        "ttft_code": 141.5,
+        "usability": null,
+        "niah": null
+      },
+      "vulkan": {
+        "load": 5.23,
+        "code": 70.5,
+        "essay": 69.3,
+        "pp1k": 2173.3,
+        "pp8k": 2887.4,
+        "ttft_code": 135.4,
+        "usability": null,
+        "niah": null
+      }
+    }
+  },
+  {
+    "id": "granite-4.2-8b",
+    "name": "IBM Granite-4.2-8B",
+    "quant": "Q4_K_M",
+    "weights_gb": 5.31,
+    "arch": "Mamba-2 Hybrid (Dense)",
+    "service_note": "First Mamba-2 hybrid we tested on RX 9070 XT. Jumped to 6/6 NIAH and 17/18 usability once we caught the --thinking false trap; retired after IBM Granite-4.0-H-Tiny (Mamba2 + MoE, 1B active) hit 214.5 tok/s code in a smaller 4.21 GB footprint.",
+    "successor": "IBM Granite-4.0-H-Tiny",
+    "era": "Phase 4 \u2192 Phase 5",
+    "runs": {
+      "loom": {
+        "load": 2.02,
+        "code": 76.0,
+        "essay": 91.1,
+        "pp1k": 5743.1,
+        "pp8k": 5398.0,
+        "ttft_code": 34.1,
+        "usability": null,
+        "niah": null
+      },
+      "rocm": {
+        "load": 4.07,
+        "code": 84.4,
+        "essay": 84.2,
+        "pp1k": 3394.6,
+        "pp8k": 3183.6,
+        "ttft_code": 48.3,
+        "usability": "17/18",
+        "niah": "6/6"
+      },
+      "vulkan": {
+        "load": 3.82,
+        "code": 97.5,
+        "essay": 96.8,
+        "pp1k": 3041.1,
+        "pp8k": 2992.8,
+        "ttft_code": 81.5,
+        "usability": "17/18",
+        "niah": "6/6"
+      }
+    }
+  },
+  {
+    "id": "hermes-4-14b",
+    "name": "Hermes 4 14B",
+    "quant": "Q4_K_M",
+    "weights_gb": 9.0,
+    "arch": "Dense 14B (Reasoning)",
+    "service_note": "Solid 14B dense baseline (17/18 usability, 6/6 NIAH) on RX 9070 XT, but hit AMDGPU/052 wide Q4_K matvec JIT failure (k=17408) on Radeon 780M @rdna3. Retired in favor of stock Qwen3-14B as the clean dense floor.",
+    "successor": "Qwen3-14B (dense floor)",
+    "era": "Phase 2 \u2192 Phase 3",
+    "runs": {
+      "loom": {
+        "load": 2.22,
+        "code": 62.1,
+        "essay": 61.2,
+        "pp1k": 3303.4,
+        "pp8k": 3132.7,
+        "ttft_code": 35.9,
+        "usability": "17/18",
+        "niah": "6/6"
+      },
+      "rocm": {
+        "load": 5.38,
+        "code": 55.1,
+        "essay": 54.3,
+        "pp1k": 2255.3,
+        "pp8k": 2021.3,
+        "ttft_code": 69.9,
+        "usability": null,
+        "niah": null
+      },
+      "vulkan": {
+        "load": 6.08,
+        "code": 62.2,
+        "essay": 61.7,
+        "pp1k": 2100.0,
+        "pp8k": 2075.1,
+        "ttft_code": 115.3,
+        "usability": null,
+        "niah": null
+      }
+    }
+  },
+  {
+    "id": "ministral-3-14b",
+    "name": "Ministral 3 14B",
+    "quant": "Q4_K_M",
+    "weights_gb": 8.95,
+    "arch": "Dense 14B",
+    "service_note": "Early 14B contender that hit 6/6 NIAH, but stalled at 12/18 usability (4/8 JSON/Tool) and carried a 533-token default Jinja system prompt mismatch.",
+    "successor": "Mellum2.1 Instruct / Qwen3-14B",
+    "era": "Phase 1 \u2192 Phase 2",
+    "runs": {
+      "loom": {
+        "load": 2.67,
+        "code": 65.7,
+        "essay": 65.4,
+        "pp1k": 3886.0,
+        "pp8k": 3462.6,
+        "ttft_code": 43.9,
+        "usability": "12/18",
+        "niah": "6/6"
+      },
+      "rocm": {
+        "load": 8.08,
+        "code": 55.8,
+        "essay": 55.2,
+        "pp1k": 3766.2,
+        "pp8k": 2293.4,
+        "ttft_code": 38.0,
+        "usability": null,
+        "niah": null
+      },
+      "vulkan": {
+        "load": 5.53,
+        "code": 52.2,
+        "essay": 51.9,
+        "pp1k": 2458.7,
+        "pp8k": 2176.1,
+        "ttft_code": 65.9,
+        "usability": null,
+        "niah": null
+      }
+    }
+  }
+]

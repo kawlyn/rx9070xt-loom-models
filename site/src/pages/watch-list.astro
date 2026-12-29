@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import items from "../data/watch_list.json";
+---
+<BaseLayout title="Watch List" sectionLabel="Hall of Memory" activePath="/watch-list/">
+  <div class="page-hero">
+    <h1>Watch List</h1>
+    <p class="page-lead">
+      Promising models and architectures we're tracking for upstream runtime merges before spending time on custom ports or full benchmark rounds.
+    </p>
+  </div>
+
+  <div class="drawer-stack">
+    {items.map((item) => (
+      <details class="archive-drawer" open>
+        <summary class="archive-drawer-head">
+          <div class="archive-drawer-title-wrap">
+            <span class="archive-chev" aria-hidden="true">▸</span>
+            <div>
+              <span class="archive-drawer-title">{item.name}</span>
+              <span class="archive-drawer-sub">{item.quant} · {item.arch}</span>
+            </div>
+          </div>
+          <span class={`pill ${item.status}`}>{item.badge}</span>
+        </summary>
+
+        <div class="archive-drawer-body">
+          <p style="margin:0 0 10px;font-size:13px;line-height:1.55;">{item.reason}</p>
+          <div class="archive-meta" style="display:flex;flex-direction:column;gap:4px;">
+            <div><strong>Trigger to test:</strong> {item.trigger}</div>
+            <div><strong>Current call:</strong> {item.next_step}</div>
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+</BaseLayout>
