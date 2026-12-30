@@ -277,4 +277,15 @@ const yTicks = [40, 60, 80, 100, 120];
     </div>
     <p style="margin:0;font-size:13px;color:var(--muted);">{h2h.rx9060xt.note}</p>
   </section>
+
+  <!-- Patch Note -->
+  <section class="card" style="border-left:4px solid var(--q8);">
+    <div class="card-head">
+      <h2>Patch Note — RDNA3 (<code>gfx1103</code>) <code>AMDGPU/052</code> Fix</h2>
+      <span class="arch-pill rdna3">RDNA3</span>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.55;color:var(--muted);">
+      Out of the box, <strong>Qwen3-14B + DFlash2</strong> failed JIT compilation on <strong>Radeon 780M</strong> and <strong>Legion Go Z1E</strong> (<code>gfx1103</code>) with <code>AMDGPU/052</code>: wide <code>k=17408</code> kernels (<code>g_mv_q4_k_k17408_t16_q8_r32</code> &amp; <code>g_mv_q6_k_k17408_t16_q8_r32</code>) required 5 resident wave32 waves per SIMD, while <code>VGPRs=207</code> only admitted 4. Redirecting those launches to the existing <code>t8_q8</code> kernels and removing both unused <code>t16_q8_r32</code> kernel definitions in <code>program/llm.loom</code> (the same fix as commit <code>1bdef83</code> on stock Qwen3-14B) resolved it cleanly—<strong>0 errors, 18/18 usability, 0 think leaks</strong> on both RDNA3 devices.
+    </p>
+  </section>
 </BaseLayout>
