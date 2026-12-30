@@ -1,0 +1,200 @@
+{
+  "nodes": {
+    "gibson-9070xt": {
+      "label": "Gibson (RX 9070 XT)",
+      "isa": "x86_64",
+      "arch_detail": "gfx1201",
+      "ram_gb": 16,
+      "memory_type": "vram",
+      "default_backend": "rocm",
+      "backends": {
+        "rocm": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-bench",
+          "runtime_paths_file": "/var/cache/lemonade/bin/therock-wheels/gfx1201-10.2.0/runtime_paths.txt",
+          "env": {"HIP_VISIBLE_DEVICES": "0", "ROCR_VISIBLE_DEVICES": "0"},
+          "extra_args": ["-ngl", "99", "-fa", "on"]
+        },
+        "vulkan": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-bench",
+          "env": {"MANGOHUD": "0"},
+          "extra_args": ["-dev", "Vulkan0", "-ngl", "99", "-fa", "auto"]
+        }
+      },
+      "default_ctx": 8192,
+      "default_spec_draft_n_max": 3,
+      "kv_quant": null,
+      "telemetry": {
+        "type": "amdgpu",
+        "card_match": "largest_vram"
+      }
+    },
+    "izanami-9060xt": {
+      "label": "Izanami (RX 9060 XT 8GB)",
+      "isa": "x86_64",
+      "arch_detail": "gfx1200",
+      "ram_gb": 8,
+      "memory_type": "vram",
+      "default_backend": "rocm",
+      "backends": {
+        "rocm": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-bench",
+          "runtime_paths_file": "/var/cache/lemonade/bin/therock-wheels/gfx1200-10.2.0/runtime_paths.txt",
+          "env": {"HIP_VISIBLE_DEVICES": "0"},
+          "extra_args": ["-ngl", "99", "-fa", "on"]
+        },
+        "vulkan": {
+          "llama_server": "~/llamacpp-vulkan/llama-server",
+          "llama_bench": "~/llamacpp-vulkan/llama-bench",
+          "env": {"MANGOHUD": "0"},
+          "extra_args": ["-dev", "Vulkan0", "-ngl", "99", "-fa", "auto"]
+        }
+      },
+      "default_ctx": 4096,
+      "default_spec_draft_n_max": 3,
+      "kv_quant": "q8_0",
+      "telemetry": {
+        "type": "amdgpu",
+        "card": "card1",
+        "power_path": "/sys/class/drm/card1/device/hwmon/hwmon3/power1_average"
+      }
+    },
+    "gibson-780m": {
+      "label": "Gibson iGPU (Radeon 780M)",
+      "isa": "x86_64",
+      "arch_detail": "gfx1103",
+      "ram_gb": 32,
+      "memory_type": "unified",
+      "default_backend": "vulkan",
+      "backends": {
+        "vulkan": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-bench",
+          "env": {"MANGOHUD": "0"},
+          "extra_args": ["-dev", "Vulkan1", "-ngl", "99", "-fa", "auto"]
+        },
+        "rocm": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-bench",
+          "runtime_paths_file": "/var/cache/lemonade/bin/therock-wheels/gfx1103-10.2.0/runtime_paths.txt",
+          "env": {"HIP_VISIBLE_DEVICES": "1", "ROCR_VISIBLE_DEVICES": "1"},
+          "extra_args": ["-ngl", "99", "-fa", "on"]
+        }
+      },
+      "default_ctx": 8192,
+      "default_spec_draft_n_max": 3,
+      "kv_quant": null,
+      "telemetry": {
+        "type": "amdgpu",
+        "card_match": "smallest_vram"
+      }
+    },
+    "mora-z1e": {
+      "label": "Mora (Legion Go Z1E / 780M)",
+      "isa": "x86_64",
+      "arch_detail": "gfx1103",
+      "ram_gb": 16,
+      "memory_type": "unified",
+      "default_backend": "rocm",
+      "backends": {
+        "rocm": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/rocm-stable/llama-b12973/llama-bench",
+          "runtime_paths_file": "/var/cache/lemonade/bin/therock-wheels/gfx1103-10.2.0/runtime_paths.txt",
+          "env": {},
+          "extra_args": ["-ngl", "99", "-fa", "on"]
+        },
+        "vulkan": {
+          "llama_server": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-server",
+          "llama_bench": "/var/cache/lemonade/bin/llamacpp/vulkan/llama-bench",
+          "env": {"MANGOHUD": "0"},
+          "extra_args": ["-dev", "Vulkan0", "-ngl", "99", "-fa", "auto"]
+        }
+      },
+      "default_ctx": 4096,
+      "default_spec_draft_n_max": 3,
+      "kv_quant": "q8_0",
+      "telemetry": {
+        "type": "amdgpu",
+        "card": "card1",
+        "power_path": "/sys/class/drm/card1/device/hwmon/hwmon4/power1_average"
+      }
+    },
+    "dragoon-y700": {
+      "label": "Dragoon Legion (Tab Y700 TB321FU)",
+      "isa": "aarch64-armv9",
+      "arch_detail": "armv9-i8mm-dotprod",
+      "ram_gb": 12,
+      "memory_type": "unified",
+      "default_backend": "cpu-armv9",
+      "backends": {
+        "cpu-armv9": {
+          "llama_server": "llama-server",
+          "llama_bench": "llama-bench",
+          "env": {},
+          "extra_args": ["-t", "6", "-fa", "on"]
+        }
+      },
+      "default_ctx": 4096,
+      "default_spec_draft_n_max": 2,
+      "kv_quant": "q8_0",
+      "telemetry": {
+        "type": "android_battery"
+      }
+    },
+    "nostromo-cm5": {
+      "label": "nostromo (uConsole CM5)",
+      "isa": "aarch64-armv8.2",
+      "arch_detail": "cortex-a76",
+      "ram_gb": 8,
+      "memory_type": "unified",
+      "default_backend": "cpu-neon",
+      "backends": {
+        "cpu-neon": {
+          "llama_server": "~/llama.cpp/build/bin/llama-server",
+          "llama_bench": "~/llama.cpp/build/bin/llama-bench",
+          "env": {},
+          "extra_args": ["-t", "4", "-dev", "none", "-ngl", "0", "-fa", "auto", "--no-repack", "--no-warmup"]
+        },
+        "vulkan": {
+          "llama_server": "~/llama.cpp/build/bin/llama-server",
+          "llama_bench": "~/llama.cpp/build/bin/llama-bench",
+          "env": {},
+          "extra_args": ["-t", "4", "-dev", "Vulkan0", "-ngl", "99", "-fa", "auto"]
+        }
+      },
+      "default_ctx": 2048,
+      "default_spec_draft_n_max": 2,
+      "kv_quant": "q8_0",
+      "edge_safe_draft_cap": true,
+      "telemetry": {
+        "type": "rpi_pmic"
+      }
+    },
+    "opi-rv2": {
+      "label": "Batty (Orange Pi RV2 / Ky X1)",
+      "isa": "riscv64-rvv1.0",
+      "arch_detail": "rvv1.0-vlen256-zfh-ime1",
+      "ram_gb": 8,
+      "memory_type": "unified",
+      "default_backend": "cpu-rvv1.0",
+      "backends": {
+        "cpu-rvv1.0": {
+          "llama_server": "~/llama-spacemit/llama-server",
+          "llama_bench": "~/llama-spacemit/llama-bench",
+          "env": {},
+          "extra_args": ["-t", "4", "-fa", "auto", "--no-repack", "--no-warmup"]
+        }
+      },
+      "default_ctx": 2048,
+      "default_spec_draft_n_max": 2,
+      "kv_quant": "q8_0",
+      "edge_safe_draft_cap": true,
+      "telemetry": {
+        "type": "hwmon_or_manual"
+      }
+    }
+  }
+}

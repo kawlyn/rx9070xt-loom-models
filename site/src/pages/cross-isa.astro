@@ -1,0 +1,260 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import cisa from "../data/cross_isa.json";
+
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
+const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
+
+const rows = cisa.rows;
+const bestRows = rows.filter((r) => r.highlight);
+const maxCode = Math.max(...bestRows.map((r) => r.code ?? 0));
+
+const isaColor = (isa: string) =>
+  isa === "x86_64" ? "var(--rocm)" : isa === "aarch64" ? "var(--loom)" : "var(--vulkan)";
+
+// Roofline scatter: X = log10(pp/tg), Y = DFlash Code Speedup (x)
+const rf = cisa.roofline;
+const SW = 960, SH = 320, sl = 62, sr = 36, stp = 22, sb = 48;
+const minX = Math.log10(2), maxX = Math.log10(100);
+const minY = 0.4, maxY = 3.0;
+const sx = (x: number) => sl + ((Math.log10(x) - minX) / (maxX - minX)) * (SW - sl - sr);
+const sy = (y: number) => SH - sb - ((y - minY) / (maxY - minY)) * (SH - stp - sb);
+const xTicks = [2, 3, 5, 10, 20, 40, 80];
+const yTicks = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0];
+const rfOffsets: Record<string, [number, number, string]> = {
+  "Batty RV2 (RISC-V IME1)": [11, 4, "start"],
+  "nostromo CM5 (ARMv8.2 Q8)": [0, 20, "middle"],
+  "Dragoon Y700 (ARMv9 repack)": [0, -13, "middle"],
+  "Mora Z1E (ROCm)": [-11, 5, "end"],
+  "Gibson 780M (Vulkan)": [-11, 4, "end"],
+  "Izanami 9060 XT (ROCm)": [0, -13, "middle"],
+  "Gibson 9070 XT (ROCm)": [0, 20, "middle"],
+};
+---
+<BaseLayout title="Cross-ISA (7 Devices)" sectionLabel="Head to Head" activePath="/cross-isa/">
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <div class="hero-title-row">
+        <h1>Cross-ISA: 7 Devices × 3 ISAs</h1>
+        <span class="arch-pill rdna4 lg">x86_64</span>
+        <span class="arch-pill rdna3 lg">aarch64</span>
+        <span class="arch-pill lg" style="background:rgba(245,158,11,.15);color:var(--vulkan);border:1px solid rgba(245,158,11,.35);">riscv64</span>
+      </div>
+      <p class="page-lead">{cisa.subtitle}</p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Highlight</div>
+      <p><strong>Nemotron-3.5-Bolt-E4B-4GB</strong> passed <strong>18/18</strong> usability, <strong>6/6</strong> NIAH (to 31K), and <strong>3/3</strong> DFlash parity across all 7 machines. Quantizing DFlash <strong>BF16 → Q8_0</strong> flipped <strong>nostromo CM5</strong> from −39% to <strong>+31% code</strong>, while every device followed one <code>pp/tg</code> roofline law.</p>
+    </aside>
+  </div>
+
+  <!-- Headline KPIs -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">Peak Desktop (Gibson 9070 XT)</div>
+      <div class="k-val">209.4 tok/s</div>
+      <div class="k-sub">Code · 158.0 avg (+94% ROCm DFlash) · 140W</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Efficiency Champ (Mora Z1E)</div>
+      <div class="k-val">1.97 tok/s/W</div>
+      <div class="k-sub">63.1 tok/s code · 50.8 avg (2.00×) @ 32W</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">ARMv9 Tablet (Dragoon Y700)</div>
+      <div class="k-val">15.6 tok/s</div>
+      <div class="k-sub">CPU i8mm --repack + Q8_0 DFlash · beats 780M base</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">8 GB Edge Floor (CM5 · Batty)</div>
+      <div class="k-val">4.6 · 1.2 tok/s</div>
+      <div class="k-sub">nostromo Q8_0 DFlash (7.5W) · Batty Ky X1 IME1</div>
+    </div>
+  </div>
+
+  <!-- Best per Device Chart (Log-scaled visual + exact numbers) -->
+  <section class="card">
+    <div class="card-head">
+      <h2>All 7 Devices — Best Code &amp; Essay Decode (tok/s, Log Scale)</h2>
+      <div style="display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap;">
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px;"></span>x86_64 GPU</span>
+        <span><span class="dot" style="background:var(--loom);margin-right:4px;"></span>aarch64 CPU</span>
+        <span><span class="dot" style="background:var(--vulkan);margin-right:4px;"></span>riscv64 IME1</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      {bestRows.map((r) => {
+        const logMax = Math.log10(maxCode + 1);
+        const pct = Math.max(4, (Math.log10((r.code ?? 0) + 1) / logMax) * 100);
+        const ePct = Math.max(3, (Math.log10((r.essay ?? 0) + 1) / logMax) * 100);
+        const col = isaColor(r.isa);
+        return (
+          <div style="display:grid;grid-template-columns:250px 1fr 110px;gap:10px;align-items:center;padding:5px 8px;border-radius:8px;background:var(--card-2);border:1px solid var(--border);">
+            <div style="font-size:12.5px;font-weight:700;">
+              {r.node}
+              <div style="font-size:11px;color:var(--muted);font-weight:500;">{r.backend} · {r.drafter}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style={`height:11px;border-radius:4px;width:${pct.toFixed(1)}%;background:${col};`}></div>
+              <div style={`height:7px;border-radius:3px;width:${ePct.toFixed(1)}%;opacity:0.55;background:${col};`}></div>
+            </div>
+            <div style="text-align:right;font-size:12px;font-variant-numeric:tabular-nums;">
+              <strong>{fmt(r.code)}</strong>
+              <div style="font-size:10.5px;color:var(--muted);">{fmt(r.essay)} essay</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--muted);">
+      Top bar = Code decode (tok/s) · Bottom faded bar = Essay decode (tok/s). Log10 bar width spans 1.2 tok/s (Batty RISC-V) to 209.4 tok/s (Gibson RX 9070 XT).
+    </div>
+  </section>
+
+  <!-- Roofline Scatter: DFlash Code Speedup vs pp/tg Ratio -->
+  <section class="card">
+    <div class="card-head">
+      <h2>The Speculative Roofline Law — DFlash Code Speedup vs. Base <code>pp/tg</code> Ratio</h2>
+      <div style="display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap;">
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px;"></span>x86_64</span>
+        <span><span class="dot" style="background:var(--loom);margin-right:4px;"></span>aarch64</span>
+        <span><span class="dot" style="background:var(--vulkan);margin-right:4px;"></span>riscv64</span>
+        <span>Dashed = 1.0× breakeven</span>
+      </div>
+    </div>
+    <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="display:block">
+      {yTicks.map((tv) => (
+        <g>
+          <line
+            x1={sl}
+            y1={sy(tv)}
+            x2={SW - sr}
+            y2={sy(tv)}
+            stroke={tv === 1.0 ? "var(--accent)" : "var(--border)"}
+            stroke-opacity={tv === 1.0 ? "0.75" : "0.45"}
+            stroke-dasharray={tv === 1.0 ? "6 4" : undefined}
+          />
+          <text x={sl - 8} y={sy(tv) + 4} text-anchor="end" fill="var(--muted)" font-size="10">{tv.toFixed(1)}×</text>
+        </g>
+      ))}
+      {xTicks.map((tv) => (
+        <g>
+          <line x1={sx(tv)} y1={stp} x2={sx(tv)} y2={SH - sb} stroke="var(--border)" stroke-opacity="0.3" />
+          <text x={sx(tv)} y={SH - sb + 16} text-anchor="middle" fill="var(--muted)" font-size="10">{tv}×</text>
+        </g>
+      ))}
+      <text x={(sl + SW - sr) / 2} y={SH - 8} text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Base Prefill-to-Decode Ratio (prompt_tps / gen_tps, log scale)</text>
+      <text x="16" y={(stp + SH - sb) / 2} transform={`rotate(-90 16 ${(stp + SH - sb) / 2})`} text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">DFlash Code Speedup (×)</text>
+      {rf.map((r) => {
+        const cx = sx(r.pp_tg);
+        const cy = sy(r.code_speedup);
+        const col = isaColor(r.isa);
+        const [dx, dy, anchor] = rfOffsets[r.label] ?? [11, 4, "start"];
+        return (
+          <g class="hit" data-tip={`<b>${r.label}</b><br/>Base pp/tg: <b>${r.pp_tg}×</b><br/>Code Speedup: <b>${r.code_speedup.toFixed(2)}×</b><br/>Avg Speedup: <b>${r.speedup.toFixed(2)}×</b><br/>DFlash Code: <b>${fmt(r.code)} tok/s</b>`}>
+            <circle cx={cx} cy={cy} r="7.5" fill={col} fill-opacity="0.92" stroke="var(--card)" stroke-width="1.5" />
+            <text x={cx + dx} y={cy + dy} text-anchor={anchor} fill="var(--muted)" font-size="10">{r.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </section>
+
+  <!-- Full 7-Device Matrix Table -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Full 7-Device Matrix — Base vs. DFlash (<code>Q4_K_M</code>, 5.76 GB)</h2>
+      <span class="arch-pill rdna4">23 Runs · 3 ISAs</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="mini-metrics">
+        <thead>
+          <tr>
+            <th>Node</th>
+            <th>ISA</th>
+            <th>Backend</th>
+            <th>Drafter</th>
+            <th>1K PP</th>
+            <th>Code</th>
+            <th>Essay</th>
+            <th>Avg</th>
+            <th>Draft Acc</th>
+            <th>Peak RAM (MB)</th>
+            <th>Watts</th>
+            <th>Code tok/s/W</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const eff = r.watts && r.code ? (r.code / r.watts).toFixed(2) : "—";
+            return (
+              <tr style={r.highlight ? "background:var(--card-2);font-weight:700;" : ""}>
+                <td>{r.short}</td>
+                <td style="text-align:left;">{r.isa}</td>
+                <td style="text-align:left;">{r.backend}</td>
+                <td style="text-align:left;">{r.drafter}</td>
+                <td>{r.pp1k >= 100 ? fmtInt(r.pp1k) : fmt(r.pp1k, 1)}</td>
+                <td>{fmt(r.code)}</td>
+                <td>{fmt(r.essay)}</td>
+                <td>{fmt(r.avg, 2)}</td>
+                <td>{r.acc != null ? `${(r.acc * 100).toFixed(1)}%` : "—"}</td>
+                <td>{fmtInt(r.ram_mb)}</td>
+                <td>{r.watts != null ? `${fmt(r.watts)} W` : "—"}</td>
+                <td>{eff}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Canonical Quality & Parity Gates -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Canonical Verification Gates (Gibson RX 9070 XT · ROCm + DFlash · <code>ctx=32768</code>)</h2>
+      <span class="arch-pill rdna4">100% Pass</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="mini-metrics">
+        <thead>
+          <tr>
+            <th>Gate</th>
+            <th>Score</th>
+            <th style="text-align:left;">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base vs. DFlash Greedy Parity</td>
+            <td><strong>{cisa.model.parity}</strong></td>
+            <td style="text-align:left;">100% character-for-character match across essay, Python code, and raw JSON prompts</td>
+          </tr>
+          <tr>
+            <td>Canonical Usability Suite</td>
+            <td><strong>{cisa.model.usability}</strong></td>
+            <td style="text-align:left;"><strong>{cisa.model.json_tool}</strong> JSON / Tool Calling · <strong>{cisa.model.ifeval}</strong> IFEval · <strong>{cisa.model.think_leaks}</strong> think leaks</td>
+          </tr>
+          <tr>
+            <td>Canonical NIAH Passkey Recall</td>
+            <td><strong>{cisa.model.niah}</strong></td>
+            <td style="text-align:left;">10% / 50% / 90% depth at 8K (~2.2s) and 31K (~11.1s)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Field Notes -->
+  <section class="card" style="border-left:4px solid var(--q8);">
+    <div class="card-head">
+      <h2>Cross-ISA Engineering Field Notes</h2>
+      <span class="arch-pill rdna3">8 GB Edge + ARMv9 + RISC-V</span>
+    </div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:var(--muted);">
+      <li><strong><code>BF16 → Q8_0</code> DFlash quantization (2s, zero retraining):</strong> NVIDIA ships the 360M drafter in <code>BF16</code> (688 MiB), which forces slow software upcasting on Cortex-A76 (<code>ARMv8.2</code>) and SpacemiT Ky X1 (<code>riscv64</code>). Quantizing to <code>Q8_0</code> (365 MiB) via <code>llama-quantize</code> flipped <strong>nostromo CM5</strong> from <code>2.12 → 4.29 tok/s</code> (<strong>2.02×</strong>, <strong>+31% over base</strong>) with identical <code>74.0%</code> code acceptance.</li>
+      <li><strong><code>--no-repack</code> is mandatory on 8 GB edge CPUs:</strong> Default KleidiAI weight repacking allocates a second weight buffer during load, stalling 8 GB <strong>nostromo</strong> past 360s in swap; <code>--no-repack</code> cut startup to <strong>2.73s</strong> at <code>6.27 GB</code> peak. Conversely, on 12 GB <strong>Dragoon Legion Y700</strong>, a fresh reboot freed +3 GiB (<code>8.52 GiB</code> available), letting <code>--repack</code> unlock <code>i8mm</code> GEMM prefill (<code>44.5 → 74.5 tok/s</code>, <strong>+67%</strong>) and push DFlash to <strong>15.6 tok/s</strong> code.</li>
+      <li><strong>The <code>pp/tg</code> Roofline Law:</strong> Speculative decoding only wins when base <code>prompt_tps / gen_tps &gt; ~3.5×</code>. At <code>2.45×</code>, <strong>Batty (Orange Pi RV2, Ky X1 IME1)</strong> is compute-bound even at batch=1 — run non-speculative base (<code>1.17 tok/s</code>, <code>6.16 GB</code>) for dense 4B–8B models and save speculative decoding for nodes above the breakeven line.</li>
+    </ul>
+  </section>
+</BaseLayout>

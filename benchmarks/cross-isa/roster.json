@@ -1,0 +1,126 @@
+{
+  "roster_name": "10-Model 8 GB Unified-Memory Cross-ISA Roster",
+  "models": {
+    "gemma-4-e2b-mtp": {
+      "label": "Gemma 4 E2B MTP",
+      "tier": "zero-training",
+      "arch": "Dense + PLE + MTP (d=3)",
+      "default_quant": "Q4_K_M",
+      "size_gb": 3.30,
+      "drafter_name": "mtp-gemma-4-e2b",
+      "spec_type": "draft-mtp",
+      "thinking": false,
+      "extra_args": []
+    },
+    "gemma-4-e4b-mtp": {
+      "label": "Gemma 4 E4B MTP",
+      "tier": "zero-training",
+      "arch": "Dense + PLE + MTP (d=3) + Vision",
+      "default_quant": "Q4_K_M",
+      "size_gb": 6.07,
+      "drafter_name": "mtp-gemma-4-e4b",
+      "spec_type": "draft-mtp",
+      "thinking": false,
+      "extra_args": []
+    },
+    "qwen3.5-4b": {
+      "label": "Qwen3.5 4B",
+      "tier": "zero-training",
+      "arch": "Gated DeltaNet Hybrid + DFlash",
+      "default_quant": "Q8_0",
+      "edge_quant": "Q4_K_M",
+      "size_gb": 4.48,
+      "drafter_name": "z-lab/Qwen3.5-4B-DFlash",
+      "spec_type": "draft-dflash",
+      "thinking": false,
+      "extra_args": []
+    },
+    "nemotron-3.5-bolt-e4b-4gb": {
+      "label": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "tier": "zero-training",
+      "arch": "Gemma-4-E4B (GRPO) + Official DFlash",
+      "default_quant": "Q4_K_M",
+      "size_gb": 5.76,
+      "drafter_name": "Bolt-E4B-4GB-DFlash-BF16",
+      "spec_type": "draft-dflash",
+      "default_spec_draft_n_max": 7,
+      "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "hf_file": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "drafter_hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash",
+      "drafter_hf_file": "Nemotron-3.5-Bolt-E4B-DFlash-BF16.gguf",
+      "thinking": false,
+      "extra_args": []
+    },
+    "minicpm5-15b-a2.5b": {
+      "label": "MiniCPM5-15B-A2.5B",
+      "tier": "specforge-clean-gqa",
+      "arch": "160-exp Sparse MoE (2.5B active)",
+      "default_quant": "Q4_K_M",
+      "edge_quant": "IQ3_XXS",
+      "control_quant": "Q8_0",
+      "size_gb": 6.10,
+      "drafter_name": "specforge-df2-q8_0",
+      "alt_drafter_name": "official-dspark",
+      "spec_type": "draft-dflash2",
+      "alt_spec_type": "draft-dspark",
+      "min_llama_build": 12847,
+      "thinking": false,
+      "extra_args": ["--min-p", "0"]
+    },
+    "qwen2.5-coder-7b": {
+      "label": "Qwen2.5-Coder 7B",
+      "tier": "specforge-clean-gqa",
+      "arch": "Pure GQA Dense",
+      "default_quant": "Q4_K_M",
+      "size_gb": 4.68,
+      "drafter_name": "specforge-df2-q8_0",
+      "spec_type": "draft-dflash2",
+      "thinking": null,
+      "extra_args": []
+    },
+    "qwen3-8b": {
+      "label": "Qwen3 8B",
+      "tier": "specforge-clean-gqa",
+      "arch": "Pure GQA Dense",
+      "default_quant": "Q4_K_M",
+      "size_gb": 5.03,
+      "drafter_name": "specforge-df2-q8_0",
+      "spec_type": "draft-dflash2",
+      "thinking": false,
+      "extra_args": []
+    },
+    "lfm2-8b-a1b": {
+      "label": "LFM2 8B-A1B",
+      "tier": "specforge-hybrid-hook",
+      "arch": "Hybrid Conv/GQA 32-exp MoE (1.5B active)",
+      "default_quant": "Q4_K_M",
+      "size_gb": 5.14,
+      "drafter_name": "specforge-df2-q8_0",
+      "spec_type": "draft-dflash2",
+      "thinking": false,
+      "extra_args": []
+    },
+    "qwen3.5-9b": {
+      "label": "Qwen3.5 9B",
+      "tier": "specforge-hybrid-hook",
+      "arch": "Gated DeltaNet Hybrid + DFlash2",
+      "default_quant": "Q4_K_M",
+      "size_gb": 5.68,
+      "drafter_name": "qwen3.5-9b-dflash2-Q4_K_M",
+      "spec_type": "draft-dflash2",
+      "thinking": false,
+      "extra_args": []
+    },
+    "granite-4.0-h-tiny": {
+      "label": "IBM Granite-4.0-H-Tiny",
+      "tier": "specforge-hybrid-hook",
+      "arch": "Mamba2 + NoPE GQA + 64-exp MoE (1B active)",
+      "default_quant": "Q4_K_M",
+      "size_gb": 4.21,
+      "drafter_name": "specforge-df2-q8_0",
+      "spec_type": "draft-dflash2",
+      "thinking": null,
+      "extra_args": []
+    }
+  }
+}

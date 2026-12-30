@@ -1,0 +1,24 @@
+dataset,node,isa,arch,model,quant,backend,drafter,pp1k_tok_s,code_tok_s,essay_tok_s,avg_tok_s,draft_acceptance_rate,code_acceptance_rate,peak_ram_mb,watts,code_tok_s_per_w,pp_tg_base
+cross_isa_7dev,Gibson (RX 9070 XT),x86_64,RDNA4 · gfx1201,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,DFlash BF16 (n=7),3861,209.4,106.7,158.0,0.351,0.545,11310,139.9,1.497,72.0
+cross_isa_7dev,Gibson (RX 9070 XT),x86_64,RDNA4 · gfx1201,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,Base (none),5873,85.3,78.0,81.7,,,9254,193.3,0.441,72.0
+cross_isa_7dev,Gibson (RX 9070 XT),x86_64,RDNA4 · gfx1201,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,DFlash BF16 (n=7),2579,185.4,106.1,145.8,0.361,0.532,10959,102.7,1.805,19.7
+cross_isa_7dev,Gibson (RX 9070 XT),x86_64,RDNA4 · gfx1201,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,Base (none),2239,118.1,109.5,113.8,,,8974,160.9,0.734,19.7
+cross_isa_7dev,Izanami (RX 9060 XT 8GB),x86_64,RDNA4 · gfx1200,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,DFlash BF16 (n=7),2873,172.1,99.3,135.7,0.368,0.552,6823,116.7,1.475,75.2
+cross_isa_7dev,Izanami (RX 9060 XT 8GB),x86_64,RDNA4 · gfx1200,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,Base (none),4618,63.1,59.7,61.4,,,6318,128.6,0.491,75.2
+cross_isa_7dev,Izanami (RX 9060 XT 8GB),x86_64,RDNA4 · gfx1200,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,DFlash BF16 (n=7),2793,167.9,93.9,130.9,0.366,0.552,6472,105.0,1.599,53.0
+cross_isa_7dev,Izanami (RX 9060 XT 8GB),x86_64,RDNA4 · gfx1200,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,Base (none),4036,77.1,75.3,76.2,,,6107,125.5,0.614,53.0
+cross_isa_7dev,Mora (Legion Go Z1E),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,DFlash BF16 (n=7),518,63.1,38.4,50.8,0.358,0.558,5646,32.0,1.972,33.9
+cross_isa_7dev,Mora (Legion Go Z1E),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,ROCm b12973,Base (none),858,25.2,25.5,25.3,,,4203,32.7,0.771,33.9
+cross_isa_7dev,Mora (Legion Go Z1E),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan b13171,DFlash BF16 (n=7),481,57.7,34.1,45.9,0.366,0.552,8982,32.0,1.803,24.8
+cross_isa_7dev,Mora (Legion Go Z1E),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan b13171,Base (none),677,27.1,27.4,27.3,,,6994,32.2,0.842,24.8
+cross_isa_7dev,Gibson iGPU (Radeon 780M),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,DFlash BF16 (n=7),323,27.0,15.2,21.1,0.35,0.552,5530,51.0,0.529,44.7
+cross_isa_7dev,Gibson iGPU (Radeon 780M),x86_64,RDNA3 · gfx1103,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,Vulkan RADV,Base (none),430,9.8,9.4,9.6,,,3543,44.2,0.222,44.7
+cross_isa_7dev,Dragoon Legion (Tab Y700),aarch64,ARMv9 · SD 8 Gen 3,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU i8mm (--repack),DFlash Q8_0 (n=3),41,15.6,13.3,14.4,0.515,0.617,9080,,,6.26
+cross_isa_7dev,Dragoon Legion (Tab Y700),aarch64,ARMv9 · SD 8 Gen 3,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU i8mm (--repack),DFlash Q8_0 (n=5),48,15.7,10.2,12.9,0.475,0.695,9192,,,6.26
+cross_isa_7dev,Dragoon Legion (Tab Y700),aarch64,ARMv9 · SD 8 Gen 3,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU i8mm (--repack),Base (none),74,11.8,12.0,11.9,,,8762,,,6.26
+cross_isa_7dev,Dragoon Legion (Tab Y700),aarch64,ARMv9 · SD 8 Gen 3,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU i8mm (--no-repack),Base (none),44,11.3,11.7,11.5,,,6244,,,3.87
+cross_isa_7dev,nostromo (uConsole CM5),aarch64,ARMv8.2 · Cortex-A76,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU dotprod (--no-repack),DFlash Q8_0 (n=2),9.3,4.6,4.0,4.29,0.629,0.74,6866,7.46,0.617,4.25
+cross_isa_7dev,nostromo (uConsole CM5),aarch64,ARMv8.2 · Cortex-A76,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU dotprod (--no-repack),Base (none),14.8,3.5,3.5,3.48,,,6271,6.96,0.503,4.25
+cross_isa_7dev,nostromo (uConsole CM5),aarch64,ARMv8.2 · Cortex-A76,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU dotprod (--no-repack),DFlash BF16 (n=2),7.4,2.2,2.0,2.12,0.646,0.74,7125,7.03,0.313,4.25
+cross_isa_7dev,Batty (Orange Pi RV2),riscv64,RVV 1.0 · Ky X1 IME1,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU IME1 4c (--no-repack),Base (none),2.87,1.2,1.2,1.17,,,6162,,,2.45
+cross_isa_7dev,Batty (Orange Pi RV2),riscv64,RVV 1.0 · Ky X1 IME1,NVIDIA-Nemotron-3.5-Bolt-E4B-4GB,Q4_K_M,CPU IME1 4c (--no-repack),DFlash Q8_0 (n=2),1.75,0.7,0.7,0.69,0.519,0.571,6576,,,2.45

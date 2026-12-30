@@ -1,0 +1,51 @@
+{
+  "title": "Cross-ISA: 7 Devices × 3 ISAs",
+  "subtitle": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (Q4_K_M, 5.76 GB) + Official DFlash across x86_64 (RDNA4/RDNA3), aarch64 (ARMv9/ARMv8.2), and riscv64 (RVV 1.0 / SpacemiT IME1) — establishing the 8 GB unified-memory floor.",
+  "model": {
+    "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+    "quant": "Q4_K_M",
+    "size_gb": 5.76,
+    "drafter_bf16_mb": 703,
+    "drafter_q8_mb": 365,
+    "usability": "18/18",
+    "json_tool": "8/8",
+    "ifeval": "10/10",
+    "think_leaks": 0,
+    "niah": "6/6 (8K & 31K)",
+    "parity": "3/3 exact"
+  },
+  "rows": [
+    {"node": "Gibson (RX 9070 XT)", "short": "Gibson 9070 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1201", "backend": "ROCm b12973", "drafter": "DFlash BF16 (n=7)", "pp1k": 3861, "code": 209.4, "essay": 106.7, "avg": 158.0, "acc": 0.351, "code_acc": 0.545, "ram_mb": 11310, "watts": 139.9, "pp_tg_base": 72.0, "highlight": true},
+    {"node": "Gibson (RX 9070 XT)", "short": "Gibson 9070 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1201", "backend": "ROCm b12973", "drafter": "Base (none)", "pp1k": 5873, "code": 85.3, "essay": 78.0, "avg": 81.7, "acc": null, "code_acc": null, "ram_mb": 9254, "watts": 193.3, "pp_tg_base": 72.0, "highlight": false},
+    {"node": "Gibson (RX 9070 XT)", "short": "Gibson 9070 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1201", "backend": "Vulkan RADV", "drafter": "DFlash BF16 (n=7)", "pp1k": 2579, "code": 185.4, "essay": 106.1, "avg": 145.8, "acc": 0.361, "code_acc": 0.532, "ram_mb": 10959, "watts": 102.7, "pp_tg_base": 19.7, "highlight": false},
+    {"node": "Gibson (RX 9070 XT)", "short": "Gibson 9070 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1201", "backend": "Vulkan RADV", "drafter": "Base (none)", "pp1k": 2239, "code": 118.1, "essay": 109.5, "avg": 113.8, "acc": null, "code_acc": null, "ram_mb": 8974, "watts": 160.9, "pp_tg_base": 19.7, "highlight": false},
+    {"node": "Izanami (RX 9060 XT 8GB)", "short": "Izanami 9060 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1200", "backend": "ROCm b12973", "drafter": "DFlash BF16 (n=7)", "pp1k": 2873, "code": 172.1, "essay": 99.3, "avg": 135.7, "acc": 0.368, "code_acc": 0.552, "ram_mb": 6823, "watts": 116.7, "pp_tg_base": 75.2, "highlight": true},
+    {"node": "Izanami (RX 9060 XT 8GB)", "short": "Izanami 9060 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1200", "backend": "ROCm b12973", "drafter": "Base (none)", "pp1k": 4618, "code": 63.1, "essay": 59.7, "avg": 61.4, "acc": null, "code_acc": null, "ram_mb": 6318, "watts": 128.6, "pp_tg_base": 75.2, "highlight": false},
+    {"node": "Izanami (RX 9060 XT 8GB)", "short": "Izanami 9060 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1200", "backend": "Vulkan RADV", "drafter": "DFlash BF16 (n=7)", "pp1k": 2793, "code": 167.9, "essay": 93.9, "avg": 130.9, "acc": 0.366, "code_acc": 0.552, "ram_mb": 6472, "watts": 105.0, "pp_tg_base": 53.0, "highlight": false},
+    {"node": "Izanami (RX 9060 XT 8GB)", "short": "Izanami 9060 XT", "isa": "x86_64", "arch": "RDNA4 · gfx1200", "backend": "Vulkan RADV", "drafter": "Base (none)", "pp1k": 4036, "code": 77.1, "essay": 75.3, "avg": 76.2, "acc": null, "code_acc": null, "ram_mb": 6107, "watts": 125.5, "pp_tg_base": 53.0, "highlight": false},
+    {"node": "Mora (Legion Go Z1E)", "short": "Mora Z1E", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "ROCm b12973", "drafter": "DFlash BF16 (n=7)", "pp1k": 518, "code": 63.1, "essay": 38.4, "avg": 50.8, "acc": 0.358, "code_acc": 0.558, "ram_mb": 5646, "watts": 32.0, "pp_tg_base": 33.9, "highlight": true},
+    {"node": "Mora (Legion Go Z1E)", "short": "Mora Z1E", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "ROCm b12973", "drafter": "Base (none)", "pp1k": 858, "code": 25.2, "essay": 25.5, "avg": 25.3, "acc": null, "code_acc": null, "ram_mb": 4203, "watts": 32.7, "pp_tg_base": 33.9, "highlight": false},
+    {"node": "Mora (Legion Go Z1E)", "short": "Mora Z1E", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "Vulkan b13171", "drafter": "DFlash BF16 (n=7)", "pp1k": 481, "code": 57.7, "essay": 34.1, "avg": 45.9, "acc": 0.366, "code_acc": 0.552, "ram_mb": 8982, "watts": 32.0, "pp_tg_base": 24.8, "highlight": false},
+    {"node": "Mora (Legion Go Z1E)", "short": "Mora Z1E", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "Vulkan b13171", "drafter": "Base (none)", "pp1k": 677, "code": 27.1, "essay": 27.4, "avg": 27.3, "acc": null, "code_acc": null, "ram_mb": 6994, "watts": 32.2, "pp_tg_base": 24.8, "highlight": false},
+    {"node": "Gibson iGPU (Radeon 780M)", "short": "Gibson 780M", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "Vulkan RADV", "drafter": "DFlash BF16 (n=7)", "pp1k": 323, "code": 27.0, "essay": 15.2, "avg": 21.1, "acc": 0.350, "code_acc": 0.552, "ram_mb": 5530, "watts": 51.0, "pp_tg_base": 44.7, "highlight": true},
+    {"node": "Gibson iGPU (Radeon 780M)", "short": "Gibson 780M", "isa": "x86_64", "arch": "RDNA3 · gfx1103", "backend": "Vulkan RADV", "drafter": "Base (none)", "pp1k": 430, "code": 9.8, "essay": 9.4, "avg": 9.6, "acc": null, "code_acc": null, "ram_mb": 3543, "watts": 44.2, "pp_tg_base": 44.7, "highlight": false},
+    {"node": "Dragoon Legion (Tab Y700)", "short": "Dragoon Y700", "isa": "aarch64", "arch": "ARMv9 · SD 8 Gen 3", "backend": "CPU i8mm (--repack)", "drafter": "DFlash Q8_0 (n=3)", "pp1k": 41, "code": 15.6, "essay": 13.3, "avg": 14.4, "acc": 0.515, "code_acc": 0.617, "ram_mb": 9080, "watts": null, "pp_tg_base": 6.26, "highlight": true},
+    {"node": "Dragoon Legion (Tab Y700)", "short": "Dragoon Y700", "isa": "aarch64", "arch": "ARMv9 · SD 8 Gen 3", "backend": "CPU i8mm (--repack)", "drafter": "DFlash Q8_0 (n=5)", "pp1k": 48, "code": 15.7, "essay": 10.2, "avg": 12.9, "acc": 0.475, "code_acc": 0.695, "ram_mb": 9192, "watts": null, "pp_tg_base": 6.26, "highlight": false},
+    {"node": "Dragoon Legion (Tab Y700)", "short": "Dragoon Y700", "isa": "aarch64", "arch": "ARMv9 · SD 8 Gen 3", "backend": "CPU i8mm (--repack)", "drafter": "Base (none)", "pp1k": 74, "code": 11.8, "essay": 12.0, "avg": 11.9, "acc": null, "code_acc": null, "ram_mb": 8762, "watts": null, "pp_tg_base": 6.26, "highlight": false},
+    {"node": "Dragoon Legion (Tab Y700)", "short": "Dragoon Y700", "isa": "aarch64", "arch": "ARMv9 · SD 8 Gen 3", "backend": "CPU i8mm (--no-repack)", "drafter": "Base (none)", "pp1k": 44, "code": 11.3, "essay": 11.7, "avg": 11.5, "acc": null, "code_acc": null, "ram_mb": 6244, "watts": null, "pp_tg_base": 3.87, "highlight": false},
+    {"node": "nostromo (uConsole CM5)", "short": "nostromo CM5", "isa": "aarch64", "arch": "ARMv8.2 · Cortex-A76", "backend": "CPU dotprod (--no-repack)", "drafter": "DFlash Q8_0 (n=2)", "pp1k": 9.3, "code": 4.6, "essay": 4.0, "avg": 4.29, "acc": 0.629, "code_acc": 0.740, "ram_mb": 6866, "watts": 7.46, "pp_tg_base": 4.25, "highlight": true},
+    {"node": "nostromo (uConsole CM5)", "short": "nostromo CM5", "isa": "aarch64", "arch": "ARMv8.2 · Cortex-A76", "backend": "CPU dotprod (--no-repack)", "drafter": "Base (none)", "pp1k": 14.8, "code": 3.5, "essay": 3.5, "avg": 3.48, "acc": null, "code_acc": null, "ram_mb": 6271, "watts": 6.96, "pp_tg_base": 4.25, "highlight": false},
+    {"node": "nostromo (uConsole CM5)", "short": "nostromo CM5", "isa": "aarch64", "arch": "ARMv8.2 · Cortex-A76", "backend": "CPU dotprod (--no-repack)", "drafter": "DFlash BF16 (n=2)", "pp1k": 7.4, "code": 2.2, "essay": 2.0, "avg": 2.12, "acc": 0.646, "code_acc": 0.740, "ram_mb": 7125, "watts": 7.03, "pp_tg_base": 4.25, "highlight": false},
+    {"node": "Batty (Orange Pi RV2)", "short": "Batty RV2", "isa": "riscv64", "arch": "RVV 1.0 · Ky X1 IME1", "backend": "CPU IME1 4c (--no-repack)", "drafter": "Base (none)", "pp1k": 2.87, "code": 1.2, "essay": 1.2, "avg": 1.17, "acc": null, "code_acc": null, "ram_mb": 6162, "watts": null, "pp_tg_base": 2.45, "highlight": true},
+    {"node": "Batty (Orange Pi RV2)", "short": "Batty RV2", "isa": "riscv64", "arch": "RVV 1.0 · Ky X1 IME1", "backend": "CPU IME1 4c (--no-repack)", "drafter": "DFlash Q8_0 (n=2)", "pp1k": 1.75, "code": 0.7, "essay": 0.7, "avg": 0.69, "acc": 0.519, "code_acc": 0.571, "ram_mb": 6576, "watts": null, "pp_tg_base": 2.45, "highlight": false}
+  ],
+  "roofline": [
+    {"label": "Izanami 9060 XT (ROCm)", "isa": "x86_64", "pp_tg": 75.2, "speedup": 2.21, "code_speedup": 2.73, "code": 172.1},
+    {"label": "Gibson 9070 XT (ROCm)", "isa": "x86_64", "pp_tg": 72.0, "speedup": 1.94, "code_speedup": 2.45, "code": 209.4},
+    {"label": "Gibson 780M (Vulkan)", "isa": "x86_64", "pp_tg": 44.7, "speedup": 2.19, "code_speedup": 2.75, "code": 27.0},
+    {"label": "Mora Z1E (ROCm)", "isa": "x86_64", "pp_tg": 33.9, "speedup": 2.00, "code_speedup": 2.50, "code": 63.1},
+    {"label": "Dragoon Y700 (ARMv9 repack)", "isa": "aarch64", "pp_tg": 6.26, "speedup": 1.21, "code_speedup": 1.32, "code": 15.6},
+    {"label": "nostromo CM5 (ARMv8.2 Q8)", "isa": "aarch64", "pp_tg": 4.25, "speedup": 1.23, "code_speedup": 1.31, "code": 4.6},
+    {"label": "Batty RV2 (RISC-V IME1)", "isa": "riscv64", "pp_tg": 2.45, "speedup": 0.59, "code_speedup": 0.58, "code": 0.7}
+  ]
+}

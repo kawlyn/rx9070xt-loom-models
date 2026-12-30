@@ -28,5 +28,11 @@
     "rows": 218,
     "kb": 27.3,
     "cols": 24
+  },
+  {
+    "file": "cross-isa-nemotron-7-devices.csv",
+    "rows": 23,
+    "kb": 4.3,
+    "cols": 18
   }
 ]

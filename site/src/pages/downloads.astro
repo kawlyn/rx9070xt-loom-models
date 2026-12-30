@@ -16,6 +16,10 @@ const info: Record<string, { title: string; desc: string; highlight?: boolean }>
     title: "Qwen vs Qwen (Dense vs. DFlash2)",
     desc: "Full Qwen3-14B comparison across Loom, ROCm b12973, and Vulkan RADV at FP16, 8/8, and 8/4 KV quants with usability and NIAH.",
   },
+  "cross-isa-nemotron-7-devices.csv": {
+    title: "Cross-ISA: 7 Devices × 3 ISAs (Nemotron-3.5-Bolt-E4B)",
+    desc: "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (Q4_K_M) + Official DFlash (BF16 & Q8_0) across x86_64 (Gibson 9070 XT, Izanami 9060 XT, Mora Z1E, 780M), aarch64 (Dragoon Y700, nostromo CM5), and riscv64 (Batty Orange Pi RV2).",
+  },
   "vision-round.csv": {
     title: "Vision Round",
     desc: "Multimodal decode throughput across all 4 vision models, 3 runtimes, and 4 consumer AMD GPUs.",
@@ -30,6 +34,7 @@ const ordered = [
   "core-roster-all-gpus.csv",
   "all-benchmarks-combined.csv",
   "qwen-vs-qwen-dflash2.csv",
+  "cross-isa-nemotron-7-devices.csv",
   "vision-round.csv",
   "retired-models.csv",
 ].map((name) => meta.find((m) => m.file === name)).filter(Boolean) as typeof meta;

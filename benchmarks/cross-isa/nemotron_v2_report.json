@@ -1,0 +1,221 @@
+{
+  "model": "nemotron-3.5-bolt-e4b-4gb",
+  "node": "gibson-9070xt",
+  "backend": "rocm",
+  "ctx": 32768,
+  "drafter": "Bolt-E4B-4GB-DFlash-BF16",
+  "parity": {
+    "exact_matches": 3,
+    "total": 3,
+    "cases": [
+      {
+        "prompt_idx": 0,
+        "exact_match": true,
+        "base_len": 388,
+        "spec_len": 388
+      },
+      {
+        "prompt_idx": 1,
+        "exact_match": true,
+        "base_len": 532,
+        "spec_len": 532
+      },
+      {
+        "prompt_idx": 2,
+        "exact_match": true,
+        "base_len": 58,
+        "spec_len": 58
+      }
+    ]
+  },
+  "usability": {
+    "passed": 18,
+    "total": 18,
+    "json_tool_passed": 8,
+    "json_tool_total": 8,
+    "ifeval_passed": 10,
+    "ifeval_total": 10,
+    "json_tool": "8/8",
+    "ifeval": "10/10",
+    "think_leaks": 0,
+    "cases": [
+      {
+        "id": "json_object",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+      },
+      {
+        "id": "json_enum",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 0.95}"
+      },
+      {
+        "id": "json_array",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+      },
+      {
+        "id": "tool_weather",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\\":\\\"celsius\\\"}\"}, "
+      },
+      {
+        "id": "tool_search_files",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max_results\\\":5,\\\"pat"
+      },
+      {
+        "id": "tool_create_ticket",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "[{\"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"title\\\":\\\"GPU hang on"
+      },
+      {
+        "id": "tool_abstain",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "tcs=0 content='102'"
+      },
+      {
+        "id": "json_log_parse",
+        "category": "json_tool",
+        "pass": true,
+        "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+      },
+      {
+        "id": "if_3_sentences",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "sentences=3"
+      },
+      {
+        "id": "if_word_range_15_25",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "words=17"
+      },
+      {
+        "id": "if_4_bullets",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "bullets=4"
+      },
+      {
+        "id": "if_forbidden_words",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Rapid data access significantly speeds up build times and application loading, a"
+      },
+      {
+        "id": "if_all_uppercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "COFFEE IS A WAKENING BEVERAGE."
+      },
+      {
+        "id": "if_all_lowercase",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "soft drops fall now"
+      },
+      {
+        "id": "if_start_end_wrap",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "SUMMARY: Backups are crucial because they provide a recovery point to restore da"
+      },
+      {
+        "id": "if_csv_3_rows",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "rows=4 hdr='name,role,port'"
+      },
+      {
+        "id": "if_5_items_one_line",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "Python,Java,C++,JavaScript,Go"
+      },
+      {
+        "id": "if_keyword_twice",
+        "category": "ifeval",
+        "pass": true,
+        "detail": "RDNA4_count=2"
+      }
+    ]
+  },
+  "niah": {
+    "passed": 6,
+    "total": 6,
+    "lengths": [
+      8192,
+      31744
+    ],
+    "depths": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "grid": [
+      {
+        "ctx": 8192,
+        "depth": 0.1,
+        "pt": 8493,
+        "pass": true,
+        "total_ms": 2143.8,
+        "expected": "167110",
+        "reply": "167110"
+      },
+      {
+        "ctx": 8192,
+        "depth": 0.5,
+        "pt": 8479,
+        "pass": true,
+        "total_ms": 2223.1,
+        "expected": "142462",
+        "reply": "142462"
+      },
+      {
+        "ctx": 8192,
+        "depth": 0.9,
+        "pt": 8506,
+        "pass": true,
+        "total_ms": 2191.2,
+        "expected": "574518",
+        "reply": "574518"
+      },
+      {
+        "ctx": 31744,
+        "depth": 0.1,
+        "pt": 31719,
+        "pass": true,
+        "total_ms": 10975.9,
+        "expected": "670988",
+        "reply": "670988"
+      },
+      {
+        "ctx": 31744,
+        "depth": 0.5,
+        "pt": 31758,
+        "pass": true,
+        "total_ms": 11177.7,
+        "expected": "173351",
+        "reply": "173351"
+      },
+      {
+        "ctx": 31744,
+        "depth": 0.9,
+        "pt": 31706,
+        "pass": true,
+        "total_ms": 11142.5,
+        "expected": "377461",
+        "reply": "377461"
+      }
+    ]
+  }
+}
