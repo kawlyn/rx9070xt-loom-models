@@ -8,11 +8,17 @@ const fmtInt = (v: number | null | undefined) =>
   v == null ? "—" : Math.round(v).toLocaleString("en-US");
 ---
 <BaseLayout title="Retired — Thank You for Your Service" sectionLabel="Hall of Memory" activePath="/retired/">
-  <div class="page-hero">
-    <h1>Retired — Thank You for Your Service</h1>
-    <p class="page-lead">
-      Models that ran full benchmarks on our RX 9070 XT and earned their keep before stepping aside for faster, smaller, or cleaner successors. Click any drawer to inspect archived metrics from <code>benchmarks/*/results.json</code>.
-    </p>
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <h1>Retired — Thank You for Your Service</h1>
+      <p class="page-lead">
+        Models that ran full benchmarks on our RX 9070 XT and earned their keep before stepping aside for faster, smaller, or cleaner successors. Click any drawer to inspect archived metrics from <code>benchmarks/*/results.json</code>.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Most Recent</div>
+      <p><strong>Qwen3-14B (Dense)</strong> retired as our baseline floor (<strong>18/18</strong> &amp; <strong>6/6 NIAH</strong>) — replaced by <strong>Qwen3-14B DFlash2</strong> (+75% to +108% code).</p>
+    </aside>
   </div>
 
   <div class="drawer-stack">

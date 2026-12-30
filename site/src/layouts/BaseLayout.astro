@@ -13,22 +13,40 @@ const { title, sectionLabel = "Benchmark Hub", pageKey = "static", activePath } 
 
 const navGroups = [
   {
-    label: "Benchmarks",
+    label: "Core Lineup",
     items: [
       { href: "/", label: "Overview", badge: "4 GPUs", badgeKind: "" },
       { href: "/gpus/rx-9070-xt/", label: "RX 9070 XT", arch: "RDNA4", archKind: "rdna4", badge: "16G", badgeKind: "" },
       { href: "/gpus/rx-9060-xt/", label: "RX 9060 XT", arch: "RDNA4", archKind: "rdna4", badge: "8G", badgeKind: "" },
       { href: "/gpus/radeon-780m/", label: "Radeon 780M", arch: "RDNA3", archKind: "rdna3", badge: "iGPU", badgeKind: "" },
       { href: "/gpus/legion-go-z1e/", label: "Legion Go Z1E", arch: "RDNA3", archKind: "rdna3", badge: "12G", badgeKind: "" },
-      { href: "/vision/", label: "Vision Round", badge: "4", badgeKind: "" },
+    ],
+  },
+  {
+    label: "Head to Head",
+    items: [
+      { href: "/vision/", label: "Vision", badge: "4", badgeKind: "" },
+      { href: "/head-to-head/", label: "Qwen vs Qwen", badge: "NEW", badgeKind: "" },
+    ],
+  },
+  {
+    label: "Upcoming",
+    items: [
+      { href: "/watch-list/", label: "Watch List", badge: "1", badgeKind: "" },
     ],
   },
   {
     label: "Hall of Memory",
     items: [
-      { href: "/retired/", label: "Retired Models", badge: "4", badgeKind: "" },
+      { href: "/timeline/", label: "Timeline", badge: "7", badgeKind: "" },
+      { href: "/retired/", label: "Retired Models", badge: "5", badgeKind: "" },
       { href: "/didnt-make-it/", label: "Didn't Make It", badge: "5", badgeKind: "" },
-      { href: "/watch-list/", label: "Watch List", badge: "1", badgeKind: "" },
+    ],
+  },
+  {
+    label: "Downloads",
+    items: [
+      { href: "/downloads/", label: "CSV Data", badge: "5", badgeKind: "" },
     ],
   },
 ];
@@ -76,22 +94,29 @@ function isActive(href: string) {
       </div>
 
       <nav class="sidebar-nav">
-        {navGroups.map((group) => (
-          <div>
-            <div class="nav-group-label">{group.label}</div>
-            <div class="nav-list">
-              {group.items.map((item) => (
-                <a class={`nav-item ${isActive(item.href) ? "active" : ""}`} href={item.href} title={item.label}>
-                  <span class="nav-label">{item.label}</span>
-                  <span class="nav-pills">
-                    {item.arch && <span class={`arch-pill ${item.archKind}`}>{item.arch}</span>}
-                    {item.badge && <span class="nav-badge">{item.badge}</span>}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
+        {navGroups.map((group) => {
+          const groupHasActive = group.items.some((item) => isActive(item.href));
+          const isOpen = groupHasActive || group.label === "Core Lineup" && !navGroups.some((g) => g.items.some((it) => isActive(it.href)));
+          return (
+            <details class="nav-accordion" name="sidebar-nav" open={isOpen}>
+              <summary class="nav-group-summary">
+                <span class="nav-group-label">{group.label}</span>
+                <span class="nav-group-chev" aria-hidden="true">▸</span>
+              </summary>
+              <div class="nav-list">
+                {group.items.map((item) => (
+                  <a class={`nav-item ${isActive(item.href) ? "active" : ""}`} href={item.href} title={item.label}>
+                    <span class="nav-label">{item.label}</span>
+                    <span class="nav-pills">
+                      {item.arch && <span class={`arch-pill ${item.archKind}`}>{item.arch}</span>}
+                      {item.badge && <span class="nav-badge">{item.badge}</span>}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          );
+        })}
       </nav>
 
       <div class="sidebar-footer">

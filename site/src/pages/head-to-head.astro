@@ -1,0 +1,280 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import h2h from "../data/head_to_head.json";
+
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
+const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
+
+const rxRows = h2h.rx9070xt.rows;
+const maxCode = Math.max(...rxRows.map((r) => r.code ?? 0));
+
+const rtColor = (rt: string) =>
+  rt.includes("Loom") ? "var(--loom)" : rt.includes("ROCm") ? "var(--rocm)" : "var(--vulkan)";
+const scRows = rxRows.filter((r) => r.code != null && r.ttft_code != null);
+const SW = 960, SH = 320, sl = 58, sr = 28, stp = 20, sb = 46;
+const minX = 30, maxX = Math.max(...scRows.map((r) => r.ttft_code ?? 0)) * 1.12;
+const minY = 40, maxY = maxCode * 1.1;
+const sx = (x: number) => sl + ((x - minX) / Math.max(maxX - minX, 1)) * (SW - sl - sr);
+const sy = (y: number) => SH - sb - ((y - minY) / Math.max(maxY - minY, 1)) * (SH - stp - sb);
+const xTicks = [40, 80, 120, 160, 200, 240, 280].filter((t) => t <= maxX);
+const yTicks = [40, 60, 80, 100, 120];
+---
+<BaseLayout title="Qwen vs Qwen" sectionLabel="Head to Head" activePath="/head-to-head/">
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <div class="hero-title-row">
+        <h1>Qwen vs Qwen</h1>
+        <span class="arch-pill rdna4 lg">RDNA4</span>
+        <span class="arch-pill rdna3 lg">RDNA3</span>
+      </div>
+      <p class="page-lead">{h2h.subtitle}</p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Highlight</div>
+      <p><strong>Loom DFlash2</strong> wins every GPU (+75% to +108% code, <strong>18/18</strong>) — while <strong>8/4 KV quant</strong> hit 3 separate <strong>17/18</strong> misses on <code>if_keyword_twice</code>. Use <strong>8/8</strong>.</p>
+    </aside>
+  </div>
+
+  <!-- Headline KPIs -->
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">RX 9070 XT DFlash2</div>
+      <div class="k-val">115.3 tok/s</div>
+      <div class="k-sub">+83.6% (1.84×) vs. stock 62.8 · 18/18</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Legion Go Z1E DFlash2</div>
+      <div class="k-val">19.4 tok/s</div>
+      <div class="k-sub">+74.8% (1.75×) vs. stock 11.1 · 18/18</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Radeon 780M DFlash2</div>
+      <div class="k-val">7.9 tok/s</div>
+      <div class="k-sub">+107.9% (2.08×) vs. stock 3.8 · 18/18</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">KV Sweet Spot</div>
+      <div class="k-val">8 / 8 (q8_0)</div>
+      <div class="k-sub">18/18 everywhere · 8/4 slips to 17/18 (Vk)</div>
+    </div>
+  </div>
+
+  <!-- RX 9070 XT Chart -->
+  <section class="card">
+    <div class="card-head">
+      <h2>RX 9070 XT — Code &amp; Essay Decode (tok/s)</h2>
+      <span class="arch-pill rdna4">RDNA4 · gfx1201</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      {rxRows.map((r) => {
+        const pct = ((r.code ?? 0) / maxCode) * 100;
+        const ePct = ((r.essay ?? 0) / maxCode) * 100;
+        return (
+          <div style={`display:grid;grid-template-columns:250px 1fr 96px;gap:10px;align-items:center;padding:5px 8px;border-radius:8px;${r.highlight ? "background:var(--card-2);border:1px solid var(--accent);" : ""}`}>
+            <div style="font-size:12.5px;font-weight:700;">
+              {r.model}
+              <div style="font-size:11px;color:var(--muted);font-weight:500;">{r.runtime} · {r.kv}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style={`height:11px;border-radius:4px;width:${pct.toFixed(1)}%;background:${r.runtime.includes("Loom") ? "var(--loom)" : r.runtime.includes("ROCm") ? "var(--rocm)" : "var(--vulkan)"};`}></div>
+              <div style={`height:7px;border-radius:3px;width:${ePct.toFixed(1)}%;opacity:0.55;background:${r.runtime.includes("Loom") ? "var(--loom)" : r.runtime.includes("ROCm") ? "var(--rocm)" : "var(--vulkan)"};`}></div>
+            </div>
+            <div style="text-align:right;font-size:12px;font-variant-numeric:tabular-nums;">
+              <strong>{fmt(r.code)}</strong>
+              <div style="font-size:10.5px;color:var(--muted);">{fmt(r.essay)} essay</div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--muted);">
+      Top bar = Code decode (tok/s) · Bottom faded bar = Essay decode (tok/s). Note: Loom v0.3.0 supports FP16 KV only.
+    </div>
+  </section>
+
+  <!-- RX 9070 XT Scatter: tok/s vs TTFT -->
+  <section class="card">
+    <div class="card-head">
+      <h2>RX 9070 XT — Code Decode (tok/s) vs. Code TTFT (ms)</h2>
+      <div style="display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--muted);flex-wrap:wrap;">
+        <span><span class="dot" style="background:var(--loom);margin-right:4px;"></span>Loom</span>
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px;"></span>ROCm</span>
+        <span><span class="dot" style="background:var(--vulkan);margin-right:4px;"></span>Vulkan</span>
+        <span>● DFlash2 &nbsp; ○ Dense</span>
+      </div>
+    </div>
+    <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="display:block">
+      {yTicks.map((tv) => (
+        <g>
+          <line x1={sl} y1={sy(tv)} x2={SW - sr} y2={sy(tv)} stroke="var(--border)" stroke-opacity="0.45" />
+          <text x={sl - 8} y={sy(tv) + 4} text-anchor="end" fill="var(--muted)" font-size="10">{tv}</text>
+        </g>
+      ))}
+      {xTicks.map((tv) => (
+        <g>
+          <line x1={sx(tv)} y1={stp} x2={sx(tv)} y2={SH - sb} stroke="var(--border)" stroke-opacity="0.3" />
+          <text x={sx(tv)} y={SH - sb + 16} text-anchor="middle" fill="var(--muted)" font-size="10">{tv} ms</text>
+        </g>
+      ))}
+      <text x={(sl + SW - sr) / 2} y={SH - 8} text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Code TTFT (ms — left is faster)</text>
+      <text x="16" y={(stp + SH - sb) / 2} transform={`rotate(-90 16 ${(stp + SH - sb) / 2})`} text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Code Decode (tok/s)</text>
+      {scRows.map((r) => {
+        const cx = sx(r.ttft_code ?? 0);
+        const cy = sy(r.code ?? 0);
+        const isDraft = r.model.includes("DFlash2");
+        const col = rtColor(r.runtime);
+        const shortKv = r.kv.split(" ")[0];
+        return (
+          <g class="hit" data-tip={`<b>${r.model}</b><br/>${r.runtime} · ${r.kv}<br/>Code: <b>${fmt(r.code)} tok/s</b><br/>TTFT: <b>${fmt(r.ttft_code)} ms</b><br/>Usab: <b>${r.usab}</b>`}>
+            <circle
+              cx={cx}
+              cy={cy}
+              r={isDraft ? 7.5 : 6}
+              fill={isDraft ? col : "var(--card)"}
+              fill-opacity={isDraft ? 0.92 : 1}
+              stroke={col}
+              stroke-width={isDraft ? 1.5 : 2.5}
+            />
+            <text x={cx + 10} y={cy + 3} fill="var(--muted)" font-size="9.5">{isDraft ? "DF2" : "D"} {shortKv}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </section>
+
+  <!-- RX 9070 XT Full Table -->
+  <section class="card">
+    <div class="card-head">
+      <h2>RX 9070 XT (16 GB) — Full Matrix</h2>
+      <span class="arch-pill rdna4">RDNA4</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">{h2h.rx9070xt.note}</p>
+    <div style="overflow-x:auto;">
+      <table class="mini-metrics">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Runtime</th>
+            <th>KV</th>
+            <th>Ctx</th>
+            <th>Load (s)</th>
+            <th>VRAM (GiB)</th>
+            <th>Code</th>
+            <th>Essay</th>
+            <th>1K PP</th>
+            <th>Usab</th>
+            <th>NIAH</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rxRows.map((r) => (
+            <tr style={r.highlight ? "background:var(--card-2);font-weight:700;" : ""}>
+              <td>{r.model}</td>
+              <td style="text-align:left;">{r.runtime}</td>
+              <td style="text-align:left;">{r.kv}</td>
+              <td>{fmtInt(r.ctx)}</td>
+              <td>{fmt(r.load, 2)}</td>
+              <td>{fmt(r.vram, 2)}</td>
+              <td>{fmt(r.code)}</td>
+              <td>{fmt(r.essay)}</td>
+              <td>{fmtInt(r.pp1k)}</td>
+              <td>{r.usab}</td>
+              <td>{r.niah ?? "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Radeon 780M -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Radeon 780M iGPU — KV Sweep &amp; DFlash2 Status</h2>
+      <span class="arch-pill rdna3">RDNA3 · gfx1103</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);"><strong>Blocker:</strong> {h2h.igpu780m.blocker}</p>
+    <div style="overflow-x:auto;">
+      <table class="mini-metrics">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Runtime</th>
+            <th>KV</th>
+            <th>Ctx</th>
+            <th>Load (s)</th>
+            <th>Code</th>
+            <th>Essay</th>
+            <th>1K PP</th>
+            <th>Status / Usab</th>
+          </tr>
+        </thead>
+        <tbody>
+          {h2h.igpu780m.rows.map((r) => (
+            <tr>
+              <td>{r.model}</td>
+              <td style="text-align:left;">{r.runtime}</td>
+              <td style="text-align:left;">{r.kv}</td>
+              <td>{fmtInt(r.ctx)}</td>
+              <td>{fmt(r.load, 2)}</td>
+              <td>{fmt(r.code)}</td>
+              <td>{fmt(r.essay)}</td>
+              <td>{fmtInt(r.pp1k)}</td>
+              <td>{r.usab}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Legion Go Z1E -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Legion Go Z1 Extreme (12 GB GTT) — Archived Dense + KV Quant</h2>
+      <span class="arch-pill rdna3">RDNA3 · gfx1103</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">{h2h.legion_z1e.blocker}</p>
+    <div style="overflow-x:auto;">
+      <table class="mini-metrics">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Runtime</th>
+            <th>KV</th>
+            <th>Ctx</th>
+            <th>Load (s)</th>
+            <th>Code</th>
+            <th>Essay</th>
+            <th>1K PP</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {h2h.legion_z1e.rows.map((r) => (
+            <tr>
+              <td>{r.model}</td>
+              <td style="text-align:left;">{r.runtime}</td>
+              <td style="text-align:left;">{r.kv}</td>
+              <td>{fmtInt(r.ctx)}</td>
+              <td>{fmt(r.load, 2)}</td>
+              <td>{fmt(r.code)}</td>
+              <td>{fmt(r.essay)}</td>
+              <td>{fmtInt(r.pp1k)}</td>
+              <td>{r.usab}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RX 9060 XT -->
+  <section class="card">
+    <div class="card-head">
+      <h2>RX 9060 XT (8 GB) — No Fit</h2>
+      <span class="arch-pill rdna4">RDNA4 · gfx1200</span>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--muted);">{h2h.rx9060xt.note}</p>
+  </section>
+</BaseLayout>

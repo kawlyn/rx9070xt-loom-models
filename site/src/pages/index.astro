@@ -40,11 +40,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
       <div class="filter-row" style="margin-bottom:10px">
         <span class="filter-label">Processors</span>
-        <span class="dot" style="background:var(--rx)"></span><span style="font-size:12px;margin-right:10px">RX 9070 XT</span>
-        <span class="dot" style="background:var(--i780)"></span><span style="font-size:12px;margin-right:10px">Radeon 780M iGPU</span>
-        <span class="dot" style="background:var(--z1)"></span><span style="font-size:12px">Legion Go Z1E (12.5 GB GTT)</span>
+        <span class="dot" style="background:var(--rx)"></span><span style="font-size:12px;margin-right:10px">RX 9070 XT <span class="arch-pill rdna4">RDNA4</span></span>
+        <span class="dot" style="background:var(--rx9060)"></span><span style="font-size:12px;margin-right:10px">RX 9060 XT <span class="arch-pill rdna4">RDNA4</span></span>
+        <span class="dot" style="background:var(--i780)"></span><span style="font-size:12px;margin-right:10px">Radeon 780M <span class="arch-pill rdna3">RDNA3</span></span>
+        <span class="dot" style="background:var(--z1)"></span><span style="font-size:12px">Legion Go Z1E <span class="arch-pill rdna3">RDNA3</span></span>
       </div>
       <div id="ovChart"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Code Decode vs. TTFT — All 4 GPUs (Dot Size = Model Weight)</h2>
+        <span style="font-size:11.5px;color:var(--muted)">Best runtime per model per GPU · hover any dot for full stats</span>
+      </div>
+      <div id="ovScatter"></div>
     </div>
 
     <div class="card">

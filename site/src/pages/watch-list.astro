@@ -3,11 +3,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import items from "../data/watch_list.json";
 ---
 <BaseLayout title="Watch List" sectionLabel="Hall of Memory" activePath="/watch-list/">
-  <div class="page-hero">
-    <h1>Watch List</h1>
-    <p class="page-lead">
-      Promising models and architectures we're tracking for upstream runtime merges before spending time on custom ports or full benchmark rounds.
-    </p>
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <h1>Watch List</h1>
+      <p class="page-lead">
+        Promising models and architectures we're tracking for upstream runtime merges before spending time on custom ports or full benchmark rounds.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Status Check</div>
+      <p><strong>NVIDIA Dory2.0 4B</strong> still awaits mainline <code>llama.cpp</code> PR <strong>#32766</strong> and <code>loop_draft</code> self-speculative support.</p>
+    </aside>
   </div>
 
   <div class="drawer-stack">

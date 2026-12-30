@@ -1,0 +1,64 @@
+{
+  "title": "Qwen3-14B: Dense vs. DFlash2 + KV Quant Sweep",
+  "subtitle": "Head-to-head comparison of stock dense Qwen3-14B (Q4_K_M, 9.0 GiB) vs. DFlash2 speculative decoding (oneiron-dev/Qwen3-14B-DFlash2-GGUF, 9.4 GiB total, depth 3), plus FP16 vs. q8_0/q8_0 (8/8) vs. q8_0/q4_0 (8/4) KV cache quantization across all 4 AMD GPUs.",
+  "rx9070xt": {
+    "gpu": "RX 9070 XT (16 GB)",
+    "arch": "RDNA4",
+    "gfx": "gfx1201",
+    "note": "Loom v0.3.0 supports FP16 KV only. All 7 RX 9070 XT runs scored 18/18 on canonical usability (0 think leaks) and all tested 8K+15K NIAH runs scored 6/6. Note: even with --prefill 1024, DFlash2 workspace stayed 5.6 GiB (9.4 + 5.6 = 15.0 GiB), capping the 15.92 GiB KV pool at 4,096 tokens.",
+    "rows": [
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Loom @rdna4", "kv": "FP16", "ctx": 4096, "load": 2.54, "vram": 15.7, "code": 115.3, "essay": 77.8, "pp1k": 3459.1, "ttft_code": 37.6, "usab": "18/18", "niah": "4K cap", "highlight": true },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "ROCm b12973", "kv": "FP16", "ctx": 8192, "load": 6.70, "vram": 15.69, "code": 101.6, "essay": 56.7, "pp1k": 1732.2, "ttft_code": 69.8, "usab": "18/18", "niah": "—" },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "ROCm b12973", "kv": "8/8 (q8_0/q8_0)", "ctx": 8192, "load": 5.31, "vram": 15.14, "code": 100.1, "essay": 52.9, "pp1k": 2248.5, "ttft_code": 57.9, "usab": "18/18", "niah": "—" },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "ROCm b12973", "kv": "8/4 (q8_0/q4_0)", "ctx": 8192, "load": 5.02, "vram": 14.91, "code": 92.8, "essay": 56.9, "pp1k": 2259.8, "ttft_code": 52.8, "usab": "17/18 (if_keyword_twice)", "niah": "—" },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Vulkan RADV", "kv": "FP16", "ctx": 8192, "load": 5.70, "vram": 15.26, "code": 68.2, "essay": 42.9, "pp1k": 1273.9, "ttft_code": 205.1, "usab": "18/18", "niah": "—" },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Vulkan RADV", "kv": "8/8 (q8_0/q8_0)", "ctx": 8192, "load": 5.69, "vram": 14.81, "code": 74.7, "essay": 42.1, "pp1k": 2155.1, "ttft_code": 253.7, "usab": "18/18", "niah": "—" },
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Vulkan RADV", "kv": "8/4 (q8_0/q4_0)", "ctx": 8192, "load": 5.68, "vram": 14.49, "code": 77.1, "essay": 43.5, "pp1k": 2118.9, "ttft_code": 205.5, "usab": "18/18", "niah": "—" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Loom @rdna4", "kv": "FP16", "ctx": 27648, "load": 2.22, "vram": null, "code": 62.8, "essay": 62.9, "pp1k": 3596.9, "ttft_code": 37.8, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "FP16", "ctx": 16384, "load": 8.02, "vram": 15.09, "code": 55.3, "essay": 53.8, "pp1k": 2260.0, "ttft_code": 63.5, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "8/8 (q8_0/q8_0)", "ctx": 16384, "load": 4.43, "vram": 13.89, "code": 53.5, "essay": 52.1, "pp1k": 2281.5, "ttft_code": 55.3, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "8/4 (q8_0/q4_0)", "ctx": 16384, "load": 4.31, "vram": 13.73, "code": 51.7, "essay": 50.7, "pp1k": 2297.5, "ttft_code": 48.5, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "FP16", "ctx": 16384, "load": 5.35, "vram": 14.80, "code": 61.9, "essay": 61.6, "pp1k": 2042.7, "ttft_code": 119.8, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/8 (q8_0/q8_0)", "ctx": 16384, "load": 5.21, "vram": 13.66, "code": 61.3, "essay": 60.6, "pp1k": 1870.4, "ttft_code": 69.8, "usab": "18/18", "niah": "6/6" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/4 (q8_0/q4_0)", "ctx": 16384, "load": 5.22, "vram": 13.28, "code": 61.2, "essay": 60.4, "pp1k": 1402.4, "ttft_code": 60.8, "usab": "18/18", "niah": "6/6" }
+    ]
+  },
+  "igpu780m": {
+    "gpu": "Radeon 780M iGPU",
+    "arch": "RDNA3",
+    "gfx": "gfx1103",
+    "status": "DFlash2 Loom unlocked (t8_q8 fix)",
+    "blocker": "Fixed AMDGPU/052 by redirecting k17408_t16_q8_r32 -> t8_q8 (same fix as commit 1bdef83). DFlash2 more than doubled code decode (+107.9% / 2.08x) at 18/18 usability, while Vulkan 8/4 dropped to 17/18 (if_keyword_twice).",
+    "rows": [
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Loom @rdna3 (t8_q8)", "kv": "FP16", "ctx": 4096, "load": 2.66, "code": 7.9, "essay": 5.8, "pp1k": 247.7, "usab": "18/18", "highlight": true },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Loom @rdna3 (baseline)", "kv": "FP16", "ctx": 8192, "load": 1.51, "code": 3.8, "essay": 3.8, "pp1k": 228.4, "usab": "baseline" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "FP16", "ctx": 8192, "load": 10.53, "code": 3.6, "essay": 3.8, "pp1k": 121.9, "usab": "18/18" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/8 (q8_0/q8_0)", "ctx": 8192, "load": 13.04, "code": 3.5, "essay": 3.4, "pp1k": 138.6, "usab": "18/18" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/4 (q8_0/q4_0)", "ctx": 8192, "load": 25.53, "code": 4.1, "essay": 4.1, "pp1k": 131.5, "usab": "17/18 (if_keyword_twice)" }
+    ]
+  },
+  "legion_z1e": {
+    "gpu": "Legion Go Z1 Extreme",
+    "arch": "RDNA3",
+    "gfx": "gfx1103",
+    "status": "DFlash2 Loom unlocked (t8_q8 fix)",
+    "blocker": "Same t8_q8 fix unlocked DFlash2 on Z1E (+74.8% / 1.75x code decode, 18/18 usability). Vulkan 8/4 reproduced the exact same 17/18 miss (if_keyword_twice) seen on Radeon 780M, while all FP16 & 8/8 runs stayed 18/18.",
+    "rows": [
+      { "model": "Qwen3-14B + DFlash2", "runtime": "Loom @rdna3 (t8_q8)", "kv": "FP16", "ctx": 4096, "load": 2.49, "code": 19.4, "essay": 13.9, "pp1k": 274.2, "usab": "18/18", "highlight": true },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Loom @rdna3", "kv": "FP16", "ctx": 8192, "load": 1.52, "code": 11.1, "essay": 11.1, "pp1k": 293.4, "usab": "baseline" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "FP16", "ctx": 8192, "load": 4.32, "code": 9.7, "essay": 9.8, "pp1k": 167.4, "usab": "baseline" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "8/8 (q8_0/q8_0)", "ctx": 8192, "load": null, "code": 9.6, "essay": 9.7, "pp1k": 166.7, "usab": "18/18" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "ROCm b12973", "kv": "8/4 (q8_0/q4_0)", "ctx": 8192, "load": null, "code": 9.6, "essay": 9.7, "pp1k": 167.5, "usab": "18/18" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "FP16", "ctx": 8192, "load": 4.58, "code": 10.8, "essay": 10.9, "pp1k": 149.6, "usab": "baseline" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/8 (q8_0/q8_0)", "ctx": 8192, "load": null, "code": 9.7, "essay": 10.5, "pp1k": 161.1, "usab": "18/18" },
+      { "model": "Qwen3-14B (Dense)", "runtime": "Vulkan RADV", "kv": "8/4 (q8_0/q4_0)", "ctx": 8192, "load": null, "code": 10.7, "essay": 10.7, "pp1k": 148.8, "usab": "17/18 (if_keyword_twice)" }
+    ]
+  },
+  "rx9060xt": {
+    "gpu": "RX 9060 XT (8 GB)",
+    "arch": "RDNA4",
+    "gfx": "gfx1200",
+    "status": "No Fit (VRAM ceiling)",
+    "note": "Both stock Qwen3-14B (9.0 GiB) and Qwen3-14B + DFlash2 (9.4 GiB) exceed the 7.95 GiB VRAM budget on Navi 44 and cannot run natively without spilling to system RAM."
+  }
+}

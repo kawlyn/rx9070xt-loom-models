@@ -254,7 +254,7 @@ const gpuState = {};
 for (const [k, g] of Object.entries(DATA)) {
   gpuState[k] = {
     metric: "code",
-    scX: "weights",
+    scX: "ttft_code",
     scY: "code",
     tableGroup: "all",
     openDrawer: "perf",
@@ -349,11 +349,7 @@ function renderOverview() {
       <div class="k-val">${b ? fmt(b.v, m) + " " + UNIT[m] : "—"}</div>
       <div class="k-sub">${b ? `${esc(b.name)} · ${RT_META[b.rt].label}${b.kv && b.kv !== "fp16" ? " ("+b.kv+")" : ""}` : "—"}</div>
     </div>`;
-  }).join("") + `<div class="kpi">
-    <div class="k-label">Tested on All 4 GPUs</div>
-    <div class="k-val">${common4.length}</div>
-    <div class="k-sub">${map.size} unique across 4 GPUs</div>
-  </div>`;
+  }).join("");
 
   const rows = [...map.values()].sort((a, b) => {
     const va = a.gpus.rx9070?.v ?? a.gpus.rx9060?.v ?? a.gpus.legion?.v ?? a.gpus.igpu780m?.v ?? (lower ? 1e9 : -1);
@@ -395,6 +391,64 @@ function renderOverview() {
   });
   svg += `</svg>`;
   $("ovChart").innerHTML = svg;
+
+  // Overview Scatter: Code Decode (Y) vs Code TTFT (X), Dot size = Model weight (GB)
+  const ovScEl = $("ovScatter");
+  if (ovScEl) {
+    const scPts = [];
+    for (const [gk, color] of gMeta) {
+      for (const r of DATA[gk].rows) {
+        const bCode = bestEntryForModel(r, DATA[gk].runtimes, DATA[gk].kvQuants, "code");
+        if (!bCode) continue;
+        const e = r.runs[bCode.rt]?.[bCode.q];
+        if (!e || e.code == null || e.ttft_code == null) continue;
+        scPts.push({
+          id: r.id, name: r.name, gpu: DATA[gk].short, rt: RT_META[bCode.rt].label,
+          q: bCode.q, x: e.ttft_code, y: e.code, w: r.weights, color,
+        });
+      }
+    }
+    const SW = 1120, SH = 320, sl = 62, sr = 28, stp = 18, sb = 44;
+    const xs = scPts.map(p => p.x), ys = scPts.map(p => p.y), ws = scPts.map(p => p.w);
+    const minX = xs.length ? Math.max(10, Math.min(...xs) * 0.85) : 10;
+    const maxX = xs.length ? Math.max(...xs) * 1.15 : 1000;
+    const minY = 0;
+    const maxY = ys.length ? Math.max(...ys) * 1.12 : 100;
+    const minW = ws.length ? Math.min(...ws) : 4;
+    const maxW = ws.length ? Math.max(...ws) : 14;
+    const lx = x => Math.log10(Math.max(x, 1));
+    const px = x => sl + ((lx(x) - lx(minX)) / Math.max(lx(maxX) - lx(minX), 1e-6)) * (SW - sl - sr);
+    const py = y => SH - sb - ((y - minY) / Math.max(maxY - minY, 1e-6)) * (SH - stp - sb);
+    const pr = w => {
+      if (w == null || maxW - minW < 1e-6) return 7;
+      return 4.8 + ((Math.sqrt(w) - Math.sqrt(minW)) / (Math.sqrt(maxW) - Math.sqrt(minW))) * 7.5;
+    };
+    let scSvg = `<svg viewBox="0 0 ${SW} ${SH}" width="100%" style="display:block">`;
+    for (let i = 0; i <= 4; i++) {
+      const yv = minY + ((maxY - minY) * i) / 4;
+      const yy = py(yv);
+      scSvg += `<line x1="${sl}" y1="${yy.toFixed(1)}" x2="${SW - sr}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-opacity="0.45"/>`;
+      scSvg += `<text x="${sl - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10">${Math.round(yv)}</text>`;
+    }
+    const xTicks = [20, 40, 80, 150, 300, 600, 1200, 2400].filter(v => v >= minX * 0.9 && v <= maxX * 1.1);
+    for (const xv of xTicks) {
+      const xx = px(xv);
+      if (xx < sl || xx > SW - sr) continue;
+      scSvg += `<line x1="${xx.toFixed(1)}" y1="${stp}" x2="${xx.toFixed(1)}" y2="${SH - sb}" stroke="var(--border)" stroke-opacity="0.3"/>`;
+      scSvg += `<text x="${xx.toFixed(1)}" y="${SH - sb + 16}" text-anchor="middle" fill="var(--muted)" font-size="10">${xv} ms</text>`;
+    }
+    scSvg += `<text x="${(sl + SW - sr) / 2}" y="${SH - 8}" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Code TTFT (ms, log scale — lower / left is faster)</text>`;
+    scSvg += `<text x="16" y="${(stp + SH - sb) / 2}" transform="rotate(-90 16 ${(stp + SH - sb) / 2})" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">Code Decode (tok/s)</text>`;
+    for (const p of scPts) {
+      const cx = px(p.x), cy = py(p.y), rad = pr(p.w);
+      const useCard = !!MODEL_CARDS[p.id];
+      const extra = `${esc(p.gpu)} · ${esc(p.rt)}${p.q !== "fp16" ? " (" + esc(p.q) + ")" : ""}<br/>Code TTFT: <b>${p.x.toFixed(1)} ms</b><br/>Code Decode: <b>${p.y.toFixed(1)} tok/s</b><br/>Weights: <b>${p.w.toFixed(2)} GB</b>`;
+      const rawTip = useCard ? modelCardTip(p.id, extra) : `<b>${esc(p.name)}</b><br/>${extra}`;
+      scSvg += `<circle class="hit" data-tip="${esc(rawTip)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${p.color}" fill-opacity="0.86" stroke="var(--bg)" stroke-width="1.3"/>`;
+    }
+    scSvg += `</svg>`;
+    ovScEl.innerHTML = scSvg;
+  }
 
   const renderRosterCard = c => {
     const title = c.hf
@@ -444,13 +498,12 @@ function renderGpuPanel(gk) {
   }
   const activeRows = g.rows.filter(r => st.models.has(r.id));
 
-  // Breakout Winner Boxes (Code, Essay, 1K Prefill, Lowest TTFT, Fastest Load)
+  // Breakout Winner Boxes (4 callouts: Code, Essay, 1K Prefill, Lowest TTFT)
   const kpiDefs = [
     ["code", "Fastest Code Decode"],
     ["essay", "Fastest Essay Decode"],
     ["pp1k", "Peak 1K Prefill"],
     ["ttft_code", "Lowest Code TTFT"],
-    ["load", "Fastest Cold Load"],
   ];
   const kpisHtml = kpiDefs.map(([km, label]) => {
     const kl = LOWER.has(km);
@@ -518,9 +571,18 @@ function renderGpuPanel(gk) {
     const xv = scX === "weights" ? r.weights : e[scX];
     const yv = scY === "weights" ? r.weights : e[scY];
     if (xv != null && yv != null) {
-      pts.push({ id: r.id, x: xv, y: yv, name: r.name, label: s.label, color: s.color });
+      pts.push({ id: r.id, x: xv, y: yv, w: r.weights, name: r.name, label: s.label, color: s.color });
     }
   }
+  const ws = pts.map(p => p.w).filter(w => w != null);
+  const minW = ws.length ? Math.min(...ws) : 4;
+  const maxW = ws.length ? Math.max(...ws) : 14;
+  const pr = w => {
+    if (w == null) return 6.5;
+    if (maxW - minW < 1e-6) return 7.5;
+    const t = (Math.sqrt(w) - Math.sqrt(minW)) / (Math.sqrt(maxW) - Math.sqrt(minW));
+    return 4.8 + t * 7.2;
+  };
   const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
   const minX = xs.length ? Math.max(0, Math.min(...xs) * 0.88) : 0;
   const maxX = xs.length ? Math.max(...xs) * 1.12 : 10;
@@ -548,13 +610,15 @@ function renderGpuPanel(gk) {
   } else {
     pts.forEach(p => {
       const cx = px(p.x), cy = py(p.y);
+      const rad = pr(p.w);
       const useCard = !!MODEL_CARDS[p.id];
+      const wLine = p.w != null ? `<br/>Weights: <b>${p.w.toFixed(2)} GB</b>` : "";
       const rawTip = useCard
-        ? modelCardTip(p.id, `${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>`)
-        : `<b>${esc(p.name)}</b><br/>${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>`;
-      scSvg += `<circle class="hit" data-tip="${esc(rawTip)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${p.color}" fill-opacity="0.9" stroke="var(--bg)" stroke-width="1.3"/>`;
+        ? modelCardTip(p.id, `${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>${wLine}`)
+        : `<b>${esc(p.name)}</b><br/>${esc(p.label)}<br/>${esc(xLabel)}: <b>${axisFmt(p.x, scX)} ${axisUnit(scX)}</b><br/>${esc(yLabel)}: <b>${axisFmt(p.y, scY)} ${axisUnit(scY)}</b>${wLine}`;
+      scSvg += `<circle class="hit" data-tip="${esc(rawTip)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${p.color}" fill-opacity="0.86" stroke="var(--bg)" stroke-width="1.3"/>`;
       if (pts.length <= 18) {
-        scSvg += `<text x="${(cx + 8).toFixed(1)}" y="${(cy + 3).toFixed(1)}" fill="var(--muted)" font-size="9">${esc(p.name.split(" ")[0])}</text>`;
+        scSvg += `<text x="${(cx + rad + 3).toFixed(1)}" y="${(cy + 3).toFixed(1)}" fill="var(--muted)" font-size="9">${esc(p.name.split(" ")[0])}</text>`;
       }
     });
   }
@@ -962,7 +1026,7 @@ const TAB_COPY = {
       { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4/@rdna3)", "llama.cpp ROCm b12973", "llama.cpp Vulkan RADV b12973"] },
       { title: "Tests", items: ["Cold load & essay/code tok/s", "1K–8K prefill & TTFT", "KV quant (FP16/q8/q4) & watts"] },
     ],
-    surprise: `Vulkan RADV beat both ROCm and Loom on power efficiency (tok/s/W) across <strong>10/10</strong> models on RX 9070 XT — while <strong>HRX Loom @rdna4</strong> hit <strong>288.6 tok/s (3.15 tok/s/W)</strong> on RX 9060 XT 8 GB with Gemma 4 E2B MTP!`,
+    surprise: `<strong>Lineup update:</strong> <strong>Qwen3-14B DFlash2</strong> replaced stock dense <strong>Qwen3-14B</strong> (now retired as the baseline floor) — jumping to <strong>115.3 tok/s code</strong> on RX 9070 XT (<strong>1.84×</strong>), <strong>19.4 tok/s</strong> on Z1E (<strong>1.75×</strong>), and <strong>7.9 tok/s</strong> on 780M (<strong>2.08×</strong>) with <strong>18/18 usability</strong> everywhere. <a href="/head-to-head/" style="color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;">See Qwen vs Qwen →</a>`,
   },
   rx9060: {
     cols: [
@@ -1004,7 +1068,7 @@ TAB_COPY.vision = {
       { title: "Runtimes × Devices", items: ["Loom 0.3.0 · ROCm b12973 · Vulkan b12973", "RX 9070 XT · RX 9060 XT · 780M · Legion Go Z1E", "6-image golden gate + image TTFT + decode"] },
       { title: "Extras", items: ["KV-quant sweeps @ 9K & 32K ctx", "18/18 usability + 3/3 NIAH (both 9B bundles)", "DFlash2 spec-decode parity vs base"] },
     ],
-    surprise: `<strong>DFlash2 spec-decode</strong> lifts Qwen3.5 9B Vision decode to <strong>141.2 tok/s</strong> on Loom (<strong>+45%</strong> vs the drafter-free twin's 97.3) with <strong>greedy-identical output</strong> — and the mixed <strong>k8-v4 KV quant</strong> turned out <strong>pointless</strong>: same memory savings as q4_0, no quality or speed benefit!`,
+    surprise: `<strong>Roster swap:</strong> <strong>Qwen3.5 9B Vision + DFlash2</strong> replaced text-only <strong>Qwen3.5 9B (Q6_K)</strong> on the Core Lineup — jumping to <strong>219.6 tok/s code</strong> on RX 9070 XT Loom (<strong>~3× faster</strong>) with <strong>18/18 usability</strong>, <strong>6/6 NIAH</strong>, and <strong>6/6 vision gates</strong> across all 4 GPUs.`,
   };
 
 function updateStrip(tab) {

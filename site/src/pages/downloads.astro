@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import meta from "../data/downloads.json";
+
+const info: Record<string, { title: string; desc: string; highlight?: boolean }> = {
+  "all-benchmarks-combined.csv": {
+    title: "Everything Combined (All Datasets)",
+    desc: "One flat CSV combining Core Roster, Qwen vs Qwen (DFlash2 + KV sweep), Vision Round, and Retired Models. Filter by the `dataset` column in Excel, DuckDB, or pandas.",
+    highlight: true,
+  },
+  "core-roster-all-gpus.csv": {
+    title: "Core Roster (All 4 GPUs)",
+    desc: "Every active Core Roster model across RX 9070 XT, RX 9060 XT (8 GB), Radeon 780M, and Legion Go Z1E — all runtimes, KV quants, speed, TTFT, power, concurrency, usability, and NIAH.",
+  },
+  "qwen-vs-qwen-dflash2.csv": {
+    title: "Qwen vs Qwen (Dense vs. DFlash2)",
+    desc: "Full Qwen3-14B comparison across Loom, ROCm b12973, and Vulkan RADV at FP16, 8/8, and 8/4 KV quants with usability and NIAH.",
+  },
+  "vision-round.csv": {
+    title: "Vision Round",
+    desc: "Multimodal decode throughput across all 4 vision models, 3 runtimes, and 4 consumer AMD GPUs.",
+  },
+  "retired-models.csv": {
+    title: "Retired Models (Archive)",
+    desc: "Archived RX 9070 XT benchmark results for retired contenders (Qwen3.5 9B Q6_K, Granite-4.2-8B, Hermes 4 14B, Ministral 3 14B).",
+  },
+};
+
+const ordered = [
+  "core-roster-all-gpus.csv",
+  "all-benchmarks-combined.csv",
+  "qwen-vs-qwen-dflash2.csv",
+  "vision-round.csv",
+  "retired-models.csv",
+].map((name) => meta.find((m) => m.file === name)).filter(Boolean) as typeof meta;
+---
+<BaseLayout title="CSV Data" sectionLabel="Downloads" activePath="/downloads/">
+  <div class="page-hero">
+    <h1>CSV Data</h1>
+    <p class="page-lead">
+      Clean, flat benchmark CSVs to go—grab the Core Roster or everything combined without cloning the repo.
+    </p>
+  </div>
+
+  <div class="archive-grid">
+    {ordered.map((item) => {
+      const d = info[item.file] || { title: item.file, desc: "" };
+      return (
+        <article class="archive-card" style={d.highlight ? "border-color:var(--accent);" : ""}>
+          <div class="archive-head">
+            <div>
+              <h2 class="archive-title">{d.title}</h2>
+              <div class="archive-sub"><code>{item.file}</code> · {item.rows} rows · {item.cols} cols · {item.kb} KB</div>
+            </div>
+            {d.highlight && <span class="pill retired">All-in-One</span>}
+          </div>
+
+          <p style="margin:0;font-size:13px;line-height:1.55;">{d.desc}</p>
+
+          <div class="archive-meta" style="display:flex;justify-content:flex-end;">
+            <a class="btn" href={`/downloads/${item.file}`} download={item.file} style="border-color:var(--accent);color:var(--accent);">
+              Download CSV ↓
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>

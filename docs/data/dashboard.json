@@ -551,68 +551,68 @@
           }
         },
         {
-          "id": "qwen3-14b",
-          "name": "Qwen3-14B",
+          "id": "qwen3-14b-dflash2",
+          "name": "Qwen3-14B DFlash2",
           "quant": "Q4_K_M",
-          "arch": "Classic 14B Dense",
-          "blurb": "Stock dense baseline floor (18/18 usability, 6/6 NIAH).",
-          "weights": 9.0,
+          "arch": "Dense 14B + DFlash2 (d=3)",
+          "blurb": "Graduated dense baseline: 115.3 tok/s code on RX 9070 XT (+83.6% vs stock 62.8), 18/18 usability, 0 think leaks.",
+          "weights": 9.4,
           "quants": [
             "fp16"
           ],
           "runs": {
             "loom": {
               "fp16": {
-                "load": 2.22,
-                "essay": 62.9,
-                "code": 62.8,
-                "pp1k": 3596.9,
-                "pp2k": 3567.2,
-                "pp8k": 3121.9,
-                "ttft_code": 37.8,
-                "ttft_essay": 47.9,
-                "ttft_1k": 284.7,
+                "load": 2.54,
+                "essay": 77.8,
+                "code": 115.3,
+                "pp1k": 3459.1,
+                "pp2k": null,
+                "pp8k": null,
+                "ttft_code": 37.6,
+                "ttft_essay": 60.3,
+                "ttft_1k": 290.0,
                 "w": null,
                 "eff": null,
-                "vram": 13.54,
-                "n4": 143.8,
-                "warm8k": 2296.6
+                "vram": 15.7,
+                "n4": null,
+                "warm8k": null
               }
             },
             "rocm": {
               "fp16": {
-                "load": 8.08,
-                "essay": 54.4,
-                "code": 55.7,
-                "pp1k": 2248.0,
-                "pp2k": 2105.6,
-                "pp8k": 2037.9,
-                "ttft_code": 57.3,
-                "ttft_essay": 58.2,
-                "ttft_1k": 455.5,
+                "load": 6.7,
+                "essay": 56.7,
+                "code": 101.6,
+                "pp1k": 1732.2,
+                "pp2k": null,
+                "pp8k": null,
+                "ttft_code": 69.8,
+                "ttft_essay": null,
+                "ttft_1k": null,
                 "w": null,
                 "eff": null,
-                "vram": 14.35,
-                "n4": 112.6,
-                "warm8k": 63.1
+                "vram": 15.69,
+                "n4": null,
+                "warm8k": null
               }
             },
             "vulkan": {
               "fp16": {
-                "load": 6.28,
-                "essay": 62.1,
-                "code": 62.4,
-                "pp1k": 1990.3,
-                "pp2k": 1983.7,
-                "pp8k": 2087.8,
-                "ttft_code": 98.9,
-                "ttft_essay": 70.4,
-                "ttft_1k": 514.5,
+                "load": 5.7,
+                "essay": 42.9,
+                "code": 68.2,
+                "pp1k": 1273.9,
+                "pp2k": null,
+                "pp8k": null,
+                "ttft_code": 205.1,
+                "ttft_essay": null,
+                "ttft_1k": null,
                 "w": null,
                 "eff": null,
-                "vram": 14.08,
-                "n4": 107.6,
-                "warm8k": 72.8
+                "vram": 15.26,
+                "n4": null,
+                "warm8k": null
               }
             }
           }
@@ -1546,24 +1546,26 @@
           }
         },
         {
-          "id": "qwen3-14b",
-          "name": "Qwen3-14B",
+          "id": "qwen3-14b-dflash2",
+          "name": "Qwen3-14B DFlash2",
           "quant": "Q4_K_M",
-          "arch": "RDNA3 iGPU",
-          "weights": 9.0,
+          "arch": "Dense 14B + DFlash2 (t8_q8)",
+          "weights": 9.4,
           "quants": [
             "fp16"
           ],
           "runs": {
             "loom": {
               "fp16": {
-                "load": 1.51,
-                "essay": 3.8,
-                "code": 3.8,
-                "pp1k": 228.4,
-                "ttft_code": 595.4,
-                "ttft_essay": 711.3,
-                "ttft_1k": 4482.9,
+                "load": 2.66,
+                "essay": 5.8,
+                "code": 7.9,
+                "pp1k": 247.7,
+                "ttft_code": 393.8,
+                "ttft_essay": 612.2,
+                "ttft_1k": 4050.0,
+                "w": null,
+                "eff": null,
                 "vram": null
               }
             },
@@ -2058,11 +2060,11 @@
           }
         },
         {
-          "id": "qwen3-14b",
-          "name": "Qwen3-14B",
+          "id": "qwen3-14b-dflash2",
+          "name": "Qwen3-14B DFlash2",
           "quant": "Q4_K_M",
-          "arch": "Classic 14B Dense",
-          "weights": 9.0,
+          "arch": "Dense 14B + DFlash2 (t8_q8)",
+          "weights": 9.4,
           "quants": [
             "fp16",
             "q8_0",
@@ -2071,16 +2073,16 @@
           "runs": {
             "loom": {
               "fp16": {
-                "load": 1.52,
-                "essay": 11.1,
-                "code": 11.1,
-                "pp1k": 293.4,
-                "ttft_code": 278.2,
-                "ttft_essay": 312.7,
-                "ttft_1k": 3343.5,
-                "w": 32.37,
-                "eff": 0.343,
-                "vram": 8.92
+                "load": 2.49,
+                "essay": 13.9,
+                "code": 19.4,
+                "pp1k": 274.2,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": null,
+                "eff": null,
+                "vram": null
               }
             },
             "rocm": {
@@ -2718,10 +2720,10 @@
       ]
     },
     {
-      "name": "Qwen3-14B",
+      "name": "Qwen3-14B DFlash2",
       "quant": "Q4_K_M",
-      "weights": 9.0,
-      "arch": "Classic 14B Dense Transformer",
+      "weights": 9.4,
+      "arch": "Dense 14B + DFlash2 (d=3)",
       "hf": "https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom",
       "specs": [
         "9070 XT: 62.8 tok/s (Loom)",
@@ -2732,6 +2734,15 @@
         "Clean, rock-solid 14B dense baseline floor.",
         "Highlights the 5\u20139\u00d7 MoE speedup on handheld APUs.",
         "2.4\u00d7 faster on Legion Go LPDDR5X than DDR5 780M."
+      ],
+      "pros": [
+        "115.3 tok/s code on RX 9070 XT Loom (+83.6% / 1.84x vs stock dense 62.8)",
+        "19.4 tok/s on Legion Go Z1E (1.75x) & 7.9 tok/s on 780M (2.08x) with t8_q8 fix",
+        "18/18 canonical usability (8/8 JSON/Tools, 10/10 IFEval, 0 think leaks)"
+      ],
+      "cons": [
+        "5.6 GiB drafter workspace caps 15.92 GiB Loom KV pool at 4,096 tokens",
+        "No fit in 8 GB VRAM (RX 9060 XT); Vulkan DFlash2 lags on TTFT"
       ]
     },
     {
@@ -3194,6 +3205,20 @@
         "total": 3,
         "max_ctx": 7168
       }
+    },
+    "qwen3-14b-dflash2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0
+      },
+      "niah": {
+        "passed": null,
+        "total": null,
+        "note": "4K KV pool cap on 15.92 GiB (stock dense was 6/6)"
+      }
     }
   },
   "MODEL_CARDS": {
@@ -3332,6 +3357,16 @@
       "quant": "IQ4_XS",
       "params": "25B (3B active)",
       "disk": 13.44
+    },
+    "qwen3-14b-dflash2": {
+      "name": "Qwen3-14B DFlash2",
+      "lab": "Alibaba Qwen",
+      "family": "Qwen3 (Dense)",
+      "quant": "Q4_K_M",
+      "params": "14.8B dense",
+      "disk": 9.0,
+      "arch": "Dense 14B + DFlash2 (d=3)",
+      "weights": "9.40 GB"
     }
   },
   "VISION": {

@@ -1,0 +1,36 @@
+dataset,gpu,model_name,runtime,decode_tok_s
+vision,9070XT,Qwen3.5 9B Vision (A),loom,97.3
+vision,9060XT,Qwen3.5 9B Vision (A),loom,54.3
+vision,780M,Qwen3.5 9B Vision (A),loom,5.8
+vision,Z1E,Qwen3.5 9B Vision (A),loom,17.6
+vision,9070XT,Qwen3.5 9B Vision (A),rocm,80.5
+vision,9070XT,Qwen3.5 9B Vision (A),vulkan,88.3
+vision,9060XT,Qwen3.5 9B Vision (A),vulkan,52.0
+vision,780M,Qwen3.5 9B Vision (A),vulkan,5.6
+vision,Z1E,Qwen3.5 9B Vision (A),vulkan,16.9
+vision,9070XT,Qwen3.5 9B Vision + DFlash2 (B),rocm,
+vision,9070XT,Qwen3.5 9B Vision + DFlash2 (B),vulkan,
+vision,9060XT,Qwen3.5 9B Vision + DFlash2 (B),vulkan,52.1
+vision,780M,Qwen3.5 9B Vision + DFlash2 (B),vulkan,5.7
+vision,Z1E,Qwen3.5 9B Vision + DFlash2 (B),vulkan,17.0
+vision,9070XT,Qwen3.5 9B Vision + DFlash2 (B),loom,141.2
+vision,780M,Qwen3.5 9B Vision + DFlash2 (B),loom,9.3
+vision,Z1E,Qwen3.5 9B Vision + DFlash2 (B),loom,21.1
+vision,9070XT,Gemma 4 E2B Vision + MTP,loom,236.2
+vision,9060XT,Gemma 4 E2B Vision + MTP,loom,178.3
+vision,780M,Gemma 4 E2B Vision + MTP,loom,27.3
+vision,Z1E,Gemma 4 E2B Vision + MTP,loom,61.5
+vision,9070XT,Gemma 4 E2B Vision + MTP,rocm,120.7
+vision,9070XT,Gemma 4 E2B Vision + MTP,vulkan,176.7
+vision,9060XT,Gemma 4 E2B Vision + MTP,vulkan,147.0
+vision,780M,Gemma 4 E2B Vision + MTP,vulkan,19.6
+vision,Z1E,Gemma 4 E2B Vision + MTP,vulkan,53.2
+vision,9070XT,Gemma 4 E4B Vision + MTP,loom,184.7
+vision,9060XT,Gemma 4 E4B Vision + MTP,loom,114.1
+vision,780M,Gemma 4 E4B Vision + MTP,loom,15.9
+vision,Z1E,Gemma 4 E4B Vision + MTP,loom,38.2
+vision,9070XT,Gemma 4 E4B Vision + MTP,rocm,91.5
+vision,9070XT,Gemma 4 E4B Vision + MTP,vulkan,125.9
+vision,9060XT,Gemma 4 E4B Vision + MTP,vulkan,80.7
+vision,780M,Gemma 4 E4B Vision + MTP,vulkan,10.1
+vision,Z1E,Gemma 4 E4B Vision + MTP,vulkan,28.2

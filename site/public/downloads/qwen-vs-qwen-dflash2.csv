@@ -1,0 +1,28 @@
+dataset,gpu,arch,model_name,runtime,kv_quant,ctx,load_s,vram_gib,code_tok_s,essay_tok_s,pp1k_tok_s,ttft_code_ms,usability,niah
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,Loom @rdna4,FP16,4096,2.54,15.7,115.3,77.8,3459.1,37.6,18/18,4K cap
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,ROCm b12973,FP16,8192,6.7,15.69,101.6,56.7,1732.2,69.8,18/18,—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,ROCm b12973,8/8 (q8_0/q8_0),8192,5.31,15.14,100.1,52.9,2248.5,57.9,18/18,—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,ROCm b12973,8/4 (q8_0/q4_0),8192,5.02,14.91,92.8,56.9,2259.8,52.8,17/18 (if_keyword_twice),—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,Vulkan RADV,FP16,8192,5.7,15.26,68.2,42.9,1273.9,205.1,18/18,—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,Vulkan RADV,8/8 (q8_0/q8_0),8192,5.69,14.81,74.7,42.1,2155.1,253.7,18/18,—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B + DFlash2,Vulkan RADV,8/4 (q8_0/q4_0),8192,5.68,14.49,77.1,43.5,2118.9,205.5,18/18,—
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),Loom @rdna4,FP16,27648,2.22,,62.8,62.9,3596.9,37.8,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),ROCm b12973,FP16,16384,8.02,15.09,55.3,53.8,2260.0,63.5,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),ROCm b12973,8/8 (q8_0/q8_0),16384,4.43,13.89,53.5,52.1,2281.5,55.3,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),ROCm b12973,8/4 (q8_0/q4_0),16384,4.31,13.73,51.7,50.7,2297.5,48.5,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),Vulkan RADV,FP16,16384,5.35,14.8,61.9,61.6,2042.7,119.8,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),Vulkan RADV,8/8 (q8_0/q8_0),16384,5.21,13.66,61.3,60.6,1870.4,69.8,18/18,6/6
+qwen_vs_qwen,RX 9070 XT (16 GB),RDNA4,Qwen3-14B (Dense),Vulkan RADV,8/4 (q8_0/q4_0),16384,5.22,13.28,61.2,60.4,1402.4,60.8,18/18,6/6
+qwen_vs_qwen,Radeon 780M iGPU,RDNA3,Qwen3-14B + DFlash2,Loom @rdna3 (t8_q8),FP16,4096,2.66,,7.9,5.8,247.7,,18/18,
+qwen_vs_qwen,Radeon 780M iGPU,RDNA3,Qwen3-14B (Dense),Loom @rdna3 (baseline),FP16,8192,1.51,,3.8,3.8,228.4,,baseline,
+qwen_vs_qwen,Radeon 780M iGPU,RDNA3,Qwen3-14B (Dense),Vulkan RADV,FP16,8192,10.53,,3.6,3.8,121.9,,18/18,
+qwen_vs_qwen,Radeon 780M iGPU,RDNA3,Qwen3-14B (Dense),Vulkan RADV,8/8 (q8_0/q8_0),8192,13.04,,3.5,3.4,138.6,,18/18,
+qwen_vs_qwen,Radeon 780M iGPU,RDNA3,Qwen3-14B (Dense),Vulkan RADV,8/4 (q8_0/q4_0),8192,25.53,,4.1,4.1,131.5,,17/18 (if_keyword_twice),
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B + DFlash2,Loom @rdna3 (t8_q8),FP16,4096,2.49,,19.4,13.9,274.2,,18/18,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),Loom @rdna3,FP16,8192,1.52,,11.1,11.1,293.4,,baseline,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),ROCm b12973,FP16,8192,4.32,,9.7,9.8,167.4,,baseline,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),ROCm b12973,8/8 (q8_0/q8_0),8192,,,9.6,9.7,166.7,,18/18,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),ROCm b12973,8/4 (q8_0/q4_0),8192,,,9.6,9.7,167.5,,18/18,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),Vulkan RADV,FP16,8192,4.58,,10.8,10.9,149.6,,baseline,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),Vulkan RADV,8/8 (q8_0/q8_0),8192,,,9.7,10.5,161.1,,18/18,
+qwen_vs_qwen,Legion Go Z1 Extreme,RDNA3,Qwen3-14B (Dense),Vulkan RADV,8/4 (q8_0/q4_0),8192,,,10.7,10.7,148.8,,17/18 (if_keyword_twice),

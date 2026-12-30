@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import dash from "../data/dashboard.json";
+import events from "../data/timeline.json";
+
+const roster = dash.ROSTER;
+---
+<BaseLayout title="Timeline" sectionLabel="Hall of Memory" activePath="/timeline/">
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <h1>Core Lineup Timeline</h1>
+      <p class="page-lead">
+        Current active 10-model Core Roster at the top, followed by every lineup swap, addition, and retirement in reverse chronological order.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Latest Change</div>
+      <p><strong>Qwen3-14B (Dense)</strong> graduated to Retired — <strong>Qwen3-14B DFlash2</strong> takes the 14B Core Lineup slot (<strong>115.3 tok/s</strong> code, <strong>18/18</strong>).</p>
+    </aside>
+  </div>
+
+  <!-- Current Active Lineup -->
+  <section class="card" style="border-left:4px solid var(--accent);">
+    <div class="card-head">
+      <h2>Current Active Lineup — Core Roster ({roster.length} Models)</h2>
+      <span class="pill retired">Live</span>
+    </div>
+    <div class="timeline-roster-pills">
+      {roster.map((m) => (
+        <span class="roster-chip">
+          <strong>{m.name}</strong>
+          <span class="chip-meta">{m.quant} · {m.weights} GB</span>
+        </span>
+      ))}
+    </div>
+  </section>
+
+  <!-- Vertical History Rail -->
+  <div class="v-timeline">
+    {events.map((ev) => (
+      <article class="v-item">
+        <div class={`v-dot ${ev.kind}`} aria-hidden="true"></div>
+        <div class="v-card">
+          <div class="v-head">
+            <div class="v-title-wrap">
+              <span class="v-date">{ev.date}</span>
+              <h3 class="v-title">{ev.title}</h3>
+            </div>
+            <span class={`pill tl-${ev.kind}`}>{ev.tag}</span>
+          </div>
+          <p class="v-detail">{ev.detail}</p>
+          <div class="v-change">{ev.change}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

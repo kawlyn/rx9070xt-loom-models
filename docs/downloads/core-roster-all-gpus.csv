@@ -1,0 +1,142 @@
+dataset,gpu,arch,model_id,model_name,quant,weights_gb,runtime,kv_quant,load_s,code_tok_s,essay_tok_s,pp1k_tok_s,ttft_code_ms,ttft_essay_ms,ttft_1k_ms,vram_gib,watts,tok_s_per_w,n4_tok_s,warm8k_ms,usability,json_tool,ifeval,niah
+core,RX 9070 XT,RDNA4,ling-mini-2.0,Ling-mini-2.0,Q4_K_M,9.91,loom,fp16,1.77,286.4,291.8,13543.9,19.8,21.8,76.1,12.25,,,543.0,637.6,16/18,6/8,10/10,6/6
+core,RX 9070 XT,RDNA4,ling-mini-2.0,Ling-mini-2.0,Q4_K_M,9.91,rocm,fp16,6.93,226.2,175.8,10130.2,28.7,31.1,101.8,13.54,,,435.0,56.3,16/18,6/8,10/10,6/6
+core,RX 9070 XT,RDNA4,ling-mini-2.0,Ling-mini-2.0,Q4_K_M,9.91,vulkan,fp16,5.83,251.7,251.1,3046.6,44.6,37.2,338.4,13.14,,,329.7,51.3,16/18,6/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,loom,fp16,2.17,181.9,172.0,5149.7,56.4,93.3,207.4,14.66,,,203.4,1111.9,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,rocm,fp16,10.59,132.9,122.3,4353.9,98.0,114.5,247.8,13.89,,,210.9,120.8,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,vulkan,fp16,7.63,169.7,150.5,2333.9,120.6,130.9,462.3,13.52,,,157.3,115.6,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,loom,fp16,3.87,177.0,115.6,3728.9,34.7,49.6,274.9,15.13,,,164.1,2062.3,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,rocm,fp16,9.23,121.7,79.7,1103.4,144.0,122.2,929.0,9.98,,,97.0,714.9,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,fp16,8.78,141.9,94.8,994.5,164.3,102.7,1030.7,9.58,,,82.4,687.0,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,loom,fp16,3.82,273.0,164.2,8517.2,22.8,28.3,119.9,7.7,,,345.2,831.2,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,rocm,fp16,5.13,152.4,98.3,5504.5,45.7,456.3,185.5,6.11,,,202.0,84.0,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,vulkan,fp16,4.67,168.8,124.2,3250.9,53.6,46.5,314.1,5.76,,,154.7,90.9,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,qwen3.5-9b-vision-dflash-q4_k_m,Qwen3.5 9B Vision,Q4_K_M,7.48,loom,fp16,3.02,219.6,154.2,5720.7,23.3,20.8,179.0,10.39,,,245.4,1298.3,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,qwen3.5-9b-vision-dflash-q4_k_m,Qwen3.5 9B Vision,Q4_K_M,7.48,rocm,fp16,3.02,80.7,76.8,2991.8,95.8,112.4,342.3,7.8,,,151.3,250.0,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,qwen3.5-9b-vision-dflash-q4_k_m,Qwen3.5 9B Vision,Q4_K_M,7.48,vulkan,fp16,3.01,89.4,87.9,2510.1,225.4,110.5,407.9,7.57,,,174.8,260.4,18/18,8/8,10/10,6/6
+core,RX 9070 XT,RDNA4,mellum2.1-12b-a2.5b-instruct,Mellum2.1 Instruct,MXFP4_MOE,7.27,loom,fp16,2.67,256.4,200.6,9163.3,25.2,80.2,111.4,10.98,,,295.3,811.1,16/18,8/8,8/10,6/6
+core,RX 9070 XT,RDNA4,mellum2.1-12b-a2.5b-instruct,Mellum2.1 Instruct,MXFP4_MOE,7.27,rocm,fp16,7.28,198.9,136.0,4999.7,47.5,54.2,204.2,9.98,,,174.3,109.0,16/18,8/8,8/10,6/6
+core,RX 9070 XT,RDNA4,mellum2.1-12b-a2.5b-instruct,Mellum2.1 Instruct,MXFP4_MOE,7.27,vulkan,fp16,4.87,178.5,142.8,2220.2,77.0,64.3,459.9,9.51,,,166.2,134.0,16/18,8/8,8/10,6/6
+core,RX 9070 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,loom,fp16,2.14,214.5,214.5,8943.1,18.8,19.8,116.5,,,,,,17/18,8/8,9/10,3/3
+core,RX 9070 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,rocm,fp16,2.15,127.0,112.3,3155.5,128.6,119.8,330.2,,,,,,17/18,8/8,9/10,3/3
+core,RX 9070 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,fp16,2.16,192.9,185.3,2387.4,176.7,125.8,436.5,,,,,,17/18,8/8,9/10,3/3
+core,RX 9070 XT,RDNA4,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,loom,fp16,2.02,160.2,180.1,10291.5,25.5,26.4,99.5,,,,,,17/18,7/8,10/10,6/6
+core,RX 9070 XT,RDNA4,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,rocm,fp16,7.13,108.0,105.9,5396.7,40.3,38.0,189.6,11.47,,,259.2,50.0,17/18,7/8,10/10,6/6
+core,RX 9070 XT,RDNA4,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,vulkan,fp16,6.03,218.1,190.1,5227.0,46.0,56.8,195.7,11.09,,,293.4,52.8,17/18,7/8,10/10,6/6
+core,RX 9070 XT,RDNA4,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,loom,fp16,2.54,115.3,77.8,3459.1,37.6,60.3,290.0,15.7,,,,,18/18,8/8,10/10,
+core,RX 9070 XT,RDNA4,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,rocm,fp16,6.7,101.6,56.7,1732.2,69.8,,,15.69,,,,,18/18,8/8,10/10,
+core,RX 9070 XT,RDNA4,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,vulkan,fp16,5.7,68.2,42.9,1273.9,205.1,,,15.26,,,,,18/18,8/8,10/10,
+core,RX 9070 XT,RDNA4,qwen3-coder-reap-25b-a3b,Qwen3-Coder-REAP-25B,IQ4_XS,13.44,loom,fp16,1.67,155.7,156.0,5298.2,41.0,66.3,192.5,14.96,,,,,18/18,8/8,10/10,3/3
+core,RX 9070 XT,RDNA4,qwen3-coder-reap-25b-a3b,Qwen3-Coder-REAP-25B,IQ4_XS,13.44,rocm,fp16,10.74,98.4,88.2,4790.2,64.5,53.8,212.9,15.28,,,,,18/18,8/8,10/10,3/3
+core,RX 9070 XT,RDNA4,qwen3-coder-reap-25b-a3b,Qwen3-Coder-REAP-25B,IQ4_XS,13.44,vulkan,fp16,8.58,177.1,151.9,2243.1,70.8,62.7,454.7,14.9,,,,,18/18,8/8,10/10,3/3
+core,RX 9060 XT,RDNA4,gemma-4-e2b-it-mtp,Gemma 4 E2B MTP,Q4_K_M,3.3,loom,fp16,1.62,288.6,199.7,9126.4,15.2,13.2,111.9,3.21,91.5,3.154,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,gemma-4-e2b-it-mtp,Gemma 4 E2B MTP,Q4_K_M,3.3,rocm,fp16,1.51,108.2,105.0,12078.6,20.7,486.8,84.5,2.91,95.86,1.129,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,gemma-4-e2b-it-mtp,Gemma 4 E2B MTP,Q4_K_M,3.3,vulkan,fp16,1.6,156.1,147.8,3680.0,18.4,28.3,277.4,2.53,92.2,1.693,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,loom,fp16,1.2,165.6,163.5,4858.4,27.3,26.7,214.5,5.23,97.2,1.704,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,rocm,fp16,1.2,108.0,107.4,3028.0,73.8,61.7,344.1,5.44,105.29,1.026,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,fp16,0.8,186.7,175.3,3578.8,82.6,74.4,291.2,5.17,90.0,2.074,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,qwen3.5-4b-q8_0,Qwen3.5 4B,Q8_0,4.48,loom,fp16,1.2,63.7,63.6,5358.6,24.6,23.9,191.1,5.33,109.0,0.584,,,,,,
+core,RX 9060 XT,RDNA4,qwen3.5-4b-q8_0,Qwen3.5 4B,Q8_0,4.48,rocm,fp16,1.51,54.2,54.2,3351.6,64.3,59.6,305.5,5.79,125.79,0.431,,,,,,
+core,RX 9060 XT,RDNA4,qwen3.5-4b-q8_0,Qwen3.5 4B,Q8_0,4.48,vulkan,fp16,1.24,61.2,61.1,2853.1,101.8,69.1,358.9,5.58,133.58,0.458,,,,,,
+core,RX 9060 XT,RDNA4,qwen2.5-coder-7b-instruct,Qwen2.5-Coder 7B,Q4_K_M,4.68,loom,fp16,1.21,65.5,65.6,3150.6,31.2,30.0,330.4,5.7,139.64,0.469,,,10/18,2/8,8/10,3/3
+core,RX 9060 XT,RDNA4,qwen2.5-coder-7b-instruct,Qwen2.5-Coder 7B,Q4_K_M,4.68,rocm,fp16,1.5,62.8,62.8,2520.6,31.7,26.4,413.0,5.9,138.92,0.452,,,10/18,2/8,8/10,3/3
+core,RX 9060 XT,RDNA4,qwen2.5-coder-7b-instruct,Qwen2.5-Coder 7B,Q4_K_M,4.68,vulkan,fp16,1.2,66.9,66.9,2438.3,46.4,43.8,426.9,5.7,136.55,0.49,,,10/18,2/8,8/10,3/3
+core,RX 9060 XT,RDNA4,qwen3-8b,Qwen3 8B,Q4_K_M,5.03,loom,fp16,1.2,61.5,61.6,3433.9,32.3,39.5,298.2,6.13,139.5,0.441,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,qwen3-8b,Qwen3 8B,Q4_K_M,5.03,rocm,fp16,1.5,58.1,58.1,2307.7,40.7,46.7,443.7,6.83,139.77,0.416,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,qwen3-8b,Qwen3 8B,Q4_K_M,5.03,vulkan,fp16,1.2,62.0,62.0,2244.0,55.6,49.7,456.3,6.64,135.58,0.457,,,17/18,8/8,9/10,3/3
+core,RX 9060 XT,RDNA4,lfm2-8b-a1b,LFM2 8B-A1B,Q4_K_M,5.14,loom,fp16,1.2,241.2,238.9,7774.8,24.4,43.3,139.3,6.0,107.0,2.254,,,15/18,7/8,8/10,3/3
+core,RX 9060 XT,RDNA4,lfm2-8b-a1b,LFM2 8B-A1B,Q4_K_M,5.14,rocm,fp16,1.2,198.7,195.3,6223.2,31.0,30.7,174.0,6.16,107.75,1.844,,,15/18,7/8,8/10,3/3
+core,RX 9060 XT,RDNA4,lfm2-8b-a1b,LFM2 8B-A1B,Q4_K_M,5.14,vulkan,fp16,0.8,254.8,247.6,5627.5,39.3,51.7,192.4,5.88,93.75,2.718,,,15/18,7/8,8/10,3/3
+core,RX 9060 XT,RDNA4,qwen3.5-9b,Qwen3.5 9B Vision,Q4_K_M,6.2,loom,fp16,1.21,55.6,55.5,3143.3,33.5,40.5,325.8,6.36,136.08,0.409,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,qwen3.5-9b,Qwen3.5 9B Vision,Q4_K_M,6.2,rocm,fp16,1.2,51.1,51.1,1948.9,81.4,95.9,525.4,5.96,140.8,0.363,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,qwen3.5-9b,Qwen3.5 9B Vision,Q4_K_M,6.2,vulkan,fp16,1.2,54.2,54.1,1993.8,89.5,86.2,513.6,5.76,137.0,0.396,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,loom,fp16,1.62,198.8,140.9,4972.7,25.0,22.4,205.3,4.87,120.0,1.657,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,rocm,fp16,1.8,71.3,70.3,3911.9,36.2,519.7,261.0,4.52,124.82,0.571,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,6.07,vulkan,fp16,2.03,85.1,84.3,4545.8,41.6,40.9,224.6,4.15,121.56,0.7,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4_MOE,7.27,rocm,fp16,0.8,119.6,118.6,4506.3,44.1,92.2,226.6,7.16,115.17,1.038,,,16/18,8/8,8/10,6/6
+core,RX 9060 XT,RDNA4,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4_MOE,7.27,vulkan,fp16,1.2,145.3,142.9,3667.0,53.7,63.1,278.4,6.87,108.0,1.345,,,16/18,8/8,8/10,6/6
+core,RX 9060 XT,RDNA4,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,rocm,fp16,3.01,37.5,37.5,1117.5,113.5,117.9,917.2,7.81,142.4,0.263,,,18/18,8/8,10/10,6/6
+core,RX 9060 XT,RDNA4,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,fp16,2.81,37.3,37.3,1011.5,144.8,114.6,1013.4,7.81,139.25,0.268,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,loom,fp16,3.11,8.5,8.5,618.4,204.4,166.5,1655.8,0.06,,,,,,,,
+core,Radeon 780M,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,vulkan,fp16,3.52,8.0,8.1,318.6,467.2,376.7,3214.2,3.0,,,,,,,,
+core,Radeon 780M,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,loom,fp16,5.29,33.1,23.8,712.3,131.8,124.4,1433.3,0.64,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,vulkan,fp16,5.32,30.3,22.1,608.6,181.3,179.1,1677.6,1.36,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,loom,fp16,3.7,28.9,25.7,600.0,403.4,374.1,1701.6,0.59,,,,,16/18,8/8,8/10,6/6
+core,Radeon 780M,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,vulkan,fp16,6.11,21.5,17.4,405.0,329.2,396.1,2520.7,5.04,,,,,16/18,8/8,8/10,6/6
+core,Radeon 780M,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,loom,fp16,4.65,14.7,10.5,264.5,296.2,441.8,3874.7,0.7,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,fp16,7.9,14.4,10.3,148.1,912.2,653.2,6921.4,5.95,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,loom,fp16,2.46,16.1,16.1,419.4,579.6,850.6,2546.4,0.05,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,vulkan,fp16,8.8,15.7,15.8,389.3,673.3,805.9,2771.4,8.85,,,,,18/18,8/8,10/10,6/6
+core,Radeon 780M,RDNA3,qwen3-coder-reap-25b-a3b,Qwen3-Coder-REAP-25B-A3B,IQ4_XS,13.44,loom,fp16,2.81,18.9,18.9,495.7,726.3,647.9,2057.8,0.06,,,,,18/18,8/8,10/10,3/3
+core,Radeon 780M,RDNA3,qwen3-coder-reap-25b-a3b,Qwen3-Coder-REAP-25B-A3B,IQ4_XS,13.44,vulkan,fp16,9.11,19.2,19.2,413.0,309.0,243.0,2470.0,11.37,,,,,18/18,8/8,10/10,3/3
+core,Radeon 780M,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,loom,fp16,2.8,42.6,41.8,1007.6,192.8,1214.7,1023.3,,,,,,16/18,6/8,10/10,6/6
+core,Radeon 780M,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,vulkan,fp16,6.78,44.3,44.1,995.2,134.9,122.7,1036.0,,,,,,16/18,6/8,10/10,6/6
+core,Radeon 780M,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,loom,fp16,2.02,17.6,20.1,666.9,340.2,449.4,1535.4,,,,,,17/18,7/8,10/10,6/6
+core,Radeon 780M,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,vulkan,fp16,6.04,22.9,22.7,499.4,217.5,215.9,2048.4,,,,,,17/18,7/8,10/10,6/6
+core,Radeon 780M,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,loom,fp16,2.66,7.9,5.8,247.7,393.8,612.2,4050.0,,,,,,18/18,8/8,10/10,
+core,Radeon 780M,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,vulkan,fp16,10.74,4.5,4.5,153.9,528.5,342.1,6653.0,,,,,,18/18,8/8,10/10,
+core,Radeon 780M,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,loom,fp16,2.43,28.0,27.8,757.4,291.5,218.5,1375.7,,,,,,17/18,8/8,9/10,3/3
+core,Radeon 780M,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,fp16,2.71,27.5,26.6,481.9,324.4,264.3,2162.3,,,,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,loom,fp16,2.13,21.9,21.9,976.0,95.6,686.0,1006.1,4.65,32.31,0.678,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,rocm,fp16,3.14,18.3,18.4,594.3,239.3,242.5,1652.4,,,,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,rocm,q8_0,2.27,18.2,18.3,647.6,176.4,234.7,1516.3,,,,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,rocm,q4_0,2.11,17.8,18.1,553.4,182.3,213.1,1774.5,,,,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,vulkan,fp16,3.08,20.7,20.8,486.6,260.9,468.4,2018.1,,,,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,vulkan,q8_0,3.49,20.6,20.9,501.7,232.1,333.1,1957.3,,,,,,,,,
+core,Legion Go Z1E,RDNA3,qwen3.5-4b,Qwen3.5 4B,Q8_0,4.48,vulkan,q4_0,2.32,20.6,20.9,509.7,215.8,313.2,1926.4,,,,,,,,,
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,loom,fp16,3.25,61.1,43.6,739.0,113.7,1084.2,1323.4,4.26,23.99,2.547,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,rocm,fp16,4.87,44.5,35.3,693.9,141.2,373.8,1409.5,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,rocm,q8_0,5.46,45.6,33.1,731.7,131.2,348.4,1336.6,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,rocm,q4_0,3.3,42.3,33.2,743.3,127.8,350.3,1315.7,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,vulkan,fp16,6.33,56.5,43.2,519.1,162.7,496.0,1884.0,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,vulkan,q8_0,5.21,54.8,44.8,710.9,168.2,241.3,1375.7,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-e4b-it-mtp,Gemma 4 E4B MTP,Q4_K_M,5.08,vulkan,q4_0,4.02,54.5,43.3,726.2,154.6,246.2,1346.7,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,loom,fp16,3.19,35.8,33.7,849.0,194.7,2205.1,1150.8,8.15,22.72,1.576,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,rocm,fp16,4.15,37.9,32.9,641.9,184.9,462.9,1522.0,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,rocm,q8_0,4.27,37.4,32.3,665.7,189.1,410.9,1467.6,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,rocm,q4_0,4.59,36.2,31.5,656.5,207.5,424.5,1488.2,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,vulkan,fp16,4.11,35.0,29.4,553.2,280.7,368.2,1766.2,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,vulkan,q8_0,4.17,34.2,30.0,562.7,250.8,331.6,1736.2,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,mellum2.1-instruct,Mellum2.1 Instruct,MXFP4,7.27,vulkan,q4_0,4.06,34.7,31.2,571.8,274.7,321.1,1708.7,,,,,,16/18,8/8,8/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,loom,fp16,2.56,30.2,24.8,362.4,226.6,243.1,2710.0,8.9,32.93,0.917,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,rocm,fp16,5.18,24.3,20.5,187.7,424.0,498.5,5230.8,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,rocm,q8_0,5.28,23.1,20.2,187.4,436.1,587.0,5239.9,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,rocm,q4_0,5.87,22.8,19.1,188.2,429.7,588.2,5218.0,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,fp16,5.42,21.1,18.3,166.8,578.1,567.7,5886.0,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,q8_0,5.45,21.6,17.6,165.4,574.1,595.6,5937.3,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gemma-4-12b-it-mtp,Gemma 4 12B MTP,Q4_K_M,7.59,vulkan,q4_0,5.21,22.4,18.2,168.8,562.0,585.7,5816.6,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,loom,fp16,2.49,19.4,13.9,274.2,,,,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,rocm,fp16,4.32,9.7,9.8,167.4,378.8,353.4,5858.7,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,rocm,q8_0,4.91,9.7,9.8,166.2,336.1,363.9,5901.5,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,rocm,q4_0,3.83,9.8,9.9,165.9,329.5,412.3,5914.9,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,vulkan,fp16,4.58,10.8,10.9,149.6,527.8,447.7,6556.4,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,vulkan,q8_0,4.76,10.8,10.8,150.8,515.3,430.8,6505.9,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,qwen3-14b-dflash2,Qwen3-14B DFlash2,Q4_K_M,9.4,vulkan,q4_0,5.18,10.8,10.8,151.1,494.4,435.7,6493.6,,,,,,18/18,8/8,10/10,
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,loom,fp16,1.52,43.9,43.6,888.5,166.2,201.2,1105.2,9.12,33.41,1.314,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,rocm,fp16,3.88,45.4,46.3,593.0,160.5,286.3,1655.9,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,rocm,q8_0,4.08,44.2,45.1,591.4,162.2,299.1,1660.5,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,rocm,q4_0,3.75,44.5,45.5,586.1,163.5,315.8,1675.5,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,vulkan,fp16,3.93,52.3,52.4,560.1,245.9,312.8,1753.4,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,vulkan,q8_0,4.07,52.0,52.5,561.1,240.6,282.7,1750.0,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,minicpm5-15b-a2.5b,MiniCPM5-15B-A2.5B,Q4_K_M,8.49,vulkan,q4_0,3.79,52.1,52.8,566.5,237.5,266.3,1733.5,,,,,,17/18,7/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,loom,fp16,2.15,78.5,79.5,1610.6,114.4,2825.8,612.8,9.71,24.06,3.263,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,rocm,fp16,4.11,93.6,94.4,1422.3,94.6,275.7,694.0,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,rocm,q8_0,4.46,90.2,91.0,1400.5,110.8,303.8,704.7,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,rocm,q4_0,4.06,91.6,92.4,1484.7,87.4,311.0,664.8,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,vulkan,fp16,4.39,97.7,96.7,1311.6,149.2,237.4,752.5,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,vulkan,q8_0,4.38,95.4,95.6,1398.3,144.4,208.9,705.9,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,ling-mini-2.0,Ling-mini-2.0,"Q4_K_M, 16B-A1.4B",9.91,vulkan,q4_0,4.43,97.6,97.8,1468.1,137.7,202.2,672.3,,,,,,16/18,6/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,loom,fp16,1.52,34.6,34.5,582.9,395.6,516.0,1758.4,11.39,32.45,1.066,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,rocm,fp16,5.06,33.5,34.1,495.8,380.9,753.5,2089.4,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,rocm,q8_0,6.73,32.8,33.5,484.3,401.5,840.6,2139.2,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,rocm,q4_0,5.4,32.6,33.2,489.6,384.3,784.8,2116.0,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,vulkan,fp16,5.17,38.3,38.7,520.9,452.3,832.2,1989.0,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,vulkan,q8_0,5.24,38.1,38.5,536.6,437.1,722.1,1930.8,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,gpt-oss-20b,gpt-oss-20b,Q4_K_M,11.62,vulkan,q4_0,5.04,37.8,38.0,518.4,446.3,737.8,1998.3,,,,,,18/18,8/8,10/10,6/6
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,loom,fp16,2.03,66.9,67.0,1212.5,104.9,104.8,823.9,4.33,33.4,2.003,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,rocm,fp16,2.42,65.4,65.5,767.2,192.6,166.2,1302.2,4.36,32.42,2.017,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,rocm,q8_0,1.2,64.6,64.8,719.1,208.6,172.3,1389.3,4.33,31.9,2.025,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,rocm,q4_0,1.2,64.5,64.9,721.5,217.0,151.8,1384.7,4.31,31.93,2.02,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,fp16,1.5,69.0,69.2,739.8,237.1,356.2,1350.4,4.2,31.43,2.195,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,q8_0,1.51,68.6,69.2,899.0,180.0,175.9,1111.2,4.19,31.57,2.173,,,17/18,8/8,9/10,3/3
+core,Legion Go Z1E,RDNA3,granite-4.0-h-tiny,IBM Granite-4.0-H-Tiny,Q4_K_M,4.21,vulkan,q4_0,1.21,68.7,69.0,900.4,179.3,162.6,1109.6,4.19,31.58,2.175,,,17/18,8/8,9/10,3/3

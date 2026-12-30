@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-12-29",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "Qwen3-14B (Dense) → Qwen3-14B DFlash2 (Q4_K_M)",
+    "detail": "Stock dense Qwen3-14B retired cleanly as the baseline floor (18/18 usability, 6/6 NIAH) after DFlash2 lifted code decode to 115.3 tok/s on RX 9070 XT (+83.6% / 1.84×), 19.4 tok/s on Legion Go Z1E (1.75×), and 7.9 tok/s on Radeon 780M (2.08×) — all at 18/18 usability with 0 think leaks.",
+    "change": "Replaced · 14B dense floor slot"
+  },
+  {
+    "date": "2026-12-28",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "Qwen3.5 9B (Q6_K) → Qwen3.5 9B Vision + DFlash2 (Q4_K_M)",
+    "detail": "Text-only Qwen3.5 9B (Q6_K) retired after hitting 18/18 usability and 6/6 NIAH; replaced by the Vision + DFlash2 hybrid bundle (219.6 tok/s code on Loom — ~3× faster decode — with 18/18 usability, 6/6 NIAH, and 6/6 vision gates across 4 devices).",
+    "change": "Replaced · 9B hybrid slot"
+  },
+  {
+    "date": "2026-12-27",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "Mellum2.1 Thinking → Mellum2.1 Instruct (MXFP4_MOE)",
+    "detail": "Swapped out the thinking variant for Mellum2.1-12B-A2.5B-Instruct (64-exp MoE + MTP d=3), delivering a cleaner, faster no-think local coder (256.4 tok/s code on RX 9070 XT, 8/8 JSON/tool calling).",
+    "change": "Replaced · fast coder slot"
+  },
+  {
+    "date": "2026-12-26",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "IBM Granite-4.2-8B → IBM Granite-4.0-H-Tiny (Q4_K_M)",
+    "detail": "Retired dense Mamba-2 Granite-4.2-8B (5.31 GB) in favor of IBM Granite-4.0-H-Tiny (Mamba2 + NoPE GQA + 64-exp MoE, 1B active, 4.21 GB), hitting 214.5 tok/s code and 13K tok/s 8K prefill.",
+    "change": "Replaced · Mamba-2 hybrid slot"
+  },
+  {
+    "date": "2026-12-25",
+    "tag": "Added",
+    "kind": "milestone",
+    "title": "Ling-mini-2.0 (Q4_K_M) & Qwen3-Coder-REAP-25B (IQ4_XS) Locked In",
+    "detail": "Ling-mini-2.0 (256-exp MoE, 1.4B active) claimed overall speed, prefill, and APU efficiency crown (286.4 tok/s code); Qwen3-Coder-REAP-25B claimed the high-capacity 16 GB coder slot (18/18 usability, 177.1 tok/s Vulkan).",
+    "change": "Core lineup · flagship MoE & 25B coder slots"
+  },
+  {
+    "date": "2026-12-24",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "Hermes 4 14B → Qwen3-14B (Q4_K_M)",
+    "detail": "Hermes 4 14B hit AMDGPU/052 wide Q4_K matvec failure (k=17408) on Radeon 780M @rdna3. Retired in favor of stock Qwen3-14B as the clean 14B dense floor (18/18 usability, 6/6 NIAH).",
+    "change": "Replaced · 14B dense floor slot"
+  },
+  {
+    "date": "2026-12-24",
+    "tag": "Retired",
+    "kind": "swap",
+    "title": "Ministral 3 14B Dropped",
+    "detail": "Early 14B contender passed 6/6 NIAH but stalled at 12/18 usability (4/8 JSON/Tool) with a 533-token default Jinja system prompt mismatch.",
+    "change": "Removed · early Phase 1 contender"
+  }
+]

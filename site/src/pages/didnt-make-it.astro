@@ -10,11 +10,17 @@ const pillLabel: Record<string, string> = {
 };
 ---
 <BaseLayout title="Didn't Quite Make It" sectionLabel="Hall of Memory" activePath="/didnt-make-it/">
-  <div class="page-hero">
-    <h1>Didn't Quite Make It</h1>
-    <p class="page-lead">
-      Models we evaluated or hit real engine, template, or VRAM limits on. Click any drawer for the exact reason and next step.
-    </p>
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <h1>Didn't Quite Make It</h1>
+      <p class="page-lead">
+        Models we evaluated or hit real engine, template, or VRAM limits on. Click any drawer for the exact reason and next step.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Biggest Trap</div>
+      <p>Always test <strong>--thinking false</strong> + JSON/Tools — <strong>LFM2.5-8B-A1B</strong> scored <strong>0/6 NIAH</strong> and <strong>7/18</strong> because its template forced thinking on.</p>
+    </aside>
   </div>
 
   <div class="drawer-stack">

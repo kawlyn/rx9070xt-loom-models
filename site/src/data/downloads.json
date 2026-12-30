@@ -1,0 +1,32 @@
+[
+  {
+    "file": "core-roster-all-gpus.csv",
+    "rows": 141,
+    "kb": 21.1,
+    "cols": 25
+  },
+  {
+    "file": "qwen-vs-qwen-dflash2.csv",
+    "rows": 27,
+    "kb": 3.4,
+    "cols": 15
+  },
+  {
+    "file": "vision-round.csv",
+    "rows": 35,
+    "kb": 1.8,
+    "cols": 5
+  },
+  {
+    "file": "retired-models.csv",
+    "rows": 15,
+    "kb": 2.0,
+    "cols": 15
+  },
+  {
+    "file": "all-benchmarks-combined.csv",
+    "rows": 218,
+    "kb": 27.3,
+    "cols": 24
+  }
+]
