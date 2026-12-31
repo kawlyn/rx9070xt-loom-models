@@ -1,5 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import dash from "../data/dashboard.json";
+import uma12 from "../data/lineup_12gb.json";
+
+const allCards = [...dash.ROSTER, ...dash.ROSTER_8GB];
+const findCard = (name: string) =>
+  allCards.find((c) => c.name.toLowerCase() === name.toLowerCase()) ||
+  allCards.find((c) => c.name.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(c.name.toLowerCase()));
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
 ---
 <BaseLayout title="Overview" sectionLabel="Benchmarks" pageKey="overview" activePath="/">
   <div class="page-hero">
@@ -56,23 +64,66 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div id="ovScatter"></div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h2>Core Roster — Why Each Model Is Here</h2>
-        <span style="font-size:11.5px;color:var(--muted)">Click any model name for its Hugging Face Loom bundle</span>
+    <details class="drawer" name="ov-roster" open style="margin-bottom:12px;">
+      <summary class="drawer-head" style="list-style:none;cursor:pointer;">
+        <span class="drawer-title"><span class="drawer-chev">▸</span> ~16 GB VRAM Roster (RX 9070 XT) — 10 Models</span>
+        <span class="drawer-meta">Click any model name for its HF Loom bundle</span>
+      </summary>
+      <div class="drawer-body" style="display:block;">
+        <div class="roster-grid" id="rosterGrid"></div>
       </div>
-      <div class="roster-grid" id="rosterGrid"></div>
-    </div>
+    </details>
 
-    <div class="drawer" id="drawer8gb">
-      <button class="drawer-head" id="drawer8gbBtn" type="button" aria-expanded="false">
-        <span class="drawer-title"><span class="drawer-chev">▸</span> 8 GB Roster (RX 9060 XT) — All 10 Models</span>
+    <details class="drawer" name="ov-roster" style="margin-bottom:12px;">
+      <summary class="drawer-head" style="list-style:none;cursor:pointer;">
+        <span class="drawer-title"><span class="drawer-chev">▸</span> ~12 GB UMA Overlap (Legion Go Z1E) — {uma12.length} Models</span>
+        <span class="drawer-meta">Synthesized from ~8G + ~16G</span>
+      </summary>
+      <div class="drawer-body" style="display:block;">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">Derived automatically from models fitting ≤ 12 GB GTT · <a href="/lineups/12gb-uma/">View full charts &amp; table →</a></div>
+        <div class="roster-grid">
+          {uma12.map((m) => {
+            const card = findCard(m.name);
+            const hf = card?.hf || "";
+            return (
+              <div class="roster-card">
+                <div class="rc-top">
+                  <div class="rc-title">
+                    {hf ? (
+                      <a href={hf} target="_blank" rel="noreferrer">{m.name} ↗</a>
+                    ) : (
+                      <span>{m.name}</span>
+                    )}
+                  </div>
+                  <span class="nav-badge">{m.source}</span>
+                </div>
+                <div class="rc-meta">{card?.arch || m.quant} · {fmt(m.weights_gb, 2)} GB · {m.quant}</div>
+                <div class="rc-specs">
+                  <div>Z1E Loom: <strong>{fmt(m.z1e_loom_code)} tok/s</strong></div>
+                  <div>Z1E 1K PP: <strong>{m.z1e_loom_pp1k == null ? "—" : Math.round(m.z1e_loom_pp1k).toLocaleString("en-US")} tok/s</strong></div>
+                  <div>780M Loom: <strong>{fmt(m.i780m_loom_code)}</strong> · 9070 Loom: <strong>{fmt(m.rx9070_loom_code)}</strong></div>
+                </div>
+                {card?.why && (
+                  <ul class="rc-why">
+                    {card.why.slice(0, 2).map((w: string) => <li>{w}</li>)}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </details>
+
+    <details class="drawer" name="ov-roster" id="drawer8gb">
+      <summary class="drawer-head" style="list-style:none;cursor:pointer;">
+        <span class="drawer-title"><span class="drawer-chev">▸</span> ~8 GB VRAM Roster (RX 9060 XT) — All 10 Models Green</span>
         <span class="drawer-meta">Click to expand</span>
-      </button>
-      <div class="drawer-body">
+      </summary>
+      <div class="drawer-body" style="display:block;">
         <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">Click any model name for its Hugging Face Loom bundle</div>
         <div class="roster-grid" id="rosterGrid8gb"></div>
       </div>
-    </div>
+    </details>
   </section>
 </BaseLayout>

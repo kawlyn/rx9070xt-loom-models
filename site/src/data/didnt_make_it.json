@@ -13,7 +13,7 @@
     "category": "Kernel Gap (Q3_K)",
     "status": "slow",
     "quant": "Q3_K_M / Q3_K_S",
-    "arch": "24B–27B Dense",
+    "arch": "24B\u201327B Dense",
     "reason": "Loom v0.3.0 lacks native RDNA4 Q3_K matvec kernels on gfx1201, forcing fallback to slower generic kernels that trail llama.cpp on 16 GB cards.",
     "next_step": "Revisit if Loom adds native RDNA4 Q3_K kernels."
   },
@@ -37,11 +37,11 @@
   },
   {
     "name": "Mellum2.1 & Gemma 4 12B MTP (8 GB Loom)",
-    "category": "Preset / VRAM Limit",
-    "status": "partial",
+    "category": "Physical VRAM Limit (No GTT Spill)",
+    "status": "blocked",
     "quant": "MXFP4_MOE / Q4_K_M",
-    "arch": "7.27–7.59 GB weights",
-    "reason": "Both benchmark fine on RX 9060 XT (8 GB) via ROCm and Vulkan, but their existing Loom bundles only ship chat-16gb presets and exceed the 7.95 GiB VRAM ceiling without chat-8gb presets.",
-    "next_step": "Add tuned chat-8gb presets to fit natively under 8.1 GB."
+    "arch": "7.27\u20137.59 GB weights",
+    "reason": "Confirmed on RX 9060 XT (7.95 GiB VRAM): both compile cleanly with chat-8gb presets (rows=1, ctx=4096, prefill=256), but HRX Loom v0.3.0 libamdf allocates from local VRAM only (kind=local, no GTT spill) and hits RESOURCE_EXHAUSTED (available=0). ROCm and Vulkan pass via ~0.9-1.0 GiB GTT spill.",
+    "next_step": "Removed from 8 GB fixed lineup; kept in 12 GB UMA & 16 GB lineups."
   }
 ]

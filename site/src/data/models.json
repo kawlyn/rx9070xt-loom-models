@@ -1,0 +1,4339 @@
+[
+  {
+    "slug": "embeddinggemma-2",
+    "name": "EmbeddingGemma-2",
+    "kind": "embedding",
+    "tiers": [
+      "Embeddings"
+    ],
+    "quant": "BF16 / Q8_0",
+    "weights_gb": 0.53,
+    "arch": "gemma-embedding2 (Bi-Attn + \u00b1512 SWA + Matryoshka)",
+    "hf": "https://huggingface.co/Kawlyn/embeddinggemma-2-bf16-loom",
+    "specs": [
+      "BF16 batch4_medium: 31,036 tok/s (31.8\u00d7 vs ROCm)",
+      "Q8_0 batch4_medium: 28,601 tok/s (34.6\u00d7 vs ROCm)",
+      "11/11 verification \u00b7 >0.99985 cosine"
+    ],
+    "why": [
+      "First native amdgpu text embedding bundles on stock HRX Loom v0.3.0.",
+      "Matryoshka unit L2-norm dimensions (1..768) with >0.99985 cosine parity vs llama-server ROCm.",
+      "Full detail & multimodal vision PoC tracked on /experiments/embedding-gemma/."
+    ],
+    "gpus": {},
+    "v2": null,
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Initial RX 9070 XT release: 31.8\u00d7 BF16 (31.0K tok/s) and 34.6\u00d7 Q8_0 (28.6K tok/s).",
+        "rx9070_loom_code": 31036.3,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": null,
+        "i780m_loom_code": null
+      }
+    ]
+  },
+  {
+    "slug": "gemma-4-12b-mtp",
+    "name": "Gemma 4 12B MTP",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 7.59,
+    "arch": "Dense + MTP (d=3)",
+    "hf": "https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 177.0 tok/s (Loom)",
+      "Legion Go: 24.3 tok/s (ROCm)",
+      "12K ctx \u00b7 18/18 usable \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Speculative dense daily driver with 18/18 usability.",
+      "MTP drafting lifts 12B dense to MoE-like speeds.",
+      "Clean text-only baseline while gemma4v 12B matures."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.87,
+            "essay": 115.6,
+            "code": 177.0,
+            "pp1k": 3728.9,
+            "pp2k": 3793.6,
+            "pp8k": 3515.9,
+            "ttft_code": 34.7,
+            "ttft_essay": 49.6,
+            "ttft_1k": 274.9,
+            "w": null,
+            "eff": null,
+            "vram": 15.13,
+            "n4": 164.1,
+            "warm8k": 2062.3
+          },
+          "rocm": {
+            "load": 9.23,
+            "essay": 79.7,
+            "code": 121.7,
+            "pp1k": 1103.4,
+            "pp2k": 1061.8,
+            "pp8k": 1700.5,
+            "ttft_code": 144.0,
+            "ttft_essay": 122.2,
+            "ttft_1k": 929.0,
+            "w": null,
+            "eff": null,
+            "vram": 9.98,
+            "n4": 97.0,
+            "warm8k": 714.9
+          },
+          "vulkan": {
+            "load": 8.78,
+            "essay": 94.8,
+            "code": 141.9,
+            "pp1k": 994.5,
+            "pp2k": 1175.2,
+            "pp8k": 1992.8,
+            "ttft_code": 164.3,
+            "ttft_essay": 102.7,
+            "ttft_1k": 1030.7,
+            "w": null,
+            "eff": null,
+            "vram": 9.58,
+            "n4": 82.4,
+            "warm8k": 687.0
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "rocm": {
+            "load": 3.01,
+            "essay": 37.5,
+            "code": 37.5,
+            "pp1k": 1117.5,
+            "ttft_code": 113.5,
+            "ttft_essay": 117.9,
+            "ttft_1k": 917.2,
+            "w": 142.4,
+            "eff": 0.263,
+            "vram": 7.81
+          },
+          "vulkan": {
+            "load": 2.81,
+            "essay": 37.3,
+            "code": 37.3,
+            "pp1k": 1011.5,
+            "ttft_code": 144.8,
+            "ttft_essay": 114.6,
+            "ttft_1k": 1013.4,
+            "w": 139.25,
+            "eff": 0.268,
+            "vram": 7.81
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.56,
+            "essay": 24.8,
+            "code": 30.2,
+            "pp1k": 362.4,
+            "ttft_code": 226.6,
+            "ttft_essay": 243.1,
+            "ttft_1k": 2710.0,
+            "w": 32.93,
+            "eff": 0.917,
+            "vram": 8.9
+          },
+          "rocm": {
+            "load": 5.18,
+            "essay": 20.5,
+            "code": 24.3,
+            "pp1k": 187.7,
+            "ttft_code": 424.0,
+            "ttft_essay": 498.5,
+            "ttft_1k": 5230.8,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 5.42,
+            "essay": 18.3,
+            "code": 21.1,
+            "pp1k": 166.8,
+            "ttft_code": 578.1,
+            "ttft_essay": 567.7,
+            "ttft_1k": 5886.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 4.65,
+            "essay": 10.5,
+            "code": 14.7,
+            "pp1k": 264.5,
+            "ttft_code": 296.2,
+            "ttft_essay": 441.8,
+            "ttft_1k": 3874.7,
+            "vram": 0.7
+          },
+          "vulkan": {
+            "load": 7.9,
+            "essay": 10.3,
+            "code": 14.4,
+            "pp1k": 148.1,
+            "ttft_code": 912.2,
+            "ttft_essay": 653.2,
+            "ttft_1k": 6921.4,
+            "vram": 5.95
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 11264
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 177.0,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 30.2,
+        "i780m_loom_code": 14.7
+      }
+    ]
+  },
+  {
+    "slug": "gemma-4-e2b-mtp",
+    "name": "Gemma 4 E2B MTP",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 3.3,
+    "arch": "PLE Streaming + MTP (d=3)",
+    "hf": "https://huggingface.co/Kawlyn/gemma-4-e2b-it-mtp-q4_k_m-loom",
+    "specs": [
+      "9060 XT: 288.6 tok/s (Loom \u00b7 3.15/W)",
+      "1K Prefill: 12,079 tok/s (ROCm)",
+      "17/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Fastest decode & efficiency on 8 GB VRAM.",
+      "2.67\u00d7 faster on HRX Loom than ROCm (108.2 tok/s).",
+      "Tiny 3.30 GB footprint leaves room for context."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.66,
+            "essay": 181.3,
+            "code": 341.5,
+            "pp1k": 12921.3,
+            "ttft_code": 15.5,
+            "ttft_essay": 21.7,
+            "ttft_1k": 79.6,
+            "w": 126.46,
+            "eff": 2.7,
+            "vram": 4.27
+          },
+          "rocm": {
+            "load": 3.65,
+            "essay": 130.9,
+            "code": 164.1,
+            "pp1k": 8946.7,
+            "ttft_code": 49.0,
+            "ttft_essay": 486.9,
+            "ttft_1k": 115.8,
+            "w": 134.19,
+            "eff": 1.223,
+            "vram": 3.98
+          },
+          "vulkan": {
+            "load": 3.21,
+            "essay": 194.1,
+            "code": 206.2,
+            "pp1k": 6771.1,
+            "ttft_code": 59.7,
+            "ttft_essay": 46.4,
+            "ttft_1k": 153.0,
+            "w": 90.03,
+            "eff": 2.29,
+            "vram": 3.57
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.62,
+            "essay": 199.7,
+            "code": 288.6,
+            "pp1k": 9126.4,
+            "ttft_code": 15.2,
+            "ttft_essay": 13.2,
+            "ttft_1k": 111.9,
+            "w": 91.5,
+            "eff": 3.154,
+            "vram": 3.21
+          },
+          "rocm": {
+            "load": 1.51,
+            "essay": 105.0,
+            "code": 108.2,
+            "pp1k": 12078.6,
+            "ttft_code": 20.7,
+            "ttft_essay": 486.8,
+            "ttft_1k": 84.5,
+            "w": 95.86,
+            "eff": 1.129,
+            "vram": 2.91
+          },
+          "vulkan": {
+            "load": 1.6,
+            "essay": 147.8,
+            "code": 156.1,
+            "pp1k": 3680.0,
+            "ttft_code": 18.4,
+            "ttft_essay": 28.3,
+            "ttft_1k": 277.4,
+            "w": 92.2,
+            "eff": 1.693,
+            "vram": 2.53
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.44,
+            "essay": 77.9,
+            "code": 100.2,
+            "pp1k": 1631.2,
+            "ttft_code": 53.8,
+            "ttft_essay": 49.0,
+            "ttft_1k": 630.8,
+            "w": 33.67,
+            "eff": 2.976,
+            "vram": 2.35
+          },
+          "rocm": {
+            "load": 3.01,
+            "essay": 52.2,
+            "code": 50.0,
+            "pp1k": 1999.5,
+            "ttft_code": 105.4,
+            "ttft_essay": 265.7,
+            "ttft_1k": 518.1,
+            "w": 28.9,
+            "eff": 1.73,
+            "vram": 1.89
+          },
+          "vulkan": {
+            "load": 2.41,
+            "essay": 79.3,
+            "code": 84.5,
+            "pp1k": 2056.5,
+            "ttft_code": 113.2,
+            "ttft_essay": 92.1,
+            "ttft_1k": 503.8,
+            "w": 24.69,
+            "eff": 3.422,
+            "vram": 3.11
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 3.65,
+            "essay": 33.9,
+            "code": 42.7,
+            "pp1k": 878.8,
+            "ttft_code": 164.2,
+            "ttft_essay": 100.5,
+            "ttft_1k": 1170.9,
+            "w": 57.02,
+            "eff": 0.749,
+            "vram": 2.35
+          },
+          "vulkan": {
+            "load": 5.21,
+            "essay": 36.2,
+            "code": 37.0,
+            "pp1k": 1328.7,
+            "ttft_code": 177.8,
+            "ttft_essay": 189.8,
+            "ttft_1k": 779.7,
+            "w": 56.07,
+            "eff": 0.66,
+            "vram": 1.71
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "failed": [
+          "if_keyword_twice"
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "max_ctx": 7168
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 341.5,
+        "rx9060_loom_code": 288.6,
+        "z1e_loom_code": 100.2,
+        "i780m_loom_code": 42.7
+      }
+    ]
+  },
+  {
+    "slug": "gemma-4-e4b-mtp",
+    "name": "Gemma 4 E4B MTP",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 6.07,
+    "arch": "PLE Streaming + MTP (d=3) + Vision",
+    "hf": "https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 273.0 tok/s (Loom)",
+      "Legion Go: 61.1 tok/s (Loom @rdna3)",
+      "32K ctx \u00b7 18/18 usable \u00b7 gemma4v Vision"
+    ],
+    "why": [
+      "Ultra-fast multimodal vision router & 8 GB crossover.",
+      "Loom @rdna3 sweeps all metrics on Legion Go (2.55/W).",
+      "Vulkan q4_0 KV boosts Z1E 1K prefill by +40%."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.82,
+            "essay": 164.2,
+            "code": 273.0,
+            "pp1k": 8517.2,
+            "pp2k": 9013.8,
+            "pp8k": 8373.9,
+            "ttft_code": 22.8,
+            "ttft_essay": 28.3,
+            "ttft_1k": 119.9,
+            "w": null,
+            "eff": null,
+            "vram": 7.7,
+            "n4": 345.2,
+            "warm8k": 831.2
+          },
+          "rocm": {
+            "load": 5.13,
+            "essay": 98.3,
+            "code": 152.4,
+            "pp1k": 5504.5,
+            "pp2k": 6094.2,
+            "pp8k": 6620.9,
+            "ttft_code": 45.7,
+            "ttft_essay": 456.3,
+            "ttft_1k": 185.5,
+            "w": null,
+            "eff": null,
+            "vram": 6.11,
+            "n4": 202.0,
+            "warm8k": 84.0
+          },
+          "vulkan": {
+            "load": 4.67,
+            "essay": 124.2,
+            "code": 168.8,
+            "pp1k": 3250.9,
+            "pp2k": 4857.8,
+            "pp8k": 6389.3,
+            "ttft_code": 53.6,
+            "ttft_essay": 46.5,
+            "ttft_1k": 314.1,
+            "w": null,
+            "eff": null,
+            "vram": 5.76,
+            "n4": 154.7,
+            "warm8k": 90.9
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.62,
+            "essay": 140.9,
+            "code": 198.8,
+            "pp1k": 4972.7,
+            "ttft_code": 25.0,
+            "ttft_essay": 22.4,
+            "ttft_1k": 205.3,
+            "w": 120.0,
+            "eff": 1.657,
+            "vram": 4.87
+          },
+          "rocm": {
+            "load": 1.8,
+            "essay": 70.3,
+            "code": 71.3,
+            "pp1k": 3911.9,
+            "ttft_code": 36.2,
+            "ttft_essay": 519.7,
+            "ttft_1k": 261.0,
+            "w": 124.82,
+            "eff": 0.571,
+            "vram": 4.52
+          },
+          "vulkan": {
+            "load": 2.03,
+            "essay": 84.3,
+            "code": 85.1,
+            "pp1k": 4545.8,
+            "ttft_code": 41.6,
+            "ttft_essay": 40.9,
+            "ttft_1k": 224.6,
+            "w": 121.56,
+            "eff": 0.7,
+            "vram": 4.15
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.25,
+            "essay": 43.6,
+            "code": 61.1,
+            "pp1k": 739.0,
+            "ttft_code": 113.7,
+            "ttft_essay": 1084.2,
+            "ttft_1k": 1323.4,
+            "w": 23.99,
+            "eff": 2.547,
+            "vram": 4.26
+          },
+          "rocm": {
+            "load": 4.87,
+            "essay": 35.3,
+            "code": 44.5,
+            "pp1k": 693.9,
+            "ttft_code": 141.2,
+            "ttft_essay": 373.8,
+            "ttft_1k": 1409.5,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 6.33,
+            "essay": 43.2,
+            "code": 56.5,
+            "pp1k": 519.1,
+            "ttft_code": 162.7,
+            "ttft_essay": 496.0,
+            "ttft_1k": 1884.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 5.29,
+            "essay": 23.8,
+            "code": 33.1,
+            "pp1k": 712.3,
+            "ttft_code": 131.8,
+            "ttft_essay": 124.4,
+            "ttft_1k": 1433.3,
+            "vram": 0.64
+          },
+          "vulkan": {
+            "load": 5.32,
+            "essay": 22.1,
+            "code": 30.3,
+            "pp1k": 608.6,
+            "ttft_code": 181.3,
+            "ttft_essay": 179.1,
+            "ttft_1k": 1677.6,
+            "vram": 1.36
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 31744
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 273.0,
+        "rx9060_loom_code": 198.8,
+        "z1e_loom_code": 61.1,
+        "i780m_loom_code": 33.1
+      }
+    ]
+  },
+  {
+    "slug": "gpt-oss-20b",
+    "name": "gpt-oss-20b",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 11.62,
+    "arch": "Harmony MoE (3.6B act)",
+    "hf": "https://huggingface.co/Kawlyn/gpt-oss-20b-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 181.9 tok/s (Loom)",
+      "Legion Go: 38.3 tok/s (Vulkan)",
+      "38K ctx \u00b7 18/18 usable \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Flagship 16 GB coder and tool-calling agent.",
+      "Full 18/18 JSON/tool + IFEval reliability.",
+      "Unlocks on 16 GB handheld via 12.5 GB dynamic GTT."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.17,
+            "essay": 172.0,
+            "code": 181.9,
+            "pp1k": 5149.7,
+            "pp2k": 5376.3,
+            "pp8k": 7479.8,
+            "ttft_code": 56.4,
+            "ttft_essay": 93.3,
+            "ttft_1k": 207.4,
+            "w": null,
+            "eff": null,
+            "vram": 14.66,
+            "n4": 203.4,
+            "warm8k": 1111.9
+          },
+          "rocm": {
+            "load": 10.59,
+            "essay": 122.3,
+            "code": 132.9,
+            "pp1k": 4353.9,
+            "pp2k": 5030.2,
+            "pp8k": 5743.2,
+            "ttft_code": 98.0,
+            "ttft_essay": 114.5,
+            "ttft_1k": 247.8,
+            "w": null,
+            "eff": null,
+            "vram": 13.89,
+            "n4": 210.9,
+            "warm8k": 120.8
+          },
+          "vulkan": {
+            "load": 7.63,
+            "essay": 150.5,
+            "code": 169.7,
+            "pp1k": 2333.9,
+            "pp2k": 3783.2,
+            "pp8k": 5515.4,
+            "ttft_code": 120.6,
+            "ttft_essay": 130.9,
+            "ttft_1k": 462.3,
+            "w": null,
+            "eff": null,
+            "vram": 13.52,
+            "n4": 157.3,
+            "warm8k": 115.6
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.52,
+            "essay": 34.5,
+            "code": 34.6,
+            "pp1k": 582.9,
+            "ttft_code": 395.6,
+            "ttft_essay": 516.0,
+            "ttft_1k": 1758.4,
+            "w": 32.45,
+            "eff": 1.066,
+            "vram": 11.39
+          },
+          "rocm": {
+            "load": 5.06,
+            "essay": 34.1,
+            "code": 33.5,
+            "pp1k": 495.8,
+            "ttft_code": 380.9,
+            "ttft_essay": 753.5,
+            "ttft_1k": 2089.4,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 5.17,
+            "essay": 38.7,
+            "code": 38.3,
+            "pp1k": 520.9,
+            "ttft_code": 452.3,
+            "ttft_essay": 832.2,
+            "ttft_1k": 1989.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.46,
+            "essay": 16.1,
+            "code": 16.1,
+            "pp1k": 419.4,
+            "ttft_code": 579.6,
+            "ttft_essay": 850.6,
+            "ttft_1k": 2546.4,
+            "vram": 0.05
+          },
+          "vulkan": {
+            "load": 8.8,
+            "essay": 15.8,
+            "code": 15.7,
+            "pp1k": 389.3,
+            "ttft_code": 673.3,
+            "ttft_essay": 805.9,
+            "ttft_1k": 2771.4,
+            "vram": 8.85
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 37888
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 181.9,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 34.6,
+        "i780m_loom_code": 16.1
+      }
+    ]
+  },
+  {
+    "slug": "ibm-granite-4-0-h-tiny",
+    "name": "IBM Granite-4.0-H-Tiny",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 4.21,
+    "arch": "Mamba2 + NoPE GQA + 64-exp MoE (1B act)",
+    "hf": "https://huggingface.co/Kawlyn/granite-4.0-h-tiny-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 214.5 tok/s (Loom)",
+      "8K Prefill: 13K tok/s",
+      "17/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Replaced dense Granite-4.2-8B (5.31 GB) with a faster, smaller hybrid MoE.",
+      "Native Mamba2 SSD kernels implemented in upstream PR #2419.",
+      "100% greedy token parity between Q4_K_M and Q8_0."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.14,
+            "essay": 214.5,
+            "code": 214.5,
+            "pp1k": 8943.1,
+            "pp2k": 10686.5,
+            "pp8k": 13050.5,
+            "ttft_code": 18.8,
+            "ttft_essay": 19.8,
+            "ttft_1k": 116.5,
+            "w": null,
+            "eff": null,
+            "vram": null,
+            "n4": null,
+            "warm8k": null
+          },
+          "rocm": {
+            "load": 2.15,
+            "essay": 112.3,
+            "code": 127.0,
+            "pp1k": 3155.5,
+            "pp2k": 4017.4,
+            "pp8k": 5765.5,
+            "ttft_code": 128.6,
+            "ttft_essay": 119.8,
+            "ttft_1k": 330.2,
+            "w": null,
+            "eff": null,
+            "vram": null,
+            "n4": null,
+            "warm8k": null
+          },
+          "vulkan": {
+            "load": 2.16,
+            "essay": 185.3,
+            "code": 192.9,
+            "pp1k": 2387.4,
+            "pp2k": 3380.0,
+            "pp8k": 6001.8,
+            "ttft_code": 176.7,
+            "ttft_essay": 125.8,
+            "ttft_1k": 436.5,
+            "w": null,
+            "eff": null,
+            "vram": null,
+            "n4": null,
+            "warm8k": null
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.2,
+            "essay": 163.5,
+            "code": 165.6,
+            "pp1k": 4858.4,
+            "ttft_code": 27.3,
+            "ttft_essay": 26.7,
+            "ttft_1k": 214.5,
+            "w": 97.2,
+            "eff": 1.704,
+            "vram": 5.23
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 107.4,
+            "code": 108.0,
+            "pp1k": 3028.0,
+            "ttft_code": 73.8,
+            "ttft_essay": 61.7,
+            "ttft_1k": 344.1,
+            "w": 105.29,
+            "eff": 1.026,
+            "vram": 5.44
+          },
+          "vulkan": {
+            "load": 0.8,
+            "essay": 175.3,
+            "code": 186.7,
+            "pp1k": 3578.8,
+            "ttft_code": 82.6,
+            "ttft_essay": 74.4,
+            "ttft_1k": 291.2,
+            "w": 90.0,
+            "eff": 2.074,
+            "vram": 5.17
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.03,
+            "essay": 67.0,
+            "code": 66.9,
+            "pp1k": 1212.5,
+            "ttft_code": 104.9,
+            "ttft_essay": 104.8,
+            "ttft_1k": 823.9,
+            "w": 33.4,
+            "eff": 2.003,
+            "vram": 4.33
+          },
+          "rocm": {
+            "load": 2.42,
+            "essay": 65.5,
+            "code": 65.4,
+            "pp1k": 767.2,
+            "ttft_code": 192.6,
+            "ttft_essay": 166.2,
+            "ttft_1k": 1302.2,
+            "w": 32.42,
+            "eff": 2.017,
+            "vram": 4.36
+          },
+          "vulkan": {
+            "load": 1.5,
+            "essay": 69.2,
+            "code": 69.0,
+            "pp1k": 739.8,
+            "ttft_code": 237.1,
+            "ttft_essay": 356.2,
+            "ttft_1k": 1350.4,
+            "w": 31.43,
+            "eff": 2.195,
+            "vram": 4.2
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.43,
+            "essay": 27.8,
+            "code": 28.0,
+            "pp1k": 757.4,
+            "ttft_code": 291.5,
+            "ttft_essay": 218.5,
+            "ttft_1k": 1375.7,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 2.71,
+            "essay": 26.6,
+            "code": 27.5,
+            "pp1k": 481.9,
+            "ttft_code": 324.4,
+            "ttft_essay": 264.3,
+            "ttft_1k": 2162.3,
+            "vram": null
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "failed": [
+          "if_csv_3_rows"
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "max_ctx": 8063
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 214.5,
+        "rx9060_loom_code": 165.6,
+        "z1e_loom_code": 66.9,
+        "i780m_loom_code": 28.0
+      }
+    ]
+  },
+  {
+    "slug": "lfm2-8b-a1b",
+    "name": "LFM2 8B-A1B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 5.14,
+    "arch": "Liquid AI 32-exp MoE (1.5B act)",
+    "hf": "https://huggingface.co/Kawlyn/lfm2-8b-a1b-q4_k_m-loom",
+    "specs": [
+      "9060 XT: 254.8 tok/s (Vulkan \u00b7 2.72/W)",
+      "Loom @rdna4: 241.2 tok/s \u00b7 7,775 pp",
+      "15/18 usable \u00b7 7/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Blazing 8 GB MoE \u2014 255 tok/s decode on Vulkan.",
+      "Patched non-thinking chat template for exact parity.",
+      "Loom tops 1K prefill at 7,775 tok/s."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 265.4,
+            "code": 320.7,
+            "pp1k": 14040.5,
+            "ttft_code": 16.8,
+            "ttft_essay": 45.2,
+            "ttft_1k": 77.8,
+            "w": 149.55,
+            "eff": 2.144,
+            "vram": 6.97
+          },
+          "rocm": {
+            "load": 3.31,
+            "essay": 198.5,
+            "code": 266.7,
+            "pp1k": 10068.5,
+            "ttft_code": 25.5,
+            "ttft_essay": 32.0,
+            "ttft_1k": 108.5,
+            "w": 162.4,
+            "eff": 1.642,
+            "vram": 7.14
+          },
+          "vulkan": {
+            "load": 2.82,
+            "essay": 272.2,
+            "code": 269.5,
+            "pp1k": 5540.9,
+            "ttft_code": 55.3,
+            "ttft_essay": 57.8,
+            "ttft_1k": 197.1,
+            "w": 96.26,
+            "eff": 2.8,
+            "vram": 6.78
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.2,
+            "essay": 238.9,
+            "code": 241.2,
+            "pp1k": 7774.8,
+            "ttft_code": 24.4,
+            "ttft_essay": 43.3,
+            "ttft_1k": 139.3,
+            "w": 107.0,
+            "eff": 2.254,
+            "vram": 6.0
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 195.3,
+            "code": 198.7,
+            "pp1k": 6223.2,
+            "ttft_code": 31.0,
+            "ttft_essay": 30.7,
+            "ttft_1k": 174.0,
+            "w": 107.75,
+            "eff": 1.844,
+            "vram": 6.16
+          },
+          "vulkan": {
+            "load": 0.8,
+            "essay": 247.6,
+            "code": 254.8,
+            "pp1k": 5627.5,
+            "ttft_code": 39.3,
+            "ttft_essay": 51.7,
+            "ttft_1k": 192.4,
+            "w": 93.75,
+            "eff": 2.718,
+            "vram": 5.88
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 72.7,
+            "code": 72.4,
+            "pp1k": 1138.1,
+            "ttft_code": 163.2,
+            "ttft_essay": 213.0,
+            "ttft_1k": 959.5,
+            "w": 20.48,
+            "eff": 3.535,
+            "vram": 5.12
+          },
+          "rocm": {
+            "load": 2.41,
+            "essay": 77.0,
+            "code": 76.7,
+            "pp1k": 1005.3,
+            "ttft_code": 114.7,
+            "ttft_essay": 96.4,
+            "ttft_1k": 1086.3,
+            "w": 20.71,
+            "eff": 3.704,
+            "vram": 5.14
+          },
+          "vulkan": {
+            "load": 1.6,
+            "essay": 86.6,
+            "code": 86.3,
+            "pp1k": 969.6,
+            "ttft_code": 179.0,
+            "ttft_essay": 149.8,
+            "ttft_1k": 1126.2,
+            "w": 20.84,
+            "eff": 4.141,
+            "vram": 4.86
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 31.3,
+            "code": 30.9,
+            "pp1k": 1009.7,
+            "ttft_code": 193.4,
+            "ttft_essay": 204.6,
+            "ttft_1k": 1081.6,
+            "w": 55.38,
+            "eff": 0.558,
+            "vram": 5.12
+          },
+          "vulkan": {
+            "load": 2.81,
+            "essay": 31.2,
+            "code": 31.6,
+            "pp1k": 754.9,
+            "ttft_code": 258.1,
+            "ttft_essay": 233.6,
+            "ttft_1k": 1446.5,
+            "w": 53.41,
+            "eff": 0.592,
+            "vram": 1.99
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 15,
+        "total": 18,
+        "json_tool": "7/8",
+        "ifeval": "8/10",
+        "think_leaks": 0,
+        "failed": [
+          "json_log_parse",
+          "if_start_end_wrap",
+          "if_keyword_twice"
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "max_ctx": 7168
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 320.7,
+        "rx9060_loom_code": 241.2,
+        "z1e_loom_code": 72.4,
+        "i780m_loom_code": 30.9
+      }
+    ]
+  },
+  {
+    "slug": "ling-mini-2-0",
+    "name": "Ling-mini-2.0",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 9.91,
+    "arch": "bailingmoe2 \u00b7 256-exp MoE (1.4B act)",
+    "hf": "https://huggingface.co/Kawlyn/ling-mini-2.0-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 291.8 tok/s (Loom)",
+      "Legion Go: 97.7 tok/s (Vulkan)",
+      "Peak Eff: 3.26 tok/s/W (Z1E) \u00b7 2.77/W (9070 XT)"
+    ],
+    "why": [
+      "Overall speed, prefill (17.3K), and N=4 (543 tok/s) champion.",
+      "Custom Wave32 8-group Loom router doubled parity.",
+      "Runs on 16 GB desktop, 780M iGPU, and 12.5 GB Legion Go."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.77,
+            "essay": 291.8,
+            "code": 286.4,
+            "pp1k": 13543.9,
+            "pp2k": 17292.7,
+            "pp8k": 16417.3,
+            "ttft_code": 19.8,
+            "ttft_essay": 21.8,
+            "ttft_1k": 76.1,
+            "w": null,
+            "eff": null,
+            "vram": 12.25,
+            "n4": 543.0,
+            "warm8k": 637.6
+          },
+          "rocm": {
+            "load": 6.93,
+            "essay": 175.8,
+            "code": 226.2,
+            "pp1k": 10130.2,
+            "pp2k": 10309.7,
+            "pp8k": 11298.6,
+            "ttft_code": 28.7,
+            "ttft_essay": 31.1,
+            "ttft_1k": 101.8,
+            "w": null,
+            "eff": null,
+            "vram": 13.54,
+            "n4": 435.0,
+            "warm8k": 56.3
+          },
+          "vulkan": {
+            "load": 5.83,
+            "essay": 251.1,
+            "code": 251.7,
+            "pp1k": 3046.6,
+            "pp2k": 6596.8,
+            "pp8k": 8225.4,
+            "ttft_code": 44.6,
+            "ttft_essay": 37.2,
+            "ttft_1k": 338.4,
+            "w": null,
+            "eff": null,
+            "vram": 13.14,
+            "n4": 329.7,
+            "warm8k": 51.3
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.15,
+            "essay": 79.5,
+            "code": 78.5,
+            "pp1k": 1610.6,
+            "ttft_code": 114.4,
+            "ttft_essay": 2825.8,
+            "ttft_1k": 612.8,
+            "w": 24.06,
+            "eff": 3.263,
+            "vram": 9.71
+          },
+          "rocm": {
+            "load": 4.11,
+            "essay": 94.4,
+            "code": 93.6,
+            "pp1k": 1422.3,
+            "ttft_code": 94.6,
+            "ttft_essay": 275.7,
+            "ttft_1k": 694.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 4.39,
+            "essay": 96.7,
+            "code": 97.7,
+            "pp1k": 1311.6,
+            "ttft_code": 149.2,
+            "ttft_essay": 237.4,
+            "ttft_1k": 752.5,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.8,
+            "essay": 41.8,
+            "code": 42.6,
+            "pp1k": 1007.6,
+            "ttft_code": 192.8,
+            "ttft_essay": 1214.7,
+            "ttft_1k": 1023.3,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 6.78,
+            "essay": 44.1,
+            "code": 44.3,
+            "pp1k": 995.2,
+            "ttft_code": 134.9,
+            "ttft_essay": 122.7,
+            "ttft_1k": 1036.0,
+            "vram": null
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 16,
+        "total": 18,
+        "json_tool": "6/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": [
+          "json_enum",
+          "json_log_parse"
+        ]
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 31744
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 286.4,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 78.5,
+        "i780m_loom_code": 42.6
+      }
+    ]
+  },
+  {
+    "slug": "llama-3-1-8b-instruct",
+    "name": "Llama 3.1 8B Instruct",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 4.92,
+    "arch": "Meta Classic Dense Reference",
+    "hf": "",
+    "specs": [
+      "9060 XT: 62.4 tok/s \u00b7 3,005 pp (Loom)",
+      "9070 XT: 90.5 tok/s \u00b7 5,280 pp (Loom)",
+      "16/18 usable (6/8 JSON) \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Adds Meta Llama as an independent dense reference baseline on ~8 GB VRAM.",
+      "3/3 exact greedy parity and identical 16/18 usability across all 4 GPUs.",
+      "Fits RX 9060 XT in 5.30 GiB VRAM with Loom leading prefill by +33% to +42%."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.62,
+            "essay": 54.7,
+            "code": 90.5,
+            "pp1k": 5279.8,
+            "ttft_code": 39.4,
+            "ttft_essay": 41.9,
+            "ttft_1k": 199.8,
+            "w": 248.32,
+            "eff": 0.364,
+            "vram": 10.53
+          },
+          "rocm": {
+            "load": 2.94,
+            "essay": 30.3,
+            "code": 30.3,
+            "pp1k": 3017.7,
+            "ttft_code": 66.5,
+            "ttft_essay": 50.1,
+            "ttft_1k": 349.6,
+            "w": 213.3,
+            "eff": 0.142,
+            "vram": 11.0
+          },
+          "vulkan": {
+            "load": 2.81,
+            "essay": 90.1,
+            "code": 96.2,
+            "pp1k": 3204.7,
+            "ttft_code": 55.3,
+            "ttft_essay": 37.7,
+            "ttft_1k": 329.2,
+            "w": 303.61,
+            "eff": 0.317,
+            "vram": 11.45
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.21,
+            "essay": 62.3,
+            "code": 62.4,
+            "pp1k": 3004.8,
+            "ttft_code": 32.1,
+            "ttft_essay": 32.1,
+            "ttft_1k": 351.1,
+            "w": 146.07,
+            "eff": 0.427,
+            "vram": 5.3
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 59.7,
+            "code": 59.7,
+            "pp1k": 2286.1,
+            "ttft_code": 34.0,
+            "ttft_essay": 28.1,
+            "ttft_1k": 461.5,
+            "w": 147.99,
+            "eff": 0.403,
+            "vram": 5.96
+          },
+          "vulkan": {
+            "load": 0.8,
+            "essay": 62.9,
+            "code": 63.0,
+            "pp1k": 2259.7,
+            "ttft_code": 49.4,
+            "ttft_essay": 53.1,
+            "ttft_1k": 466.9,
+            "w": 145.07,
+            "eff": 0.434,
+            "vram": 5.77
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 18.7,
+            "code": 18.6,
+            "pp1k": 410.3,
+            "ttft_code": 192.4,
+            "ttft_essay": 203.6,
+            "ttft_1k": 2571.5,
+            "w": 20.24,
+            "eff": 0.919,
+            "vram": 5.05
+          },
+          "rocm": {
+            "load": 3.21,
+            "essay": 18.1,
+            "code": 18.0,
+            "pp1k": 324.3,
+            "ttft_code": 167.9,
+            "ttft_essay": 121.4,
+            "ttft_1k": 3253.3,
+            "w": 20.31,
+            "eff": 0.886,
+            "vram": 5.79
+          },
+          "vulkan": {
+            "load": 2.01,
+            "essay": 19.5,
+            "code": 19.4,
+            "pp1k": 288.3,
+            "ttft_code": 248.1,
+            "ttft_essay": 204.4,
+            "ttft_1k": 3659.7,
+            "w": 20.36,
+            "eff": 0.953,
+            "vram": 5.46
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 7.3,
+            "code": 7.3,
+            "pp1k": 412.4,
+            "ttft_code": 213.5,
+            "ttft_essay": 245.3,
+            "ttft_1k": 2558.0,
+            "w": 50.09,
+            "eff": 0.146,
+            "vram": 5.05
+          },
+          "vulkan": {
+            "load": 3.61,
+            "essay": 6.8,
+            "code": 6.6,
+            "pp1k": 238.6,
+            "ttft_code": 226.5,
+            "ttft_essay": 275.3,
+            "ttft_1k": 4421.9,
+            "w": 50.38,
+            "eff": 0.131,
+            "vram": 1.54
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 16,
+        "total": 18,
+        "json_tool_passed": 6,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "6/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 1.0}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n[\n  {\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5},\n  {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5},\n  {\"id\": 3, \"city\""
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "tcs=1 content=''"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=23"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage helps developers by significantly reducing the time it takes to com"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A POPULAR BEVERAGE AROUND THE WORLD."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the sound of raindrops hitting the ground is very soothing."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial because they provide a safeguard against data loss "
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Java, Python, C++, JavaScript, Ruby"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 6724,
+            "pass": true,
+            "total_ms": 1639.2,
+            "expected": "157831",
+            "reply": "157831"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 6693,
+            "pass": true,
+            "total_ms": 1497.5,
+            "expected": "833879",
+            "reply": "833879"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 6727,
+            "pass": true,
+            "total_ms": 1509.6,
+            "expected": "362192",
+            "reply": "362192"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 90.5,
+        "rx9060_loom_code": 62.4,
+        "z1e_loom_code": 18.6,
+        "i780m_loom_code": 7.3
+      }
+    ]
+  },
+  {
+    "slug": "mellum2-1-instruct",
+    "name": "Mellum2.1 Instruct",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "MXFP4_MOE",
+    "weights_gb": 7.27,
+    "arch": "64-exp MoE + MTP (d=3)",
+    "hf": "https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom",
+    "specs": [
+      "9070 XT: 256.4 tok/s (Loom)",
+      "Legion Go: 37.9 tok/s (ROCm)",
+      "64K ctx \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Dedicated fast no-think local coding specialist.",
+      "Native MXFP4 + baked MTP keeps latency razor-low.",
+      "Strong 1K prefill on Loom @rdna3 (849 tok/s on Z1E)."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.67,
+            "essay": 200.6,
+            "code": 256.4,
+            "pp1k": 9163.3,
+            "pp2k": 9559.3,
+            "pp8k": 10093.6,
+            "ttft_code": 25.2,
+            "ttft_essay": 80.2,
+            "ttft_1k": 111.4,
+            "w": null,
+            "eff": null,
+            "vram": 10.98,
+            "n4": 295.3,
+            "warm8k": 811.1
+          },
+          "rocm": {
+            "load": 7.28,
+            "essay": 136.0,
+            "code": 198.9,
+            "pp1k": 4999.7,
+            "pp2k": 5460.6,
+            "pp8k": 6500.8,
+            "ttft_code": 47.5,
+            "ttft_essay": 54.2,
+            "ttft_1k": 204.2,
+            "w": null,
+            "eff": null,
+            "vram": 9.98,
+            "n4": 174.3,
+            "warm8k": 109.0
+          },
+          "vulkan": {
+            "load": 4.87,
+            "essay": 142.8,
+            "code": 178.5,
+            "pp1k": 2220.2,
+            "pp2k": 3091.8,
+            "pp8k": 4602.2,
+            "ttft_code": 77.0,
+            "ttft_essay": 64.3,
+            "ttft_1k": 459.9,
+            "w": null,
+            "eff": null,
+            "vram": 9.51,
+            "n4": 166.2,
+            "warm8k": 134.0
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "rocm": {
+            "load": 0.8,
+            "essay": 118.6,
+            "code": 119.6,
+            "pp1k": 4506.3,
+            "ttft_code": 44.1,
+            "ttft_essay": 92.2,
+            "ttft_1k": 226.6,
+            "w": 115.17,
+            "eff": 1.038,
+            "vram": 7.16
+          },
+          "vulkan": {
+            "load": 1.2,
+            "essay": 142.9,
+            "code": 145.3,
+            "pp1k": 3667.0,
+            "ttft_code": 53.7,
+            "ttft_essay": 63.1,
+            "ttft_1k": 278.4,
+            "w": 108.0,
+            "eff": 1.345,
+            "vram": 6.87
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.19,
+            "essay": 33.7,
+            "code": 35.8,
+            "pp1k": 849.0,
+            "ttft_code": 194.7,
+            "ttft_essay": 2205.1,
+            "ttft_1k": 1150.8,
+            "w": 22.72,
+            "eff": 1.576,
+            "vram": 8.15
+          },
+          "rocm": {
+            "load": 4.15,
+            "essay": 32.9,
+            "code": 37.9,
+            "pp1k": 641.9,
+            "ttft_code": 184.9,
+            "ttft_essay": 462.9,
+            "ttft_1k": 1522.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 4.11,
+            "essay": 29.4,
+            "code": 35.0,
+            "pp1k": 553.2,
+            "ttft_code": 280.7,
+            "ttft_essay": 368.2,
+            "ttft_1k": 1766.2,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 3.7,
+            "essay": 25.7,
+            "code": 28.9,
+            "pp1k": 600.0,
+            "ttft_code": 403.4,
+            "ttft_essay": 374.1,
+            "ttft_1k": 1701.6,
+            "vram": 0.59
+          },
+          "vulkan": {
+            "load": 6.11,
+            "essay": 17.4,
+            "code": 21.5,
+            "pp1k": 405.0,
+            "ttft_code": 329.2,
+            "ttft_essay": 396.1,
+            "ttft_1k": 2520.7,
+            "vram": 5.04
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 16,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "8/10",
+        "think_leaks": 0,
+        "failed": [
+          "if_word_range_15_25",
+          "if_keyword_twice"
+        ]
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 64512
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 256.4,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 35.8,
+        "i780m_loom_code": 28.9
+      }
+    ]
+  },
+  {
+    "slug": "minicpm5-15b-a2-5b",
+    "name": "MiniCPM5-15B-A2.5B",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 8.49,
+    "arch": "160-exp MoE (2.5B act)",
+    "hf": "https://huggingface.co/Kawlyn/minicpm5-15b-a2.5b-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 218.1 tok/s (Vulkan)",
+      "Legion Go: 52.3 tok/s (Vulkan)",
+      "32K ctx \u00b7 17/18 usable \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Mid-size MoE sleeper (2x faster on Vulkan vs ROCm).",
+      "10/10 IFEval + 6/6 NIAH with --thinking false.",
+      "Over 52 tok/s on Legion Go in under 4s cold load."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.02,
+            "essay": 180.1,
+            "code": 160.2,
+            "pp1k": 10291.5,
+            "pp2k": null,
+            "pp8k": 9694.7,
+            "ttft_code": 25.5,
+            "ttft_essay": 26.4,
+            "ttft_1k": 99.5,
+            "w": null,
+            "eff": null,
+            "vram": null,
+            "n4": null,
+            "warm8k": null
+          },
+          "rocm": {
+            "load": 7.13,
+            "essay": 105.9,
+            "code": 108.0,
+            "pp1k": 5396.7,
+            "pp2k": 5411.6,
+            "pp8k": 5686.2,
+            "ttft_code": 40.3,
+            "ttft_essay": 38.0,
+            "ttft_1k": 189.6,
+            "w": null,
+            "eff": null,
+            "vram": 11.47,
+            "n4": 259.2,
+            "warm8k": 50.0
+          },
+          "vulkan": {
+            "load": 6.03,
+            "essay": 190.1,
+            "code": 218.1,
+            "pp1k": 5227.0,
+            "pp2k": 5455.3,
+            "pp8k": 5876.5,
+            "ttft_code": 46.0,
+            "ttft_essay": 56.8,
+            "ttft_1k": 195.7,
+            "w": null,
+            "eff": null,
+            "vram": 11.09,
+            "n4": 293.4,
+            "warm8k": 52.8
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.52,
+            "essay": 43.6,
+            "code": 43.9,
+            "pp1k": 888.5,
+            "ttft_code": 166.2,
+            "ttft_essay": 201.2,
+            "ttft_1k": 1105.2,
+            "w": 33.41,
+            "eff": 1.314,
+            "vram": 9.12
+          },
+          "rocm": {
+            "load": 3.88,
+            "essay": 46.3,
+            "code": 45.4,
+            "pp1k": 593.0,
+            "ttft_code": 160.5,
+            "ttft_essay": 286.3,
+            "ttft_1k": 1655.9,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 3.93,
+            "essay": 52.4,
+            "code": 52.3,
+            "pp1k": 560.1,
+            "ttft_code": 245.9,
+            "ttft_essay": 312.8,
+            "ttft_1k": 1753.4,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.02,
+            "essay": 20.1,
+            "code": 17.6,
+            "pp1k": 666.9,
+            "ttft_code": 340.2,
+            "ttft_essay": 449.4,
+            "ttft_1k": 1535.4,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 6.04,
+            "essay": 22.7,
+            "code": 22.9,
+            "pp1k": 499.4,
+            "ttft_code": 217.5,
+            "ttft_essay": 215.9,
+            "ttft_1k": 2048.4,
+            "vram": null
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool": "7/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": [
+          "tool_search_files"
+        ]
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 31744
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 160.2,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 43.9,
+        "i780m_loom_code": 17.6
+      }
+    ]
+  },
+  {
+    "slug": "ministral-3-8b",
+    "name": "Ministral 3 8B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 5.2,
+    "arch": "Mistral Sliding-Window Attention",
+    "hf": "",
+    "specs": [
+      "9060 XT: 59.3 tok/s (Loom)",
+      "Z1E: 19.1 tok/s \u00b7 537 pp (Loom)",
+      "13/18 usable (4/8 JSON) \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Adds the Mistral model family & sliding-window attention to ~8 GB VRAM.",
+      "Loom beats Vulkan on both RX 9060 XT (+7.4%) and Legion Go Z1E (+13%).",
+      "Clean gfx1103 load with zero AMDGPU/052 patches needed."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.03,
+            "essay": 54.0,
+            "code": 53.2,
+            "pp1k": 3961.1,
+            "ttft_code": 47.9,
+            "ttft_essay": 48.7,
+            "ttft_1k": 258.3,
+            "w": 231.97,
+            "eff": 0.229,
+            "vram": 11.05
+          },
+          "rocm": {
+            "load": 3.61,
+            "essay": 45.9,
+            "code": 46.1,
+            "pp1k": 3661.8,
+            "ttft_code": 45.9,
+            "ttft_essay": 50.9,
+            "ttft_1k": 424.7,
+            "w": 246.49,
+            "eff": 0.187,
+            "vram": 11.84
+          },
+          "vulkan": {
+            "load": 3.21,
+            "essay": 55.5,
+            "code": 33.1,
+            "pp1k": 3521.3,
+            "ttft_code": 55.2,
+            "ttft_essay": 54.5,
+            "ttft_1k": 441.6,
+            "w": 206.58,
+            "eff": 0.16,
+            "vram": 11.62
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.22,
+            "essay": 59.2,
+            "code": 59.3,
+            "pp1k": 3266.1,
+            "ttft_code": 45.8,
+            "ttft_essay": 45.6,
+            "ttft_1k": 313.2,
+            "w": 144.92,
+            "eff": 0.409,
+            "vram": 5.55
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 54.3,
+            "code": 54.3,
+            "pp1k": 3225.3,
+            "ttft_code": 31.8,
+            "ttft_essay": 31.8,
+            "ttft_1k": 482.1,
+            "w": 148.28,
+            "eff": 0.366,
+            "vram": 6.28
+          },
+          "vulkan": {
+            "load": 1.2,
+            "essay": 55.0,
+            "code": 55.2,
+            "pp1k": 3239.6,
+            "ttft_code": 41.6,
+            "ttft_essay": 45.1,
+            "ttft_1k": 480.0,
+            "w": 145.6,
+            "eff": 0.379,
+            "vram": 6.09
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.62,
+            "essay": 19.1,
+            "code": 19.1,
+            "pp1k": 537.2,
+            "ttft_code": 203.7,
+            "ttft_essay": 220.4,
+            "ttft_1k": 1904.3,
+            "w": 32.7,
+            "eff": 0.584,
+            "vram": 5.29
+          },
+          "rocm": {
+            "load": 2.41,
+            "essay": 16.2,
+            "code": 16.2,
+            "pp1k": 466.6,
+            "ttft_code": 145.1,
+            "ttft_essay": 137.5,
+            "ttft_1k": 3332.9,
+            "w": 20.23,
+            "eff": 0.801,
+            "vram": 6.11
+          },
+          "vulkan": {
+            "load": 1.61,
+            "essay": 16.9,
+            "code": 16.9,
+            "pp1k": 402.9,
+            "ttft_code": 227.4,
+            "ttft_essay": 219.2,
+            "ttft_1k": 3859.1,
+            "w": 20.27,
+            "eff": 0.834,
+            "vram": 5.92
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.44,
+            "essay": 5.7,
+            "code": 5.6,
+            "pp1k": 381.0,
+            "ttft_code": 237.1,
+            "ttft_essay": 241.8,
+            "ttft_1k": 2684.9,
+            "w": 54.59,
+            "eff": 0.103,
+            "vram": 5.29
+          },
+          "vulkan": {
+            "load": 3.21,
+            "essay": 5.3,
+            "code": 5.3,
+            "pp1k": 330.0,
+            "ttft_code": 252.9,
+            "ttft_essay": 235.9,
+            "ttft_1k": 4711.6,
+            "w": 53.54,
+            "eff": 0.099,
+            "vram": 1.85
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 13,
+        "total": 18,
+        "json_tool_passed": 4,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "4/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}\n```"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"severity\": \"high\",\n  \"category\": \"storage\",\n  \"confidence\": 0.98\n}\n```"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n[\n    {\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5},\n    {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5},\n    {\"id\": 3, "
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=19"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces latency, allowing developers to iterate quickly, test chang"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS THE PERFECT WAY TO START YOUR DAY WITH ENERGY AND FLAVOR! \u2615\ud83d\udc9b"
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the rain softly whispers secrets to the waiting earth."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "**SUMMARY:** Backups matter because they protect critical data from loss, corrup"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7514,
+            "pass": true,
+            "total_ms": 2463.3,
+            "expected": "498328",
+            "reply": "498328"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7511,
+            "pass": true,
+            "total_ms": 2457.2,
+            "expected": "863490",
+            "reply": "863490"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7509,
+            "pass": true,
+            "total_ms": 2441.1,
+            "expected": "911513",
+            "reply": "911513"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 53.2,
+        "rx9060_loom_code": 59.3,
+        "z1e_loom_code": 19.1,
+        "i780m_loom_code": 5.6
+      }
+    ]
+  },
+  {
+    "slug": "nemotron-3-5-bolt-e4b-dflash",
+    "name": "Nemotron 3.5 Bolt E4B DFlash",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M + DFlash Q8_0",
+    "weights_gb": 6.15,
+    "arch": "NVIDIA gemma4 post-train + DFlash (d=3)",
+    "hf": "https://huggingface.co/Kawlyn/Nemotron-3.5-Bolt-E4B-DFlash-Q8_0-GGUF",
+    "specs": [
+      "9060 XT: 198.0 tok/s (Loom)",
+      "9070 XT: 309.7 tok/s (Loom)",
+      "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Swapped in for Gemma 4 E4B MTP on 8 GB (Gemma 4 E4B MTP Vision stays on 16 GB).",
+      "4/4 core GPUs green on HRX Loom v0.3.0 with 18/18 usability & 0 think leaks.",
+      "Brings DFlash speculative decoding into the 8 GB lineup (4K ctx pooled-epoch cap)."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.48,
+            "essay": 219.5,
+            "code": 309.7,
+            "pp1k": 5840.2,
+            "ttft_code": 20.7,
+            "ttft_essay": 18.2,
+            "ttft_1k": 176.2,
+            "w": 261.52,
+            "eff": 1.184,
+            "vram": 8.74
+          },
+          "rocm": {
+            "load": null,
+            "essay": 158.02,
+            "code": 158.02,
+            "pp1k": 3861.05,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 139.86,
+            "eff": 1.13,
+            "vram": 11.04
+          },
+          "vulkan": {
+            "load": null,
+            "essay": 145.75,
+            "code": 145.75,
+            "pp1k": 2579.41,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 102.69,
+            "eff": 1.419,
+            "vram": 10.7
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.62,
+            "essay": 140.6,
+            "code": 198.0,
+            "pp1k": 4009.5,
+            "ttft_code": 26.6,
+            "ttft_essay": 25.8,
+            "ttft_1k": 256.6,
+            "w": 133.83,
+            "eff": 1.479,
+            "vram": 7.09
+          },
+          "rocm": {
+            "load": null,
+            "essay": 135.69,
+            "code": 135.69,
+            "pp1k": 2872.84,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 116.67,
+            "eff": 1.163,
+            "vram": 6.66
+          },
+          "vulkan": {
+            "load": null,
+            "essay": 130.89,
+            "code": 130.89,
+            "pp1k": 2792.91,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 105.0,
+            "eff": 1.247,
+            "vram": 6.32
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.85,
+            "essay": 41.0,
+            "code": 58.6,
+            "pp1k": 804.3,
+            "ttft_code": 105.9,
+            "ttft_essay": 101.7,
+            "ttft_1k": 1279.4,
+            "w": 32.82,
+            "eff": 1.785,
+            "vram": 6.83
+          },
+          "rocm": {
+            "load": null,
+            "essay": 50.77,
+            "code": 50.77,
+            "pp1k": 517.54,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 32.04,
+            "eff": 1.585,
+            "vram": 5.51
+          },
+          "vulkan": {
+            "load": null,
+            "essay": 45.89,
+            "code": 45.89,
+            "pp1k": 480.9,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 32.04,
+            "eff": 1.432,
+            "vram": 8.77
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 3.25,
+            "essay": 18.4,
+            "code": 26.5,
+            "pp1k": 574.3,
+            "ttft_code": 169.6,
+            "ttft_essay": 159.2,
+            "ttft_1k": 1791.6,
+            "w": 49.6,
+            "eff": 0.534,
+            "vram": 6.83
+          },
+          "vulkan": {
+            "load": null,
+            "essay": 21.11,
+            "code": 21.11,
+            "pp1k": 323.49,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": 51.04,
+            "eff": 0.414,
+            "vram": 5.4
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"ti"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=17"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Rapid data access significantly speeds up build times and application loading, a"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A WONDERFUL BEVERAGE."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "soft drops fall now"
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial because they allow for data recovery after hardware"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python,Java,C++,JavaScript,Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          3072
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 3072,
+            "depth": 0.1,
+            "pt": 3213,
+            "pass": true,
+            "total_ms": 583.8,
+            "expected": "673045",
+            "reply": "673045"
+          },
+          {
+            "ctx": 3072,
+            "depth": 0.5,
+            "pt": 3263,
+            "pass": true,
+            "total_ms": 576.0,
+            "expected": "527621",
+            "reply": "527621"
+          },
+          {
+            "ctx": 3072,
+            "depth": 0.9,
+            "pt": 3250,
+            "pass": true,
+            "total_ms": 561.9,
+            "expected": "496260",
+            "reply": "496260"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 309.7,
+        "rx9060_loom_code": 198.0,
+        "z1e_loom_code": 58.6,
+        "i780m_loom_code": 26.5
+      }
+    ]
+  },
+  {
+    "slug": "nvidia-dory-2-0-4b",
+    "name": "NVIDIA Dory 2.0-4B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 2.69,
+    "arch": "Looped Hybrid (DeltaProduct + NoPE GQA, k=4)",
+    "hf": "",
+    "specs": [
+      "9060 XT: 40.6 tok/s \u00b7 3.35G VRAM (Loom 32K)",
+      "9070 XT: 63.3 tok/s (5.0\u00d7 vs fork) \u00b7 145.4 at k=1",
+      "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Smallest, cleanest 18/18 model in the fleet (2.69 GB Q4_K_M, 32K\u2013262K ctx).",
+      "5.0\u00d7 decode and 16.7\u00d7 1K prefill speedup on HRX Loom v0.3.0 vs custom llama.cpp-dory Vulkan fork.",
+      "4/4 core GPUs green with identical 18/18 usability and 0 think leaks."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.54,
+            "essay": 63.1,
+            "code": 63.3,
+            "pp1k": 2541.4,
+            "ttft_code": 41.2,
+            "ttft_essay": 41.7,
+            "ttft_1k": 407.6,
+            "w": 299.3,
+            "eff": 0.211,
+            "vram": 5.47
+          },
+          "vulkan": {
+            "load": 2.06,
+            "essay": 12.6,
+            "code": 12.6,
+            "pp1k": 151.9,
+            "ttft_code": 607.3,
+            "ttft_essay": 491.5,
+            "ttft_1k": 6819.4,
+            "w": 61.6,
+            "eff": 0.205,
+            "vram": 5.54
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.61,
+            "essay": 40.7,
+            "code": 40.6,
+            "pp1k": 1560.9,
+            "ttft_code": 53.7,
+            "ttft_essay": 54.1,
+            "ttft_1k": 663.7,
+            "w": 147.48,
+            "eff": 0.275,
+            "vram": 3.35
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.04,
+            "essay": 13.7,
+            "code": 13.8,
+            "pp1k": 333.3,
+            "ttft_code": 212.1,
+            "ttft_essay": 219.6,
+            "ttft_1k": 3108.6,
+            "w": 32.34,
+            "eff": 0.427,
+            "vram": 3.09
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.43,
+            "essay": 5.1,
+            "code": 4.8,
+            "pp1k": 210.9,
+            "ttft_code": 310.1,
+            "ttft_essay": 304.4,
+            "ttft_1k": 4912.5,
+            "w": 51.15,
+            "eff": 0.094,
+            "vram": 3.09
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\":\"high\",\"category\":\"database\",\"confidence\":0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_11_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pa"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_12_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=18"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces the time required to save and retrieve data. This allows de"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A GREAT WAY TO START THE DAY."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "it is raining."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are essential for protecting data from loss, ensuring business "
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python,JavaScript,Java,C++,C#"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7522,
+            "pass": true,
+            "total_ms": 2681.1,
+            "expected": "307244",
+            "reply": "307244"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7490,
+            "pass": true,
+            "total_ms": 2674.8,
+            "expected": "702371",
+            "reply": "702371"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7547,
+            "pass": true,
+            "total_ms": 2678.8,
+            "expected": "644987",
+            "reply": "644987"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 63.3,
+        "rx9060_loom_code": 40.6,
+        "z1e_loom_code": 13.8,
+        "i780m_loom_code": 4.8
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-8b",
+    "name": "Qwen3 8B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 5.03,
+    "arch": "Classic 8.2B Dense Transformer",
+    "hf": "https://huggingface.co/Kawlyn/qwen3-8b-q4_k_m-loom",
+    "specs": [
+      "9060 XT: 62.0 tok/s (Vulkan \u00b7 0.46/W)",
+      "Loom @rdna4: 61.5 tok/s \u00b7 3,434 pp",
+      "17/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "Solid modern 8B dense baseline on 8 GB VRAM.",
+      "Hits 8/8 JSON/Tools and 17/18 overall usability.",
+      "Loom leads 1K prefill by +49% over ROCm."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.07,
+            "essay": 95.1,
+            "code": 101.3,
+            "pp1k": 5842.8,
+            "ttft_code": 21.9,
+            "ttft_essay": 42.2,
+            "ttft_1k": 176.3,
+            "w": 247.7,
+            "eff": 0.409,
+            "vram": 7.07
+          },
+          "rocm": {
+            "load": 6.16,
+            "essay": 91.2,
+            "code": 96.0,
+            "pp1k": 3495.8,
+            "ttft_code": 65.4,
+            "ttft_essay": 102.5,
+            "ttft_1k": 294.1,
+            "w": 270.92,
+            "eff": 0.354,
+            "vram": 7.82
+          },
+          "vulkan": {
+            "load": 3.21,
+            "essay": 102.9,
+            "code": 105.8,
+            "pp1k": 3100.5,
+            "ttft_code": 75.2,
+            "ttft_essay": 65.9,
+            "ttft_1k": 331.6,
+            "w": 254.43,
+            "eff": 0.416,
+            "vram": 7.55
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.2,
+            "essay": 61.6,
+            "code": 61.5,
+            "pp1k": 3433.9,
+            "ttft_code": 32.3,
+            "ttft_essay": 39.5,
+            "ttft_1k": 298.2,
+            "w": 139.5,
+            "eff": 0.441,
+            "vram": 6.13
+          },
+          "rocm": {
+            "load": 1.5,
+            "essay": 58.1,
+            "code": 58.1,
+            "pp1k": 2307.7,
+            "ttft_code": 40.7,
+            "ttft_essay": 46.7,
+            "ttft_1k": 443.7,
+            "w": 139.77,
+            "eff": 0.416,
+            "vram": 6.83
+          },
+          "vulkan": {
+            "load": 1.2,
+            "essay": 62.0,
+            "code": 62.0,
+            "pp1k": 2244.0,
+            "ttft_code": 55.6,
+            "ttft_essay": 49.7,
+            "ttft_1k": 456.3,
+            "w": 135.58,
+            "eff": 0.457,
+            "vram": 6.64
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.64,
+            "essay": 18.5,
+            "code": 18.4,
+            "pp1k": 435.1,
+            "ttft_code": 199.7,
+            "ttft_essay": 296.0,
+            "ttft_1k": 2367.5,
+            "w": 20.34,
+            "eff": 0.905,
+            "vram": 5.19
+          },
+          "rocm": {
+            "load": 2.81,
+            "essay": 18.0,
+            "code": 17.9,
+            "pp1k": 304.8,
+            "ttft_code": 264.8,
+            "ttft_essay": 343.4,
+            "ttft_1k": 3372.4,
+            "w": 20.34,
+            "eff": 0.88,
+            "vram": 5.94
+          },
+          "vulkan": {
+            "load": 2.01,
+            "essay": 19.3,
+            "code": 19.3,
+            "pp1k": 263.3,
+            "ttft_code": 364.0,
+            "ttft_essay": 317.3,
+            "ttft_1k": 3904.6,
+            "w": 20.39,
+            "eff": 0.947,
+            "vram": 5.65
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.02,
+            "essay": 6.4,
+            "code": 6.4,
+            "pp1k": 357.0,
+            "ttft_code": 292.8,
+            "ttft_essay": 297.9,
+            "ttft_1k": 2884.9,
+            "w": 54.96,
+            "eff": 0.116,
+            "vram": 5.19
+          },
+          "vulkan": {
+            "load": 3.61,
+            "essay": 6.8,
+            "code": 6.7,
+            "pp1k": 218.5,
+            "ttft_code": 569.9,
+            "ttft_essay": 525.0,
+            "ttft_1k": 4705.8,
+            "w": 51.74,
+            "eff": 0.129,
+            "vram": 1.71
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "failed": [
+          "if_word_range_15_25"
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "max_ctx": 7168
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 101.3,
+        "rx9060_loom_code": 61.5,
+        "z1e_loom_code": 18.4,
+        "i780m_loom_code": 6.4
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-14b-dflash2",
+    "name": "Qwen3-14B DFlash2",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 9.4,
+    "arch": "Dense 14B + DFlash2 (d=3)",
+    "hf": "https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 62.8 tok/s (Loom)",
+      "Legion Go: 10.8 tok/s (Vulkan)",
+      "18/18 usable \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Clean, rock-solid 14B dense baseline floor.",
+      "Highlights the 5\u20139\u00d7 MoE speedup on handheld APUs.",
+      "2.4\u00d7 faster on Legion Go LPDDR5X than DDR5 780M."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.54,
+            "essay": 77.8,
+            "code": 115.3,
+            "pp1k": 3459.1,
+            "pp2k": null,
+            "pp8k": null,
+            "ttft_code": 37.6,
+            "ttft_essay": 60.3,
+            "ttft_1k": 290.0,
+            "w": null,
+            "eff": null,
+            "vram": 15.7,
+            "n4": null,
+            "warm8k": null
+          },
+          "rocm": {
+            "load": 6.7,
+            "essay": 56.7,
+            "code": 101.6,
+            "pp1k": 1732.2,
+            "pp2k": null,
+            "pp8k": null,
+            "ttft_code": 69.8,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": null,
+            "eff": null,
+            "vram": 15.69,
+            "n4": null,
+            "warm8k": null
+          },
+          "vulkan": {
+            "load": 5.7,
+            "essay": 42.9,
+            "code": 68.2,
+            "pp1k": 1273.9,
+            "pp2k": null,
+            "pp8k": null,
+            "ttft_code": 205.1,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": null,
+            "eff": null,
+            "vram": 15.26,
+            "n4": null,
+            "warm8k": null
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.49,
+            "essay": 13.9,
+            "code": 19.4,
+            "pp1k": 274.2,
+            "ttft_code": null,
+            "ttft_essay": null,
+            "ttft_1k": null,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "rocm": {
+            "load": 4.32,
+            "essay": 9.8,
+            "code": 9.7,
+            "pp1k": 167.4,
+            "ttft_code": 378.8,
+            "ttft_essay": 353.4,
+            "ttft_1k": 5858.7,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 4.58,
+            "essay": 10.9,
+            "code": 10.8,
+            "pp1k": 149.6,
+            "ttft_code": 527.8,
+            "ttft_essay": 447.7,
+            "ttft_1k": 6556.4,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.66,
+            "essay": 5.8,
+            "code": 7.9,
+            "pp1k": 247.7,
+            "ttft_code": 393.8,
+            "ttft_essay": 612.2,
+            "ttft_1k": 4050.0,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 10.74,
+            "essay": 4.5,
+            "code": 4.5,
+            "pp1k": 153.9,
+            "ttft_code": 528.5,
+            "ttft_essay": 342.1,
+            "ttft_1k": 6653.0,
+            "vram": null
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 26624
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 115.3,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": 19.4,
+        "i780m_loom_code": 7.9
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-coder-reap-25b",
+    "name": "Qwen3-Coder-REAP-25B",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM"
+    ],
+    "quant": "IQ4_XS",
+    "weights_gb": 13.44,
+    "arch": "REAP-Pruned 25B MoE (3B act)",
+    "hf": "https://huggingface.co/Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom",
+    "specs": [
+      "9070 XT: 177.1 tok/s (Vulkan)",
+      "780M iGPU: 19.2 tok/s (Vulkan)",
+      "8K ctx \u00b7 18/18 usable \u00b7 3/3 NIAH"
+    ],
+    "why": [
+      "High-capacity 25B coder squeezed onto 16 GB VRAM.",
+      "Exposes 1.8\u00d7 ROCm IQ4_XS MoE gap vs Vulkan.",
+      "Desktop / 780M flagship (exceeds 12.5 GB Z1E GTT)."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.67,
+            "essay": 156.0,
+            "code": 155.7,
+            "pp1k": 5298.2,
+            "pp2k": 5436.2,
+            "pp8k": null,
+            "ttft_code": 41.0,
+            "ttft_essay": 66.3,
+            "ttft_1k": 192.5,
+            "w": null,
+            "eff": null,
+            "vram": 14.96,
+            "n4": null,
+            "warm8k": null
+          },
+          "rocm": {
+            "load": 10.74,
+            "essay": 88.2,
+            "code": 98.4,
+            "pp1k": 4790.2,
+            "pp2k": 4578.0,
+            "pp8k": null,
+            "ttft_code": 64.5,
+            "ttft_essay": 53.8,
+            "ttft_1k": 212.9,
+            "w": null,
+            "eff": null,
+            "vram": 15.28,
+            "n4": null,
+            "warm8k": null
+          },
+          "vulkan": {
+            "load": 8.58,
+            "essay": 151.9,
+            "code": 177.1,
+            "pp1k": 2243.1,
+            "pp2k": 2698.9,
+            "pp8k": null,
+            "ttft_code": 70.8,
+            "ttft_essay": 62.7,
+            "ttft_1k": 454.7,
+            "w": null,
+            "eff": null,
+            "vram": 14.9,
+            "n4": null,
+            "warm8k": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.81,
+            "essay": 18.9,
+            "code": 18.9,
+            "pp1k": 495.7,
+            "ttft_code": 726.3,
+            "ttft_essay": 647.9,
+            "ttft_1k": 2057.8,
+            "vram": 0.06
+          },
+          "vulkan": {
+            "load": 9.11,
+            "essay": 19.2,
+            "code": 19.2,
+            "pp1k": 413.0,
+            "ttft_code": 309.0,
+            "ttft_essay": 243.0,
+            "ttft_1k": 2470.0,
+            "vram": 11.37
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "max_ctx": 7168
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 155.7,
+        "rx9060_loom_code": null,
+        "z1e_loom_code": null,
+        "i780m_loom_code": 18.9
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-5-4b",
+    "name": "Qwen3.5 4B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q8_0",
+    "weights_gb": 4.48,
+    "arch": "Gated DeltaNet Hybrid (Q8_0)",
+    "hf": "https://huggingface.co/Kawlyn/qwen3.5-4b-q8_0-loom",
+    "specs": [
+      "9060 XT: 63.7 tok/s (Loom \u00b7 0.58/W)",
+      "1K Prefill: 5,359 tok/s (Loom)",
+      "17/18 usable \u00b7 7/8 JSON/Tool \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Pure 8-bit weights with zero 4-bit quant loss.",
+      "Loom beats both ROCm & Vulkan on 9060 XT.",
+      "Verified 63K max NIAH recall across 8 GB tier."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.04,
+            "essay": 106.8,
+            "code": 110.2,
+            "pp1k": 8519.9,
+            "ttft_code": 17.4,
+            "ttft_essay": 26.7,
+            "ttft_1k": 121.1,
+            "w": 203.82,
+            "eff": 0.541,
+            "vram": 6.63
+          },
+          "rocm": {
+            "load": 4.02,
+            "essay": 82.8,
+            "code": 86.5,
+            "pp1k": 4122.5,
+            "ttft_code": 88.7,
+            "ttft_essay": 98.2,
+            "ttft_1k": 249.9,
+            "w": 204.81,
+            "eff": 0.422,
+            "vram": 6.81
+          },
+          "vulkan": {
+            "load": 3.36,
+            "essay": 97.3,
+            "code": 100.2,
+            "pp1k": 3131.5,
+            "ttft_code": 122.8,
+            "ttft_essay": 119.2,
+            "ttft_1k": 328.9,
+            "w": 212.63,
+            "eff": 0.471,
+            "vram": 6.52
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.2,
+            "essay": 63.6,
+            "code": 63.7,
+            "pp1k": 5358.6,
+            "ttft_code": 24.6,
+            "ttft_essay": 23.9,
+            "ttft_1k": 191.1,
+            "w": 109.0,
+            "eff": 0.584,
+            "vram": 5.33
+          },
+          "rocm": {
+            "load": 1.51,
+            "essay": 54.2,
+            "code": 54.2,
+            "pp1k": 3351.6,
+            "ttft_code": 64.3,
+            "ttft_essay": 59.6,
+            "ttft_1k": 305.5,
+            "w": 125.79,
+            "eff": 0.431,
+            "vram": 5.79
+          },
+          "vulkan": {
+            "load": 1.24,
+            "essay": 61.1,
+            "code": 61.2,
+            "pp1k": 2853.1,
+            "ttft_code": 101.8,
+            "ttft_essay": 69.1,
+            "ttft_1k": 358.9,
+            "w": 133.58,
+            "eff": 0.458,
+            "vram": 5.58
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.13,
+            "essay": 21.9,
+            "code": 21.9,
+            "pp1k": 976.0,
+            "ttft_code": 95.6,
+            "ttft_essay": 686.0,
+            "ttft_1k": 1006.1,
+            "w": 32.31,
+            "eff": 0.678,
+            "vram": 4.65
+          },
+          "rocm": {
+            "load": 3.14,
+            "essay": 18.4,
+            "code": 18.3,
+            "pp1k": 594.3,
+            "ttft_code": 239.3,
+            "ttft_essay": 242.5,
+            "ttft_1k": 1652.4,
+            "w": null,
+            "eff": null,
+            "vram": null
+          },
+          "vulkan": {
+            "load": 3.08,
+            "essay": 20.8,
+            "code": 20.7,
+            "pp1k": 486.6,
+            "ttft_code": 260.9,
+            "ttft_essay": 468.4,
+            "ttft_1k": 2018.1,
+            "w": null,
+            "eff": null,
+            "vram": null
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 3.11,
+            "essay": 8.5,
+            "code": 8.5,
+            "pp1k": 618.4,
+            "ttft_code": 204.4,
+            "ttft_essay": 166.5,
+            "ttft_1k": 1655.8,
+            "vram": 0.06
+          },
+          "vulkan": {
+            "load": 3.52,
+            "essay": 8.1,
+            "code": 8.0,
+            "pp1k": 318.6,
+            "ttft_code": 467.2,
+            "ttft_essay": 376.7,
+            "ttft_1k": 3214.2,
+            "vram": 3.0
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 7,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "7/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "[{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}]"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\":\"high\",\"category\":\"infrastructure\",\"confidence\":0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pat"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=16"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage allows developers to instantly access large datasets and compile co"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS THE WORLD'S MOST POPULAR BEVERAGE."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the rain falls softly on the wet pavement."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups matter because they provide a critical safety net that allows i"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, C#"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7418,
+            "pass": true,
+            "total_ms": 894.0,
+            "expected": "362334",
+            "reply": "362334"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7444,
+            "pass": true,
+            "total_ms": 917.4,
+            "expected": "581859",
+            "reply": "581859"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7430,
+            "pass": true,
+            "total_ms": 917.8,
+            "expected": "886173",
+            "reply": "886173"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 110.2,
+        "rx9060_loom_code": 63.7,
+        "z1e_loom_code": 21.9,
+        "i780m_loom_code": 8.5
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-5-9b",
+    "name": "Qwen3.5 9B",
+    "kind": "llm",
+    "tiers": [
+      "~8 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 5.68,
+    "arch": "Gated DeltaNet Hybrid (9B)",
+    "hf": "https://huggingface.co/Kawlyn/qwen3.5-9b-q4_k_m-loom",
+    "specs": [
+      "9060 XT: 55.6 tok/s (Loom \u00b7 0.40/W)",
+      "1K Prefill: 3,146 tok/s (Loom)",
+      "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"
+    ],
+    "why": [
+      "Perfect 18/18 usability & 6/6 NIAH in 5.68 GB.",
+      "Loom leads decode (55.6) & prefill (3,146 tok/s).",
+      "Q4_K_M bundle verified on 8 GB (Q6_K also on HF)."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.02,
+            "essay": 154.2,
+            "code": 219.6,
+            "pp1k": 5720.7,
+            "pp2k": 5766.7,
+            "pp8k": 5474.6,
+            "ttft_code": 23.3,
+            "ttft_essay": 20.8,
+            "ttft_1k": 179.0,
+            "w": null,
+            "eff": null,
+            "vram": 10.39,
+            "n4": 245.4,
+            "warm8k": 1298.3
+          },
+          "rocm": {
+            "load": 3.02,
+            "essay": 76.8,
+            "code": 80.7,
+            "pp1k": 2991.8,
+            "pp2k": 3384.4,
+            "pp8k": 3833.6,
+            "ttft_code": 95.8,
+            "ttft_essay": 112.4,
+            "ttft_1k": 342.3,
+            "w": null,
+            "eff": null,
+            "vram": 7.8,
+            "n4": 151.3,
+            "warm8k": 250.0
+          },
+          "vulkan": {
+            "load": 3.01,
+            "essay": 87.9,
+            "code": 89.4,
+            "pp1k": 2510.1,
+            "pp2k": 3258.9,
+            "pp8k": 3585.3,
+            "ttft_code": 225.4,
+            "ttft_essay": 110.5,
+            "ttft_1k": 407.9,
+            "w": null,
+            "eff": null,
+            "vram": 7.57,
+            "n4": 174.8,
+            "warm8k": 260.4
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.21,
+            "essay": 55.5,
+            "code": 55.6,
+            "pp1k": 3143.3,
+            "ttft_code": 33.5,
+            "ttft_essay": 40.5,
+            "ttft_1k": 325.8,
+            "w": 136.08,
+            "eff": 0.409,
+            "vram": 6.36
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 51.1,
+            "code": 51.1,
+            "pp1k": 1948.9,
+            "ttft_code": 81.4,
+            "ttft_essay": 95.9,
+            "ttft_1k": 525.4,
+            "w": 140.8,
+            "eff": 0.363,
+            "vram": 5.96
+          },
+          "vulkan": {
+            "load": 1.2,
+            "essay": 54.1,
+            "code": 54.2,
+            "pp1k": 1993.8,
+            "ttft_code": 89.5,
+            "ttft_essay": 86.2,
+            "ttft_1k": 513.6,
+            "w": 137.0,
+            "eff": 0.396,
+            "vram": 5.76
+          }
+        }
+      },
+      "legion": {
+        "label": "Legion Go Z1E (12 GB)",
+        "runs": {
+          "loom": {
+            "load": 2.02,
+            "essay": 16.8,
+            "code": 16.6,
+            "pp1k": 434.8,
+            "ttft_code": 214.7,
+            "ttft_essay": 243.7,
+            "ttft_1k": 2373.7,
+            "w": 20.59,
+            "eff": 0.806,
+            "vram": 5.91
+          },
+          "rocm": {
+            "load": 3.21,
+            "essay": 16.2,
+            "code": 16.2,
+            "pp1k": 285.1,
+            "ttft_code": 312.7,
+            "ttft_essay": 375.8,
+            "ttft_1k": 3612.4,
+            "w": 20.28,
+            "eff": 0.799,
+            "vram": 5.51
+          },
+          "vulkan": {
+            "load": 2.01,
+            "essay": 17.2,
+            "code": 17.1,
+            "pp1k": 249.2,
+            "ttft_code": 334.0,
+            "ttft_essay": 322.0,
+            "ttft_1k": 4133.2,
+            "w": 20.39,
+            "eff": 0.839,
+            "vram": 5.44
+          }
+        }
+      },
+      "igpu780m": {
+        "label": "Radeon 780M (iGPU)",
+        "runs": {
+          "loom": {
+            "load": 2.42,
+            "essay": 5.9,
+            "code": 5.9,
+            "pp1k": 375.3,
+            "ttft_code": 260.7,
+            "ttft_essay": 258.3,
+            "ttft_1k": 2749.9,
+            "w": 54.64,
+            "eff": 0.108,
+            "vram": 5.91
+          },
+          "vulkan": {
+            "load": 5.21,
+            "essay": 6.0,
+            "code": 6.0,
+            "pp1k": 184.0,
+            "ttft_code": 461.7,
+            "ttft_essay": 488.2,
+            "ttft_1k": 5597.3,
+            "w": 50.06,
+            "eff": 0.12,
+            "vram": 1.93
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 64512
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 219.6,
+        "rx9060_loom_code": 55.6,
+        "z1e_loom_code": 16.6,
+        "i780m_loom_code": 5.9
+      }
+    ]
+  },
+  {
+    "slug": "qwen3-5-9b-vision",
+    "name": "Qwen3.5 9B Vision",
+    "kind": "llm",
+    "tiers": [
+      "~16 GB VRAM",
+      "~12 GB UMA"
+    ],
+    "quant": "Q4_K_M",
+    "weights_gb": 7.48,
+    "arch": "Gated DeltaNet Hybrid + DFlash2 (d=3) + Vision",
+    "hf": "https://huggingface.co/Kawlyn/qwen3.5-9b-vision-dflash-q4_k_m-loom",
+    "specs": [
+      "9070 XT: 219.6 tok/s code (Loom DFlash2)",
+      "Legion Go Z1E: 21.1 tok/s (Loom, fits 12 GB GTT)",
+      "16K ctx (spec-decode cap) \u00b7 18/18 usable \u00b7 6/6 NIAH \u00b7 6/6 vision gates x4 devices"
+    ],
+    "why": [
+      "DFlash2 spec-decode doubles code decode vs the base model (220 vs 97 tok/s).",
+      "Vision encoder verified 6/6 on all 4 fleet devices with greedy parity.",
+      "Replaces the Qwen3.5 4B slot; drafter-free vision twin covers 8 GB cards."
+    ],
+    "gpus": {
+      "rx9070": {
+        "label": "RX 9070 XT (16 GB)",
+        "runs": {
+          "loom": {
+            "load": 3.02,
+            "essay": 154.2,
+            "code": 219.6,
+            "pp1k": 5720.7,
+            "pp2k": 5766.7,
+            "pp8k": 5474.6,
+            "ttft_code": 23.3,
+            "ttft_essay": 20.8,
+            "ttft_1k": 179.0,
+            "w": null,
+            "eff": null,
+            "vram": 10.39,
+            "n4": 245.4,
+            "warm8k": 1298.3
+          },
+          "rocm": {
+            "load": 3.02,
+            "essay": 76.8,
+            "code": 80.7,
+            "pp1k": 2991.8,
+            "pp2k": 3384.4,
+            "pp8k": 3833.6,
+            "ttft_code": 95.8,
+            "ttft_essay": 112.4,
+            "ttft_1k": 342.3,
+            "w": null,
+            "eff": null,
+            "vram": 7.8,
+            "n4": 151.3,
+            "warm8k": 250.0
+          },
+          "vulkan": {
+            "load": 3.01,
+            "essay": 87.9,
+            "code": 89.4,
+            "pp1k": 2510.1,
+            "pp2k": 3258.9,
+            "pp8k": 3585.3,
+            "ttft_code": 225.4,
+            "ttft_essay": 110.5,
+            "ttft_1k": 407.9,
+            "w": null,
+            "eff": null,
+            "vram": 7.57,
+            "n4": 174.8,
+            "warm8k": 260.4
+          }
+        }
+      },
+      "rx9060": {
+        "label": "RX 9060 XT (8 GB)",
+        "runs": {
+          "loom": {
+            "load": 1.21,
+            "essay": 55.5,
+            "code": 55.6,
+            "pp1k": 3143.3,
+            "ttft_code": 33.5,
+            "ttft_essay": 40.5,
+            "ttft_1k": 325.8,
+            "w": 136.08,
+            "eff": 0.409,
+            "vram": 6.36
+          },
+          "rocm": {
+            "load": 1.2,
+            "essay": 51.1,
+            "code": 51.1,
+            "pp1k": 1948.9,
+            "ttft_code": 81.4,
+            "ttft_essay": 95.9,
+            "ttft_1k": 525.4,
+            "w": 140.8,
+            "eff": 0.363,
+            "vram": 5.96
+          },
+          "vulkan": {
+            "load": 1.2,
+            "essay": 54.1,
+            "code": 54.2,
+            "pp1k": 1993.8,
+            "ttft_code": 89.5,
+            "ttft_essay": 86.2,
+            "ttft_1k": 513.6,
+            "w": 137.0,
+            "eff": 0.396,
+            "vram": 5.76
+          }
+        }
+      }
+    },
+    "v2": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "failed": []
+      },
+      "niah": {
+        "passed": 6,
+        "total": 6,
+        "max_ctx": 15360
+      }
+    },
+    "history": [
+      {
+        "date": "2026-12-31",
+        "runtime": "HRX Loom v0.3.0 / llama.cpp b12973",
+        "note": "Baseline snapshot recorded across active fleet GPUs.",
+        "rx9070_loom_code": 219.6,
+        "rx9060_loom_code": 55.6,
+        "z1e_loom_code": null,
+        "i780m_loom_code": null
+      }
+    ]
+  }
+]

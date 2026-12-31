@@ -1,6 +1,7 @@
 ---
 import "../styles/dashboard.css";
 import "../styles/site.css";
+import modelList from "../data/models.json";
 
 interface Props {
   title: string;
@@ -13,41 +14,60 @@ const { title, sectionLabel = "Benchmark Hub", pageKey = "static", activePath } 
 
 const navGroups = [
   {
-    label: "Core Lineup",
+    label: "The Lineup",
     items: [
-      { href: "/", label: "Overview", badge: "4 GPUs", badgeKind: "" },
+      { href: "/", label: "Overview", badge: "", badgeKind: "" },
+      { href: "/gpus/rx-9070-xt/", label: "~16 GB VRAM", arch: "RDNA4", archKind: "rdna4", badge: "16G", badgeKind: "" },
+      { href: "/lineups/12gb-uma/", label: "~12 GB UMA", arch: "RDNA3", archKind: "rdna3", badge: "SYN", badgeKind: "" },
+      { href: "/gpus/rx-9060-xt/", label: "~8 GB VRAM", arch: "RDNA4", archKind: "rdna4", badge: "8G", badgeKind: "" },
+    ],
+  },
+  {
+    label: "The GPUs",
+    items: [
       { href: "/gpus/rx-9070-xt/", label: "RX 9070 XT", arch: "RDNA4", archKind: "rdna4", badge: "16G", badgeKind: "" },
       { href: "/gpus/rx-9060-xt/", label: "RX 9060 XT", arch: "RDNA4", archKind: "rdna4", badge: "8G", badgeKind: "" },
-      { href: "/gpus/radeon-780m/", label: "Radeon 780M", arch: "RDNA3", archKind: "rdna3", badge: "iGPU", badgeKind: "" },
       { href: "/gpus/legion-go-z1e/", label: "Legion Go Z1E", arch: "RDNA3", archKind: "rdna3", badge: "12G", badgeKind: "" },
+      { href: "/gpus/radeon-780m/", label: "Radeon 780M", arch: "RDNA3", archKind: "rdna3", badge: "iGPU", badgeKind: "" },
     ],
   },
   {
-    label: "Head to Head",
+    label: "The Models",
+    items: modelList.map((m) => ({
+      href: `/models/${m.slug}/`,
+      label: m.name,
+      badge: m.kind === "embedding" ? "EMB" : "",
+      badgeKind: "",
+    })),
+  },
+  {
+    label: "Lineup Changes",
     items: [
+      { href: "/head-to-head/", label: "Qwen vs Qwen", badge: "16G", badgeKind: "" },
+      { href: "/lineup-changes/e4b-vs-bolt/", label: "E4B vs Bolt", badge: "SPLIT", badgeKind: "" },
+    ],
+  },
+  {
+    label: "Experiments",
+    items: [
+      { href: "/cross-isa/", label: "One-Off Weirdness", badge: "NEW", badgeKind: "" },
+      { href: "/experiments/embedding-gemma/", label: "EmbeddingGemma-2", badge: "NEW", badgeKind: "" },
       { href: "/vision/", label: "Vision", badge: "4", badgeKind: "" },
-      { href: "/head-to-head/", label: "Qwen vs Qwen", badge: "NEW", badgeKind: "" },
-      { href: "/cross-isa/", label: "Cross-ISA (7 Devices)", badge: "NEW", badgeKind: "" },
-    ],
-  },
-  {
-    label: "Upcoming",
-    items: [
-      { href: "/watch-list/", label: "Watch List", badge: "1", badgeKind: "" },
     ],
   },
   {
     label: "Hall of Memory",
     items: [
-      { href: "/timeline/", label: "Timeline", badge: "7", badgeKind: "" },
-      { href: "/retired/", label: "Retired Models", badge: "5", badgeKind: "" },
+      { href: "/timeline/", label: "Timeline", badge: "12", badgeKind: "" },
+      { href: "/retired/", label: "Retired Models", badge: "6", badgeKind: "" },
       { href: "/didnt-make-it/", label: "Didn't Make It", badge: "5", badgeKind: "" },
+      { href: "/watch-list/", label: "Watch List", badge: "0", badgeKind: "" },
     ],
   },
   {
     label: "Downloads",
     items: [
-      { href: "/downloads/", label: "CSV Data", badge: "6", badgeKind: "" },
+      { href: "/downloads/", label: "CSV Data", badge: "9", badgeKind: "" },
     ],
   },
 ];
@@ -97,7 +117,7 @@ function isActive(href: string) {
       <nav class="sidebar-nav">
         {navGroups.map((group) => {
           const groupHasActive = group.items.some((item) => isActive(item.href));
-          const isOpen = groupHasActive || group.label === "Core Lineup" && !navGroups.some((g) => g.items.some((it) => isActive(it.href)));
+          const isOpen = groupHasActive || group.label === "The Lineup" && !navGroups.some((g) => g.items.some((it) => isActive(it.href)));
           return (
             <details class="nav-accordion" name="sidebar-nav" open={isOpen}>
               <summary class="nav-group-summary">

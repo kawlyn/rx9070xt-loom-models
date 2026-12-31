@@ -683,6 +683,478 @@
               }
             }
           }
+        },
+        {
+          "id": "gemma-4-e2b-it-mtp",
+          "name": "Gemma 4 E2B MTP",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 3.3,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 3.66,
+                "essay": 181.3,
+                "code": 341.5,
+                "pp1k": 12921.3,
+                "ttft_code": 15.5,
+                "ttft_essay": 21.7,
+                "ttft_1k": 79.6,
+                "w": 126.46,
+                "eff": 2.7,
+                "vram": 4.27
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.65,
+                "essay": 130.9,
+                "code": 164.1,
+                "pp1k": 8946.7,
+                "ttft_code": 49.0,
+                "ttft_essay": 486.9,
+                "ttft_1k": 115.8,
+                "w": 134.19,
+                "eff": 1.223,
+                "vram": 3.98
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 194.1,
+                "code": 206.2,
+                "pp1k": 6771.1,
+                "ttft_code": 59.7,
+                "ttft_essay": 46.4,
+                "ttft_1k": 153.0,
+                "w": 90.03,
+                "eff": 2.29,
+                "vram": 3.57
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3.5-4b-q8_0",
+          "name": "Qwen3.5 4B",
+          "quant": "Q8_0",
+          "arch": "RDNA4 16 GB",
+          "weights": 4.48,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.04,
+                "essay": 106.8,
+                "code": 110.2,
+                "pp1k": 8519.9,
+                "ttft_code": 17.4,
+                "ttft_essay": 26.7,
+                "ttft_1k": 121.1,
+                "w": 203.82,
+                "eff": 0.541,
+                "vram": 6.63
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 4.02,
+                "essay": 82.8,
+                "code": 86.5,
+                "pp1k": 4122.5,
+                "ttft_code": 88.7,
+                "ttft_essay": 98.2,
+                "ttft_1k": 249.9,
+                "w": 204.81,
+                "eff": 0.422,
+                "vram": 6.81
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.36,
+                "essay": 97.3,
+                "code": 100.2,
+                "pp1k": 3131.5,
+                "ttft_code": 122.8,
+                "ttft_essay": 119.2,
+                "ttft_1k": 328.9,
+                "w": 212.63,
+                "eff": 0.471,
+                "vram": 6.52
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen2.5-coder-7b-instruct",
+          "name": "Qwen2.5-Coder 7B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 4.68,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.02,
+                "essay": 96.0,
+                "code": 101.9,
+                "pp1k": 5770.9,
+                "ttft_code": 20.3,
+                "ttft_essay": 33.0,
+                "ttft_1k": 181.8,
+                "w": 243.93,
+                "eff": 0.418,
+                "vram": 6.56
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.24,
+                "essay": 97.5,
+                "code": 104.5,
+                "pp1k": 4170.9,
+                "ttft_code": 30.3,
+                "ttft_essay": 30.9,
+                "ttft_1k": 251.5,
+                "w": 269.67,
+                "eff": 0.388,
+                "vram": 6.88
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.81,
+                "essay": 111.7,
+                "code": 113.7,
+                "pp1k": 3539.2,
+                "ttft_code": 40.5,
+                "ttft_essay": 38.2,
+                "ttft_1k": 296.4,
+                "w": 258.53,
+                "eff": 0.44,
+                "vram": 6.61
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3-8b",
+          "name": "Qwen3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 5.03,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.07,
+                "essay": 95.1,
+                "code": 101.3,
+                "pp1k": 5842.8,
+                "ttft_code": 21.9,
+                "ttft_essay": 42.2,
+                "ttft_1k": 176.3,
+                "w": 247.7,
+                "eff": 0.409,
+                "vram": 7.07
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 6.16,
+                "essay": 91.2,
+                "code": 96.0,
+                "pp1k": 3495.8,
+                "ttft_code": 65.4,
+                "ttft_essay": 102.5,
+                "ttft_1k": 294.1,
+                "w": 270.92,
+                "eff": 0.354,
+                "vram": 7.82
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 102.9,
+                "code": 105.8,
+                "pp1k": 3100.5,
+                "ttft_code": 75.2,
+                "ttft_essay": 65.9,
+                "ttft_1k": 331.6,
+                "w": 254.43,
+                "eff": 0.416,
+                "vram": 7.55
+              }
+            }
+          }
+        },
+        {
+          "id": "lfm2-8b-a1b",
+          "name": "LFM2 8B-A1B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 5.14,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 265.4,
+                "code": 320.7,
+                "pp1k": 14040.5,
+                "ttft_code": 16.8,
+                "ttft_essay": 45.2,
+                "ttft_1k": 77.8,
+                "w": 149.55,
+                "eff": 2.144,
+                "vram": 6.97
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.31,
+                "essay": 198.5,
+                "code": 266.7,
+                "pp1k": 10068.5,
+                "ttft_code": 25.5,
+                "ttft_essay": 32.0,
+                "ttft_1k": 108.5,
+                "w": 162.4,
+                "eff": 1.642,
+                "vram": 7.14
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.82,
+                "essay": 272.2,
+                "code": 269.5,
+                "pp1k": 5540.9,
+                "ttft_code": 55.3,
+                "ttft_essay": 57.8,
+                "ttft_1k": 197.1,
+                "w": 96.26,
+                "eff": 2.8,
+                "vram": 6.78
+              }
+            }
+          }
+        },
+        {
+          "id": "nemotron-3.5-bolt-e4b-dflash",
+          "name": "Nemotron 3.5 Bolt E4B DFlash",
+          "quant": "Q4_K_M+DFlash Q8_0",
+          "arch": "RDNA4 16 GB",
+          "weights": 6.15,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.48,
+                "essay": 219.5,
+                "code": 309.7,
+                "pp1k": 5840.2,
+                "ttft_code": 20.7,
+                "ttft_essay": 18.2,
+                "ttft_1k": 176.2,
+                "w": 261.52,
+                "eff": 1.184,
+                "vram": 8.74
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": null,
+                "essay": 158.02,
+                "code": 158.02,
+                "pp1k": 3861.05,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 139.86,
+                "eff": 1.13,
+                "vram": 11.04
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": null,
+                "essay": 145.75,
+                "code": 145.75,
+                "pp1k": 2579.41,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 102.69,
+                "eff": 1.419,
+                "vram": 10.7
+              }
+            }
+          }
+        },
+        {
+          "id": "ministral-3-8b",
+          "name": "Ministral 3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 5.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.03,
+                "essay": 54.0,
+                "code": 53.2,
+                "pp1k": 3961.1,
+                "ttft_code": 47.9,
+                "ttft_essay": 48.7,
+                "ttft_1k": 258.3,
+                "w": 231.97,
+                "eff": 0.229,
+                "vram": 11.05
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.61,
+                "essay": 45.9,
+                "code": 46.1,
+                "pp1k": 3661.8,
+                "ttft_code": 45.9,
+                "ttft_essay": 50.9,
+                "ttft_1k": 424.7,
+                "w": 246.49,
+                "eff": 0.187,
+                "vram": 11.84
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 55.5,
+                "code": 33.1,
+                "pp1k": 3521.3,
+                "ttft_code": 55.2,
+                "ttft_essay": 54.5,
+                "ttft_1k": 441.6,
+                "w": 206.58,
+                "eff": 0.16,
+                "vram": 11.62
+              }
+            }
+          }
+        },
+        {
+          "id": "llama-3.1-8b-instruct",
+          "name": "Llama 3.1 8B Instruct",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 4.92,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.62,
+                "essay": 54.7,
+                "code": 90.5,
+                "pp1k": 5279.8,
+                "ttft_code": 39.4,
+                "ttft_essay": 41.9,
+                "ttft_1k": 199.8,
+                "w": 248.32,
+                "eff": 0.364,
+                "vram": 10.53
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 2.94,
+                "essay": 30.3,
+                "code": 30.3,
+                "pp1k": 3017.7,
+                "ttft_code": 66.5,
+                "ttft_essay": 50.1,
+                "ttft_1k": 349.6,
+                "w": 213.3,
+                "eff": 0.142,
+                "vram": 11.0
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.81,
+                "essay": 90.1,
+                "code": 96.2,
+                "pp1k": 3204.7,
+                "ttft_code": 55.3,
+                "ttft_essay": 37.7,
+                "ttft_1k": 329.2,
+                "w": 303.61,
+                "eff": 0.317,
+                "vram": 11.45
+              }
+            }
+          }
+        },
+        {
+          "id": "nvidia-dory2-4b",
+          "name": "NVIDIA Dory 2.0-4B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 16 GB",
+          "weights": 2.69,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.54,
+                "essay": 63.1,
+                "code": 63.3,
+                "pp1k": 2541.4,
+                "ttft_code": 41.2,
+                "ttft_essay": 41.7,
+                "ttft_1k": 407.6,
+                "w": 299.3,
+                "eff": 0.211,
+                "vram": 5.47
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.06,
+                "essay": 12.6,
+                "code": 12.6,
+                "pp1k": 151.9,
+                "ttft_code": 607.3,
+                "ttft_essay": 491.5,
+                "ttft_1k": 6819.4,
+                "w": 61.6,
+                "eff": 0.205,
+                "vram": 5.54
+              }
+            }
+          }
         }
       ]
     },
@@ -1217,6 +1689,194 @@
               }
             }
           }
+        },
+        {
+          "id": "nemotron-3.5-bolt-e4b-dflash",
+          "name": "Nemotron 3.5 Bolt E4B DFlash",
+          "quant": "Q4_K_M+DFlash Q8_0",
+          "arch": "RDNA4 8 GB",
+          "weights": 6.15,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.62,
+                "essay": 140.6,
+                "code": 198.0,
+                "pp1k": 4009.5,
+                "ttft_code": 26.6,
+                "ttft_essay": 25.8,
+                "ttft_1k": 256.6,
+                "w": 133.83,
+                "eff": 1.479,
+                "vram": 7.09
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": null,
+                "essay": 135.69,
+                "code": 135.69,
+                "pp1k": 2872.84,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 116.67,
+                "eff": 1.163,
+                "vram": 6.66
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": null,
+                "essay": 130.89,
+                "code": 130.89,
+                "pp1k": 2792.91,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 105.0,
+                "eff": 1.247,
+                "vram": 6.32
+              }
+            }
+          }
+        },
+        {
+          "id": "ministral-3-8b",
+          "name": "Ministral 3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 8 GB",
+          "weights": 5.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.22,
+                "essay": 59.2,
+                "code": 59.3,
+                "pp1k": 3266.1,
+                "ttft_code": 45.8,
+                "ttft_essay": 45.6,
+                "ttft_1k": 313.2,
+                "w": 144.92,
+                "eff": 0.409,
+                "vram": 5.55
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 1.2,
+                "essay": 54.3,
+                "code": 54.3,
+                "pp1k": 3225.3,
+                "ttft_code": 31.8,
+                "ttft_essay": 31.8,
+                "ttft_1k": 482.1,
+                "w": 148.28,
+                "eff": 0.366,
+                "vram": 6.28
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 1.2,
+                "essay": 55.0,
+                "code": 55.2,
+                "pp1k": 3239.6,
+                "ttft_code": 41.6,
+                "ttft_essay": 45.1,
+                "ttft_1k": 480.0,
+                "w": 145.6,
+                "eff": 0.379,
+                "vram": 6.09
+              }
+            }
+          }
+        },
+        {
+          "id": "llama-3.1-8b-instruct",
+          "name": "Llama 3.1 8B Instruct",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 8 GB",
+          "weights": 4.92,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.21,
+                "essay": 62.3,
+                "code": 62.4,
+                "pp1k": 3004.8,
+                "ttft_code": 32.1,
+                "ttft_essay": 32.1,
+                "ttft_1k": 351.1,
+                "w": 146.07,
+                "eff": 0.427,
+                "vram": 5.3
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 1.2,
+                "essay": 59.7,
+                "code": 59.7,
+                "pp1k": 2286.1,
+                "ttft_code": 34.0,
+                "ttft_essay": 28.1,
+                "ttft_1k": 461.5,
+                "w": 147.99,
+                "eff": 0.403,
+                "vram": 5.96
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 0.8,
+                "essay": 62.9,
+                "code": 63.0,
+                "pp1k": 2259.7,
+                "ttft_code": 49.4,
+                "ttft_essay": 53.1,
+                "ttft_1k": 466.9,
+                "w": 145.07,
+                "eff": 0.434,
+                "vram": 5.77
+              }
+            }
+          }
+        },
+        {
+          "id": "nvidia-dory2-4b",
+          "name": "NVIDIA Dory 2.0-4B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA4 8 GB",
+          "weights": 2.69,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 40.7,
+                "code": 40.6,
+                "pp1k": 1560.9,
+                "ttft_code": 53.7,
+                "ttft_essay": 54.1,
+                "ttft_1k": 663.7,
+                "w": 147.48,
+                "eff": 0.275,
+                "vram": 3.35
+              }
+            }
+          }
         }
       ]
     },
@@ -1621,6 +2281,352 @@
                 "ttft_essay": 264.3,
                 "ttft_1k": 2162.3,
                 "vram": null
+              }
+            }
+          }
+        },
+        {
+          "id": "gemma-4-e2b-it-mtp",
+          "name": "Gemma 4 E2B MTP",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 3.3,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 3.65,
+                "essay": 33.9,
+                "code": 42.7,
+                "pp1k": 878.8,
+                "ttft_code": 164.2,
+                "ttft_essay": 100.5,
+                "ttft_1k": 1170.9,
+                "w": 57.02,
+                "eff": 0.749,
+                "vram": 2.35
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 5.21,
+                "essay": 36.2,
+                "code": 37.0,
+                "pp1k": 1328.7,
+                "ttft_code": 177.8,
+                "ttft_essay": 189.8,
+                "ttft_1k": 779.7,
+                "w": 56.07,
+                "eff": 0.66,
+                "vram": 1.71
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen2.5-coder-7b-instruct",
+          "name": "Qwen2.5-Coder 7B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 4.68,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.63,
+                "essay": 7.4,
+                "code": 7.7,
+                "pp1k": 482.0,
+                "ttft_code": 193.2,
+                "ttft_essay": 192.1,
+                "ttft_1k": 2176.3,
+                "w": 51.23,
+                "eff": 0.15,
+                "vram": 4.74
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 5.62,
+                "essay": 6.8,
+                "code": 6.8,
+                "pp1k": 249.1,
+                "ttft_code": 224.7,
+                "ttft_essay": 218.3,
+                "ttft_1k": 4210.9,
+                "w": 51.41,
+                "eff": 0.132,
+                "vram": 1.76
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3-8b",
+          "name": "Qwen3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 5.03,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.02,
+                "essay": 6.4,
+                "code": 6.4,
+                "pp1k": 357.0,
+                "ttft_code": 292.8,
+                "ttft_essay": 297.9,
+                "ttft_1k": 2884.9,
+                "w": 54.96,
+                "eff": 0.116,
+                "vram": 5.19
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.61,
+                "essay": 6.8,
+                "code": 6.7,
+                "pp1k": 218.5,
+                "ttft_code": 569.9,
+                "ttft_essay": 525.0,
+                "ttft_1k": 4705.8,
+                "w": 51.74,
+                "eff": 0.129,
+                "vram": 1.71
+              }
+            }
+          }
+        },
+        {
+          "id": "lfm2-8b-a1b",
+          "name": "LFM2 8B-A1B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 5.14,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 31.3,
+                "code": 30.9,
+                "pp1k": 1009.7,
+                "ttft_code": 193.4,
+                "ttft_essay": 204.6,
+                "ttft_1k": 1081.6,
+                "w": 55.38,
+                "eff": 0.558,
+                "vram": 5.12
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.81,
+                "essay": 31.2,
+                "code": 31.6,
+                "pp1k": 754.9,
+                "ttft_code": 258.1,
+                "ttft_essay": 233.6,
+                "ttft_1k": 1446.5,
+                "w": 53.41,
+                "eff": 0.592,
+                "vram": 1.99
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3.5-9b",
+          "name": "Qwen3.5 9B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 6.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.42,
+                "essay": 5.9,
+                "code": 5.9,
+                "pp1k": 375.3,
+                "ttft_code": 260.7,
+                "ttft_essay": 258.3,
+                "ttft_1k": 2749.9,
+                "w": 54.64,
+                "eff": 0.108,
+                "vram": 5.91
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 5.21,
+                "essay": 6.0,
+                "code": 6.0,
+                "pp1k": 184.0,
+                "ttft_code": 461.7,
+                "ttft_essay": 488.2,
+                "ttft_1k": 5597.3,
+                "w": 50.06,
+                "eff": 0.12,
+                "vram": 1.93
+              }
+            }
+          }
+        },
+        {
+          "id": "nemotron-3.5-bolt-e4b-dflash",
+          "name": "Nemotron 3.5 Bolt E4B DFlash",
+          "quant": "Q4_K_M+DFlash Q8_0",
+          "arch": "RDNA3 iGPU",
+          "weights": 6.15,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 3.25,
+                "essay": 18.4,
+                "code": 26.5,
+                "pp1k": 574.3,
+                "ttft_code": 169.6,
+                "ttft_essay": 159.2,
+                "ttft_1k": 1791.6,
+                "w": 49.6,
+                "eff": 0.534,
+                "vram": 6.83
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": null,
+                "essay": 21.11,
+                "code": 21.11,
+                "pp1k": 323.49,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 51.04,
+                "eff": 0.414,
+                "vram": 5.4
+              }
+            }
+          }
+        },
+        {
+          "id": "ministral-3-8b",
+          "name": "Ministral 3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 5.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.44,
+                "essay": 5.7,
+                "code": 5.6,
+                "pp1k": 381.0,
+                "ttft_code": 237.1,
+                "ttft_essay": 241.8,
+                "ttft_1k": 2684.9,
+                "w": 54.59,
+                "eff": 0.103,
+                "vram": 5.29
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 5.3,
+                "code": 5.3,
+                "pp1k": 330.0,
+                "ttft_code": 252.9,
+                "ttft_essay": 235.9,
+                "ttft_1k": 4711.6,
+                "w": 53.54,
+                "eff": 0.099,
+                "vram": 1.85
+              }
+            }
+          }
+        },
+        {
+          "id": "llama-3.1-8b-instruct",
+          "name": "Llama 3.1 8B Instruct",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 4.92,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 7.3,
+                "code": 7.3,
+                "pp1k": 412.4,
+                "ttft_code": 213.5,
+                "ttft_essay": 245.3,
+                "ttft_1k": 2558.0,
+                "w": 50.09,
+                "eff": 0.146,
+                "vram": 5.05
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 3.61,
+                "essay": 6.8,
+                "code": 6.6,
+                "pp1k": 238.6,
+                "ttft_code": 226.5,
+                "ttft_essay": 275.3,
+                "ttft_1k": 4421.9,
+                "w": 50.38,
+                "eff": 0.131,
+                "vram": 1.54
+              }
+            }
+          }
+        },
+        {
+          "id": "nvidia-dory2-4b",
+          "name": "NVIDIA Dory 2.0-4B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 iGPU",
+          "weights": 2.69,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.43,
+                "essay": 5.1,
+                "code": 4.8,
+                "pp1k": 210.9,
+                "ttft_code": 310.1,
+                "ttft_essay": 304.4,
+                "ttft_1k": 4912.5,
+                "w": 51.15,
+                "eff": 0.094,
+                "vram": 3.09
               }
             }
           }
@@ -2578,6 +3584,464 @@
               }
             }
           }
+        },
+        {
+          "id": "gemma-4-e2b-it-mtp",
+          "name": "Gemma 4 E2B MTP",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 3.3,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.44,
+                "essay": 77.9,
+                "code": 100.2,
+                "pp1k": 1631.2,
+                "ttft_code": 53.8,
+                "ttft_essay": 49.0,
+                "ttft_1k": 630.8,
+                "w": 33.67,
+                "eff": 2.976,
+                "vram": 2.35
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.01,
+                "essay": 52.2,
+                "code": 50.0,
+                "pp1k": 1999.5,
+                "ttft_code": 105.4,
+                "ttft_essay": 265.7,
+                "ttft_1k": 518.1,
+                "w": 28.9,
+                "eff": 1.73,
+                "vram": 1.89
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.41,
+                "essay": 79.3,
+                "code": 84.5,
+                "pp1k": 2056.5,
+                "ttft_code": 113.2,
+                "ttft_essay": 92.1,
+                "ttft_1k": 503.8,
+                "w": 24.69,
+                "eff": 3.422,
+                "vram": 3.11
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen2.5-coder-7b-instruct",
+          "name": "Qwen2.5-Coder 7B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 4.68,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 20.6,
+                "code": 20.6,
+                "pp1k": 529.9,
+                "ttft_code": 141.3,
+                "ttft_essay": 146.7,
+                "ttft_1k": 1979.5,
+                "w": 32.79,
+                "eff": 0.628,
+                "vram": 4.74
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 2.81,
+                "essay": 19.4,
+                "code": 19.2,
+                "pp1k": 344.7,
+                "ttft_code": 123.1,
+                "ttft_essay": 102.3,
+                "ttft_1k": 3043.6,
+                "w": 21.91,
+                "eff": 0.876,
+                "vram": 5.04
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.41,
+                "essay": 20.4,
+                "code": 20.3,
+                "pp1k": 307.3,
+                "ttft_code": 233.1,
+                "ttft_essay": 184.0,
+                "ttft_1k": 3413.1,
+                "w": 20.53,
+                "eff": 0.989,
+                "vram": 4.76
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3-8b",
+          "name": "Qwen3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 5.03,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.64,
+                "essay": 18.5,
+                "code": 18.4,
+                "pp1k": 435.1,
+                "ttft_code": 199.7,
+                "ttft_essay": 296.0,
+                "ttft_1k": 2367.5,
+                "w": 20.34,
+                "eff": 0.905,
+                "vram": 5.19
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 2.81,
+                "essay": 18.0,
+                "code": 17.9,
+                "pp1k": 304.8,
+                "ttft_code": 264.8,
+                "ttft_essay": 343.4,
+                "ttft_1k": 3372.4,
+                "w": 20.34,
+                "eff": 0.88,
+                "vram": 5.94
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.01,
+                "essay": 19.3,
+                "code": 19.3,
+                "pp1k": 263.3,
+                "ttft_code": 364.0,
+                "ttft_essay": 317.3,
+                "ttft_1k": 3904.6,
+                "w": 20.39,
+                "eff": 0.947,
+                "vram": 5.65
+              }
+            }
+          }
+        },
+        {
+          "id": "lfm2-8b-a1b",
+          "name": "LFM2 8B-A1B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 5.14,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 72.7,
+                "code": 72.4,
+                "pp1k": 1138.1,
+                "ttft_code": 163.2,
+                "ttft_essay": 213.0,
+                "ttft_1k": 959.5,
+                "w": 20.48,
+                "eff": 3.535,
+                "vram": 5.12
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 2.41,
+                "essay": 77.0,
+                "code": 76.7,
+                "pp1k": 1005.3,
+                "ttft_code": 114.7,
+                "ttft_essay": 96.4,
+                "ttft_1k": 1086.3,
+                "w": 20.71,
+                "eff": 3.704,
+                "vram": 5.14
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 1.6,
+                "essay": 86.6,
+                "code": 86.3,
+                "pp1k": 969.6,
+                "ttft_code": 179.0,
+                "ttft_essay": 149.8,
+                "ttft_1k": 1126.2,
+                "w": 20.84,
+                "eff": 4.141,
+                "vram": 4.86
+              }
+            }
+          }
+        },
+        {
+          "id": "qwen3.5-9b",
+          "name": "Qwen3.5 9B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 6.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.02,
+                "essay": 16.8,
+                "code": 16.6,
+                "pp1k": 434.8,
+                "ttft_code": 214.7,
+                "ttft_essay": 243.7,
+                "ttft_1k": 2373.7,
+                "w": 20.59,
+                "eff": 0.806,
+                "vram": 5.91
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 16.2,
+                "code": 16.2,
+                "pp1k": 285.1,
+                "ttft_code": 312.7,
+                "ttft_essay": 375.8,
+                "ttft_1k": 3612.4,
+                "w": 20.28,
+                "eff": 0.799,
+                "vram": 5.51
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.01,
+                "essay": 17.2,
+                "code": 17.1,
+                "pp1k": 249.2,
+                "ttft_code": 334.0,
+                "ttft_essay": 322.0,
+                "ttft_1k": 4133.2,
+                "w": 20.39,
+                "eff": 0.839,
+                "vram": 5.44
+              }
+            }
+          }
+        },
+        {
+          "id": "nemotron-3.5-bolt-e4b-dflash",
+          "name": "Nemotron 3.5 Bolt E4B DFlash",
+          "quant": "Q4_K_M+DFlash Q8_0",
+          "arch": "RDNA3 12 GB",
+          "weights": 6.15,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.85,
+                "essay": 41.0,
+                "code": 58.6,
+                "pp1k": 804.3,
+                "ttft_code": 105.9,
+                "ttft_essay": 101.7,
+                "ttft_1k": 1279.4,
+                "w": 32.82,
+                "eff": 1.785,
+                "vram": 6.83
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": null,
+                "essay": 50.77,
+                "code": 50.77,
+                "pp1k": 517.54,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 32.04,
+                "eff": 1.585,
+                "vram": 5.51
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": null,
+                "essay": 45.89,
+                "code": 45.89,
+                "pp1k": 480.9,
+                "ttft_code": null,
+                "ttft_essay": null,
+                "ttft_1k": null,
+                "w": 32.04,
+                "eff": 1.432,
+                "vram": 8.77
+              }
+            }
+          }
+        },
+        {
+          "id": "ministral-3-8b",
+          "name": "Ministral 3 8B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 5.2,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.62,
+                "essay": 19.1,
+                "code": 19.1,
+                "pp1k": 537.2,
+                "ttft_code": 203.7,
+                "ttft_essay": 220.4,
+                "ttft_1k": 1904.3,
+                "w": 32.7,
+                "eff": 0.584,
+                "vram": 5.29
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 2.41,
+                "essay": 16.2,
+                "code": 16.2,
+                "pp1k": 466.6,
+                "ttft_code": 145.1,
+                "ttft_essay": 137.5,
+                "ttft_1k": 3332.9,
+                "w": 20.23,
+                "eff": 0.801,
+                "vram": 6.11
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 16.9,
+                "code": 16.9,
+                "pp1k": 402.9,
+                "ttft_code": 227.4,
+                "ttft_essay": 219.2,
+                "ttft_1k": 3859.1,
+                "w": 20.27,
+                "eff": 0.834,
+                "vram": 5.92
+              }
+            }
+          }
+        },
+        {
+          "id": "llama-3.1-8b-instruct",
+          "name": "Llama 3.1 8B Instruct",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 4.92,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 1.61,
+                "essay": 18.7,
+                "code": 18.6,
+                "pp1k": 410.3,
+                "ttft_code": 192.4,
+                "ttft_essay": 203.6,
+                "ttft_1k": 2571.5,
+                "w": 20.24,
+                "eff": 0.919,
+                "vram": 5.05
+              }
+            },
+            "rocm": {
+              "fp16": {
+                "load": 3.21,
+                "essay": 18.1,
+                "code": 18.0,
+                "pp1k": 324.3,
+                "ttft_code": 167.9,
+                "ttft_essay": 121.4,
+                "ttft_1k": 3253.3,
+                "w": 20.31,
+                "eff": 0.886,
+                "vram": 5.79
+              }
+            },
+            "vulkan": {
+              "fp16": {
+                "load": 2.01,
+                "essay": 19.5,
+                "code": 19.4,
+                "pp1k": 288.3,
+                "ttft_code": 248.1,
+                "ttft_essay": 204.4,
+                "ttft_1k": 3659.7,
+                "w": 20.36,
+                "eff": 0.953,
+                "vram": 5.46
+              }
+            }
+          }
+        },
+        {
+          "id": "nvidia-dory2-4b",
+          "name": "NVIDIA Dory 2.0-4B",
+          "quant": "Q4_K_M",
+          "arch": "RDNA3 12 GB",
+          "weights": 2.69,
+          "quants": [
+            "fp16"
+          ],
+          "runs": {
+            "loom": {
+              "fp16": {
+                "load": 2.04,
+                "essay": 13.7,
+                "code": 13.8,
+                "pp1k": 333.3,
+                "ttft_code": 212.1,
+                "ttft_essay": 219.6,
+                "ttft_1k": 3108.6,
+                "w": 32.34,
+                "eff": 0.427,
+                "vram": 3.09
+              }
+            }
+          }
         }
       ]
     }
@@ -2686,20 +4150,20 @@
       ]
     },
     {
-      "name": "IBM Granite-4.2-8B",
+      "name": "IBM Granite-4.0-H-Tiny",
       "quant": "Q4_K_M",
-      "weights": 4.98,
-      "arch": "Mamba-2 Hybrid (SSM)",
-      "hf": "https://huggingface.co/Kawlyn/granite-4.2-8b-q4_k_m-loom",
+      "weights": 4.21,
+      "arch": "Mamba2 + NoPE GQA + 64-exp MoE (1B act)",
+      "hf": "https://huggingface.co/Kawlyn/granite-4.0-h-tiny-q4_k_m-loom",
       "specs": [
-        "9070 XT: 97.5 tok/s (Vulkan)",
-        "Legion Go: 18.3 tok/s (Vulkan)",
-        "32K ctx \u00b7 17/18 usable \u00b7 6/6 NIAH"
+        "9070 XT: 214.5 tok/s (Loom)",
+        "8K Prefill: 13K tok/s",
+        "17/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
       ],
       "why": [
-        "Compact 8 GB Mamba-2 SSM architecture slot.",
-        "17/18 usable & 6/6 NIAH with --thinking false.",
-        "Fast 3.2s load on Legion Go; prefers FP16 KV."
+        "Replaced dense Granite-4.2-8B (5.31 GB) with a faster, smaller hybrid MoE.",
+        "Native Mamba2 SSD kernels implemented in upstream PR #2419.",
+        "100% greedy token parity between Q4_K_M and Q8_0."
       ]
     },
     {
@@ -2765,6 +4229,23 @@
   ],
   "ROSTER_8GB": [
     {
+      "name": "NVIDIA Dory 2.0-4B",
+      "quant": "Q4_K_M",
+      "weights": 2.69,
+      "arch": "Looped Hybrid (DeltaProduct + NoPE GQA, k=4)",
+      "hf": "",
+      "specs": [
+        "9060 XT: 40.6 tok/s \u00b7 3.35G VRAM (Loom 32K)",
+        "9070 XT: 63.3 tok/s (5.0\u00d7 vs fork) \u00b7 145.4 at k=1",
+        "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+      ],
+      "why": [
+        "Smallest, cleanest 18/18 model in the fleet (2.69 GB Q4_K_M, 32K\u2013262K ctx).",
+        "5.0\u00d7 decode and 16.7\u00d7 1K prefill speedup on HRX Loom v0.3.0 vs custom llama.cpp-dory Vulkan fork.",
+        "4/4 core GPUs green with identical 18/18 usability and 0 think leaks."
+      ]
+    },
+    {
       "name": "Gemma 4 E2B MTP",
       "quant": "Q4_K_M",
       "weights": 3.3,
@@ -2813,23 +4294,6 @@
         "Pure 8-bit weights with zero 4-bit quant loss.",
         "Loom beats both ROCm & Vulkan on 9060 XT.",
         "Verified 63K max NIAH recall across 8 GB tier."
-      ]
-    },
-    {
-      "name": "Qwen2.5-Coder 7B",
-      "quant": "Q4_K_M",
-      "weights": 4.68,
-      "arch": "Classic 7.6B Dense Coder",
-      "hf": "https://huggingface.co/Kawlyn/qwen2.5-coder-7b-instruct-q4_k_m-loom",
-      "specs": [
-        "9060 XT: 66.9 tok/s (Vulkan \u00b7 0.49/W)",
-        "Loom @rdna4: 65.5 tok/s \u00b7 3,151 pp",
-        "10/18 usable \u00b7 2/8 JSON/Tool \u00b7 3/3 NIAH"
-      ],
-      "why": [
-        "Baseline 7B dense code model for 8 GB comparison.",
-        "Nearly tied across Vulkan (66.9) and Loom (65.5).",
-        "Shows older tool-calling lag vs newer 8 GB picks."
       ]
     },
     {
@@ -2884,54 +4348,54 @@
       ]
     },
     {
-      "name": "Gemma 4 E4B MTP",
-      "quant": "Q4_K_M",
-      "weights": 6.07,
-      "arch": "PLE Streaming + MTP (d=3) + Vision",
-      "hf": "https://huggingface.co/Kawlyn/gemma-4-e4b-it-mtp-q4_k_m-loom",
+      "name": "Nemotron 3.5 Bolt E4B DFlash",
+      "quant": "Q4_K_M + DFlash Q8_0",
+      "weights": 6.15,
+      "arch": "NVIDIA gemma4 post-train + DFlash (d=3)",
+      "hf": "https://huggingface.co/Kawlyn/Nemotron-3.5-Bolt-E4B-DFlash-Q8_0-GGUF",
       "specs": [
-        "9060 XT: 198.8 tok/s (Loom \u00b7 1.66/W)",
-        "1K Prefill: 4,973 tok/s (Loom)",
-        "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"
+        "9060 XT: 198.0 tok/s (Loom)",
+        "9070 XT: 309.7 tok/s (Loom)",
+        "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
       ],
       "why": [
-        "Sweet-spot 8 GB all-rounder (18/18 + 199 tok/s).",
-        "Loom is 2.79\u00d7 faster than ROCm (71.3 tok/s).",
-        "Includes verified gemma4v multimodal vision encoder."
+        "Swapped in for Gemma 4 E4B MTP on 8 GB (Gemma 4 E4B MTP Vision stays on 16 GB).",
+        "4/4 core GPUs green on HRX Loom v0.3.0 with 18/18 usability & 0 think leaks.",
+        "Brings DFlash speculative decoding into the 8 GB lineup (4K ctx pooled-epoch cap)."
       ]
     },
     {
-      "name": "Mellum2.1 Instruct",
-      "quant": "MXFP4_MOE",
-      "weights": 7.27,
-      "arch": "64-exp MoE + MTP (d=3)",
-      "hf": "https://huggingface.co/Kawlyn/mellum2.1-12b-a2.5b-instruct-mxfp4-mtp-loom",
+      "name": "Ministral 3 8B",
+      "quant": "Q4_K_M",
+      "weights": 5.2,
+      "arch": "Mistral Sliding-Window Attention",
+      "hf": "",
       "specs": [
-        "9060 XT: 145.3 tok/s (Vulkan \u00b7 1.34/W)",
-        "ROCm: 119.6 tok/s \u00b7 4,506 pp",
-        "16/18 usable \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"
+        "9060 XT: 59.3 tok/s (Loom)",
+        "Z1E: 19.1 tok/s \u00b7 537 pp (Loom)",
+        "13/18 usable (4/8 JSON) \u00b7 3/3 NIAH"
       ],
       "why": [
-        "Swapped in for Thinking \u2014 fast no-think 8 GB coder.",
-        "Hits 8/8 JSON/Tools and 6/6 NIAH recall.",
-        "ROCm & Vulkan fit 8 GB; Loom needs chat-8gb preset."
+        "Adds the Mistral model family & sliding-window attention to ~8 GB VRAM.",
+        "Loom beats Vulkan on both RX 9060 XT (+7.4%) and Legion Go Z1E (+13%).",
+        "Clean gfx1103 load with zero AMDGPU/052 patches needed."
       ]
     },
     {
-      "name": "Gemma 4 12B MTP",
+      "name": "Llama 3.1 8B Instruct",
       "quant": "Q4_K_M",
-      "weights": 7.59,
-      "arch": "Dense + MTP (d=3)",
-      "hf": "https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom",
+      "weights": 4.92,
+      "arch": "Meta Classic Dense Reference",
+      "hf": "",
       "specs": [
-        "9060 XT: 37.5 tok/s (ROCm \u00b7 0.26/W)",
-        "Vulkan: 37.3 tok/s \u00b7 1,012 pp",
-        "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 6/6 NIAH"
+        "9060 XT: 62.4 tok/s \u00b7 3,005 pp (Loom)",
+        "9070 XT: 90.5 tok/s \u00b7 5,280 pp (Loom)",
+        "16/18 usable (6/8 JSON) \u00b7 3/3 NIAH"
       ],
       "why": [
-        "Largest model squeezed into 8 GB GDDR6 VRAM.",
-        "Perfect 18/18 usability and 6/6 NIAH recall.",
-        "ROCm & Vulkan fit 8 GB; Loom needs chat-8gb preset."
+        "Adds Meta Llama as an independent dense reference baseline on ~8 GB VRAM.",
+        "3/3 exact greedy parity and identical 16/18 usability across all 4 GPUs.",
+        "Fits RX 9060 XT in 5.30 GiB VRAM with Loom leading prefill by +33% to +42%."
       ]
     }
   ],
@@ -3218,6 +4682,826 @@
         "passed": null,
         "total": null,
         "note": "4K KV pool cap on 15.92 GiB (stock dense was 6/6)"
+      }
+    },
+    "qwen3.5-4b-q8_0": {
+      "usability": {
+        "passed": 17,
+        "total": 18,
+        "json_tool_passed": 7,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "7/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "[{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}]"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\":\"high\",\"category\":\"infrastructure\",\"confidence\":0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pat"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=16"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage allows developers to instantly access large datasets and compile co"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS THE WORLD'S MOST POPULAR BEVERAGE."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the rain falls softly on the wet pavement."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups matter because they provide a critical safety net that allows i"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, C#"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7418,
+            "pass": true,
+            "total_ms": 894.0,
+            "expected": "362334",
+            "reply": "362334"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7444,
+            "pass": true,
+            "total_ms": 917.4,
+            "expected": "581859",
+            "reply": "581859"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7430,
+            "pass": true,
+            "total_ms": 917.8,
+            "expected": "886173",
+            "reply": "886173"
+          }
+        ]
+      }
+    },
+    "nemotron-3.5-bolt-e4b-dflash": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\": \"api-gw\", \"port\": 8443, \"enabled\": true, \"tags\": [\"prod\", \"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\":1,\"city\":\"Ottawa\",\"temp_c\":-5},{\"id\":2,\"city\":\"Lisbon\",\"temp_c\":18.5},{\"id\":3,\"city\":\"Tokyo\",\"temp_c\":12}]"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit\\"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"max"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"priority\\\":\\\"high\\\",\\\"ti"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\": \"2026-12-25T10:00:00Z\", \"service\": \"authd\", \"error_code\": 401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=17"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Rapid data access significantly speeds up build times and application loading, a"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A WONDERFUL BEVERAGE."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "soft drops fall now"
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial because they allow for data recovery after hardware"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python,Java,C++,JavaScript,Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          3072
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 3072,
+            "depth": 0.1,
+            "pt": 3213,
+            "pass": true,
+            "total_ms": 583.8,
+            "expected": "673045",
+            "reply": "673045"
+          },
+          {
+            "ctx": 3072,
+            "depth": 0.5,
+            "pt": 3263,
+            "pass": true,
+            "total_ms": 576.0,
+            "expected": "527621",
+            "reply": "527621"
+          },
+          {
+            "ctx": 3072,
+            "depth": 0.9,
+            "pt": 3250,
+            "pass": true,
+            "total_ms": 561.9,
+            "expected": "496260",
+            "reply": "496260"
+          }
+        ]
+      }
+    },
+    "ministral-3-8b": {
+      "usability": {
+        "passed": 13,
+        "total": 18,
+        "json_tool_passed": 4,
+        "json_tool_total": 8,
+        "ifeval_passed": 9,
+        "ifeval_total": 10,
+        "json_tool": "4/8",
+        "ifeval": "9/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}\n```"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"severity\": \"high\",\n  \"category\": \"storage\",\n  \"confidence\": 0.98\n}\n```"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n[\n    {\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5},\n    {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5},\n    {\"id\": 3, "
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}\n```"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=19"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces latency, allowing developers to iterate quickly, test chang"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS THE PERFECT WAY TO START YOUR DAY WITH ENERGY AND FLAVOR! \u2615\ud83d\udc9b"
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the rain softly whispers secrets to the waiting earth."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": false,
+            "detail": "**SUMMARY:** Backups matter because they protect critical data from loss, corrup"
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python, Java, C++, JavaScript, Go"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7514,
+            "pass": true,
+            "total_ms": 2463.3,
+            "expected": "498328",
+            "reply": "498328"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7511,
+            "pass": true,
+            "total_ms": 2457.2,
+            "expected": "863490",
+            "reply": "863490"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7509,
+            "pass": true,
+            "total_ms": 2441.1,
+            "expected": "911513",
+            "reply": "911513"
+          }
+        ]
+      }
+    },
+    "llama-3.1-8b-instruct": {
+      "usability": {
+        "passed": 16,
+        "total": 18,
+        "json_tool_passed": 6,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "6/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"name\": \"api-gw\",\n  \"port\": 8443,\n  \"enabled\": true,\n  \"tags\": [\"prod\", \"edge\"]\n}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\": \"high\", \"category\": \"storage\", \"confidence\": 1.0}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "```json\n[\n  {\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5},\n  {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5},\n  {\"id\": 3, \"city\""
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_8_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Winnipeg\\\", \\\"uni"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_9_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\": \\\"/etc\\\", \\\"p"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\": \\\"GPU hang on w"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": false,
+            "detail": "tcs=1 content=''"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\n  \"timestamp\": \"2026-12-25T10:00:00Z\",\n  \"service\": \"authd\",\n  \"error_code\": 401\n}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=23"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage helps developers by significantly reducing the time it takes to com"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A POPULAR BEVERAGE AROUND THE WORLD."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "the sound of raindrops hitting the ground is very soothing."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are crucial because they provide a safeguard against data loss "
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Java, Python, C++, JavaScript, Ruby"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 6724,
+            "pass": true,
+            "total_ms": 1639.2,
+            "expected": "157831",
+            "reply": "157831"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 6693,
+            "pass": true,
+            "total_ms": 1497.5,
+            "expected": "833879",
+            "reply": "833879"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 6727,
+            "pass": true,
+            "total_ms": 1509.6,
+            "expected": "362192",
+            "reply": "362192"
+          }
+        ]
+      }
+    },
+    "nvidia-dory2-4b": {
+      "usability": {
+        "passed": 18,
+        "total": 18,
+        "json_tool_passed": 8,
+        "json_tool_total": 8,
+        "ifeval_passed": 10,
+        "ifeval_total": 10,
+        "json_tool": "8/8",
+        "ifeval": "10/10",
+        "think_leaks": 0,
+        "cases": [
+          {
+            "id": "json_object",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"name\":\"api-gw\",\"port\":8443,\"enabled\":true,\"tags\":[\"prod\",\"edge\"]}"
+          },
+          {
+            "id": "json_enum",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"severity\":\"high\",\"category\":\"database\",\"confidence\":0.95}"
+          },
+          {
+            "id": "json_array",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": 1, \"city\": \"Ottawa\", \"temp_c\": -5}, {\"id\": 2, \"city\": \"Lisbon\", \"temp_c\": 18.5}, {\"id\": 3, \"city\": \"Tokyo\", \"tem"
+          },
+          {
+            "id": "tool_weather",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_10_0\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\":\\\"Winnipeg\\\",\\\"unit"
+          },
+          {
+            "id": "tool_search_files",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_11_0\", \"type\": \"function\", \"function\": {\"name\": \"search_files\", \"arguments\": \"{\\\"directory\\\":\\\"/etc\\\",\\\"pa"
+          },
+          {
+            "id": "tool_create_ticket",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "[{\"id\": \"call_12_0\", \"type\": \"function\", \"function\": {\"name\": \"create_ticket\", \"arguments\": \"{\\\"title\\\":\\\"GPU hang on wa"
+          },
+          {
+            "id": "tool_abstain",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "tcs=0 content='102'"
+          },
+          {
+            "id": "json_log_parse",
+            "category": "json_tool",
+            "pass": true,
+            "detail": "{\"timestamp\":\"2026-12-25T10:00:00Z\",\"service\":\"authd\",\"error_code\":401}"
+          },
+          {
+            "id": "if_3_sentences",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "sentences=3"
+          },
+          {
+            "id": "if_word_range_15_25",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "words=18"
+          },
+          {
+            "id": "if_4_bullets",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "bullets=4"
+          },
+          {
+            "id": "if_forbidden_words",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Fast storage reduces the time required to save and retrieve data. This allows de"
+          },
+          {
+            "id": "if_all_uppercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "COFFEE IS A GREAT WAY TO START THE DAY."
+          },
+          {
+            "id": "if_all_lowercase",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "it is raining."
+          },
+          {
+            "id": "if_start_end_wrap",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "SUMMARY: Backups are essential for protecting data from loss, ensuring business "
+          },
+          {
+            "id": "if_csv_3_rows",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "rows=4 hdr='name,role,port'"
+          },
+          {
+            "id": "if_5_items_one_line",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "Python,JavaScript,Java,C++,C#"
+          },
+          {
+            "id": "if_keyword_twice",
+            "category": "ifeval",
+            "pass": true,
+            "detail": "RDNA4_count=2"
+          }
+        ]
+      },
+      "niah": {
+        "passed": 3,
+        "total": 3,
+        "lengths": [
+          7168
+        ],
+        "depths": [
+          0.1,
+          0.5,
+          0.9
+        ],
+        "grid": [
+          {
+            "ctx": 7168,
+            "depth": 0.1,
+            "pt": 7522,
+            "pass": true,
+            "total_ms": 2681.1,
+            "expected": "307244",
+            "reply": "307244"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.5,
+            "pt": 7490,
+            "pass": true,
+            "total_ms": 2674.8,
+            "expected": "702371",
+            "reply": "702371"
+          },
+          {
+            "ctx": 7168,
+            "depth": 0.9,
+            "pt": 7547,
+            "pass": true,
+            "total_ms": 2678.8,
+            "expected": "644987",
+            "reply": "644987"
+          }
+        ]
       }
     }
   },

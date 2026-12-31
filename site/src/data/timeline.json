@@ -1,35 +1,75 @@
 [
   {
+    "date": "2026-12-31",
+    "tag": "Added",
+    "kind": "milestone",
+    "title": "NVIDIA Dory 2.0-4B Added to 8 GB Lineup (10/10 Complete!)",
+    "detail": "Graduated from Watch List after porting to HRX Loom v0.3.0 (k4_lastloop, 2.69 GB Q4_K_M). Hit 18/18 usability (8/8 JSON, 10/10 IFEval, 0 think leaks) and 3/3 NIAH across all 4 core GPUs. On RX 9070 XT, Loom ran 5.0\u00d7 faster decode (63.3 vs 12.6 tok/s) and 16.7\u00d7 faster 1K prefill (2,541 vs 152 tok/s) than the custom llama.cpp-dory Vulkan fork; fits RX 9060 XT in 3.35 GiB VRAM at 32K ctx.",
+    "change": "Added \u00b7 8 GB Lineup complete (10/10 green)"
+  },
+  {
+    "date": "2026-12-31",
+    "tag": "Added",
+    "kind": "milestone",
+    "title": "Ministral 3 8B & Llama 3.1 8B Instruct Added to 8 GB Lineup",
+    "detail": "Both built cleanly for @rdna4 and @rdna3 (zero AMDGPU/052 patches) and passed all 4 core GPUs. Ministral 3 8B (5.20 GB, 13/18 usability, 3/3 NIAH) adds Mistral sliding-window attention; Llama 3.1 8B Instruct (4.92 GB, 16/18 usability, 3/3 exact parity, 3/3 NIAH) adds Meta Llama as a dense reference baseline.",
+    "change": "Added \u00b7 8 GB Lineup (now 9/10 green; Dory 2.0 4B pending)"
+  },
+  {
+    "date": "2026-12-31",
+    "tag": "Swap",
+    "kind": "swap",
+    "title": "Gemma 4 E4B MTP -> Nemotron 3.5 Bolt E4B DFlash (8 GB Lineup)",
+    "detail": "Swapped Nemotron 3.5 Bolt E4B DFlash (Q4_K_M + DFlash Q8_0) into the 8 GB lineup (4/4 core GPUs green on HRX Loom v0.3.0, 18/18 usability, 3/3 NIAH, 198.0 tok/s code on RX 9060 XT, 309.7 tok/s on RX 9070 XT). Gemma 4 E4B MTP (Vision) remains on the 16 GB lineup.",
+    "change": "Replaced \u00b7 8 GB E4B slot"
+  },
+  {
+    "date": "2026-12-31",
+    "tag": "Retired",
+    "kind": "swap",
+    "title": "Qwen2.5-Coder 7B Retired from 8 GB Lineup",
+    "detail": "Cut after scoring 10/18 usability (2/8 JSON/Tool) on HRX Loom v0.3.0 reproducibly across RX 9070 XT, Legion Go Z1E, and Radeon 780M. Required RDNA3 AMDGPU/052 k18944 patch on gfx1103; SpecForge df2 regressed on Vulkan.",
+    "change": "Removed \u00b7 8 GB dense coder slot"
+  },
+  {
+    "date": "2026-12-31",
+    "tag": "Tier Move",
+    "kind": "swap",
+    "title": "Mellum2.1 Instruct & Gemma 4 12B MTP Removed from 8 GB Lineup",
+    "detail": "Both compile cleanly with chat-8gb presets (rows=1, ctx=4096, prefill=256) on RX 9060 XT, but HRX Loom v0.3.0 libamdf allocates from local VRAM only (kind=local, no GTT spill) and hits RESOURCE_EXHAUSTED (available=0). Both remain in the 12 GB UMA and 16 GB lineups.",
+    "change": "Moved \u00b7 8 GB -> 12 GB UMA & 16 GB only"
+  },
+  {
     "date": "2026-12-29",
     "tag": "Swap",
     "kind": "swap",
-    "title": "Qwen3-14B (Dense) → Qwen3-14B DFlash2 (Q4_K_M)",
-    "detail": "Stock dense Qwen3-14B retired cleanly as the baseline floor (18/18 usability, 6/6 NIAH) after DFlash2 lifted code decode to 115.3 tok/s on RX 9070 XT (+83.6% / 1.84×), 19.4 tok/s on Legion Go Z1E (1.75×), and 7.9 tok/s on Radeon 780M (2.08×) — all at 18/18 usability with 0 think leaks.",
-    "change": "Replaced · 14B dense floor slot"
+    "title": "Qwen3-14B (Dense) \u2192 Qwen3-14B DFlash2 (Q4_K_M)",
+    "detail": "Stock dense Qwen3-14B retired cleanly as the baseline floor (18/18 usability, 6/6 NIAH) after DFlash2 lifted code decode to 115.3 tok/s on RX 9070 XT (+83.6% / 1.84\u00d7), 19.4 tok/s on Legion Go Z1E (1.75\u00d7), and 7.9 tok/s on Radeon 780M (2.08\u00d7) \u2014 all at 18/18 usability with 0 think leaks.",
+    "change": "Replaced \u00b7 14B dense floor slot"
   },
   {
     "date": "2026-12-28",
     "tag": "Swap",
     "kind": "swap",
-    "title": "Qwen3.5 9B (Q6_K) → Qwen3.5 9B Vision + DFlash2 (Q4_K_M)",
-    "detail": "Text-only Qwen3.5 9B (Q6_K) retired after hitting 18/18 usability and 6/6 NIAH; replaced by the Vision + DFlash2 hybrid bundle (219.6 tok/s code on Loom — ~3× faster decode — with 18/18 usability, 6/6 NIAH, and 6/6 vision gates across 4 devices).",
-    "change": "Replaced · 9B hybrid slot"
+    "title": "Qwen3.5 9B (Q6_K) \u2192 Qwen3.5 9B Vision + DFlash2 (Q4_K_M)",
+    "detail": "Text-only Qwen3.5 9B (Q6_K) retired after hitting 18/18 usability and 6/6 NIAH; replaced by the Vision + DFlash2 hybrid bundle (219.6 tok/s code on Loom \u2014 ~3\u00d7 faster decode \u2014 with 18/18 usability, 6/6 NIAH, and 6/6 vision gates across 4 devices).",
+    "change": "Replaced \u00b7 9B hybrid slot"
   },
   {
     "date": "2026-12-27",
     "tag": "Swap",
     "kind": "swap",
-    "title": "Mellum2.1 Thinking → Mellum2.1 Instruct (MXFP4_MOE)",
+    "title": "Mellum2.1 Thinking \u2192 Mellum2.1 Instruct (MXFP4_MOE)",
     "detail": "Swapped out the thinking variant for Mellum2.1-12B-A2.5B-Instruct (64-exp MoE + MTP d=3), delivering a cleaner, faster no-think local coder (256.4 tok/s code on RX 9070 XT, 8/8 JSON/tool calling).",
-    "change": "Replaced · fast coder slot"
+    "change": "Replaced \u00b7 fast coder slot"
   },
   {
     "date": "2026-12-26",
     "tag": "Swap",
     "kind": "swap",
-    "title": "IBM Granite-4.2-8B → IBM Granite-4.0-H-Tiny (Q4_K_M)",
+    "title": "IBM Granite-4.2-8B \u2192 IBM Granite-4.0-H-Tiny (Q4_K_M)",
     "detail": "Retired dense Mamba-2 Granite-4.2-8B (5.31 GB) in favor of IBM Granite-4.0-H-Tiny (Mamba2 + NoPE GQA + 64-exp MoE, 1B active, 4.21 GB), hitting 214.5 tok/s code and 13K tok/s 8K prefill.",
-    "change": "Replaced · Mamba-2 hybrid slot"
+    "change": "Replaced \u00b7 Mamba-2 hybrid slot"
   },
   {
     "date": "2026-12-25",
@@ -37,15 +77,15 @@
     "kind": "milestone",
     "title": "Ling-mini-2.0 (Q4_K_M) & Qwen3-Coder-REAP-25B (IQ4_XS) Locked In",
     "detail": "Ling-mini-2.0 (256-exp MoE, 1.4B active) claimed overall speed, prefill, and APU efficiency crown (286.4 tok/s code); Qwen3-Coder-REAP-25B claimed the high-capacity 16 GB coder slot (18/18 usability, 177.1 tok/s Vulkan).",
-    "change": "Core lineup · flagship MoE & 25B coder slots"
+    "change": "Core lineup \u00b7 flagship MoE & 25B coder slots"
   },
   {
     "date": "2026-12-24",
     "tag": "Swap",
     "kind": "swap",
-    "title": "Hermes 4 14B → Qwen3-14B (Q4_K_M)",
+    "title": "Hermes 4 14B \u2192 Qwen3-14B (Q4_K_M)",
     "detail": "Hermes 4 14B hit AMDGPU/052 wide Q4_K matvec failure (k=17408) on Radeon 780M @rdna3. Retired in favor of stock Qwen3-14B as the clean 14B dense floor (18/18 usability, 6/6 NIAH).",
-    "change": "Replaced · 14B dense floor slot"
+    "change": "Replaced \u00b7 14B dense floor slot"
   },
   {
     "date": "2026-12-24",
@@ -53,6 +93,6 @@
     "kind": "swap",
     "title": "Ministral 3 14B Dropped",
     "detail": "Early 14B contender passed 6/6 NIAH but stalled at 12/18 usability (4/8 JSON/Tool) with a 533-token default Jinja system prompt mismatch.",
-    "change": "Removed · early Phase 1 contender"
+    "change": "Removed \u00b7 early Phase 1 contender"
   }
 ]

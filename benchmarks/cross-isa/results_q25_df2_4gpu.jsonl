@@ -1,0 +1,7 @@
+{"node": "gibson-9070xt", "runtime": "vulkan-patched", "drafter": "none", "n_max": 0, "essay_tps": 107.58, "code_tps": 111.72, "gen_tps": 109.65, "acc": null, "vram_gtt_mb": 8795.6, "watts": null}
+{"node": "gibson-9070xt", "runtime": "vulkan-patched", "drafter": "specforge-df2-d3-q8_0", "n_max": 3, "essay_tps": 82.56, "code_tps": 63.12, "gen_tps": 72.84, "acc": 0.1687, "vram_gtt_mb": 9475.3, "watts": null}
+{"node": "gibson-9070xt", "runtime": "vulkan-patched", "drafter": "specforge-df2-d3-q8_0", "n_max": 7, "essay_tps": 38.07, "code_tps": 59.21, "gen_tps": 48.64, "acc": 0.0784, "vram_gtt_mb": 9454.3, "watts": null}
+{"node": "gibson-9070xt", "runtime": "loom-0.3.0", "drafter": "specforge-df2-d3-q8_0", "n_max": 3, "essay_tps": 109.79, "code_tps": 130.52, "gen_tps": 120.16, "acc": null, "vram_gtt_mb": 9687.1, "watts": null}
+{"node": "gibson-780m", "runtime": "vulkan-patched", "drafter": "none", "n_max": 0, "essay_tps": 7.77, "code_tps": 7.59, "gen_tps": 7.68, "acc": null, "vram_gtt_mb": 4818.7, "watts": null}
+{"node": "gibson-780m", "runtime": "vulkan-patched", "drafter": "specforge-df2-d3-q8_0", "n_max": 3, "essay_tps": 8.22, "code_tps": 9.04, "gen_tps": 8.63, "acc": 0.1687, "vram_gtt_mb": 5495.0, "watts": null}
+{"node": "gibson-780m", "runtime": "vulkan-patched", "drafter": "specforge-df2-d3-q8_0", "n_max": 7, "essay_tps": 7.0, "code_tps": 8.77, "gen_tps": 7.88, "acc": 0.0784, "vram_gtt_mb": 5502.4, "watts": null}

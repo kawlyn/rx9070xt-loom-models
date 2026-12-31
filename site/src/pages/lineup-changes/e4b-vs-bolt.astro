@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import boltCmp from "../../data/bolt_vs_gemma.json";
+
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
+const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
+
+// Order low -> high for readable scaling line chart
+const gpuOrder = ["igpu780m", "legion", "rx9060", "rx9070"];
+const ordered = gpuOrder.map((k) => boltCmp.find((r) => r.gpu === k)!).filter(Boolean);
+const shortLabel = (gpu: string) =>
+  ({ igpu780m: "780M iGPU", legion: "Legion Z1E", rx9060: "RX 9060 XT", rx9070: "RX 9070 XT" }[gpu] || gpu);
+
+// --- 1. Line Chart: Decode (tok/s) across the 4 GPUs (Code & Essay) ---
+const LW = 920, LH = 310, ll = 58, lr = 42, ltp = 24, lb = 48;
+const maxDec = Math.max(...ordered.flatMap((r) => [r.gemma_code ?? 0, r.bolt_code ?? 0, r.gemma_essay ?? 0, r.bolt_essay ?? 0])) * 1.1;
+const lx = (i: number) => ll + (i / Math.max(ordered.length - 1, 1)) * (LW - ll - lr);
+const ly = (v: number) => LH - lb - (v / maxDec) * (LH - ltp - lb);
+const linePts = (fn: (r: typeof ordered[0]) => number | null | undefined) =>
+  ordered.map((r, i) => `${lx(i).toFixed(1)},${ly(fn(r) ?? 0).toFixed(1)}`).join(" ");
+const lyTicks = [0, 50, 100, 150, 200, 250, 300];
+
+// --- 2. Bubble Scatter: X = Memory (GiB), Y = Code Decode (tok/s), Dot Size = 1K Prefill (tok/s) ---
+const SW = 920, SH = 340, sl = 58, sr = 42, stp = 26, sb = 48;
+const memVals = ordered.flatMap((r) => [r.gemma_mem ?? 0, r.bolt_mem ?? 0]);
+const minM = 0, maxM = Math.max(...memVals) + 1.2;
+const maxPP = Math.max(...ordered.flatMap((r) => [r.gemma_pp1k ?? 0, r.bolt_pp1k ?? 0]));
+const minPP = Math.min(...ordered.flatMap((r) => [r.gemma_pp1k ?? 0, r.bolt_pp1k ?? 0]));
+const sx = (m: number) => sl + ((m - minM) / (maxM - minM)) * (SW - sl - sr);
+const sy = (c: number) => SH - sb - (c / maxDec) * (SH - stp - sb);
+const srDot = (pp: number | null | undefined) => {
+  const v = pp ?? minPP;
+  const norm = Math.sqrt(Math.max(v, 0) / Math.max(maxPP, 1));
+  return 6 + norm * 16; // 6px to 22px radius
+};
+const sxTicks = [0, 2, 4, 6, 8, 10];
+const syTicks = [0, 50, 100, 150, 200, 250, 300];
+---
+<BaseLayout title="E4B vs Bolt" sectionLabel="Lineup Changes" activePath="/lineup-changes/e4b-vs-bolt/">
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <div class="hero-title-row">
+        <h1>Gemma 4 E4B MTP vs. Nemotron 3.5 Bolt E4B DFlash</h1>
+        <span class="arch-pill rdna4 lg">RDNA4</span>
+        <span class="arch-pill rdna3 lg">RDNA3</span>
+      </div>
+      <p class="page-lead">
+        Same <code>gemma4</code> architecture (42 layers, <code>hidden=2560</code>, <code>sliding_window=512</code>): Google’s native <strong>MTP</strong> vs. NVIDIA’s reasoning post-train + <strong>DFlash Q8_0</strong> (<code>ctx=4096</code> pooled-epoch cap) on <strong>HRX Loom <code>v0.3.0</code></strong>.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Decision: Kept Both</div>
+      <p><strong>Split by roster:</strong> <strong>Nemotron 3.5 Bolt E4B DFlash</strong> joined <strong>~8 GB VRAM</strong> (giving 8 GB a DFlash model), while <strong>Gemma 4 E4B MTP (Vision)</strong> stayed on <strong>~16 GB VRAM</strong> (8K+ ctx + vision).</p>
+    </aside>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">RX 9070 XT Decode</div>
+      <div class="k-val">309.7 tok/s</div>
+      <div class="k-sub">Bolt (+13% code / +34% essay vs. MTP)</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">RX 9060 XT Decode</div>
+      <div class="k-val">198.0 tok/s</div>
+      <div class="k-sub">Dead tie vs. MTP 198.8 · fits 7.09 GiB</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Usability (All 4 GPUs)</div>
+      <div class="k-val">18 / 18</div>
+      <div class="k-sub">Both models · 8/8 JSON · 0 think leaks</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">NIAH Recall</div>
+      <div class="k-val">3 / 3</div>
+      <div class="k-sub">100% pass across all 4 GPUs</div>
+    </div>
+  </div>
+
+  <!-- Line Chart: Code & Essay Decode Scaling Across 4 GPUs -->
+  <div class="card">
+    <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+      <h2>Decode Scaling Across All 4 GPUs (HRX Loom <code>v0.3.0</code>, tok/s)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;align-items:center;">
+        <span><span class="dot" style="background:var(--loom);margin-right:4px"></span>Bolt Code</span>
+        <span><span class="dot" style="background:var(--loom);opacity:.5;margin-right:4px"></span>Bolt Essay (dashed)</span>
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px"></span>Gemma MTP Code</span>
+        <span><span class="dot" style="background:var(--rocm);opacity:.5;margin-right:4px"></span>Gemma MTP Essay (dashed)</span>
+      </div>
+    </div>
+    <div style="width:100%;overflow-x:auto;">
+      <svg viewBox={`0 0 ${LW} ${LH}`} style="width:100%;max-width:920px;height:auto;display:block;">
+        {lyTicks.map((t) => (
+          <g>
+            <line x1={ll} y1={ly(t)} x2={LW - lr} y2={ly(t)} stroke="var(--border)" stroke-dasharray="3,4" />
+            <text x={ll - 8} y={ly(t) + 4} text-anchor="end" fill="var(--muted)" font-size="11">{t}</text>
+          </g>
+        ))}
+        {ordered.map((r, i) => (
+          <g>
+            <line x1={lx(i)} y1={ltp} x2={lx(i)} y2={LH - lb} stroke="var(--border)" opacity="0.25" />
+            <text x={lx(i)} y={LH - lb + 20} text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="500">{shortLabel(r.gpu)}</text>
+          </g>
+        ))}
+        <text x="16" y={(ltp + LH - lb) / 2} text-anchor="middle" fill="var(--muted)" font-size="11.5" transform={`rotate(-90 16 ${(ltp + LH - lb) / 2})`}>Decode (tok/s)</text>
+
+        {/* Essay dashed lines */}
+        <polyline points={linePts((r) => r.gemma_essay)} fill="none" stroke="var(--rocm)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7" />
+        <polyline points={linePts((r) => r.bolt_essay)} fill="none" stroke="var(--loom)" stroke-width="2" stroke-dasharray="5,4" opacity="0.7" />
+        {/* Code solid lines */}
+        <polyline points={linePts((r) => r.gemma_code)} fill="none" stroke="var(--rocm)" stroke-width="2.6" />
+        <polyline points={linePts((r) => r.bolt_code)} fill="none" stroke="var(--loom)" stroke-width="2.6" />
+
+        {ordered.map((r, i) => {
+          const x = lx(i);
+          const gc = r.gemma_code ?? 0;
+          const bc = r.bolt_code ?? 0;
+          const ge = r.gemma_essay ?? 0;
+          const be = r.bolt_essay ?? 0;
+          return (
+            <g>
+              <circle cx={x} cy={ly(ge)} r="3.5" fill="var(--rocm)" opacity="0.75">
+                <title>{`${shortLabel(r.gpu)} — Gemma MTP Essay: ${fmt(ge)} tok/s`}</title>
+              </circle>
+              <circle cx={x} cy={ly(be)} r="3.5" fill="var(--loom)" opacity="0.75">
+                <title>{`${shortLabel(r.gpu)} — Bolt DFlash Essay: ${fmt(be)} tok/s`}</title>
+              </circle>
+              <circle cx={x} cy={ly(gc)} r="5" fill="var(--rocm)" stroke="var(--bg)" stroke-width="1.5">
+                <title>{`${shortLabel(r.gpu)} — Gemma MTP Code: ${fmt(gc)} tok/s`}</title>
+              </circle>
+              <circle cx={x} cy={ly(bc)} r="5" fill="var(--loom)" stroke="var(--bg)" stroke-width="1.5">
+                <title>{`${shortLabel(r.gpu)} — Bolt DFlash Code: ${fmt(bc)} tok/s`}</title>
+              </circle>
+              <text x={x + (i === ordered.length - 1 ? -10 : 8)} y={ly(Math.max(gc, bc)) - 8} text-anchor={i === ordered.length - 1 ? "end" : "start"} fill="var(--text)" font-size="10.5" font-weight="600">
+                {`${fmt(bc)} vs ${fmt(gc)}`}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bubble Scatter: Memory (GiB) vs Code Decode (tok/s), Dot Size = 1K Prefill -->
+  <div class="card">
+    <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+      <h2>Memory (GiB) vs. Code Decode (tok/s) — Dot Size = 1K Prefill</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;align-items:center;">
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px"></span>Gemma 4 E4B MTP</span>
+        <span><span class="dot" style="background:var(--loom);margin-right:4px"></span>Nemotron 3.5 Bolt DFlash</span>
+        <span style="color:var(--muted);">Line links same GPU · larger dot = faster 1K prefill</span>
+      </div>
+    </div>
+    <div style="width:100%;overflow-x:auto;">
+      <svg viewBox={`0 0 ${SW} ${SH}`} style="width:100%;max-width:920px;height:auto;display:block;">
+        {syTicks.map((t) => (
+          <g>
+            <line x1={sl} y1={sy(t)} x2={SW - sr} y2={sy(t)} stroke="var(--border)" stroke-dasharray="3,4" />
+            <text x={sl - 8} y={sy(t) + 4} text-anchor="end" fill="var(--muted)" font-size="11">{t}</text>
+          </g>
+        ))}
+        {sxTicks.map((t) => (
+          <g>
+            <line x1={sx(t)} y1={stp} x2={sx(t)} y2={SH - sb} stroke="var(--border)" stroke-dasharray="3,4" opacity="0.45" />
+            <text x={sx(t)} y={SH - sb + 18} text-anchor="middle" fill="var(--muted)" font-size="11">{t}G</text>
+          </g>
+        ))}
+        <text x={(sl + SW - sr) / 2} y={SH - 8} text-anchor="middle" fill="var(--muted)" font-size="11.5">Peak Memory — VRAM / GTT (GiB, lower is better)</text>
+        <text x="16" y={(stp + SH - sb) / 2} text-anchor="middle" fill="var(--muted)" font-size="11.5" transform={`rotate(-90 16 ${(stp + SH - sb) / 2})`}>Code Decode (tok/s)</text>
+
+        {ordered.map((r) => {
+          const gx = sx(r.gemma_mem ?? 0), gy = sy(r.gemma_code ?? 0), gr = srDot(r.gemma_pp1k);
+          const bx = sx(r.bolt_mem ?? 0), by = sy(r.bolt_code ?? 0), br = srDot(r.bolt_pp1k);
+          const lbl = shortLabel(r.gpu);
+          return (
+            <g>
+              <line x1={gx} y1={gy} x2={bx} y2={by} stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.65" />
+              <circle cx={gx} cy={gy} r={gr} fill="var(--rocm)" fill-opacity="0.35" stroke="var(--rocm)" stroke-width="2">
+                <title>{`${lbl} — Gemma 4 E4B MTP | Code: ${fmt(r.gemma_code)} tok/s | 1K PP: ${fmtInt(r.gemma_pp1k)} tok/s | Mem: ${fmt(r.gemma_mem, 2)} GiB`}</title>
+              </circle>
+              <circle cx={bx} cy={by} r={br} fill="var(--loom)" fill-opacity="0.35" stroke="var(--loom)" stroke-width="2">
+                <title>{`${lbl} — Bolt E4B DFlash | Code: ${fmt(r.bolt_code)} tok/s | 1K PP: ${fmtInt(r.bolt_pp1k)} tok/s | Mem: ${fmt(r.bolt_mem, 2)} GiB`}</title>
+              </circle>
+              <text x={(gx + bx) / 2} y={Math.min(gy, by) - Math.max(gr, br) - 5} text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="600">{lbl}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card">
+    <div class="card-head">
+      <h2>4-GPU HRX Loom <code>v0.3.0</code> Head-to-Head</h2>
+      <a class="btn" href="/downloads/promotion-bolt-vs-gemma-loom.csv" download="promotion-bolt-vs-gemma-loom.csv">Download CSV ↓</a>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>GPU</th>
+            <th style="text-align:right">Gemma Essay</th>
+            <th style="text-align:right">Bolt Essay</th>
+            <th style="text-align:right">Gemma Code</th>
+            <th style="text-align:right">Bolt Code</th>
+            <th style="text-align:right">Gemma 1K PP</th>
+            <th style="text-align:right">Bolt 1K PP</th>
+            <th style="text-align:right">Gemma Mem</th>
+            <th style="text-align:right">Bolt Mem</th>
+            <th style="text-align:right">Bolt v2</th>
+          </tr>
+        </thead>
+        <tbody>
+          {boltCmp.map((r) => (
+            <tr>
+              <td><strong>{r.label}</strong> <span class={`arch-pill ${r.arch === "RDNA4" ? "rdna4" : "rdna3"}`}>{r.arch}</span></td>
+              <td style="text-align:right">{fmt(r.gemma_essay)}</td>
+              <td style="text-align:right;font-weight:600;color:var(--loom)">{fmt(r.bolt_essay)}</td>
+              <td style="text-align:right">{fmt(r.gemma_code)}</td>
+              <td style="text-align:right;font-weight:600;color:var(--loom)">{fmt(r.bolt_code)}</td>
+              <td style="text-align:right">{fmtInt(r.gemma_pp1k)}</td>
+              <td style="text-align:right">{fmtInt(r.bolt_pp1k)}</td>
+              <td style="text-align:right">{r.gemma_mem == null ? "—" : `${fmt(r.gemma_mem, 2)}G`}</td>
+              <td style="text-align:right">{r.bolt_mem == null ? "—" : `${fmt(r.bolt_mem, 2)}G`}</td>
+              <td style="text-align:right"><code>{r.bolt_usability}</code> · <code>{r.bolt_niah}</code></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,5 @@
+gpu,label,arch,gemma_essay,gemma_code,gemma_pp1k,gemma_w,gemma_mem,gemma_load,bolt_essay,bolt_code,bolt_pp1k,bolt_w,bolt_mem,bolt_load,bolt_usability,bolt_niah
+rx9070,RX 9070 XT (16 GB),RDNA4,164.2,273.0,8517.2,,7.7,3.82,219.5,309.7,5840.2,261.52,8.74,2.48,18/18,3/3
+rx9060,RX 9060 XT (8 GB),RDNA4,140.9,198.8,4972.7,120.0,4.87,1.62,140.6,198.0,4009.5,133.83,7.09,1.62,18/18,3/3
+legion,Legion Go Z1E (12 GB UMA),RDNA3,43.6,61.1,739.0,23.99,4.26,3.25,41.0,58.6,804.3,32.82,6.83,2.85,18/18,3/3
+igpu780m,Radeon 780M (iGPU),RDNA3,23.8,33.1,712.3,,0.64,5.29,18.4,26.5,574.3,49.6,6.83,3.25,18/18,3/3

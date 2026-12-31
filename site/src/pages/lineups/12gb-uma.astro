@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import uma12 from "../../data/lineup_12gb.json";
+
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
+const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
+
+const sorted = [...uma12].sort((a, b) => (b.z1e_loom_code ?? 0) - (a.z1e_loom_code ?? 0));
+const maxCode = Math.max(...sorted.map((r) => Math.max(r.z1e_loom_code ?? 0, r.z1e_vulkan_code ?? 0, r.z1e_rocm_code ?? 0)));
+
+// SVG Scatter: X = Model Weight (GB), Y = Z1E Loom Code Decode (tok/s)
+const SW = 920, SH = 330, sl = 58, sr = 32, stp = 22, sb = 46;
+const minX = 2.5, maxX = 12.5;
+const minY = 0, maxY = maxCode * 1.12;
+const sx = (x: number) => sl + ((x - minX) / (maxX - minX)) * (SW - sl - sr);
+const sy = (y: number) => SH - sb - ((y - minY) / (maxY - minY)) * (SH - stp - sb);
+const xTicks = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const yTicks = [0, 20, 40, 60, 80, 100];
+const srcColor = (s: string) =>
+  s.includes("Both") ? "var(--loom)" : s.includes("16") ? "var(--rx)" : "var(--rx9060)";
+const scatterOffsets: Record<string, [number, number, string]> = {
+  "Gemma 4 E2B MTP": [10, 4, "start"],
+  "LFM2 8B-A1B": [10, 4, "start"],
+  "Granite-4.0-H-Tiny": [-10, 4, "end"],
+  "Gemma 4 E4B MTP": [-10, 4, "end"],
+  "Nemotron 3.5 Bolt E4B": [10, 4, "start"],
+  "Ling-mini-2.0": [-10, 4, "end"],
+  "MiniCPM5-15B-A2.5B": [10, 4, "start"],
+  "Mellum2.1": [-10, 4, "end"],
+  "Gemma 4 12B MTP": [10, 4, "start"],
+  "gpt-oss-20b": [-10, 4, "end"],
+  "Qwen3.5 4B": [-10, -8, "end"],
+  "Qwen3 8B": [10, 12, "start"],
+  "Qwen3.5 9B": [10, 4, "start"],
+  "Qwen3-14B2": [0, -11, "middle"],
+};
+---
+<BaseLayout title="12 GB UMA Overlap" sectionLabel="Lineups" activePath="/lineups/12gb-uma/">
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <div class="hero-title-row">
+        <h1>~12 GB UMA Overlap</h1>
+        <span class="arch-pill rdna3 lg">RDNA3</span>
+        <span class="nav-badge">Synthesized</span>
+      </div>
+      <p class="page-lead">
+        Derived automatically from the <strong>~8 GB</strong> and <strong>~16 GB</strong> fixed lineups — every model with measured weight footprint <code>≤ 12 GB</code> that runs natively inside the <strong>Legion Go Z1E</strong> GTT pool. No duplicate curation.
+      </p>
+    </div>
+    <aside class="highlight-box">
+      <div class="highlight-tag">Why Derived?</div>
+      <p>Models are only added or retired in <strong>~8 GB</strong> or <strong>~16 GB</strong>. This page auto-synthesizes the <strong>{uma12.length} overlapping models</strong> that fit a 12 GB handheld APU.</p>
+    </aside>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">Models Fitting ≤ 12 GB</div>
+      <div class="k-val">{uma12.length}</div>
+      <div class="k-sub">Synthesized from ~8G + ~16G</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Target APU</div>
+      <div class="k-val">Legion Go Z1E</div>
+      <div class="k-sub">RDNA3 gfx1103 · 12 GB GTT</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Fastest Z1E Code</div>
+      <div class="k-val">{fmt(maxCode)} tok/s</div>
+      <div class="k-sub">Best runtime on mora.local</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">RDNA3 Fix Applied</div>
+      <div class="k-val">AMDGPU/052</div>
+      <div class="k-sub">t16_q8_r32 → t8_q8 patch</div>
+    </div>
+  </div>
+
+  <!-- Horizontal Bar Chart: Z1E Code Decode (Loom vs ROCm vs Vulkan) -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Legion Go Z1E Code Decode — Loom vs. ROCm vs. Vulkan (tok/s)</h2>
+      <div style="display:flex;gap:12px;font-size:12px;align-items:center;">
+        <span><span class="dot" style="background:var(--loom);margin-right:4px"></span>Loom</span>
+        <span><span class="dot" style="background:var(--rocm);margin-right:4px"></span>ROCm</span>
+        <span><span class="dot" style="background:var(--vulkan);margin-right:4px"></span>Vulkan</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {sorted.map((r) => {
+        const lw = ((r.z1e_loom_code ?? 0) / maxCode) * 90;
+        const rw = ((r.z1e_rocm_code ?? 0) / maxCode) * 90;
+        const vw = ((r.z1e_vulkan_code ?? 0) / maxCode) * 90;
+        return (
+          <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:center;">
+            <div style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title={r.name}>
+              <strong>{r.name}</strong> <span style="color:var(--muted);font-size:11px;">({fmt(r.weights_gb, 1)}G)</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div style={`height:8px;border-radius:4px;background:var(--loom);width:${lw.toFixed(1)}%;min-width:2px;`}></div>
+                <span style="font-size:10.5px;color:var(--loom);font-weight:600;">{fmt(r.z1e_loom_code)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div style={`height:8px;border-radius:4px;background:var(--rocm);width:${rw.toFixed(1)}%;min-width:2px;opacity:.85;`}></div>
+                <span style="font-size:10.5px;color:var(--rocm);">{fmt(r.z1e_rocm_code)}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div style={`height:8px;border-radius:4px;background:var(--vulkan);width:${vw.toFixed(1)}%;min-width:2px;opacity:.85;`}></div>
+                <span style="font-size:10.5px;color:var(--vulkan);">{fmt(r.z1e_vulkan_code)}</span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Scatter Chart: Weight (GB) vs Z1E Loom Code Decode (tok/s) -->
+  <div class="card">
+    <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+      <h2>Weight (GB) vs. Z1E Loom Code Decode (tok/s)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;align-items:center;">
+        <span><span class="dot" style="background:var(--loom);margin-right:4px"></span>Both (8G+16G)</span>
+        <span><span class="dot" style="background:var(--rx9060);margin-right:4px"></span>~8 GB VRAM</span>
+        <span><span class="dot" style="background:var(--rx);margin-right:4px"></span>~16 GB VRAM</span>
+      </div>
+    </div>
+    <div style="width:100%;overflow-x:auto;">
+      <svg viewBox={`0 0 ${SW} ${SH}`} style="width:100%;max-width:920px;height:auto;display:block;">
+        {yTicks.map((t) => (
+          <g>
+            <line x1={sl} y1={sy(t)} x2={SW - sr} y2={sy(t)} stroke="var(--border)" stroke-dasharray="3,4" />
+            <text x={sl - 8} y={sy(t) + 4} text-anchor="end" fill="var(--muted)" font-size="11">{t}</text>
+          </g>
+        ))}
+        {xTicks.map((t) => (
+          <g>
+            <line x1={sx(t)} y1={stp} x2={sx(t)} y2={SH - sb} stroke="var(--border)" stroke-dasharray="3,4" opacity="0.45" />
+            <text x={sx(t)} y={SH - sb + 18} text-anchor="middle" fill="var(--muted)" font-size="11">{t}G</text>
+          </g>
+        ))}
+        <text x={(sl + SW - sr) / 2} y={SH - 8} text-anchor="middle" fill="var(--muted)" font-size="11.5">Model Weight (GB)</text>
+        <text x="16" y={(stp + SH - sb) / 2} text-anchor="middle" fill="var(--muted)" font-size="11.5" transform={`rotate(-90 16 ${(stp + SH - sb) / 2})`}>Z1E Loom Code (tok/s)</text>
+        {sorted.map((r) => {
+          const cx = sx(r.weights_gb);
+          const cy = sy(r.z1e_loom_code ?? 0);
+          const c = srcColor(r.source);
+          const shortName = r.name.replace("IBM ", "").replace(" Instruct", "").replace(" DFlash", "");
+          const [dx, dy, anchor] = scatterOffsets[shortName] || [r.weights_gb > 9.5 ? -10 : 10, 4, r.weights_gb > 9.5 ? "end" : "start"];
+          return (
+            <g>
+              <circle cx={cx} cy={cy} r="6.5" fill={c} fill-opacity="0.9" stroke="var(--bg)" stroke-width="1.5">
+                <title>{`${r.name} (${r.source}) — ${fmt(r.weights_gb, 2)} GB | Z1E Loom: ${fmt(r.z1e_loom_code)} tok/s | 1K PP: ${fmtInt(r.z1e_loom_pp1k)} tok/s`}</title>
+              </circle>
+              <text x={cx + dx} y={cy + dy} text-anchor={anchor} fill="var(--text)" font-size="11" font-weight="500">{shortName}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="card">
+    <div class="card-head">
+      <h2>All Models Fitting 12 GB UMA (Sorted by Weight)</h2>
+      <a class="btn" href="/downloads/12gb-uma-overlap.csv" download="12gb-uma-overlap.csv">Download CSV ↓</a>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Source Tier</th>
+            <th>Quant</th>
+            <th style="text-align:right">Weights</th>
+            <th style="text-align:right">Z1E Loom</th>
+            <th style="text-align:right">Z1E ROCm</th>
+            <th style="text-align:right">Z1E Vulkan</th>
+            <th style="text-align:right">Z1E 1K PP</th>
+            <th style="text-align:right">Z1E W</th>
+            <th style="text-align:right">780M Loom</th>
+            <th style="text-align:right">9070 Loom</th>
+          </tr>
+        </thead>
+        <tbody>
+          {uma12.map((r) => (
+            <tr>
+              <td><strong>{r.name}</strong></td>
+              <td><span class="nav-badge">{r.source}</span></td>
+              <td><code>{r.quant}</code></td>
+              <td style="text-align:right">{fmt(r.weights_gb, 2)} GB</td>
+              <td style="text-align:right;color:var(--loom);font-weight:600">{fmt(r.z1e_loom_code)}</td>
+              <td style="text-align:right;color:var(--rocm)">{fmt(r.z1e_rocm_code)}</td>
+              <td style="text-align:right;color:var(--vulkan)">{fmt(r.z1e_vulkan_code)}</td>
+              <td style="text-align:right">{fmtInt(r.z1e_loom_pp1k)}</td>
+              <td style="text-align:right">{r.z1e_loom_w == null ? "—" : `${fmt(r.z1e_loom_w)}W`}</td>
+              <td style="text-align:right">{fmt(r.i780m_loom_code)}</td>
+              <td style="text-align:right">{fmt(r.rx9070_loom_code)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

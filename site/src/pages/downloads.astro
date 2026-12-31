@@ -16,9 +16,22 @@ const info: Record<string, { title: string; desc: string; highlight?: boolean }>
     title: "Qwen vs Qwen (Dense vs. DFlash2)",
     desc: "Full Qwen3-14B comparison across Loom, ROCm b12973, and Vulkan RADV at FP16, 8/8, and 8/4 KV quants with usability and NIAH.",
   },
+  "cross-isa-10-models-8-devices.csv": {
+    title: "Cross-ISA: 10 Models × 8 Devices × 3 ISAs",
+    desc: "Full 170-row Cross-ISA Edge Matrix across x86_64 (9070 XT, 9060 XT, Z1E, 780M), aarch64 (CM5, Y700, S20 FE), and riscv64 (Orange Pi RV2).",
+    highlight: true,
+  },
+  "12gb-uma-overlap.csv": {
+    title: "12 GB UMA Overlap (Synthesized)",
+    desc: "All models from the 8 GB and 16 GB lineups fitting within 12 GB GTT on Legion Go Z1E, with 780M & 9070 XT Loom context.",
+  },
+  "promotion-bolt-vs-gemma-loom.csv": {
+    title: "Promotion Test: Gemma 4 E4B MTP vs Bolt E4B DFlash (Loom)",
+    desc: "4-GPU HRX Loom v0.3.0 head-to-head deciding 8 GB (Bolt) vs 16 GB (Gemma E4B MTP Vision) placement.",
+  },
   "cross-isa-nemotron-7-devices.csv": {
-    title: "Cross-ISA: 7 Devices × 3 ISAs (Nemotron-3.5-Bolt-E4B)",
-    desc: "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (Q4_K_M) + Official DFlash (BF16 & Q8_0) across x86_64 (Gibson 9070 XT, Izanami 9060 XT, Mora Z1E, 780M), aarch64 (Dragoon Y700, nostromo CM5), and riscv64 (Batty Orange Pi RV2).",
+    title: "Cross-ISA Archive: Nemotron-3.5-Bolt-E4B (7 Devices)",
+    desc: "Initial Nemotron-3.5-Bolt-E4B-4GB (Q4_K_M) + Official DFlash (BF16 & Q8_0) subset across 7 devices.",
   },
   "vision-round.csv": {
     title: "Vision Round",
@@ -26,14 +39,17 @@ const info: Record<string, { title: string; desc: string; highlight?: boolean }>
   },
   "retired-models.csv": {
     title: "Retired Models (Archive)",
-    desc: "Archived RX 9070 XT benchmark results for retired contenders (Qwen3.5 9B Q6_K, Granite-4.2-8B, Hermes 4 14B, Ministral 3 14B).",
+    desc: "Archived RX 9070 XT benchmark results for retired contenders (Qwen2.5-Coder 7B, Qwen3-14B Dense, Qwen3.5 9B Q6_K, Granite-4.2-8B, Hermes 4 14B, Ministral 3 14B).",
   },
 };
 
 const ordered = [
   "core-roster-all-gpus.csv",
+  "12gb-uma-overlap.csv",
   "all-benchmarks-combined.csv",
+  "promotion-bolt-vs-gemma-loom.csv",
   "qwen-vs-qwen-dflash2.csv",
+  "cross-isa-10-models-8-devices.csv",
   "cross-isa-nemotron-7-devices.csv",
   "vision-round.csv",
   "retired-models.csv",

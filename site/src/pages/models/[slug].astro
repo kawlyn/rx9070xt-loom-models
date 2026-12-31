@@ -1,0 +1,351 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import models from "../../data/models.json";
+
+export function getStaticPaths() {
+  return models.map((m) => ({
+    params: { slug: m.slug },
+    props: { model: m },
+  }));
+}
+
+const { model } = Astro.props;
+const fmt = (v: number | null | undefined, d = 1) => (v == null ? "—" : v.toFixed(d));
+const fmtInt = (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("en-US"));
+
+const gpuOrder = ["rx9070", "rx9060", "legion", "igpu780m"];
+const shortGpu: Record<string, string> = {
+  rx9070: "9070 XT",
+  rx9060: "9060 XT",
+  legion: "Z1E",
+  igpu780m: "780M",
+};
+const rtColor = (rt: string) =>
+  rt === "loom" ? "var(--loom)" : rt === "rocm" ? "var(--rocm)" : "var(--vulkan)";
+
+const gpuEntries = gpuOrder
+  .filter((g) => (model.gpus as Record<string, any>)[g])
+  .map((g) => ({ key: g, short: shortGpu[g] || g, ...(model.gpus as Record<string, any>)[g] }));
+
+// Flat rows for Bar & Scatter charts
+const flatRuns: { gpu: string; short: string; rt: string; code: number; essay: number; pp1k: number | null; mem: number; w: number | null }[] = [];
+for (const g of gpuEntries) {
+  for (const [rt, v] of Object.entries(g.runs as Record<string, any>)) {
+    if (v && v.code != null) {
+      flatRuns.push({
+        gpu: g.label,
+        short: g.short,
+        rt,
+        code: v.code,
+        essay: v.essay ?? v.code,
+        pp1k: v.pp1k ?? null,
+        mem: v.vram ?? 0,
+        w: v.w ?? null,
+      });
+    }
+  }
+}
+const maxCode = Math.max(1, ...flatRuns.map((r) => r.code));
+const maxMem = Math.max(1, ...flatRuns.map((r) => r.mem)) * 1.15;
+
+// Scatter geometry
+const SW = 860, SH = 300, sl = 58, sr = 36, stp = 22, sb = 46;
+const sx = (m: number) => sl + (m / maxMem) * (SW - sl - sr);
+const sy = (c: number) => SH - sb - (c / (maxCode * 1.12)) * (SH - stp - sb);
+const xStep = maxMem <= 6 ? 1 : 2;
+const sxTicks: number[] = [];
+for (let t = 0; t <= Math.ceil(maxMem); t += xStep) sxTicks.push(t);
+const yStep = maxCode <= 25 ? 5 : maxCode <= 100 ? 20 : maxCode <= 220 ? 50 : 75;
+const syTicks: number[] = [];
+for (let t = 0; t <= Math.ceil(maxCode * 1.1); t += yStep) syTicks.push(t);
+
+// Usability column data
+const u = model.v2?.usability;
+const n = model.v2?.niah;
+const jtPass = u?.json_tool_passed ?? (u?.json_tool ? Number(String(u.json_tool).split("/")[0]) : 0);
+const jtTot = u?.json_tool_total ?? 8;
+const ifPass = u?.ifeval_passed ?? (u?.ifeval ? Number(String(u.ifeval).split("/")[0]) : 0);
+const ifTot = u?.ifeval_total ?? 10;
+const uTotal = (u?.passed ?? (jtPass + ifPass));
+const uMax = (u?.total ?? (jtTot + ifTot));
+const leaks = u?.think_leaks ?? 0;
+---
+<BaseLayout title={model.name} sectionLabel="The Models" activePath={`/models/${model.slug}/`}>
+  <div class="hero-with-highlight">
+    <div class="page-hero">
+      <div class="hero-title-row">
+        <h1>{model.name}</h1>
+        {model.tiers.map((t: string) => (
+          <span class="nav-badge">{t}</span>
+        ))}
+      </div>
+      <p class="page-lead">
+        {model.arch} · <code>{model.quant}</code> · <strong>{model.weights_gb} GB</strong>
+        {model.hf && (
+          <> · <a href={model.hf} target="_blank" rel="noreferrer">HF Bundle ↗</a></>
+        )}
+      </p>
+    </div>
+    {u?.total ? (
+      <aside class="highlight-box">
+        <div class="highlight-tag">Usability &amp; NIAH</div>
+        <p>
+          <strong>{u.passed}/{u.total}</strong> usable
+          (<code>{u.json_tool}</code> JSON/Tool · <code>{u.ifeval}</code> IFEval · <code>{leaks}</code> leaks)
+          {n?.total ? ` · NIAH ${n.passed}/${n.total}` : ""}
+        </p>
+      </aside>
+    ) : (
+      <aside class="highlight-box">
+        <div class="highlight-tag">Status</div>
+        <p>{model.kind === "embedding" ? "Native amdgpu text embeddings on stock HRX Loom v0.3.0." : "Active model in the LemonCream benchmark lineup."}</p>
+      </aside>
+    )}
+  </div>
+
+  <!-- Model Card & Highlights -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Model Card &amp; Highlights</h2>
+      {model.kind === "embedding" && (
+        <a class="btn" href="/experiments/embedding-gemma/">Full EmbeddingGemma-2 Report →</a>
+      )}
+    </div>
+    {model.specs.length > 0 && (
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        {model.specs.map((s: string) => (
+          <span class="roster-chip"><strong>{s}</strong></span>
+        ))}
+      </div>
+    )}
+    {model.why.length > 0 && (
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.6;">
+        {model.why.map((w: string) => <li>{w}</li>)}
+      </ul>
+    )}
+  </div>
+
+  <!-- 3-Tab Charts: Speeds | Scatter | Usability -->
+  {flatRuns.length > 0 && (
+    <div class="card" id="modelChartsCard">
+      <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" role="tablist" aria-label="Model charts">
+          <button type="button" class="btn mtab-btn active" data-mtab="speeds" style="border-color:var(--accent);color:var(--accent);">Speeds</button>
+          <button type="button" class="btn mtab-btn" data-mtab="scatter">Scatter</button>
+          <button type="button" class="btn mtab-btn" data-mtab="usability">Usability</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;align-items:center;">
+          <span><span class="dot" style="background:var(--loom);margin-right:4px"></span>Loom</span>
+          <span><span class="dot" style="background:var(--rocm);margin-right:4px"></span>ROCm</span>
+          <span><span class="dot" style="background:var(--vulkan);margin-right:4px"></span>Vulkan</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: Speeds (Horizontal Bar Chart) -->
+      <div class="mtab-panel" data-mpanel="speeds">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          {gpuEntries.map((g) => (
+            <div style="display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;">
+              <div style="font-size:12.5px;"><strong>{g.label}</strong></div>
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                {Object.entries(g.runs).map(([rt, v]: [string, any]) => {
+                  const pct = ((v.code ?? 0) / maxCode) * 86;
+                  return (
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <div style={`height:9px;border-radius:4px;background:${rtColor(rt)};width:${pct.toFixed(1)}%;min-width:3px;`}></div>
+                      <span style={`font-size:11px;color:${rtColor(rt)};font-weight:600;white-space:nowrap;`}>{rt} · {fmt(v.code)} t/s</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tab 2: Scatter (Memory vs Code Decode) -->
+      <div class="mtab-panel" data-mpanel="scatter" style="display:none;">
+        <div style="width:100%;overflow-x:auto;">
+          <svg viewBox={`0 0 ${SW} ${SH}`} style="width:100%;max-width:860px;height:auto;display:block;">
+            {syTicks.map((t) => (
+              <g>
+                <line x1={sl} y1={sy(t)} x2={SW - sr} y2={sy(t)} stroke="var(--border)" stroke-dasharray="3,4" />
+                <text x={sl - 8} y={sy(t) + 4} text-anchor="end" fill="var(--muted)" font-size="11">{t}</text>
+              </g>
+            ))}
+            {sxTicks.map((t) => (
+              <g>
+                <line x1={sx(t)} y1={stp} x2={sx(t)} y2={SH - sb} stroke="var(--border)" stroke-dasharray="3,4" opacity="0.45" />
+                <text x={sx(t)} y={SH - sb + 18} text-anchor="middle" fill="var(--muted)" font-size="11">{t}G</text>
+              </g>
+            ))}
+            <text x={(sl + SW - sr) / 2} y={SH - 8} text-anchor="middle" fill="var(--muted)" font-size="11.5">Peak Memory — VRAM / GTT (GiB, lower better)</text>
+            <text x="16" y={(stp + SH - sb) / 2} text-anchor="middle" fill="var(--muted)" font-size="11.5" transform={`rotate(-90 16 ${(stp + SH - sb) / 2})`}>Code Decode (tok/s)</text>
+            {flatRuns.map((r, i) => {
+              const cx = sx(r.mem);
+              const cy = sy(r.code);
+              const anchor = cx > SW - 140 ? "end" : "start";
+              const dx = anchor === "end" ? -9 : 9;
+              const dy = (i % 2 === 0 ? -4 : 11);
+              return (
+                <g>
+                  <circle cx={cx} cy={cy} r="6.5" fill={rtColor(r.rt)} fill-opacity="0.9" stroke="var(--bg)" stroke-width="1.5">
+                    <title>{`${r.gpu} (${r.rt}) — Code: ${fmt(r.code)} t/s | Mem: ${fmt(r.mem, 2)} GiB | 1K PP: ${fmtInt(r.pp1k)} t/s`}</title>
+                  </circle>
+                  <text x={cx + dx} y={cy + dy} text-anchor={anchor} fill="var(--text)" font-size="10.5" font-weight="500">{`${r.short} ${r.rt}`}</text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tab 3: Usability (Column Chart) -->
+      <div class="mtab-panel" data-mpanel="usability" style="display:none;">
+        {u?.total ? (
+          <div style="display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;padding:10px 6px;">
+            <svg viewBox="0 0 360 220" style="width:100%;max-width:360px;height:auto;display:block;">
+              {[0, 4, 8, 12, 16, 18].map((t) => {
+                const y = 185 - (t / 18) * 155;
+                return (
+                  <g>
+                    <line x1="42" y1={y} x2="340" y2={y} stroke="var(--border)" stroke-dasharray="3,4" />
+                    <text x="34" y={y + 4} text-anchor="end" fill="var(--muted)" font-size="11">{t}</text>
+                  </g>
+                );
+              })}
+              {/* JSON/Tools column */}
+              <rect x="70" y={185 - (jtPass / 18) * 155} width="56" height={(jtPass / 18) * 155} rx="4" fill="var(--loom)" />
+              <text x="98" y={178 - (jtPass / 18) * 155} text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">{`${jtPass}/${jtTot}`}</text>
+              <text x="98" y="205" text-anchor="middle" fill="var(--muted)" font-size="11">JSON / Tools</text>
+              {/* IFEval column */}
+              <rect x="160" y={185 - (ifPass / 18) * 155} width="56" height={(ifPass / 18) * 155} rx="4" fill="var(--rocm)" />
+              <text x="188" y={178 - (ifPass / 18) * 155} text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">{`${ifPass}/${ifTot}`}</text>
+              <text x="188" y="205" text-anchor="middle" fill="var(--muted)" font-size="11">IFEval</text>
+              {/* Combined stacked column */}
+              <rect x="250" y={185 - (jtPass / 18) * 155} width="56" height={(jtPass / 18) * 155} rx="0" fill="var(--loom)" />
+              <rect x="250" y={185 - ((jtPass + ifPass) / 18) * 155} width="56" height={(ifPass / 18) * 155} rx="4" fill="var(--rocm)" />
+              <text x="278" y={178 - ((jtPass + ifPass) / 18) * 155} text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">{`${uTotal}/${uMax}`}</text>
+              <text x="278" y="205" text-anchor="middle" fill="var(--muted)" font-size="11">Total</text>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+              <div><strong>Canonical Usability:</strong> <code>{uTotal}/{uMax}</code></div>
+              <div><strong>JSON / Tools:</strong> <code>{jtPass}/{jtTot}</code></div>
+              <div><strong>IFEval:</strong> <code>{ifPass}/{ifTot}</code></div>
+              <div><strong>Think Leaks:</strong> <code>{leaks}</code></div>
+              {n?.total && <div><strong>NIAH Recall:</strong> <code>{n.passed}/{n.total}</code></div>}
+            </div>
+          </div>
+        ) : (
+          <p style="margin:0;font-size:13px;color:var(--muted);">No canonical 18-case usability suite recorded yet for this model.</p>
+        )}
+      </div>
+    </div>
+  )}
+
+  <!-- Current 4-GPU Performance Table -->
+  {gpuEntries.length > 0 && (
+    <div class="card">
+      <div class="card-head">
+        <h2>Current Results Across Core GPUs</h2>
+        <span style="font-size:11.5px;color:var(--muted)">FP16 KV · HRX Loom v0.3.0 · ROCm b12973 · Vulkan RADV</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>GPU</th>
+              <th>Runtime</th>
+              <th style="text-align:right">Load (s)</th>
+              <th style="text-align:right">Essay (t/s)</th>
+              <th style="text-align:right">Code (t/s)</th>
+              <th style="text-align:right">1K PP (t/s)</th>
+              <th style="text-align:right">Code TTFT</th>
+              <th style="text-align:right">Power</th>
+              <th style="text-align:right">Mem</th>
+            </tr>
+          </thead>
+          <tbody>
+            {gpuEntries.flatMap((g) =>
+              Object.entries(g.runs).map(([rt, v]: [string, any]) => (
+                <tr>
+                  <td><strong>{g.label}</strong></td>
+                  <td><code style={rt === "loom" ? "color:var(--loom)" : rt === "rocm" ? "color:var(--rocm)" : "color:var(--vulkan)"}>{rt}</code></td>
+                  <td style="text-align:right">{fmt(v.load, 2)}</td>
+                  <td style="text-align:right">{fmt(v.essay)}</td>
+                  <td style="text-align:right;font-weight:600">{fmt(v.code)}</td>
+                  <td style="text-align:right">{fmtInt(v.pp1k)}</td>
+                  <td style="text-align:right">{v.ttft_code == null ? "—" : `${fmt(v.ttft_code)} ms`}</td>
+                  <td style="text-align:right">{v.w == null ? "—" : `${fmt(v.w)}W`}</td>
+                  <td style="text-align:right">{v.vram == null ? "—" : `${fmt(v.vram, 2)}G`}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )}
+
+  <!-- Runtime Release History -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Runtime Release History</h2>
+      <span class="nav-badge">{model.history.length} snapshot{model.history.length === 1 ? "" : "s"}</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">
+      Ongoing Loom, ROCm, Vulkan, and kernel optimization runs are logged here per model to keep the lineup and GPU pages clean.
+    </p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Runtime / Build</th>
+            <th style="text-align:right">9070 XT Loom</th>
+            <th style="text-align:right">9060 XT Loom</th>
+            <th style="text-align:right">Z1E Loom</th>
+            <th style="text-align:right">780M Loom</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {model.history.map((h: any) => (
+            <tr>
+              <td><code>{h.date}</code></td>
+              <td><strong>{h.runtime}</strong></td>
+              <td style="text-align:right">{fmt(h.rx9070_loom_code)}</td>
+              <td style="text-align:right">{fmt(h.rx9060_loom_code)}</td>
+              <td style="text-align:right">{fmt(h.z1e_loom_code)}</td>
+              <td style="text-align:right">{fmt(h.i780m_loom_code)}</td>
+              <td style="font-size:12px;color:var(--muted)">{h.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var card = document.getElementById("modelChartsCard");
+      if (!card) return;
+      var btns = card.querySelectorAll(".mtab-btn");
+      var panels = card.querySelectorAll(".mtab-panel");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var target = b.getAttribute("data-mtab");
+          btns.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle("active", on);
+            x.style.borderColor = on ? "var(--accent)" : "";
+            x.style.color = on ? "var(--accent)" : "";
+          });
+          panels.forEach(function (p) {
+            p.style.display = p.getAttribute("data-mpanel") === target ? "block" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1026,7 +1026,7 @@ const TAB_COPY = {
       { title: "Runtimes", items: ["HRX Loom v0.3.0 (@rdna4/@rdna3)", "llama.cpp ROCm b12973", "llama.cpp Vulkan RADV b12973"] },
       { title: "Tests", items: ["Cold load & essay/code tok/s", "1K–8K prefill & TTFT", "KV quant (FP16/q8/q4) & watts"] },
     ],
-    surprise: `<strong>Lineup update:</strong> <strong>Qwen3-14B DFlash2</strong> replaced stock dense <strong>Qwen3-14B</strong> (now retired as the baseline floor) — jumping to <strong>115.3 tok/s code</strong> on RX 9070 XT (<strong>1.84×</strong>), <strong>19.4 tok/s</strong> on Z1E (<strong>1.75×</strong>), and <strong>7.9 tok/s</strong> on 780M (<strong>2.08×</strong>) with <strong>18/18 usability</strong> everywhere. <a href="/head-to-head/" style="color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;">See Qwen vs Qwen →</a>`,
+    surprise: `<strong>New experiment:</strong> First native <code>amdgpu</code> text embedding bundles for <strong>EmbeddingGemma-2</strong> on stock HRX Loom <code>v0.3.0</code> — hitting <strong>31.8×</strong> (BF16, <strong>31.0K tok/s</strong>) and <strong>34.6×</strong> (Q8_0, <strong>28.6K tok/s</strong>) faster than <code>llama-server</code> ROCm on 4-row batches with <strong>&gt;0.99985 cosine parity</strong>! <a href="/experiments/embedding-gemma/" style="color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap;">See EmbeddingGemma-2 →</a>`,
   },
   rx9060: {
     cols: [

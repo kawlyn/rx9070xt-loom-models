@@ -50,6 +50,7 @@ def run_one(args, draft_path, drafter_name, n_max):
         *([] if args.repack else ["--no-repack"]),
         "--no-warmup",
         "-ctk", "q8_0", "-ctv", "q8_0",
+        *(["--min-p", "0"] if args.model == "minicpm5-15b-a2.5b" else []),
     ]
     if draft_path:
         cmd_parts.extend([

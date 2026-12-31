@@ -1,37 +1,71 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import dash from "../data/dashboard.json";
+import uma12 from "../data/lineup_12gb.json";
 import events from "../data/timeline.json";
 
-const roster = dash.ROSTER;
+const r16 = dash.ROSTER;
+const r8 = dash.ROSTER_8GB;
 ---
 <BaseLayout title="Timeline" sectionLabel="Hall of Memory" activePath="/timeline/">
   <div class="hero-with-highlight">
     <div class="page-hero">
-      <h1>Core Lineup Timeline</h1>
+      <h1>Lineup Timeline</h1>
       <p class="page-lead">
-        Current active 10-model Core Roster at the top, followed by every lineup swap, addition, and retirement in reverse chronological order.
+        Current active <strong>~16 GB VRAM</strong>, <strong>~12 GB UMA</strong>, and <strong>~8 GB VRAM</strong> lineups at the top, followed by every lineup swap, addition, and retirement in reverse chronological order.
       </p>
     </div>
     <aside class="highlight-box">
       <div class="highlight-tag">Latest Change</div>
-      <p><strong>Qwen3-14B (Dense)</strong> graduated to Retired — <strong>Qwen3-14B DFlash2</strong> takes the 14B Core Lineup slot (<strong>115.3 tok/s</strong> code, <strong>18/18</strong>).</p>
+      <p><strong>~8 GB VRAM Lineup complete (10/10 green):</strong> Added <strong>NVIDIA Dory 2.0-4B</strong> (<strong>18/18</strong> on all 4 GPUs, <strong>5.0×</strong> Loom vs fork), <strong>Ministral 3 8B</strong>, <strong>Llama 3.1 8B</strong>, and <strong>Bolt E4B DFlash</strong>.</p>
     </aside>
   </div>
 
-  <!-- Current Active Lineup -->
-  <section class="card" style="border-left:4px solid var(--accent);">
-    <div class="card-head">
-      <h2>Current Active Lineup — Core Roster ({roster.length} Models)</h2>
-      <span class="pill retired">Live</span>
+  <!-- 3 Current Lineups Across the Top -->
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:20px;">
+    <div class="card" style="margin:0;border-top:3px solid var(--rx);">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 style="font-size:15px;">~16 GB VRAM ({r16.length})</h2>
+        <a class="nav-badge" href="/gpus/rx-9070-xt/" style="text-decoration:none;">9070 XT</a>
+      </div>
+      <div class="timeline-roster-pills">
+        {r16.map((m) => (
+          <span class="roster-chip">
+            <strong>{m.name}</strong>
+            <span class="chip-meta">{m.weights} GB</span>
+          </span>
+        ))}
+      </div>
     </div>
-    <div class="timeline-roster-pills">
-      {roster.map((m) => (
-        <span class="roster-chip">
-          <strong>{m.name}</strong>
-          <span class="chip-meta">{m.quant} · {m.weights} GB</span>
-        </span>
-      ))}
+
+    <div class="card" style="margin:0;border-top:3px solid var(--loom);">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 style="font-size:15px;">~12 GB UMA ({uma12.length})</h2>
+        <a class="nav-badge" href="/lineups/12gb-uma/" style="text-decoration:none;">Synth</a>
+      </div>
+      <div class="timeline-roster-pills">
+        {uma12.map((m) => (
+          <span class="roster-chip">
+            <strong>{m.name}</strong>
+            <span class="chip-meta">{m.weights_gb} GB</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="card" style="margin:0;border-top:3px solid var(--rx9060);">
+      <div class="card-head" style="margin-bottom:10px;">
+        <h2 style="font-size:15px;">~8 GB VRAM ({r8.length})</h2>
+        <a class="nav-badge" href="/gpus/rx-9060-xt/" style="text-decoration:none;">9060 XT</a>
+      </div>
+      <div class="timeline-roster-pills">
+        {r8.map((m) => (
+          <span class="roster-chip">
+            <strong>{m.name}</strong>
+            <span class="chip-meta">{m.weights} GB</span>
+          </span>
+        ))}
+      </div>
     </div>
   </section>
 

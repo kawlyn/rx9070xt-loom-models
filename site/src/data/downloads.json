@@ -34,5 +34,23 @@
     "rows": 23,
     "kb": 4.3,
     "cols": 18
+  },
+  {
+    "file": "cross-isa-10-models-8-devices.csv",
+    "rows": 170,
+    "kb": 19.8,
+    "cols": 12
+  },
+  {
+    "file": "12gb-uma-overlap.csv",
+    "rows": 14,
+    "kb": 1.3,
+    "cols": 12
+  },
+  {
+    "file": "promotion-bolt-vs-gemma-loom.csv",
+    "rows": 4,
+    "kb": 0.6,
+    "cols": 17
   }
 ]

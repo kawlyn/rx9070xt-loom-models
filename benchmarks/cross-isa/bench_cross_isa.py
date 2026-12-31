@@ -438,8 +438,10 @@ def main():
     build_num, build_str = get_llama_build(bin_path, env)
 
     min_build = model_cfg.get("min_llama_build")
-    if min_build and build_num is not None and build_num < min_build:
+    if min_build and build_num is not None and build_num > 1 and build_num < min_build:
         sys.exit(f"ERROR: {args.model} requires llama.cpp >= b{min_build}, found b{build_num} ({bin_path})")
+    elif min_build and (build_num is None or build_num <= 1):
+        print(f"[warn] shallow/unversioned llama.cpp build ({build_num}) for {args.model}; continuing", flush=True)
 
     if args.mode == "llama-bench":
         rec = run_llama_bench_mode(args, node_cfg, backend_cfg, model_cfg, env, build_num, build_str)

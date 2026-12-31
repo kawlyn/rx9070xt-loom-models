@@ -1,5 +1,47 @@
 [
   {
+    "id": "qwen2.5-coder-7b-instruct",
+    "name": "Qwen2.5-Coder 7B",
+    "quant": "Q4_K_M",
+    "weights_gb": 4.68,
+    "arch": "Classic 7.6B Dense Coder",
+    "service_note": "Cut from the 8 GB lineup after scoring 10/18 usability (2/8 JSON/Tool) on HRX Loom v0.3.0 reproducibly across RX 9070 XT, Legion Go Z1E, and Radeon 780M. Also required the RDNA3 AMDGPU/052 k18944 patch to compile on gfx1103, and SpecForge df2 regressed on Vulkan.",
+    "successor": "Ministral 3 8B / Llama 3.1 8B (pending)",
+    "era": "Phase 6 (8 GB) \u2192 8 GB Reorg",
+    "runs": {
+      "loom": {
+        "load": 2.02,
+        "code": 101.9,
+        "essay": 96.0,
+        "pp1k": 5770.9,
+        "pp8k": null,
+        "ttft_code": 20.3,
+        "usability": "10/18",
+        "niah": "3/3"
+      },
+      "rocm": {
+        "load": 3.24,
+        "code": 104.5,
+        "essay": 97.5,
+        "pp1k": 4170.9,
+        "pp8k": null,
+        "ttft_code": 30.3,
+        "usability": null,
+        "niah": null
+      },
+      "vulkan": {
+        "load": 2.81,
+        "code": 113.7,
+        "essay": 111.7,
+        "pp1k": 3539.2,
+        "pp8k": null,
+        "ttft_code": 40.5,
+        "usability": null,
+        "niah": null
+      }
+    }
+  },
+  {
     "id": "qwen3-14b",
     "name": "Qwen3-14B (Dense)",
     "quant": "Q4_K_M",
@@ -7,7 +49,7 @@
     "arch": "Classic 14B Dense",
     "service_note": "Served as our rock-solid 14B dense baseline floor (18/18 usability, 6/6 NIAH at 8K & 26K, 27,648 ctx on RX 9070 XT). Retired after Qwen3-14B + DFlash2 delivered +75% to +108% code decode across all 3 capable GPUs with identical 18/18 usability.",
     "successor": "Qwen3-14B DFlash2",
-    "era": "Phase 2 → Qwen vs Qwen",
+    "era": "Phase 2 \u2192 Qwen vs Qwen",
     "runs": {
       "loom": {
         "load": 2.22,
