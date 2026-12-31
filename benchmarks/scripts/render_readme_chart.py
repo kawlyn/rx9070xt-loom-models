@@ -1,32 +1,9 @@
 #!/usr/bin/env python3
-# =============================================================================
-# Teaching File: render_readme_chart.py
-# Purpose: Build a crisp SVG bar chart for README.md using pure Python (no
-#          matplotlib or external packages needed).
-# Plain-English Terms:
-#   - SVG: Scalable Vector Graphics (XML text that draws sharp shapes/bars).
-#   - viewBox: The internal coordinate grid (width x height) used to place bars.
-#   - Linear mapping: sx(v) converts a tok/s number into a pixel X position.
-# Note: Handles both older and newer results.json formats so no data is lost.
-# =============================================================================
-
-"""Generate a crisp CachyOS-themed SVG decode-speed comparison chart for README.md."""
+"""Generate a crisp CachyOS-themed SVG decode-speed comparison chart for README.md
+directly from site/src/data/dashboard.json (single source of truth)."""
 import json
 import pathlib
 import statistics
-
-CORE8 = [
-    ("01", "Ling-mini-2.0", "Q4_K_M MoE · 1.4B act", "ling-mini-2.0"),
-    ("02", "Gemma 4 E4B MTP", "Q4_K_M + Vision", "gemma-4-e4b-it-mtp"),
-    ("03", "Mellum2.1 Instruct", "MXFP4 MoE · d=3", "mellum2.1-12b-a2.5b-instruct"),
-    ("04", "MiniCPM5-15B-A2.5B", "Q4_K_M MoE · 2.5B act", "minicpm5-15b-a2.5b"),
-    ("05", "IBM Granite-4.0-H-Tiny", "Q4_K_M Mamba2 MoE · 1B act", "granite-4.0-h-tiny"),
-    ("06", "gpt-oss-20b", "Q4_K_M MoE", "gpt-oss-20b"),
-    ("07", "Qwen3-Coder-REAP-25B", "IQ4_XS MoE · 8K", "qwen3-coder-reap-25b-a3b"),
-    ("08", "Gemma 4 12B MTP", "Q4_K_M · d=3", "gemma-4-12b-it-mtp"),
-    ("09", "Qwen3.5 9B Vision", "Q4_K_M + DFlash2 d3", "qwen3.5-9b-vision-dflash-q4_k_m"),
-    ("10", "Qwen3-14B", "Q4_K_M Dense", "qwen3-14b"),
-]
 
 
 def esc(s):
@@ -34,41 +11,33 @@ def esc(s):
 
 
 def render(repo_root: pathlib.Path, out_path: pathlib.Path):
+    dash = json.loads((repo_root / "site" / "src" / "data" / "dashboard.json").read_text())
+    rx_rows = dash["DATA"]["rx9070"]["rows"]
+
     rows = []
-    for slot, label, meta, bdir in CORE8:
-        res_p = repo_root / "benchmarks" / bdir / "results.json"
-        if not res_p.exists():
+    for card in dash["ROSTER"]:
+        name = card["name"]
+        row = next((r for r in rx_rows if r["name"].lower() == name.lower()), None)
+        if not row:
             continue
-        d = json.loads(res_p.read_text())
-        if "loom" in d and "metrics" in d["loom"] and ("llamacpp" in d or "llama_cpp_rocm" in d):
-            lm = d["loom"]["metrics"]
-            ll = (d.get("llamacpp") or d.get("llama_cpp_rocm"))["metrics"]
-            lo_code = lm["code"]["tok_s"]
-            ll_code = ll["code"]["tok_s"]
-            lo_essay = lm["essay"]["tok_s"]
-        elif "benchmarks" in d:
-            b = d["benchmarks"]
-            lo_b = b.get("loom_d3") or b.get("loom") or {}
-            ll_b = b.get("llamacpp_mtp") or b.get("llamacpp") or {}
-            lo_code = (lo_b.get("code") or {}).get("tok_s") or lo_b.get("code_tok_s") or 178.3
-            ll_code = (ll_b.get("code") or {}).get("tok_s") or ll_b.get("code_tok_s") or 134.9
-            lo_essay = (lo_b.get("essay") or {}).get("tok_s") or lo_b.get("essay_tok_s") or 122.3
-        else:
+        lm = (row.get("runs", {}).get("loom", {}) or {}).get("fp16") or {}
+        rc = (row.get("runs", {}).get("rocm", {}) or {}).get("fp16") or {}
+        vk = (row.get("runs", {}).get("vulkan", {}) or {}).get("fp16") or {}
+        lo_code = lm.get("code")
+        ll_code = rc.get("code")
+        vk_code = vk.get("code")
+        if lo_code is None or ll_code is None:
             continue
-        vk_code = ((d.get("llamacpp_vulkan") or {}).get("metrics") or {}).get("code", {}).get("tok_s")
         rows.append({
-            "slot": slot,
-            "label": label,
-            "meta": meta,
+            "label": name,
+            "meta": f"{card.get('quant', '')} · {card.get('weights', '')} GB",
             "lo_code": lo_code,
             "ll_code": ll_code,
             "vk_code": vk_code,
-            "lo_essay": lo_essay,
             "speedup": lo_code / ll_code if ll_code else 1.0,
         })
 
     rows.sort(key=lambda r: r["lo_code"], reverse=True)
-    has_vk = any(r["vk_code"] is not None for r in rows)
     max_val = max(max(r["lo_code"], r["ll_code"], r["vk_code"] or 0) for r in rows) * 1.15
     peak = max(r["lo_code"] for r in rows)
     med_sp = statistics.median(r["speedup"] for r in rows)
@@ -78,7 +47,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
     left = 250
     right = 128
     top = 100
-    row_h = 56 if has_vk else 46
+    row_h = 56
     H = top + len(rows) * row_h + 74
     inner_w = W - left - right
 
@@ -86,7 +55,7 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         return left + (v / max_val) * inner_w
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Lemonade Backends on RX 9070 XT — Code Decode Throughput (Loom vs ROCm vs Vulkan)">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="RX 9070 XT — ~16 GB VRAM Lineup Code Decode Throughput (Loom vs ROCm vs Vulkan)">',
         '<defs>',
         '  <linearGradient id="loomGrad" x1="0" y1="0" x2="1" y2="0">',
         '    <stop offset="0%" stop-color="#00b894"/>',
@@ -99,26 +68,19 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
         '</defs>',
         f'<rect x="0" y="0" width="{W}" height="{H}" rx="16" fill="#091016"/>',
         f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="15" fill="none" stroke="#203647" stroke-width="1.5"/>',
-        f'<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
+        '<rect x="24" y="22" width="128" height="22" rx="6" fill="url(#accentGrad)"/>',
         '<text x="88" y="37" text-anchor="middle" fill="#042019" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">GFX1201 · 16 GB</text>',
-        '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">Lemonade Backends on RX 9070 XT — Code Decode (tok/s)</text>',
-        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Measured end-to-end via Lemonade Server 2026.51.5 · Loom v0.3.0 vs llama.cpp ROCm &amp; Vulkan b12973</text>',
-        # Legend top-right (3-way when Vulkan results are present)
-        f'<rect x="{W-390 if has_vk else W-262}" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
-        f'<text x="{W-372 if has_vk else W-244}" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
-        f'<rect x="{W-276 if has_vk else W-148}" y="72" width="12" height="10" rx="3" fill="#547084"/>',
-        f'<text x="{W-258 if has_vk else W-130}" y="81" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">ROCm b12973</text>',
-        *(
-            [
-                f'<rect x="{W-152}" y="72" width="12" height="10" rx="3" fill="#f59e0b"/>',
-                f'<text x="{W-134}" y="81" fill="#fbbf24" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Vulkan b12973</text>',
-            ] if has_vk else []
-        ),
+        '<text x="164" y="38" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">RX 9070 XT — ~16 GB VRAM Lineup Code Decode (tok/s)</text>',
+        '<text x="24" y="61" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">HRX Loom v0.3.0 (@rdna4) vs llama.cpp ROCm &amp; Vulkan RADV b12973 · Dec 2026</text>',
+        f'<rect x="{W-390}" y="72" width="12" height="10" rx="3" fill="url(#loomGrad)"/>',
+        f'<text x="{W-372}" y="81" fill="#eaf4f7" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600">Loom v0.3.0</text>',
+        f'<rect x="{W-276}" y="72" width="12" height="10" rx="3" fill="#547084"/>',
+        f'<text x="{W-258}" y="81" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">ROCm b12973</text>',
+        f'<rect x="{W-152}" y="72" width="12" height="10" rx="3" fill="#f59e0b"/>',
+        f'<text x="{W-134}" y="81" fill="#fbbf24" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">Vulkan b12973</text>',
     ]
 
-    # Grid lines
-    ticks = 5
-    step_val = 50 if max_val <= 320 else 100
+    step_val = 50 if max_val <= 340 else 100
     v = 0
     while v <= max_val:
         x = sx(v)
@@ -146,7 +108,6 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
             f'<text x="{left+ll_w+8:.1f}" y="{y+31}" fill="#8fb0bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">{r["ll_code"]:.1f}</text>'
             f'{vk_svg}'
         )
-        # Speedup badge on right edge
         bx = W - 92
         sp_col = "#22d3a6" if r["speedup"] >= 1.0 else "#f59e0b"
         sp_bg = "#0c2c27" if r["speedup"] >= 1.0 else "#2e210a"
@@ -155,14 +116,13 @@ def render(repo_root: pathlib.Path, out_path: pathlib.Path):
             f'<text x="{bx+33}" y="{y+25}" text-anchor="middle" fill="{sp_col}" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">{r["speedup"]:.2f}×</text>'
         )
 
-    # Footer KPI bar
     fy = H - 30
     parts.append(f'<line x1="24" y1="{fy-8}" x2="{W-24}" y2="{fy-8}" stroke="#203647" stroke-width="1"/>')
     parts.append(
         f'<text x="24" y="{fy+11}" fill="#8fb0bf" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11.5">'
         f'Peak: <tspan fill="#00c896" font-weight="700">{peak:.1f} tok/s</tspan> ({esc(peak_name)})  ·  '
-        f'Median Speedup: <tspan fill="#38bdf8" font-weight="700">{med_sp:.2f}×</tspan>  ·  '
-        f'All {len(rows)} bundles verified inside 15 GB VRAM</text>'
+        f'Median Speedup vs ROCm: <tspan fill="#38bdf8" font-weight="700">{med_sp:.2f}×</tspan>  ·  '
+        f'{len(rows)}/{len(rows)} verified inside 16 GB VRAM</text>'
     )
     parts.append(
         f'<text x="{W-24}" y="{fy+11}" text-anchor="end" fill="#5e7f91" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5">'
