@@ -2856,30 +2856,30 @@
     "arch": "Looped Hybrid (DeltaProduct + NoPE GQA, k=4)",
     "hf": "",
     "specs": [
-      "9060 XT: 40.6 tok/s \u00b7 3.35G VRAM (Loom 32K)",
-      "9070 XT: 63.3 tok/s (5.0\u00d7 vs fork) \u00b7 145.4 at k=1",
-      "18/18 usable \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
+      "9060 XT: 47.3 tok/s (60.0 chat-spec) \u00b7 3.29G VRAM",
+      "9070 XT: 78.2 tok/s (100.3 chat-spec, 171.8 at k=1)",
+      "18/18 usable (last_loop) \u00b7 8/8 JSON/Tool \u00b7 3/3 NIAH"
     ],
     "why": [
-      "Smallest, cleanest 18/18 model in the fleet (2.69 GB Q4_K_M, 32K\u2013262K ctx).",
-      "5.0\u00d7 decode and 16.7\u00d7 1K prefill speedup on HRX Loom v0.3.0 vs custom llama.cpp-dory Vulkan fork.",
-      "4/4 core GPUs green with identical 18/18 usability and 0 think leaks."
+      "Smallest, cleanest 18/18 model in the fleet (2.69 GB Q4_K_M, 32K\u2013262K ctx; +3.91 GiB VRAM from 1K to 128K).",
+      "Track 1 (ACT_Q8 + precomputed loop conditioner) hits 6.2\u00d7 decode (78.2 vs 12.6) and 20.6\u00d7 1K prefill vs custom llama.cpp-dory Vulkan fork; lossless k=1\u21924 chat-spec reaches 100.3 tok/s (7.96\u00d7, 12/12 exact parity).",
+      "4/4 core GPUs green with deterministic 18/18 usability (last_loop) and 0 think leaks."
     ],
     "gpus": {
       "rx9070": {
         "label": "RX 9070 XT (16 GB)",
         "runs": {
           "loom": {
-            "load": 2.54,
-            "essay": 63.1,
-            "code": 63.3,
-            "pp1k": 2541.4,
-            "ttft_code": 41.2,
-            "ttft_essay": 41.7,
-            "ttft_1k": 407.6,
-            "w": 299.3,
-            "eff": 0.211,
-            "vram": 5.47
+            "load": 3.17,
+            "essay": 78.1,
+            "code": 78.2,
+            "pp1k": 3132.6,
+            "ttft_code": 35.3,
+            "ttft_essay": 36.7,
+            "ttft_1k": 330.7,
+            "w": 287.32,
+            "eff": 0.272,
+            "vram": 5.5
           },
           "vulkan": {
             "load": 2.06,
@@ -2899,16 +2899,16 @@
         "label": "RX 9060 XT (8 GB)",
         "runs": {
           "loom": {
-            "load": 1.61,
-            "essay": 40.7,
-            "code": 40.6,
-            "pp1k": 1560.9,
-            "ttft_code": 53.7,
-            "ttft_essay": 54.1,
-            "ttft_1k": 663.7,
-            "w": 147.48,
-            "eff": 0.275,
-            "vram": 3.35
+            "load": 1.65,
+            "essay": 47.3,
+            "code": 47.3,
+            "pp1k": 1882.9,
+            "ttft_code": 49.0,
+            "ttft_essay": 49.0,
+            "ttft_1k": 550.2,
+            "w": 145.79,
+            "eff": 0.324,
+            "vram": 3.29
           }
         }
       },
@@ -2916,16 +2916,16 @@
         "label": "Legion Go Z1E (12 GB)",
         "runs": {
           "loom": {
-            "load": 2.04,
-            "essay": 13.7,
-            "code": 13.8,
-            "pp1k": 333.3,
-            "ttft_code": 212.1,
-            "ttft_essay": 219.6,
-            "ttft_1k": 3108.6,
-            "w": 32.34,
-            "eff": 0.427,
-            "vram": 3.09
+            "load": 2.44,
+            "essay": 16.3,
+            "code": 16.3,
+            "pp1k": 379.0,
+            "ttft_code": 204.5,
+            "ttft_essay": 210.8,
+            "ttft_1k": 2733.8,
+            "w": 32.63,
+            "eff": 0.5,
+            "vram": 3.03
           }
         }
       },
@@ -2933,16 +2933,16 @@
         "label": "Radeon 780M (iGPU)",
         "runs": {
           "loom": {
-            "load": 2.43,
-            "essay": 5.1,
-            "code": 4.8,
-            "pp1k": 210.9,
-            "ttft_code": 310.1,
-            "ttft_essay": 304.4,
-            "ttft_1k": 4912.5,
-            "w": 51.15,
-            "eff": 0.094,
-            "vram": 3.09
+            "load": 2.61,
+            "essay": 6.6,
+            "code": 6.6,
+            "pp1k": 244.7,
+            "ttft_code": 283.8,
+            "ttft_essay": 299.4,
+            "ttft_1k": 4233.9,
+            "w": 46.54,
+            "eff": 0.142,
+            "vram": 3.03
           }
         }
       }
@@ -3120,6 +3120,15 @@
         "rx9060_loom_code": 40.6,
         "z1e_loom_code": 13.8,
         "i780m_loom_code": 4.8
+      },
+      {
+        "date": "2026-12-31",
+        "release": "HRX Loom v0.3.0 (Track 1 ACT_Q8 + chat-spec)",
+        "rx9070xt_code": 78.2,
+        "rx9060xt_code": 47.3,
+        "z1e_code": 16.3,
+        "igpu780m_code": 6.6,
+        "note": "k4_lastloop 18/18 across all 4 GPUs; lossless chat-spec (per_loop, 12/12 exact) reaches 100.3 / 60.0 / 16.9 / 8.4 tok/s."
       }
     ]
   },

@@ -5,14 +5,16 @@
     "quant": "Q4_K_M",
     "weights_gb": 2.69,
     "source": "8 GB Lineup",
-    "z1e_loom_code": 13.8,
+    "z1e_loom_code": 16.3,
     "z1e_loom_pp1k": 333.3,
     "z1e_loom_w": 32.34,
     "z1e_loom_mem": 3.09,
     "z1e_rocm_code": null,
     "z1e_vulkan_code": null,
     "i780m_loom_code": 4.8,
-    "rx9070_loom_code": 63.3
+    "rx9070_loom_code": 63.3,
+    "z1e_loom_essay": 16.3,
+    "z1e_loom_1k_pp": 379.0
   },
   {
     "id": "gemma-4-e2b-it-mtp",
