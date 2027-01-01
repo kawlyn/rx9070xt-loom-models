@@ -2854,7 +2854,7 @@
     "quant": "Q4_K_M",
     "weights_gb": 2.69,
     "arch": "Looped Hybrid (DeltaProduct + NoPE GQA, k=4)",
-    "hf": "",
+    "hf": "https://huggingface.co/Kawlyn/dory2-4b-q4_k_m-loom",
     "specs": [
       "9060 XT: 47.3 tok/s (60.0 chat-spec) \u00b7 3.29G VRAM",
       "9070 XT: 78.2 tok/s (100.3 chat-spec, 171.8 at k=1)",
