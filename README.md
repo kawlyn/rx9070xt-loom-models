@@ -11,7 +11,7 @@ Benchmarking **HRX Loom (`v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`ll
 > **Highlights (Dec 2026):**
 > - **All-Green Lineups:** **10/10** on `~16 GB VRAM`, **10/10** on `~8 GB VRAM`, and **17 models** synthesized on `~12 GB UMA`.
 > - **EmbeddingGemma-2 on Loom:** First native `amdgpu` text embedding bundles — **`31.8×`** (BF16, `31,036 tok/s`) and **`34.6×`** (Q8_0, `28,601 tok/s`) faster than `llama-server` ROCm on 4-row batches with `>0.99985` cosine parity ([live report](https://lemoncream.paniclab.org/experiments/embedding-gemma/)).
-> - **NVIDIA Dory 2.0-4B (`dory2`):** Looped hybrid (`k=4 last_loop`, `2.69 GB` `Q4_K_M`) — **`5.0×` decode** (`63.3` vs `12.6 tok/s`) and **`16.7×` 1K prefill** vs the custom `llama.cpp-dory` Vulkan fork, **`18/18` usability** & `3/3` NIAH on all 4 GPUs.
+> - **NVIDIA Dory 2.0-4B (`dory2`):** Track 1 (`ACT_Q8` + precomputed conditioner) looped hybrid (`2.69 GB` `Q4_K_M`) — **`6.2×` decode** (`78.2` vs `12.6 tok/s`, `18/18` `last_loop` on all 4 GPUs) and **`7.96×` lossless self-spec** (`100.3 tok/s`, `12/12` exact parity vs plain `k=4`) over the custom `llama.cpp-dory` Vulkan fork ([HF bundle](https://huggingface.co/Kawlyn/dory2-4b-q4_k_m-loom)).
 > - **Cross-ISA Matrix:** **170 passing runs** across **10 models × 8 devices × 3 ISAs** (`x86_64`, `aarch64`, `riscv64`).
 
 ---
@@ -41,7 +41,7 @@ Benchmarking **HRX Loom (`v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`ll
 | **Gemma 4 12B MTP** | `Q4_K_M` · 7.59 GB | Dense + MTP (d=3) | **3.87** / 9.23 / 8.78 | **177.0** / 121.7 / 141.9 | **3,729** / 1,103 / 994 | [Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom](https://huggingface.co/Kawlyn/gemma-4-12b-it-mtp-q4_k_m-loom) |
 | **MiniCPM5-15B-A2.5B** | `Q4_K_M` · 8.49 GB | 160-exp MoE (2.5B act) | **2.02** / 7.13 / 6.03 | 160.2 / 108.0 / **218.1** | **10,292** / 5,397 / 5,227 | [Kawlyn/minicpm5-15b-a2.5b-q4_k_m-loom](https://huggingface.co/Kawlyn/minicpm5-15b-a2.5b-q4_k_m-loom) |
 | **Qwen3-Coder-REAP-25B** | `IQ4_XS` · 13.44 GB | REAP-Pruned 25B MoE (3B act) | **1.67** / 10.74 / 8.58 | 155.7 / 98.4 / **177.1** | **5,298** / 4,790 / 2,243 | [Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom](https://huggingface.co/Kawlyn/qwen3-coder-reap-25b-a3b-iq4_xs-loom) |
-| **Qwen3-14B DFlash2** | `Q4_K_M` · 9.4 GB | Dense 14B + DFlash2 (d=3) | **2.54** / 6.70 / 5.70 | **115.3** / 101.6 / 68.2 | **3,459** / 1,732 / 1,274 | [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) |
+| **Qwen3-14B DFlash2** | `Q4_K_M` · 9.4 GB | Dense 14B + DFlash2 (d=3) | **2.54** / 6.70 / 5.70 | **115.3** / 101.6 / 68.2 | **3,459** / 1,732 / 1,274 | [Kawlyn/qwen3-14b-dflash2-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-dflash2-q4_k_m-loom) |
 <!-- CORE_TABLE:END -->
 
 ---
@@ -59,11 +59,25 @@ Benchmarking **HRX Loom (`v0.3.0`)**, **`llama.cpp` ROCm (`b12973`)**, and **`ll
 | **Llama 3.1 8B Instruct** | `Q4_K_M` · 4.92 GB | 62.4 / 59.7 / **63.0** | 16/18 | 3/3 | — |
 | **Qwen3 8B** | `Q4_K_M` · 5.03 GB | 61.5 / 58.1 / **62.0** | 17/18 | 3/3 | [Kawlyn/qwen3-8b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-8b-q4_k_m-loom) |
 | **Ministral 3 8B** | `Q4_K_M` · 5.2 GB | **59.3** / 54.3 / 55.2 | 13/18 | 3/3 | — |
-| **NVIDIA Dory 2.0-4B** | `Q4_K_M` · 2.69 GB | **40.6** / — / — | **18/18** | 3/3 | — |
+| **NVIDIA Dory 2.0-4B** | `Q4_K_M` · 2.69 GB | **47.3** *(60.0 spec)* / — / — | **18/18** | 3/3 | [Kawlyn/dory2-4b-q4_k_m-loom](https://huggingface.co/Kawlyn/dory2-4b-q4_k_m-loom) |
 | **Qwen3.5 9B** | `Q4_K_M` · 5.68 GB | — / — / — | **18/18** | 6/6 | [Kawlyn/qwen3.5-9b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-q4_k_m-loom) |
 <!-- 8GB_TABLE:END -->
 
 > **Synthesized `~12 GB UMA` Overlap (17 Models):** Derived automatically from `~8 GB VRAM` + `~16 GB VRAM` for Legion Go Z1E — see **[lemoncream.paniclab.org/lineups/12gb-uma/](https://lemoncream.paniclab.org/lineups/12gb-uma/)**.
+
+---
+
+## Retired & Superseded Hugging Face Bundles
+
+Bundles still hosted on the Hub for reproducibility/archive, with their gate status and why they are no longer in the active lineups (full archive at **[lemoncream.paniclab.org/retired/](https://lemoncream.paniclab.org/retired/)**):
+
+| Hugging Face Bundle | Status | Gate / Notes |
+| :--- | :--- | :--- |
+| [Kawlyn/qwen2.5-coder-7b-instruct-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen2.5-coder-7b-instruct-q4_k_m-loom) | **Retired** | Cut from the 8 GB lineup after scoring `10/18` usability (`2/8` JSON/Tool) reproducibly across RX 9070 XT, Z1E, and 780M; required RDNA3 `AMDGPU/052` `k18944` patch on `gfx1103`. |
+| [Kawlyn/granite-4.2-8b-q4_k_m-loom](https://huggingface.co/Kawlyn/granite-4.2-8b-q4_k_m-loom) | **Retired** | Dense Granite 4.2 8B superseded in both lineups by hybrid Mamba2+MoE [Kawlyn/granite-4.0-h-tiny-q4_k_m-loom](https://huggingface.co/Kawlyn/granite-4.0-h-tiny-q4_k_m-loom) (`17/18` usability, `3/3` NIAH, faster decode & smaller footprint). |
+| [Kawlyn/qwen3.5-9b-vision-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-vision-q4_k_m-loom) | **Superseded** | Replaced in the 16 GB lineup by [Kawlyn/qwen3.5-9b-vision-dflash-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3.5-9b-vision-dflash-q4_k_m-loom) (adds DFlash2 `d=3` speculative decoding). |
+| [Kawlyn/qwen3-14b-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-q4_k_m-loom) | **Superseded** | Base 14B dense floor (`18/18`, `6/6` NIAH) promoted to [Kawlyn/qwen3-14b-dflash2-q4_k_m-loom](https://huggingface.co/Kawlyn/qwen3-14b-dflash2-q4_k_m-loom) (`+107.9%` / `2.08×` code decode at `18/18`). |
+| [Kawlyn/MiniCPM5-15B-A2.5B-DSpark-Q8_0-GGUF](https://huggingface.co/Kawlyn/MiniCPM5-15B-A2.5B-DSpark-Q8_0-GGUF) | **Experimental** | Standalone DSpark speculative drafter experiment; active 16 GB lineup uses [Kawlyn/minicpm5-15b-a2.5b-q4_k_m-loom](https://huggingface.co/Kawlyn/minicpm5-15b-a2.5b-q4_k_m-loom). |
 
 ---
 
